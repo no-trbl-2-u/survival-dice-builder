@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-11-27 at commit 968ac44
-> Pass count: 61
+> Last pass: 2026-11-28 at commit 538c199
+> Pass count: 62
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /decisions — decided rows 65 and 69 still read as open proposals with a bot report and a recommendation
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: comprehension
+- observation: Under the decided rows, 65 and 69 still give "Proposed:", a bot report and "Recommendation:" for options Spec v2 removed. Only the last sentence says the option is gone. They also use bot words no page explains (phase 20 batch, tipped over, turtle bot, active bot, the row 63 clock).
+- evidence: Row 65: "Proposed: each enemy attacks once per Combat ... Bot report: median end round 6 to 7. Recommendation: turn on. Spec v2: the option is removed." Row 69: "the turtle still outlasts the active bot (median 11 against 6, with the row 63 clock). Recommendation: needs a playtest." (`OPEN-QUESTIONS.md` rows 65, 69)
+- suggested fix: Start each row with the decision ("Removed in Spec v2: ...") and cut the old proposal, bot report and recommendation.
+- source: web-fetch
+
+### [MED] /decisions — decided row 49 opens with the pre-Spec-v2 answer and mixes "tier I", "level I" and "level 1"
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: comprehension
+- observation: Row 49 gives the old answer first, then a designer note, then the current rule. In one row it says tier I, level I upgrades and level 1 or 2 structures; no page gives a Barricade or a Tower a level. It names Architect without saying what it is.
+- evidence: "Before Spec v2: yes, each Build was a separate purchase." ... "Build II builds level 1 or 2 structures" ... "Now in the written rules: a Build card has a level, and Build I buys level I upgrades only (11.4)." (`OPEN-QUESTIONS.md` row 49)
+- suggested fix: Start with the current rule, drop the pre-Spec-v2 line, say "tier" every time, and say Architect is a Shop card that builds 2 times.
+- source: web-fetch
+
+### [LOW] /decisions — decided rows 73 and 74 still print a config key and a repo file path
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: voice
+- observation: Row 73 ends with a code key and a "7.11 check" it does not explain. Row 74 cites a repo report path and denies an "enemy attack phase" no page names. Row 72 had the same problems fixed already.
+- evidence: 73: "`rulings.structureDamage` and the 7.11 check apply to the exchange structure step only." 74: "there is no enemy attack phase ... (`docs/reports/phase-36-defender.md`)."
+- suggested fix: Cut the key, the file path and the attack-phase clause; keep "Both options are removed (rows 65 and 69)." on 74.
+- source: web-fetch
+
+### [LOW] /decisions — row 59 gives "the core loop v2 walkthrough" as its reason, a document the visitor cannot see
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: voice
+- observation: The question and the answer both lean on an internal design document that no page links or explains.
+- evidence: "the core loop v2 walkthrough says Gather takes N on a gathering node and spends it. Which wins?" ... "(the walkthrough, which makes nodes scarce)" (`OPEN-QUESTIONS.md` row 59)
+- suggested fix: Give the reason in plain words ("so that gathering nodes stay scarce") and drop the walkthrough name.
+- source: web-fetch
+
+### [LOW] /decisions — rows 56, 69 and 73 still say "structure"; row 56 gives a ranking formula and cites row 15
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: voice
+- observation: Other pages now say "a Barricade, a Tower or the base", but these rows still say "structure". Row 56 also gives a "distance + 2" formula and points at a row 15 the visitor must go find.
+- evidence: 56: "Enemies prefer structures ... a player ranks at distance + 2, and ties go to the player (row 15)." 69: "Structure-first targeting makes the Base tile a safe firing position". 73: "does siege use the structure-damage ruling (row 7)".
+- suggested fix: Say "a Barricade, a Tower or the base" in those rows, drop "ranks at distance + 2", and say what row 15 decided in place of the bare number.
+- source: web-fetch
+
+### [LOW] /config — some proposal names do not match the field they set
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: comprehension
+- observation: Under "Proposals to try", Apply changes fields further down, but some proposals use a different name from their field, so a visitor cannot easily find what changed.
+- evidence: Proposal "Player scaling" vs field "Spawns scale with players"; proposal "New tiles wait a round" vs field "New tile waits" (`packages/content/data/proposals.json`, `config.meta.json`).
+- suggested fix: Use the field label as the proposal name, or add "Sets: <field label>" under each proposal.
+- source: web-fetch
 
 ### [LOW] /config — the Skills kept field changes nothing, and its note says "yet" where the Exchange range note does not
 - pass: 61 (commit 968ac44)
