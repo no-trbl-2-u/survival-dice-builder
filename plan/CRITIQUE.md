@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — decided rows 73 and 74 still print a config key and a repo file path
-- pass: 62 (commit 538c199)
-- viewport: desktop
-- category: voice
-- observation: Row 73 ends with a code key and a "7.11 check" it does not explain. Row 74 cites a repo report path and denies an "enemy attack phase" no page names. Row 72 had the same problems fixed already.
-- evidence: 73: "`rulings.structureDamage` and the 7.11 check apply to the exchange structure step only." 74: "there is no enemy attack phase ... (`docs/reports/phase-36-defender.md`)."
-- suggested fix: Cut the key, the file path and the attack-phase clause; keep "Both options are removed (rows 65 and 69)." on 74.
-- source: web-fetch
-
 ### [LOW] /decisions — row 59 gives "the core loop v2 walkthrough" as its reason, a document the visitor cannot see
 - pass: 62 (commit 538c199)
 - viewport: desktop
@@ -110,6 +101,16 @@
 
 ## Done
 
+### [x] [LOW] /decisions — decided rows 73 and 74 still print a config key and a repo file path
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: voice
+- observation: Row 73 ends with a code key and a "7.11 check" it does not explain. Row 74 cites a repo report path and denies an "enemy attack phase" no page names. Row 72 had the same problems fixed already.
+- evidence: 73: "`rulings.structureDamage` and the 7.11 check apply to the exchange structure step only." 74: "there is no enemy attack phase ... (`docs/reports/phase-36-defender.md`)."
+- suggested fix: Cut the key, the file path and the attack-phase clause; keep "Both options are removed (rows 65 and 69)." on 74.
+- source: web-fetch
+- issue: #533
+- fixed: (this commit)
 ### [x] [MED] /decisions — decided row 49 opens with the pre-Spec-v2 answer and mixes "tier I", "level I" and "level 1"
 - pass: 62 (commit 538c199)
 - viewport: desktop

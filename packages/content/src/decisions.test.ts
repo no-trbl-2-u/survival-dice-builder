@@ -216,6 +216,17 @@ describe('decisions', () => {
     }
   })
 
+  it('Spec v2: rows 73 and 74 print no config key, repo path or attack phase (critique pass 62)', () => {
+    const rows = parseQuestions(questionsMd)
+    for (const n of [73, 74]) {
+      const { reading } = rows.find((r) => r.number === n)!
+      expect(reading, `row ${n}`).not.toMatch(/`rulings\.|docs\/|enemy attack phase|7\.11 check/)
+    }
+    expect(rows.find((r) => r.number === 74)!.reading).toContain(
+      '**Spec v2:** both options are removed (rows 65 and 69).',
+    )
+  })
+
   it('Spec v2: row 49 gives the current Build rule in tiers only (critique pass 62)', () => {
     const { reading } = parseQuestions(questionsMd).find((r) => r.number === 49)!
     expect(reading).toMatch(/^\*\*Spec v2:\*\* a Build has a tier, /)

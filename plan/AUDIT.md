@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 475, cloud tick)
+
+Pass 474 gave /decisions row 49 only its Spec v2 reading, in tiers (b34e0b1). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 7 commits and under 48 hours ago. The first pass 62 LOW row is the top finding (impact 4, ease 9: 3.6): /decisions row 73 ended with a config key that no longer exists and an unexplained "7.11 check", and row 74 cited a repo report path, a bot batch result and an "enemy attack phase" no page names. Row 73 now ends "Both rules apply to exchanges only.", and row 74 keeps only the engagement rule and "Spec v2: both options are removed (rows 65 and 69)."; the decided rulings are unchanged. A test pins that neither row prints a config key, repo path or attack phase. Next in line: the pass 62 LOW row on row 59 (the core loop v2 walkthrough).
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /decisions rows 73 and 74 print a config key and a repo file path
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: cut the key, the file path and the attack-phase clause from rows 73 and 74
+- issue: #533
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 474, cloud tick)
 
 Pass 473 cut the old proposals from the /decisions row 65 and 69 readings (bde4ccd). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 2 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 6 commits and under 48 hours ago. The second pass 62 MED row is the top finding (impact 6, ease 8, MED bias 1.5: 7.2): /decisions row 49 opened with the pre-Spec-v2 answer, then a designer note on "level 1 or 2 structures", and mixed "tier I", "level I" and "level 1" without saying what Architect is. The Reading cell now holds only its Spec v2 note: a Build has a tier, Build I buys tier I upgrades only, Architect is a Shop card that builds 2 times with Build I, and Repair is its own action; the decided ruling is unchanged. A test pins that the row opens with the current rule and says "tier" only. Next in line: the pass 62 LOW rows (rows 73 and 74 config key and file path).
