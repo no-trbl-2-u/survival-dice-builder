@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — decided rows 65 and 69 still read as open proposals with a bot report and a recommendation
-- pass: 62 (commit 538c199)
-- viewport: desktop
-- category: comprehension
-- observation: Under the decided rows, 65 and 69 still give "Proposed:", a bot report and "Recommendation:" for options Spec v2 removed. Only the last sentence says the option is gone. They also use bot words no page explains (phase 20 batch, tipped over, turtle bot, active bot, the row 63 clock).
-- evidence: Row 65: "Proposed: each enemy attacks once per Combat ... Bot report: median end round 6 to 7. Recommendation: turn on. Spec v2: the option is removed." Row 69: "the turtle still outlasts the active bot (median 11 against 6, with the row 63 clock). Recommendation: needs a playtest." (`OPEN-QUESTIONS.md` rows 65, 69)
-- suggested fix: Start each row with the decision ("Removed in Spec v2: ...") and cut the old proposal, bot report and recommendation.
-- source: web-fetch
-
 ### [MED] /decisions — decided row 49 opens with the pre-Spec-v2 answer and mixes "tier I", "level I" and "level 1"
 - pass: 62 (commit 538c199)
 - viewport: desktop
@@ -127,6 +118,16 @@
 - source: web-fetch
 
 ## Done
+### [x] [MED] /decisions — decided rows 65 and 69 still read as open proposals with a bot report and a recommendation
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: comprehension
+- observation: Under the decided rows, 65 and 69 still give "Proposed:", a bot report and "Recommendation:" for options Spec v2 removed. Only the last sentence says the option is gone. They also use bot words no page explains (phase 20 batch, tipped over, turtle bot, active bot, the row 63 clock).
+- evidence: Row 65: "Proposed: each enemy attacks once per Combat ... Bot report: median end round 6 to 7. Recommendation: turn on. Spec v2: the option is removed." Row 69: "the turtle still outlasts the active bot (median 11 against 6, with the row 63 clock). Recommendation: needs a playtest." (`OPEN-QUESTIONS.md` rows 65, 69)
+- suggested fix: Start each row with the decision ("Removed in Spec v2: ...") and cut the old proposal, bot report and recommendation.
+- source: web-fetch
+- issue: #531
+- fixed: (this commit)
 ### [x] [LOW] /decisions — rows 7 and 73 say "structure", the word / and /config replaced with "a Barricade, a Tower or the base"
 - pass: 61 (commit 968ac44)
 - viewport: desktop

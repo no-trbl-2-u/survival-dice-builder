@@ -216,6 +216,15 @@ describe('decisions', () => {
     }
   })
 
+  it('Spec v2: rows 65 and 69 open with the removal, not the old proposal (critique pass 62)', () => {
+    const rows = parseQuestions(questionsMd)
+    for (const n of [65, 69]) {
+      const { reading } = rows.find((r) => r.number === n)!
+      expect(reading, `row ${n}`).toMatch(/^\*\*Spec v2:\*\* the option is removed\. /)
+      expect(reading, `row ${n}`).not.toMatch(/Proposed|Bot report|Recommendation/)
+    }
+  })
+
   it('reads the date of a decided status only', () => {
     expect(decidedDate('decided 2026-10-09 (default)')).toBe('2026-10-09')
     expect(decidedDate('decided 2026-10-02')).toBe('2026-10-02')

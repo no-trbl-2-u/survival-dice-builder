@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 473, cloud tick)
+
+Pass 472 named the defenses in the /decisions row 7 and 73 siege readings (538c199), and critique pass 62 filed 6 findings (b27e82a). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 1 commit ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 5 commits and under 48 hours ago. The first pass 62 MED row is the top finding (impact 6, ease 8, MED bias 1.5: 7.2): /decisions rows 65 and 69 still gave the old proposal, a bot report and a recommendation for options Spec v2 removed, in bot words no page explains. Each Reading cell now holds only its Spec v2 note ("the option is removed", then what an engagement does), each question ends by asking what the option would have done, and row 65 drops its phase 20 and 21 batch results; the decided rulings are unchanged. A test pins that neither row's reading carries a proposal, bot report or recommendation. Next in line: the second pass 62 MED row (row 49 tier and level wording).
+
+## Top 5 findings (scored)
+
+### [x] [7.2] external-critique: /decisions rows 65 and 69 still read as open proposals
+- category: external-critique
+- impact: 6
+- ease: 8
+- next: cut the proposal, bot report and recommendation from the row 65 and 69 readings
+- issue: #531
+- fixed: (this commit)
+
 # Site audit — 2026-11-27 (pass 472, cloud tick)
 
 Pass 471 placed the forced tile in the free tile space in /decisions row 63 (16a48ee). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 61 ran 5 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 4 commits ago. The first pass 61 LOW row is the top finding (impact 4, ease 9: 3.6): /decisions rows 7 and 73 still say "structure", a word no player page defines, and row 73 gives the siege damage as "(1; an elite 3)" with no subject for the 1. Row 7 now says each enemy "next to a Barricade, a Tower or the base hits one of them", and row 73 says every such enemy "deals its siege damage (a grunt 1, an elite 3)"; the decided rulings are unchanged. Next in line: the last pass 61 LOW row (the Skills kept note wording).
