@@ -165,8 +165,8 @@
     "range": [0, 10]
   },
   "experience.levelPerEliteSpawn": {
-    "label": "1 level for each elite that spawns",
-    "help": "When ticked, the level rises by 1 each time an elite spawns (also when the miniature limit turns a grunt into an elite), and experience no longer raises the level. Not ticked (default): as in the written rules.",
+    "label": "Level up when an elite spawns",
+    "help": "When ticked, the shared level (all players have the same level) rises by 1 each time an elite spawns (also when the miniature limit turns a grunt into an elite), and experience no longer raises the level. Not ticked (default): as in the written rules.",
     "rule": "8.3 (open question 17)"
   },
   "miniatureLimit": {

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 480, cloud tick)
+
+Pass 479 named the enemy limit on the / Enemies line (2332215). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 13 commits and under 48 hours ago. The pass 63 LOW row on the elite level-up option is the top finding (impact 4, ease 9: 3.6): the /config label "1 level for each elite that spawns" read as a fragment, and neither its help nor the Levels line on / said whose level rises. The engine keeps one shared level (`state.level`, 8.1). The label now reads "Level up when an elite spawns", the help says "the shared level (all players have the same level) rises by 1", and `levelText` (the Levels line on / and the /config experience live lines) opens "The players share one level." The rule is unchanged. The `levelText` tests pin the new sentence in both shapes. Next in line: the pass 63 LOW row on the / "Also:" gloss of the Decisions page.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /config elite level-up label does not say the level is shared
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: rename the label, name the shared level in the help and the Levels line
+- issue: #538
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 479, cloud tick)
 
 Pass 478 gated only upgrades in the /config Build levels help (9ba9abf). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 2 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 12 commits and under 48 hours ago. The pass 63 MED row is the top finding (impact 6, ease 9: 5.4, x1.5 bias: 8.1): the Enemies line on / said elites come from elite spawn nodes but never named the enemy limit past which a new enemy turns the grunt nearest the base into an elite. The line now reads the limit from config through the same `miniatureLimitText` the /play enemy count uses: "At most 20 enemies stand on the map. Past that, a new grunt or elite turns the grunt nearest the base into an elite instead." The rule is unchanged. A test pins the sentence between the spawn and target sentences. Next in line: the pass 63 LOW row on the elite level-up label on /config.

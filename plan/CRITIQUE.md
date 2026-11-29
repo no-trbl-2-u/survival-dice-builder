@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — "1 level for each elite that spawns" does not say whose level rises, and its label reads as a fragment
-- pass: 63 (commit 46dd7c1)
-- viewport: desktop
-- category: comprehension
-- observation: The help says "the level rises by 1" but not whether the players share one level or each has their own. / says "every player gets 1 more action die" at each new level, which does not settle it either.
-- evidence: /config label "1 level for each elite that spawns"; help "When ticked, the level rises by 1 each time an elite spawns (also when the miniature limit turns a grunt into an elite), and experience no longer raises the level." / : "At each new level, every player gets 1 more action die."
-- suggested fix: Rename the label to "Level up when an elite spawns" and name the level the engine uses (shared or per player) in the help and the Levels line on /.
-- source: web-fetch
-
 ### [LOW] / — the "Also:" line glosses the Decisions page as readings that wait on the designer; the page also lists recent rulings
 - pass: 63 (commit 46dd7c1)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — "1 level for each elite that spawns" does not say whose level rises, and its label reads as a fragment
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: comprehension
+- observation: The help says "the level rises by 1" but not whether the players share one level or each has their own. / says "every player gets 1 more action die" at each new level, which does not settle it either.
+- evidence: /config label "1 level for each elite that spawns"; help "When ticked, the level rises by 1 each time an elite spawns (also when the miniature limit turns a grunt into an elite), and experience no longer raises the level." / : "At each new level, every player gets 1 more action die."
+- suggested fix: Rename the label to "Level up when an elite spawns" and name the level the engine uses (shared or per player) in the help and the Levels line on /.
+- source: web-fetch
+- issue: #538
+- fixed: (this commit)
 
 ### [x] [MED] / — elites appear with no elite spawn node; / never names the enemy limit that makes them
 - pass: 63 (commit 46dd7c1)

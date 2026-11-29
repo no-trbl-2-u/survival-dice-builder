@@ -149,7 +149,7 @@ export function levelText(config: GameConfig, content: Enemies): string {
     : `Each defeated enemy gives experience to all players (${gains}). ${steps}.`
   const max = config.options.maxLevel
   const cap = max === null ? '' : ` The level stops at ${max}.`
-  return `${raise} At each new level, every player gets 1 more action die.${cap}`
+  return `The players share one level. ${raise} At each new level, every player gets 1 more action die.${cap}`
 }
 
 /**
