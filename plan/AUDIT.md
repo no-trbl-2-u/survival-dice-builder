@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 481, cloud tick)
+
+Pass 480 named the shared level in the elite level-up option (5b803e2). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 14 commits and under 48 hours ago. The pass 63 LOW row on the / "Also:" gloss of the Decisions page is the top finding (impact 4, ease 9: 3.6): the gloss "rule readings that wait on the designer" covered only the open half of /decisions, which also lists open checks and a "Decided recently" section. The gloss now reads "open rule readings, open checks and recent rulings", in the page's own words (rule readings, checks, Decided recently). The HomePage test pins the new gloss and that the old one is gone. Next in line: the pass 62 LOW row on /config proposal names that differ from their field labels.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: / Also line glosses /decisions as only the open readings
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: name the open readings, open checks and recent rulings in the gloss
+- issue: #539
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 480, cloud tick)
 
 Pass 479 named the enemy limit on the / Enemies line (2332215). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 13 commits and under 48 hours ago. The pass 63 LOW row on the elite level-up option is the top finding (impact 4, ease 9: 3.6): the /config label "1 level for each elite that spawns" read as a fragment, and neither its help nor the Levels line on / said whose level rises. The engine keeps one shared level (`state.level`, 8.1). The label now reads "Level up when an elite spawns", the help says "the shared level (all players have the same level) rises by 1", and `levelText` (the Levels line on / and the /config experience live lines) opens "The players share one level." The rule is unchanged. The `levelText` tests pin the new sentence in both shapes. Next in line: the pass 63 LOW row on the / "Also:" gloss of the Decisions page.

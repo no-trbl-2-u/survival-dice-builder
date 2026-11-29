@@ -176,7 +176,10 @@ describe('HomePage', () => {
     render(<HomePage />)
     const link = screen.getAllByRole('link', { name: 'the Decisions page' })[0]
     expect(link?.getAttribute('href')).toBe('/decisions')
-    expect(screen.getAllByText(/rule readings that wait on the designer/)[0]).toBeTruthy()
+    expect(
+      screen.getAllByText(/open rule readings, open checks and recent rulings/)[0],
+    ).toBeTruthy()
+    expect(screen.queryByText(/rule readings that wait on the designer/)).toBeNull()
     expect(screen.queryByText(/open rules questions/)).toBeNull()
     expect(screen.queryByText(/wait on you/)).toBeNull()
   })

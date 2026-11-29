@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the "Also:" line glosses the Decisions page as readings that wait on the designer; the page also lists recent rulings
-- pass: 63 (commit 46dd7c1)
-- viewport: desktop
-- category: navigation
-- observation: /decisions opens with open readings and checks, then a "Decided recently" section. The gloss on / covers only the open part.
-- evidence: / : "the Decisions page (rule readings that wait on the designer)," /decisions: "17 rule readings and 13 checks wait on the designer." and heading "Decided recently".
-- suggested fix: Change the gloss to "the Decisions page (open rule questions, checks and recent rulings)".
-- source: web-fetch
-
 ### [LOW] /summary — the bearings URL contract still lists /summary; the route returns 404 (waits for /oversight)
 - pass: 63 (commit 46dd7c1)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the "Also:" line glosses the Decisions page as readings that wait on the designer; the page also lists recent rulings
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: navigation
+- observation: /decisions opens with open readings and checks, then a "Decided recently" section. The gloss on / covers only the open part.
+- evidence: / : "the Decisions page (rule readings that wait on the designer)," /decisions: "17 rule readings and 13 checks wait on the designer." and heading "Decided recently".
+- suggested fix: Change the gloss to "the Decisions page (open rule questions, checks and recent rulings)".
+- source: web-fetch
+- issue: #539
+- fixed: (this commit)
 
 ### [x] [LOW] /config — "1 level for each elite that spawns" does not say whose level rises, and its label reads as a fragment
 - pass: 63 (commit 46dd7c1)
