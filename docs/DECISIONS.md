@@ -122,8 +122,8 @@ Readings the designer decided on the last 2 decision dates, newest first. The ga
   - Now in the written rules: when Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (7.11, Table 5): a grunt deals 1 damage, an elite 3.
 - **30. On the base hex, Build is always a base upgrade (never a defense on an adjacent hex)?** (rule 6.7, 12.1, 2026-10-11)
   - Now in the written rules: yes. On the base, Build buys 1 base upgrade; on other hexes it builds 1 defense, and no defense can be built on the base (6.7, 12.1, 12.2). Repair is its own card: on the base it restores base health (12.5).
-- **49. May Architect ("Build 2 times") buy tier I and tier II of a track with one card?** (rule 11.4, Table 8, 2026-10-11) Before Spec v2: yes, each Build was a separate purchase. **Designer 2026-10-04:** separate Build from Repair. Repair restores structures; Build is levelled: Build I builds level 1 structures you can afford, Build II builds level 1 or 2 structures and so on.
-  - Now in the written rules: a Build card has a level, and Build I buys level I upgrades only (11.4). Architect's "Build I 2 times" buys two level I upgrades, never tier I and tier II of one track.
+- **49. May Architect ("Build 2 times") buy tier I and tier II of a track with one card?** (rule 11.4, Table 8, 2026-10-11)
+  - Now in the written rules: a Build has a tier, and Build I buys tier I upgrades only (11.4); Build II and Build III are not designed yet. Architect is a Shop card that builds 2 times with Build I, so it buys two tier I upgrades, never tier I and tier II of one track. Repair is its own action (12.5).
 - **50. Every open Skill supply is empty at a draft** (rule 11.8, 2026-10-11)
   - Now in the written rules: the draft uses the next lower level supply (11.8), and each player also chooses from their own draft pool (11.6). Only when every open supply and the player's pool are empty does that player skip the draft that round.
 - **55. A knocked-out player (0 health) returns to a free base hex at the start of the next round. With what health, and what do they lose?** (rule Core loop v2, 2026-10-11)

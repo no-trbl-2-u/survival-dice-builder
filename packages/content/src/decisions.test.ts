@@ -216,6 +216,13 @@ describe('decisions', () => {
     }
   })
 
+  it('Spec v2: row 49 gives the current Build rule in tiers only (critique pass 62)', () => {
+    const { reading } = parseQuestions(questionsMd).find((r) => r.number === 49)!
+    expect(reading).toMatch(/^\*\*Spec v2:\*\* a Build has a tier, /)
+    expect(reading).not.toMatch(/Before Spec v2|level I|level 1/)
+    expect(reading).toMatch(/Architect is a Shop card that builds 2 times/)
+  })
+
   it('Spec v2: rows 65 and 69 open with the removal, not the old proposal (critique pass 62)', () => {
     const rows = parseQuestions(questionsMd)
     for (const n of [65, 69]) {

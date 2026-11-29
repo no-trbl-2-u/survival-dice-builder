@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — decided row 49 opens with the pre-Spec-v2 answer and mixes "tier I", "level I" and "level 1"
-- pass: 62 (commit 538c199)
-- viewport: desktop
-- category: comprehension
-- observation: Row 49 gives the old answer first, then a designer note, then the current rule. In one row it says tier I, level I upgrades and level 1 or 2 structures; no page gives a Barricade or a Tower a level. It names Architect without saying what it is.
-- evidence: "Before Spec v2: yes, each Build was a separate purchase." ... "Build II builds level 1 or 2 structures" ... "Now in the written rules: a Build card has a level, and Build I buys level I upgrades only (11.4)." (`OPEN-QUESTIONS.md` row 49)
-- suggested fix: Start with the current rule, drop the pre-Spec-v2 line, say "tier" every time, and say Architect is a Shop card that builds 2 times.
-- source: web-fetch
-
 ### [LOW] /decisions — decided rows 73 and 74 still print a config key and a repo file path
 - pass: 62 (commit 538c199)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — decided row 49 opens with the pre-Spec-v2 answer and mixes "tier I", "level I" and "level 1"
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: comprehension
+- observation: Row 49 gives the old answer first, then a designer note, then the current rule. In one row it says tier I, level I upgrades and level 1 or 2 structures; no page gives a Barricade or a Tower a level. It names Architect without saying what it is.
+- evidence: "Before Spec v2: yes, each Build was a separate purchase." ... "Build II builds level 1 or 2 structures" ... "Now in the written rules: a Build card has a level, and Build I buys level I upgrades only (11.4)." (`OPEN-QUESTIONS.md` row 49)
+- suggested fix: Start with the current rule, drop the pre-Spec-v2 line, say "tier" every time, and say Architect is a Shop card that builds 2 times.
+- source: web-fetch
+- issue: #532
+- fixed: (this commit)
 ### [x] [MED] /decisions — decided rows 65 and 69 still read as open proposals with a bot report and a recommendation
 - pass: 62 (commit 538c199)
 - viewport: desktop

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 474, cloud tick)
+
+Pass 473 cut the old proposals from the /decisions row 65 and 69 readings (bde4ccd). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 2 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 6 commits and under 48 hours ago. The second pass 62 MED row is the top finding (impact 6, ease 8, MED bias 1.5: 7.2): /decisions row 49 opened with the pre-Spec-v2 answer, then a designer note on "level 1 or 2 structures", and mixed "tier I", "level I" and "level 1" without saying what Architect is. The Reading cell now holds only its Spec v2 note: a Build has a tier, Build I buys tier I upgrades only, Architect is a Shop card that builds 2 times with Build I, and Repair is its own action; the decided ruling is unchanged. A test pins that the row opens with the current rule and says "tier" only. Next in line: the pass 62 LOW rows (rows 73 and 74 config key and file path).
+
+## Top 5 findings (scored)
+
+### [x] [7.2] external-critique: /decisions row 49 opens with the pre-Spec-v2 answer and mixes tier and level
+- category: external-critique
+- impact: 6
+- ease: 8
+- next: give row 49 only its Spec v2 reading, in tiers, and say what Architect is
+- issue: #532
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 473, cloud tick)
 
 Pass 472 named the defenses in the /decisions row 7 and 73 siege readings (538c199), and critique pass 62 filed 6 findings (b27e82a). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 1 commit ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 5 commits and under 48 hours ago. The first pass 62 MED row is the top finding (impact 6, ease 8, MED bias 1.5: 7.2): /decisions rows 65 and 69 still gave the old proposal, a bot report and a recommendation for options Spec v2 removed, in bot words no page explains. Each Reading cell now holds only its Spec v2 note ("the option is removed", then what an engagement does), each question ends by asking what the option would have done, and row 65 drops its phase 20 and 21 batch results; the decided rulings are unchanged. A test pins that neither row's reading carries a proposal, bot report or recommendation. Next in line: the second pass 62 MED row (row 49 tier and level wording).
