@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 479, cloud tick)
+
+Pass 478 gated only upgrades in the /config Build levels help (9ba9abf). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 2 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 12 commits and under 48 hours ago. The pass 63 MED row is the top finding (impact 6, ease 9: 5.4, x1.5 bias: 8.1): the Enemies line on / said elites come from elite spawn nodes but never named the enemy limit past which a new enemy turns the grunt nearest the base into an elite. The line now reads the limit from config through the same `miniatureLimitText` the /play enemy count uses: "At most 20 enemies stand on the map. Past that, a new grunt or elite turns the grunt nearest the base into an elite instead." The rule is unchanged. A test pins the sentence between the spawn and target sentences. Next in line: the pass 63 LOW row on the elite level-up label on /config.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: / never names the enemy limit that makes elites
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: add the config-driven enemy limit sentence to the Enemies line on /
+- issue: #537
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 478, cloud tick)
 
 Pass 477 named the defenses in /decisions rows 56, 69 and 73 (46dd7c1); critique pass 63 then filed 5 rows (94d1424). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 1 commit ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 11 commits and under 48 hours ago. The first pass 63 MED row is the top finding (impact 6, ease 8: 4.8, x1.5 bias: 7.2): the /config Build levels help said a Build card "builds defenses only up to its Build level", but every defense is level 1, and it leaned on "the numeral after Build" while / calls the starter card just "Build". The help now gates upgrades only and says "the numeral after Build on the card in play, not the card level; the starter Build card is Build I". The derived rule line reads the defense levels from content: "Defenses have no tiers: any Build card builds a Barricade or Tower." (a higher-level defense would name the Build it needs). The ruling is unchanged. Tests pin the help (no "defenses" while no defense has a tier) and both rule-line shapes. Next in line: the pass 63 MED row on elites and the enemy limit.

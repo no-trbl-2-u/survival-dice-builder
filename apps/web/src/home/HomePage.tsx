@@ -7,6 +7,7 @@ import {
   enemyMoveText,
   goalText,
   milestoneText,
+  miniatureLimitText,
   knockoutText,
   levelText,
   materialsText,
@@ -80,8 +81,8 @@ export function HomePage() {
             <strong>The map:</strong> {revealText(config)}
           </li>
           <li>
-            <strong>Enemies:</strong> {spawnText(config)} {targetText(config)}{' '}
-            {enemyMoveText(config)} {enemyHealthText(defaultContent)}
+            <strong>Enemies:</strong> {spawnText(config)} {miniatureLimitText(config)}{' '}
+            {targetText(config)} {enemyMoveText(config)} {enemyHealthText(defaultContent)}
           </li>
         </ul>
         <p>

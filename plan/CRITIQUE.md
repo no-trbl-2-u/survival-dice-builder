@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] / — elites appear with no elite spawn node; / never names the enemy limit that makes them
-- pass: 63 (commit 46dd7c1)
-- viewport: desktop
-- category: comprehension
-- observation: The Enemies line on / says elites come from elite spawn nodes. It never names the default limit of 20 enemies, past which each new enemy turns the grunt nearest the base into an elite. A player who reads only / sees elites appear with no explanation.
-- evidence: / : "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat." /config: "At most 20 enemies stand on the map." and "Past the limit, a new grunt or elite turns the grunt nearest the base into an elite instead."
-- suggested fix: Add one config-driven sentence to the Enemies line on /: "At most 20 enemies stand on the map; past that, each new enemy turns the grunt nearest the base into an elite."
-- source: web-fetch
-
 ### [LOW] /config — "1 level for each elite that spawns" does not say whose level rises, and its label reads as a fragment
 - pass: 63 (commit 46dd7c1)
 - viewport: desktop
@@ -119,6 +110,16 @@
 
 ## Done
 
+### [x] [MED] / — elites appear with no elite spawn node; / never names the enemy limit that makes them
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: comprehension
+- observation: The Enemies line on / says elites come from elite spawn nodes. It never names the default limit of 20 enemies, past which each new enemy turns the grunt nearest the base into an elite. A player who reads only / sees elites appear with no explanation.
+- evidence: / : "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat." /config: "At most 20 enemies stand on the map." and "Past the limit, a new grunt or elite turns the grunt nearest the base into an elite instead."
+- suggested fix: Add one config-driven sentence to the Enemies line on /: "At most 20 enemies stand on the map; past that, each new enemy turns the grunt nearest the base into an elite."
+- source: web-fetch
+- issue: #537
+- fixed: (this commit)
 ### [x] [MED] /config — the Build levels help says a Build card "builds defenses only up to its Build level"; no page gives defenses a level
 - pass: 63 (commit 46dd7c1)
 - viewport: desktop

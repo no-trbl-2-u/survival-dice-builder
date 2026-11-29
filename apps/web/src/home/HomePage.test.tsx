@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { defaultContent, miniatureLimitText } from '@survival/content'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { rulesUrl } from '../decisions/Inline.tsx'
@@ -16,6 +17,18 @@ describe('HomePage', () => {
     expect(enemies.textContent).toMatch(/^Enemies: A spawn node gets 1 grunt at each Combat; /)
     expect(enemies.textContent).toMatch(
       /Enemies head for the nearest Barricade, Tower or base hex and turn to a player only when the player is at least 2 hexes nearer\./,
+    )
+  })
+
+  it('names the enemy limit past which a new enemy turns the grunt nearest the base into an elite (critique pass 63)', () => {
+    const { container } = render(<HomePage />)
+    const items = [...container.querySelectorAll('li')].map((li) => li.textContent ?? '')
+    const enemies = items.find((text) => text.startsWith('Enemies:')) ?? ''
+    expect(enemies).toContain(
+      `an elite spawn node gets 1 elite at each Combat. ${miniatureLimitText(defaultContent.config)} Enemies head for`,
+    )
+    expect(enemies).toMatch(
+      /At most 20 enemies stand on the map\. Past that, a new grunt or elite turns the grunt nearest the base into an elite instead\./,
     )
   })
 
