@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-11-27 at commit 40d9801
-> Pass count: 40
+> Last pass: 2026-11-29 at commit fb7a0da
+> Pass count: 41
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -41,7 +41,8 @@
 - re-evidence (expand pass 38): critique pass 57 (5e30218) filed no /decisions row, and none of the 20 commits since pass 37 touched /decisions. The six `[needs-user-call]` rows (three MED, three LOW) are still Pending and are all that is left in the critique queue; the oldest is 35 days old. Score held at 3.5: the fix is an `/oversight` session, not a phase.
 - re-evidence (expand pass 39): critique pass 59 (63ebef5) filed 5 /decisions rows, all text that reaches the page from `OPEN-QUESTIONS.md` or a proposal block and that no test reads. Fixed by hand: reading 66 said players do not move in Combat, where Engagements is the default and Move works there (MED, e6dc71a); readings with a "Try this" block stated their proposal twice (MED, 9a502e1, a DecisionsPage test); decided row 55 opened with the materials-only knockout loss the written rule replaced (e085814, a decisions test). Still pending: decided row 72 leads with "Playtest build:", a `docs/` path and an "enemy attack phase" no page names; reading 12 names two Skills no public page introduces. Rows 55 and 72 are both decided rows that lead with pre-decision text, the guard pass 37 named (a decided row must lead with what was decided). The six `[needs-user-call]` rows are still Pending, the oldest 37 days old. Score held at 3.5.
 - re-evidence (expand pass 40): critique passes 60 (a6a547a) and 61 (2a9a1b5) left the six `[needs-user-call]` /decisions rows Pending and added two more from the same source: the "Write the Event Calendar experiment" check is done (reading 79 says it shipped) and the Event Calendar check cites ruling numbers a visitor cannot look up, both waiting for /oversight. Audit passes 463-469 each skip them for that reason. Score held at 3.5.
-- last re-evidenced: 2026-11-27
+- re-evidence (expand pass 41): critique passes 62 (b27e82a) and 63 (94d1424) filed 7 /decisions rows; `/iterate` fixed all 7 by hand in `OPEN-QUESTIONS.md`, each with its own `decisions.test.ts` phrase check. 4 of them are the guard pass 37 named, a decided row that does not lead with what was decided: row 49 opened with the pre-Spec-v2 answer (b34e0b1), rows 65 and 69 still read as open proposals with a bot report and a recommendation (bde4ccd), rows 73 and 74 printed a config key and a repo path (529c7e6), and row 59 gave a document the visitor cannot see as its reason (43e2847). Five phrase tests now guard five rows; nothing yet checks every decided row. The eight `[needs-user-call]` rows are still Pending and wait for /oversight. Score held at 3.5.
+- last re-evidenced: 2026-11-29
 
 ### [ ] [score 1.0] Milestones a default run can reach: every milestone reachable, or marked out of reach with its reason
 - proposed: 2026-10-17, expand pass 13
@@ -393,7 +394,8 @@
 - ruling audit: Spec v2 7.3 (spawns), OPEN-QUESTIONS row 79 (proposed) read; Spec v2 untouched. Loop scope: in (content, rule text, tests).
 - re-evidence (expand pass 34): critique pass 50 (3085d8a) filed one more calendar row: the Notoriety field label "Elite every rungs" could not be read as a phrase (LOW), fixed by hand in `packages/content/data/config.meta.json` as 8cacbd2 ("Rungs per nearest-base elite"). Row 79 is still proposed and its /decisions check is a pending critique row waiting for /oversight. Score held at 4.0.
 - re-evidence (expand pass 36): the same split, a help and a rule line telling one field two ways, showed up outside the calendar. Critique pass 54 (c251252): the Enemy target order help put Tower above Barricade where the siege rule line says Barricade first, fixed by hand in `packages/content/data/config.meta.json` (e78e6dd); the Copies help says "supplies" where its rule line says "a supply" (LOW, still pending). If promoted, the phase should cover every /config help that restates its rule line, not only the calendar fields; the overlap with "Every /config field shows its rule line" grows. Score held at 4.0.
-- last re-evidenced: 2026-11-20
+- re-evidence (expand pass 41): the help-against-rule-line split showed up again outside the calendar. Critique pass 63 (94d1424): the /config Build levels help said a Build card builds defenses only up to its Build level, while no defense has a level (MED, 9ba9abf); the fix made the rule line read defense levels from content, but the help is still hand-typed prose with its own phrase test. The elite level-up help did not say the level is shared (5b803e2), which the Levels rule line now states. Score held at 4.0; if promoted, the scope should cover every /config help that restates its rule line.
+- last re-evidenced: 2026-11-29
 
 ### [ ] [score 4.0] One word per game term across pages: a term table in content that every page reads, and a test that two pages agree
 - proposed: 2026-11-15, expand pass 33
@@ -417,7 +419,8 @@
 - re-evidence (expand pass 38): critique pass 57 (5e30218) filed 2 rows of this class, both fixed by hand: the /config spawn-scaling option counted "seats" where every page says players (058b2c0, touching `config.meta.json`, `proposals.json` and `ruleText`), and the /tiles Base legend said Shop I is "built" where every other page says upgrades are bought (36424ac). Score held at 4.0: a term table would have caught both at test time.
 - re-evidence (expand pass 39): critique passes 58 and 59 filed 2 more rows of this class, both fixed by hand: the /config Knockout help said "the next round start" where the rule line says "the start of the next round" (7caa64d), and the /tiles terrain legend said "no effect on moves" where every other page counts movement (84a6bee, a string in `apps/web/src/tiles/TileSheet.tsx`, outside content). That is 27 rows of this class across 12 critique passes (48 to 59). Score held at 4.0.
 - re-evidence (expand pass 40): critique passes 60 and 61 filed 5 rows of this class. Fixed by hand: "slot" became "free tile space" on /config (56d238e), the Shop and Training tiers named as the base upgrades (ab32669). Still pending (LOW): /decisions row 63 keeps "open slot" and a "slot order" tie no page defines, and rows 7 and 73 keep "structure", the word / and /config replaced. Each fix reached one page, and critique found the other page next pass.
-- last re-evidenced: 2026-11-27
+- re-evidence (expand pass 41): critique passes 62 and 63 filed 4 rows of this class. Fixed by hand: rows 7 and 73 said "structure" (538c199), then rows 56, 69 and 73 still did one pass later (46dd7c1), and row 63 kept "open slot" and "slot order" (16a48ee). The word was gone from / and /config since pass 35 (bfba728, cf8efd5), but `OPEN-QUESTIONS.md` text reaches /decisions with no term check, so it took 3 passes to clear one word from one page. Still pending (LOW): /config proposal names that differ from the field they set ("Player scaling" against "Spawns scale with players", `proposals.json` against `config.meta.json`). Scope gains one line: the term check also scans `OPEN-QUESTIONS.md` readings and proposal names. Score held at 4.0.
+- last re-evidenced: 2026-11-29
 
 ### [ ] [score 3.5] What a player reads before round 1: a checked list of the rules a first round uses, each tied to the line that says it
 - proposed: 2026-11-18, expand pass 35
