@@ -758,7 +758,14 @@ describe('rule text from config', () => {
 
   it('build levels: levelled names what Build cards reach; any tier reaches every tier (11.4, 12.1)', () => {
     expect(buildLevelsText(base, defaultContent)).toBe(
-      'A Build card buys a base upgrade or builds a defense only up to its Build level (the numeral after Build, not the card level): Build I buys tier I. Build cards can buy only Shop I and Training I.',
+      'A Build card buys a base upgrade only up to its Build level (the numeral after Build on the card in play, not the card level; the starter Build card is Build I): Build I buys tier I. Build cards can buy only Shop I and Training I. Defenses have no tiers: any Build card builds a Barricade or Tower.',
+    )
+    const tiered = {
+      ...defaultContent,
+      defenses: defaultContent.defenses.map((d) => (d.id === 'tower' ? { ...d, level: 2 } : d)),
+    }
+    expect(buildLevelsText(base, tiered)).toContain(
+      'Any Build card builds a Barricade; a Tower needs Build II or higher.',
     )
     const any = With((c) => ({ ...c, rulings: { ...c.rulings, buildLevels: 'any' as const } }))
     expect(buildLevelsText(any, defaultContent)).toBe(

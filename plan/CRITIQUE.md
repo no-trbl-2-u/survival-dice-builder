@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the Build levels help says a Build card "builds defenses only up to its Build level"; no page gives defenses a level
-- pass: 63 (commit 46dd7c1)
-- viewport: desktop
-- category: comprehension
-- observation: The Build levels help limits building defenses by Build level, but / gives each Barricade and Tower one cost and one health, with no tiers. The help also points to "the numeral after Build", while / and /tiles call the starter card just "Build".
-- evidence: /config: "Levelled (default): a Build card buys upgrades and builds defenses only up to its Build level (the numeral after Build, not the card level), so Build I buys tier I upgrades only." / : "Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest." and "A Barricade costs 2 materials and has 4 health." (`packages/content/data/config.meta.json:571`)
-- suggested fix: Cut "and builds defenses" from the help (or name the defense tiers it means if the engine has them), and say "the starter Build card is Build I" where the help relies on the numeral.
-- source: web-fetch
-
 ### [MED] / — elites appear with no elite spawn node; / never names the enemy limit that makes them
 - pass: 63 (commit 46dd7c1)
 - viewport: desktop
@@ -128,6 +119,16 @@
 
 ## Done
 
+### [x] [MED] /config — the Build levels help says a Build card "builds defenses only up to its Build level"; no page gives defenses a level
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: comprehension
+- observation: The Build levels help limits building defenses by Build level, but / gives each Barricade and Tower one cost and one health, with no tiers. The help also points to "the numeral after Build", while / and /tiles call the starter card just "Build".
+- evidence: /config: "Levelled (default): a Build card buys upgrades and builds defenses only up to its Build level (the numeral after Build, not the card level), so Build I buys tier I upgrades only." / : "Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest." and "A Barricade costs 2 materials and has 4 health." (`packages/content/data/config.meta.json:571`)
+- suggested fix: Cut "and builds defenses" from the help (or name the defense tiers it means if the engine has them), and say "the starter Build card is Build I" where the help relies on the numeral.
+- source: web-fetch
+- issue: #536
+- fixed: (this commit)
 ### [x] [LOW] /decisions — rows 56, 69 and 73 still say "structure"; row 56 gives a ranking formula and cites row 15
 - pass: 62 (commit 538c199)
 - viewport: desktop

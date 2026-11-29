@@ -321,8 +321,14 @@ describe('config.meta.json placeholders and help read as player text (critique p
   it('the Build levels help names the Build numeral, not the card level (critique pass 46)', () => {
     const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
     expect(help).toContain(
-      'only up to its Build level (the numeral after Build, not the card level)',
+      'only up to its Build level (the numeral after Build on the card in play, not the card level; the starter Build card is Build I)',
     )
     expect(help).not.toContain('its own level')
+  })
+
+  it('the Build levels help gates upgrades only, as no defense has a tier (critique pass 63)', () => {
+    const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
+    expect(defaultContent.defenses.every((d) => d.level <= 1)).toBe(true)
+    expect(help).not.toContain('defenses')
   })
 })

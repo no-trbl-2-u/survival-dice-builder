@@ -1169,26 +1169,50 @@ export function upgradesReachNote(
   return `Build cards can buy ${list}`
 }
 
+/** The Roman numeral of a Build level (Build I, Build II, Build III). */
+const BUILD_NUMERALS: Readonly<Record<number, string>> = { 1: 'I', 2: 'II', 3: 'III' }
+
+/**
+ * Which defenses a Build card reaches, under Levelled: every defense of level 1 (the content's
+ * Barricade and Tower) is in reach of any Build card, so the line says so rather than implying
+ * defense tiers that do not exist; a higher-level defense names the Build it needs.
+ *
+ * @rule Spec v2 12.1 (ruling 25)
+ */
+function defensesReachNote(content: Pick<Content, 'defenses'>): string {
+  const tiered = content.defenses.filter((d) => d.level > 1)
+  const open = content.defenses.filter((d) => d.level <= 1).map((d) => d.name)
+  const parts: string[] = []
+  if (open.length > 0)
+    parts.push(
+      tiered.length === 0
+        ? `Defenses have no tiers: any Build card builds a ${open.join(' or ')}`
+        : `Any Build card builds a ${open.join(' or ')}`,
+    )
+  for (const d of tiered)
+    parts.push(`a ${d.name} needs Build ${BUILD_NUMERALS[d.level] ?? d.level} or higher`)
+  return parts.join('; ')
+}
+
 /**
  * What a Build card's level reaches, for the /config Build levels field. Levelled (the default):
- * "A Build card buys a base upgrade or builds a defense only up to its Build level (the numeral after Build, not the card level): Build I buys
- * tier I. Build cards can buy only Shop I and Training I." (the second sentence from
- * `upgradesReachNote`, dropped when every upgrade is in reach). Any tier: "A Build card buys the
- * next tier of an upgrade track and builds any defense, whatever its level.", as `buildReaches`
- * plays it.
+ * a Build card buys a base upgrade only up to its Build level (the numeral after Build on the
+ * card in play; the starter Build card is Build I), then which defenses it builds (critique pass
+ * 63: no defense has a tier today). Any tier: every Build buys the next tier and any defense.
  *
- * @rule Spec v2 11.4, 12.1 (ruling 25), OPEN-QUESTIONS row 78
+ * @rule Spec v2 11.4, 12.1 (ruling 25)
  */
 export function buildLevelsText(
   config: GameConfig,
-  content: Pick<Content, 'cards' | 'upgrades'>,
+  content: Pick<Content, 'cards' | 'upgrades' | 'defenses'>,
 ): string {
   if (config.rulings.buildLevels === 'any')
     return 'A Build card buys the next tier of an upgrade track and builds any defense, whatever its level.'
   const note = upgradesReachNote(config, content)
   const head =
-    'A Build card buys a base upgrade or builds a defense only up to its Build level (the numeral after Build, not the card level): Build I buys tier I.'
-  return note ? `${head} ${note}.` : head
+    'A Build card buys a base upgrade only up to its Build level (the numeral after Build on the card in play, not the card level; the starter Build card is Build I): Build I buys tier I.'
+  const defenses = defensesReachNote(content)
+  return [head, note && `${note}.`, defenses && `${defenses}.`].filter(Boolean).join(' ')
 }
 
 /**
