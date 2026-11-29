@@ -42,10 +42,10 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Must** (11.9) in the current engine. **Designer 2026-10-04:** see row 9 (Skill caps experiment and upgraded Skill tiers).
 - Setting: `rulings.fullBoardDraft` = `"swap"`
 
-### 56. Enemies prefer structures; how much nearer must a player be to draw an enemy instead? (rule Core loop v2)
+### 56. Enemies prefer a Barricade, a Tower or the base; how much nearer must a player be to draw an enemy instead? (rule Core loop v2)
 
 - Status: proposed 2026-10-04 (engine: phase 21, shipped)
-- Reading: **2 or more hexes nearer** than the nearest structure: a player ranks at distance + 2, and ties go to the player (row 15). An enemy moves only toward its target, so a figure on the Base tile is never pulled (the base is always nearer).
+- Reading: **2 or more hexes nearer** than the nearest Barricade, Tower or base: exactly 2 hexes nearer is enough, since a player comes first when targets tie (row 15). An enemy moves only toward its target, so a figure on the Base tile is never pulled (the base is always nearer).
 - Setting: `rulings.playerPullDistance` = `2`
 
 ### 57. The designer will add more tiles. How many, and what is on them? (rule Core loop v2)
@@ -132,9 +132,9 @@ Readings the designer decided on the last 2 decision dates, newest first. The ga
 - **60. The Haul card's "Gather +2" was read as 2 in total. The other "Gather +N" cards?** (rule Table 8, row 20, 2026-10-11) **N in total for each card.** Replaced by Spec v2 Table 8: Haul 3, Forage 2, Excavate 4, Quarry 6 (starter Gather 2). Spec v1 gave Haul 2, Forage 1, Excavate 3, Quarry 5.
 - **65. Exchange count is coupled to deck size: deck 10 with hand 3 gives 4 exchanges per Combat (deck 6 gave 2), and enemies attack once per exchange. One adjacent grunt deals 8 per round against 15 health, and every bought card adds an exchange. Should each enemy attack only once per Combat?** (rule 7.8 step 8, core loop v2, 2026-10-11)
   - Now in the written rules: the option is removed. Combat is engagements (row 72), and an enemy rolls its enemy dice only in an engagement (9.5).
-- **69. Structure-first targeting makes the Base tile a safe firing position: enemies next to the base target the base rather than the player beside them, and a player on the Base tile can never be 2 hexes nearer than a structure (row 56). The player hits them every exchange and is never attacked. Turtling plus row 63 is the dominant line. Should every enemy next to a player attack it?** (rule 9.3, core loop v2, 2026-10-11)
+- **69. Enemies head for a Barricade, a Tower or the base first, which makes the Base tile a safe firing position: enemies next to the base target the base rather than the player beside them, and a player on the Base tile can never be 2 hexes nearer than the base (row 56). The player hits them every exchange and is never attacked. Turtling plus row 63 is the dominant line. Should every enemy next to a player attack it?** (rule 9.3, core loop v2, 2026-10-11)
   - Now in the written rules: the option is removed. In an engagement every enemy next to the player rolls its enemy dice, whatever its target (7.8 step 2).
-- **73. Under engagements, does siege use the structure-damage ruling (row 7) and the 7.11 check that an enemy next to a player does not attack a structure?** (rule 7.11, 7.12, Combat v3 (siege), 2026-10-11) **No to both** (as shipped): at the end of Combat every enemy next to a Barricade, a Tower or the base, oldest first, deals its siege damage (a grunt 1, an elite 3) to a Barricade first, then a Tower, then the base, whether or not a player stands next to it. Both rules apply to exchanges only.
+- **73. Under engagements, does siege use the ruling on damage to a Barricade, a Tower or the base (row 7), and rule 7.11, where an enemy next to a player does not attack a Barricade, a Tower or the base?** (rule 7.11, 7.12, Combat v3 (siege), 2026-10-11) **No to both** (as shipped): at the end of Combat every enemy next to a Barricade, a Tower or the base, oldest first, deals its siege damage (a grunt 1, an elite 3) to a Barricade first, then a Tower, then the base, whether or not a player stands next to it. Both rules apply to exchanges only.
 - **74. Do rows 65 (enemies attack once per Combat) and 69 (every adjacent enemy attacks) apply under engagements?** (rule 7.8 step 8, 9.3, Combat v3, 2026-10-11) **No, exchanges only** (as shipped): in an engagement every adjacent enemy rolls its enemy dice once per engagement whatever its target.
   - Now in the written rules: both options are removed (rows 65 and 69).
 - **72. Combat as engagements instead of exchanges (designer playtest)** (rule 7.7-7.13, Combat v3, 2026-10-09)

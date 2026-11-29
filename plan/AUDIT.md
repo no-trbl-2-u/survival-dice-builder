@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 477, cloud tick)
+
+Pass 476 gave the /decisions row 59 reason in plain words (43e2847). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 5 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 9 commits and under 48 hours ago. The first pass 62 LOW row is the top finding (impact 4, ease 9: 3.6): /decisions rows 56, 69 and 73 still said "structure" where other pages say "a Barricade, a Tower or the base", and row 56 gave a "ranks at distance + 2" formula with a bare "(row 15)". Row 56 now asks about "a Barricade, a Tower or the base" and reads "2 or more hexes nearer than the nearest Barricade, Tower or base: exactly 2 hexes nearer is enough, since a player comes first when targets tie (row 15)"; row 69 opens "Enemies head for a Barricade, a Tower or the base first"; row 73 asks about "the ruling on damage to a Barricade, a Tower or the base (row 7), and rule 7.11". The rulings are unchanged. A test pins that the three rows say no "structure" and row 56 no "distance + 2". Next in line: the pass 62 LOW row on /config proposal names.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /decisions rows 56, 69 and 73 still say "structure"
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: name the defenses in rows 56, 69 and 73 and drop the row 56 ranking formula
+- issue: #535
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 476, cloud tick)
 
 Pass 475 cut the config key and repo path from /decisions rows 73 and 74 (529c7e6). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 8 commits and under 48 hours ago. The first pass 62 LOW row is the top finding (impact 4, ease 9: 3.6): /decisions row 59 leaned on "the core loop v2 walkthrough", a design document no page links or explains, in both its question and its reason. The question now says "the newer core loop has Gather take N on a gathering node", and the reading gives its reason in plain words: "so that gathering nodes stay scarce"; the decided ruling is unchanged. A test pins that row 59 names no walkthrough. Next in line: the pass 62 LOW row on rows 56, 69 and 73 ("structure" and the row 56 ranking formula).

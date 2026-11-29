@@ -222,6 +222,15 @@ describe('decisions', () => {
     expect(row.reading).toContain('so that gathering nodes stay scarce')
   })
 
+  it('rows 56, 69 and 73 name the defenses, not "structure" (critique pass 62)', () => {
+    const rows = parseQuestions(questionsMd)
+    for (const n of [56, 69, 73]) {
+      const { question, reading } = rows.find((r) => r.number === n)!
+      expect(`${question} ${reading}`, `row ${n}`).not.toMatch(/structure/i)
+    }
+    expect(rows.find((r) => r.number === 56)!.reading).not.toMatch(/distance \+ 2/)
+  })
+
   it('Spec v2: rows 73 and 74 print no config key, repo path or attack phase (critique pass 62)', () => {
     const rows = parseQuestions(questionsMd)
     for (const n of [73, 74]) {

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — rows 56, 69 and 73 still say "structure"; row 56 gives a ranking formula and cites row 15
-- pass: 62 (commit 538c199)
-- viewport: desktop
-- category: voice
-- observation: Other pages now say "a Barricade, a Tower or the base", but these rows still say "structure". Row 56 also gives a "distance + 2" formula and points at a row 15 the visitor must go find.
-- evidence: 56: "Enemies prefer structures ... a player ranks at distance + 2, and ties go to the player (row 15)." 69: "Structure-first targeting makes the Base tile a safe firing position". 73: "does siege use the structure-damage ruling (row 7)".
-- suggested fix: Say "a Barricade, a Tower or the base" in those rows, drop "ranks at distance + 2", and say what row 15 decided in place of the bare number.
-- source: web-fetch
-
 ### [LOW] /config — some proposal names do not match the field they set
 - pass: 62 (commit 538c199)
 - viewport: desktop
@@ -92,6 +83,16 @@
 
 ## Done
 
+### [x] [LOW] /decisions — rows 56, 69 and 73 still say "structure"; row 56 gives a ranking formula and cites row 15
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: voice
+- observation: Other pages now say "a Barricade, a Tower or the base", but these rows still say "structure". Row 56 also gives a "distance + 2" formula and points at a row 15 the visitor must go find.
+- evidence: 56: "Enemies prefer structures ... a player ranks at distance + 2, and ties go to the player (row 15)." 69: "Structure-first targeting makes the Base tile a safe firing position". 73: "does siege use the structure-damage ruling (row 7)".
+- suggested fix: Say "a Barricade, a Tower or the base" in those rows, drop "ranks at distance + 2", and say what row 15 decided in place of the bare number.
+- source: web-fetch
+- issue: #535
+- fixed: (this commit)
 ### [x] [LOW] /decisions — row 59 gives "the core loop v2 walkthrough" as its reason, a document the visitor cannot see
 - pass: 62 (commit 538c199)
 - viewport: desktop
