@@ -216,6 +216,12 @@ describe('decisions', () => {
     }
   })
 
+  it('Spec v2: row 59 gives its reason in plain words, not an internal walkthrough (critique pass 62)', () => {
+    const row = parseQuestions(questionsMd).find((r) => r.number === 59)!
+    expect(`${row.question} ${row.reading}`).not.toMatch(/walkthrough/i)
+    expect(row.reading).toContain('so that gathering nodes stay scarce')
+  })
+
   it('Spec v2: rows 73 and 74 print no config key, repo path or attack phase (critique pass 62)', () => {
     const rows = parseQuestions(questionsMd)
     for (const n of [73, 74]) {

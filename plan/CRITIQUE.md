@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — row 59 gives "the core loop v2 walkthrough" as its reason, a document the visitor cannot see
-- pass: 62 (commit 538c199)
-- viewport: desktop
-- category: voice
-- observation: The question and the answer both lean on an internal design document that no page links or explains.
-- evidence: "the core loop v2 walkthrough says Gather takes N on a gathering node and spends it. Which wins?" ... "(the walkthrough, which makes nodes scarce)" (`OPEN-QUESTIONS.md` row 59)
-- suggested fix: Give the reason in plain words ("so that gathering nodes stay scarce") and drop the walkthrough name.
-- source: web-fetch
-
 ### [LOW] /decisions — rows 56, 69 and 73 still say "structure"; row 56 gives a ranking formula and cites row 15
 - pass: 62 (commit 538c199)
 - viewport: desktop
@@ -101,6 +92,16 @@
 
 ## Done
 
+### [x] [LOW] /decisions — row 59 gives "the core loop v2 walkthrough" as its reason, a document the visitor cannot see
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: voice
+- observation: The question and the answer both lean on an internal design document that no page links or explains.
+- evidence: "the core loop v2 walkthrough says Gather takes N on a gathering node and spends it. Which wins?" ... "(the walkthrough, which makes nodes scarce)" (`OPEN-QUESTIONS.md` row 59)
+- suggested fix: Give the reason in plain words ("so that gathering nodes stay scarce") and drop the walkthrough name.
+- source: web-fetch
+- issue: #534
+- fixed: (this commit)
 ### [x] [LOW] /decisions — decided rows 73 and 74 still print a config key and a repo file path
 - pass: 62 (commit 538c199)
 - viewport: desktop

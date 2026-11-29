@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-29 (pass 476, cloud tick)
+
+Pass 475 cut the config key and repo path from /decisions rows 73 and 74 (529c7e6). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 8 commits and under 48 hours ago. The first pass 62 LOW row is the top finding (impact 4, ease 9: 3.6): /decisions row 59 leaned on "the core loop v2 walkthrough", a design document no page links or explains, in both its question and its reason. The question now says "the newer core loop has Gather take N on a gathering node", and the reading gives its reason in plain words: "so that gathering nodes stay scarce"; the decided ruling is unchanged. A test pins that row 59 names no walkthrough. Next in line: the pass 62 LOW row on rows 56, 69 and 73 ("structure" and the row 56 ranking formula).
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /decisions row 59 cites an internal walkthrough as its reason
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: give the row 59 reason in plain words and drop the walkthrough name
+- issue: #534
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 475, cloud tick)
 
 Pass 474 gave /decisions row 49 only its Spec v2 reading, in tiers (b34e0b1). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 62 ran 3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 7 commits and under 48 hours ago. The first pass 62 LOW row is the top finding (impact 4, ease 9: 3.6): /decisions row 73 ended with a config key that no longer exists and an unexplained "7.11 check", and row 74 cited a repo report path, a bot batch result and an "enemy attack phase" no page names. Row 73 now ends "Both rules apply to exchanges only.", and row 74 keeps only the engagement rule and "Spec v2: both options are removed (rows 65 and 69)."; the decided rulings are unchanged. A test pins that neither row prints a config key, repo path or attack phase. Next in line: the pass 62 LOW row on row 59 (the core loop v2 walkthrough).
