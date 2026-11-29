@@ -1,13 +1,58 @@
 # Critique log
 
-> Last pass: 2026-11-28 at commit 538c199
-> Pass count: 62
+> Last pass: 2026-11-29 at commit 46dd7c1
+> Pass count: 63
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the Build levels help says a Build card "builds defenses only up to its Build level"; no page gives defenses a level
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: comprehension
+- observation: The Build levels help limits building defenses by Build level, but / gives each Barricade and Tower one cost and one health, with no tiers. The help also points to "the numeral after Build", while / and /tiles call the starter card just "Build".
+- evidence: /config: "Levelled (default): a Build card buys upgrades and builds defenses only up to its Build level (the numeral after Build, not the card level), so Build I buys tier I upgrades only." / : "Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest." and "A Barricade costs 2 materials and has 4 health." (`packages/content/data/config.meta.json:571`)
+- suggested fix: Cut "and builds defenses" from the help (or name the defense tiers it means if the engine has them), and say "the starter Build card is Build I" where the help relies on the numeral.
+- source: web-fetch
+
+### [MED] / — elites appear with no elite spawn node; / never names the enemy limit that makes them
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: comprehension
+- observation: The Enemies line on / says elites come from elite spawn nodes. It never names the default limit of 20 enemies, past which each new enemy turns the grunt nearest the base into an elite. A player who reads only / sees elites appear with no explanation.
+- evidence: / : "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat." /config: "At most 20 enemies stand on the map." and "Past the limit, a new grunt or elite turns the grunt nearest the base into an elite instead."
+- suggested fix: Add one config-driven sentence to the Enemies line on /: "At most 20 enemies stand on the map; past that, each new enemy turns the grunt nearest the base into an elite."
+- source: web-fetch
+
+### [LOW] /config — "1 level for each elite that spawns" does not say whose level rises, and its label reads as a fragment
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: comprehension
+- observation: The help says "the level rises by 1" but not whether the players share one level or each has their own. / says "every player gets 1 more action die" at each new level, which does not settle it either.
+- evidence: /config label "1 level for each elite that spawns"; help "When ticked, the level rises by 1 each time an elite spawns (also when the miniature limit turns a grunt into an elite), and experience no longer raises the level." / : "At each new level, every player gets 1 more action die."
+- suggested fix: Rename the label to "Level up when an elite spawns" and name the level the engine uses (shared or per player) in the help and the Levels line on /.
+- source: web-fetch
+
+### [LOW] / — the "Also:" line glosses the Decisions page as readings that wait on the designer; the page also lists recent rulings
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: navigation
+- observation: /decisions opens with open readings and checks, then a "Decided recently" section. The gloss on / covers only the open part.
+- evidence: / : "the Decisions page (rule readings that wait on the designer)," /decisions: "17 rule readings and 13 checks wait on the designer." and heading "Decided recently".
+- suggested fix: Change the gloss to "the Decisions page (open rule questions, checks and recent rulings)".
+- source: web-fetch
+
+### [LOW] /summary — the bearings URL contract still lists /summary; the route returns 404 (waits for /oversight)
+- pass: 63 (commit 46dd7c1)
+- viewport: desktop
+- category: infra
+- observation: The run summary now lives inside /play and `apps/web/src/routes.tsx` has no /summary route, so the path serves the 404 page. No link on the site points to it, so visitors are not affected; the drift is in the locked URL contract.
+- evidence: WebFetch of /summary: HTTP 404. `plan/bearings.md` URL contract: "/summary          Run summary + JSON export (also reachable from /play when the run ends)".
+- suggested fix: /oversight edits the locked URL contract to drop /summary (or note that the summary lives in /play).
+- source: web-fetch
 
 ### [LOW] /config — some proposal names do not match the field they set
 - pass: 62 (commit 538c199)
