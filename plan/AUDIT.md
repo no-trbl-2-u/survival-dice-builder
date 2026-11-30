@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 485, cloud tick)
+
+Pass 484 played Mason and Blink to pin the decision each card opens (9f6964f). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 9 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 3 commits ago. The Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight. Of the `applyBottomEffect` survivors, only the numbered reroll branch is reached under the default engagement model (`playOption` calls it for a "reroll N" card option; damage, guard, heal and extra-die bottom halves belong to the older exchange model). There, dropping the cap that limits "reroll N" to the dice in the exchange leaves all 462 engine, bot and sim tests green: with 1 die, Haul's "reroll 2" would leave a reroll owed after the only die is rerolled, holding the engagement in the reroll step until the player ends it (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new engagement test plays Haul's reroll 2 with 1 die and expects 1 reroll, then the engagement back in the assign step; the mutation fails it. The empty-dice step guard is equivalent while an engagement always rolls at least 1 die. Next in line: the heal rule id and guard sum in `applyBottomEffect`, which only the older exchange model reaches, checked for whether they belong to the rule 9 prune.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: no test caps "reroll N" at the dice in the engagement
+- category: tests
+- impact: 3
+- ease: 9
+- next: play Haul's reroll 2 with 1 die and expect 1 reroll, then the assign step
+- issue: #543
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 484, cloud tick)
 
 Pass 483 said why the two /config do-nothing notes differ (52fd193). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 8 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 2 commits ago. The Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight. A mutation probe of `combat/cardEffects.ts` (17 mutations) kills 8. The 3 survivors tied to cards that are in the game sit in `applyTopEffect`, which copies a card's top half into the open decision: dropping Blink's `ignoreEnemyCost`, Mason's `costReduction`, or the Build `level` leaves all engine and bot tests green, because every Move and Build test sets `state.active` by hand (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The Mason test now plays the card from the hand and expects the Build it opens (cost reduction 1, level 1) before it builds, and a new test plays Blink and expects a Move of 5 that ignores the enemy surcharge. The `ignoreEnemyCost` and `costReduction` mutations and `level: 2` now fail. `level: 1` is equivalent while no card has a Build level above 1. Next in line: the bottom-half survivors in `applyBottomEffect` (the empty-dice reroll step, the reroll count cap, the `rerolled` reset, the guard sum, the extra-die rng and the heal rule id), each checked for whether the default engagement model reaches it.
