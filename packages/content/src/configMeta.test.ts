@@ -83,6 +83,14 @@ describe('config metadata (rule 18.1)', () => {
     expect(cites.filter((c) => deleted.has(c.split(': ')[1] ?? ''))).toEqual([])
   })
 
+  it('the Skills kept help says the engine keeps only the picked Skill (11.7)', () => {
+    const entry = defaultConfigMeta['draft.keep']
+    expect(entry?.unused).toBe(true)
+    expect(entry?.help).toBe(
+      'Skills each player keeps from a draft. Under every setting, the engine keeps the Skill the player picks and no other.',
+    )
+  })
+
   it('the exchange range help names the older rules and the written 7.9 (no range)', () => {
     const entry = defaultConfigMeta['combat.exchangeRange']
     expect(entry?.rule).toBe('7.9')

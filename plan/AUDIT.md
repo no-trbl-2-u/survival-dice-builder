@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 483, cloud tick)
+
+Pass 482 named each /config proposal by the field it sets (56c8621). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 7 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 1 commit ago. The pass 61 LOW row on the /config do-nothing notes is the top finding (impact 4, ease 9: 3.6): the Skills kept help said only that changing it changes nothing, while / says the draft keeps 1, and the two do-nothing notes were worded two ways ("Not used by the engine yet" and "Not used by the engine") with no visible reason. The retired note (Exchange range, a rule no Combat model reads) now reads "No longer used by the engine: changing it changes nothing.", beside "Not used by the engine yet: changing it changes nothing." for rulings the engine may play later, so the two wordings say why they differ. The Skills kept help adds "Under every setting, the engine keeps the Skill the player picks and no other." The rule is unchanged. A configMeta test pins the help and the e2e test pins the retired note. Next in line: the remaining Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /config do-nothing notes worded two ways; Skills kept does not say what is kept
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: word the retired note "No longer used"; say the engine keeps only the picked Skill in the Skills kept help
+- issue: #541
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 482, cloud tick)
 
 Pass 481 named the open checks and recent rulings in the / Decisions gloss (fb7a0da), and expand pass 41 ran after it (1f827e9). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 6 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 0 commits ago. The pass 62 LOW row on /config proposal names is the top finding (impact 4, ease 9: 3.6): two proposals were named differently from the field they set ("Player scaling" sets "Spawns scale with players", "New tiles wait a round" sets "New tile waits"). Both proposals now carry their field's label, and a proposals test pins that every proposal name is the start of its field's label. Next in line: the pass 61 LOW row on the two wordings of the /config "changes nothing" notes.

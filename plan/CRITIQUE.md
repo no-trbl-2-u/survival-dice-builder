@@ -18,15 +18,6 @@
 - suggested fix: /oversight edits the locked URL contract to drop /summary (or note that the summary lives in /play).
 - source: web-fetch
 
-### [LOW] /config — the Skills kept field changes nothing, and its note says "yet" where the Exchange range note does not
-- pass: 61 (commit 968ac44)
-- viewport: desktop
-- category: comprehension
-- observation: A visitor can edit Skills kept, but the help says nothing changes, while / says the draft keeps 1. The two do-nothing notes on the page are worded two ways.
-- evidence: "Skills each player keeps from a draft. Not used by the engine yet: changing it changes nothing. Rule 11.7." vs Exchange range: "Not used by the engine: changing it changes nothing. Rule 7.9." (`apps/web/src/config/ConfigPage.tsx:307`)
-- suggested fix: Word both notes the same way, or show Skills kept as fixed at 1 under the default rules.
-- source: web-fetch
-
 ### [LOW] /decisions — the "Write the Event Calendar experiment" check is done; reading 79 says it shipped (waits for /oversight)
 - pass: 46 (commit cf41877)
 - viewport: desktop
@@ -82,6 +73,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Skills kept field changes nothing, and its note says "yet" where the Exchange range note does not
+- pass: 61 (commit 968ac44)
+- viewport: desktop
+- category: comprehension
+- observation: A visitor can edit Skills kept, but the help says nothing changes, while / says the draft keeps 1. The two do-nothing notes on the page are worded two ways.
+- evidence: "Skills each player keeps from a draft. Not used by the engine yet: changing it changes nothing. Rule 11.7." vs Exchange range: "Not used by the engine: changing it changes nothing. Rule 7.9." (`apps/web/src/config/ConfigPage.tsx:307`)
+- suggested fix: Word both notes the same way, or show Skills kept as fixed at 1 under the default rules.
+- source: web-fetch
+- issue: #541
+- fixed: (this commit) — the retired note now reads "No longer used by the engine", beside "Not used by the engine yet", and the Skills kept help says the engine keeps only the picked Skill under every setting
 
 ### [x] [LOW] /config — some proposal names do not match the field they set
 - pass: 62 (commit 538c199)

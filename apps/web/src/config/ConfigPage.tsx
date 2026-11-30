@@ -303,7 +303,7 @@ function Field({ schema, value, path, draft, problems, onChange }: FieldProps): 
           <strong className={styles.unused}>
             {' '}
             {meta.unused === 'retired'
-              ? 'Not used by the engine: changing it changes nothing.'
+              ? 'No longer used by the engine: changing it changes nothing.'
               : 'Not used by the engine yet: changing it changes nothing.'}
           </strong>
         ) : null}

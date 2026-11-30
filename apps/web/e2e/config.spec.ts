@@ -43,7 +43,7 @@ test('/config: a ruling the engine does not read yet says so', async ({ page }) 
   )
   const range = page.getByLabel('Exchange range', { exact: true })
   await expect(range).toHaveAccessibleDescription(
-    /does not use this range either\. Not used by the engine: changing it changes nothing\./,
+    /does not use this range either\. No longer used by the engine: changing it changes nothing\./,
   )
   await expect(range).not.toHaveAccessibleDescription(/Not used by the engine yet/)
 })

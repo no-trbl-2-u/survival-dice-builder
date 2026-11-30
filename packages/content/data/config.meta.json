@@ -345,7 +345,7 @@
   },
   "draft.keep": {
     "label": "Skills kept",
-    "help": "Skills each player keeps from a draft.",
+    "help": "Skills each player keeps from a draft. Under every setting, the engine keeps the Skill the player picks and no other.",
     "rule": "11.7",
     "range": [1, 6],
     "unused": true
