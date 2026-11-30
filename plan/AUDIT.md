@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 490, cloud tick)
+
+Pass 489 made Spawn range name its base anchor as any hex of the Base tile (c869702). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 9 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: on /config the Forced reveal about line says "so a run cannot stall" while the measured line under it counts runs the sim stopped with the base standing. Impact 4, ease 9: 3.6. The about line now says "so the map keeps growing when nobody explores"; a proposals test keeps "stall" and "stop" out of every about line. Next in line: the pass 64 LOW rows (Smallest deck return, out-of-reach milestones).
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: Forced reveal proposal says a run cannot stall
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: reword the about line to its effect; pin that about lines do not say stall or stop
+- issue: #548
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 489, cloud tick)
 
 Pass 488 made a proposal median say "reaches round" when most runs were stopped (2ee236b). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 8 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: on /config the Spawn range proposal says "the Base tile" while the field help and the ruleText clause say "the base", and the engine counts from every Base tile hex (`nodeInRange` spreads `baseHexes`). Impact 4, ease 9: 3.6. All three now say "any hex of the Base tile"; the ruleText test pins the clause. Next in line: the pass 64 LOW rows (Forced reveal "cannot stall", Smallest deck return, out-of-reach milestones).

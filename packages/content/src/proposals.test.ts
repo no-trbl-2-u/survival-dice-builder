@@ -151,4 +151,8 @@ describe('proposals (rule 18.1)', () => {
       for (const text of [p.label, p.about, measuredText(p), adviceText(p)])
         expect(text, p.id).not.toMatch(BUILD_WORD)
   })
+
+  it('rule 18.1: an about line keeps "stall" and "stop" for the sim-stopped runs it measures', () => {
+    for (const p of defaultProposals) expect(p.about, p.id).not.toMatch(/\b(?:stall|stop)/i)
+  })
 })

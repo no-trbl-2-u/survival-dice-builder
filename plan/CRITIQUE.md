@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Forced reveal proposal says a run "cannot stall"; its measured line still shows a stopped run
-- pass: 64 (commit 990287d)
-- viewport: desktop
-- category: comprehension
-- observation: The about line uses "stall" for the map not growing; the measured line under it counts runs the sim stopped. Read together they contradict each other.
-- evidence: About: "When no tile was revealed for a while, the top tile is placed next to the map, in the free tile space nearest the base, so a run cannot stall." Measured: "Defender bot: the median run ends in round 10 (no change). Runs stopped with the base still standing: 26, now 1." (`packages/content/data/proposals.json`).
-- suggested fix: Reword the about line to its effect ("so the map keeps growing when nobody explores") and keep stall/stop for sim-stopped runs only.
-- source: web-fetch
-
 ### [LOW] /config — the Smallest deck help says a starter card "is returned" but not where or how
 - pass: 64 (commit 990287d)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Forced reveal proposal says a run "cannot stall"; its measured line still shows a stopped run
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: The about line uses "stall" for the map not growing; the measured line under it counts runs the sim stopped. Read together they contradict each other.
+- evidence: About: "When no tile was revealed for a while, the top tile is placed next to the map, in the free tile space nearest the base, so a run cannot stall." Measured: "Defender bot: the median run ends in round 10 (no change). Runs stopped with the base still standing: 26, now 1." (`packages/content/data/proposals.json`).
+- suggested fix: Reword the about line to its effect ("so the map keeps growing when nobody explores") and keep stall/stop for sim-stopped runs only.
+- source: web-fetch
+- issue: #548
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Spawn range proposal says "the Base tile"; the field help says "the base"
 - pass: 64 (commit 990287d)
