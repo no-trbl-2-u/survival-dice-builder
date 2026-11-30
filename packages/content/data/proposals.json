@@ -88,7 +88,7 @@
   {
     "id": "new-tile-delay",
     "row": 66,
-    "label": "New tiles wait a round",
+    "label": "New tile waits",
     "about": "The nodes of a new tile first spawn at the Combat of the next round, not the Combat right after the reveal.",
     "options": [
       {
@@ -174,7 +174,7 @@
   {
     "id": "seat-scaling",
     "row": 68,
-    "label": "Player scaling",
+    "label": "Spawns scale with players",
     "about": "Each node spawns more enemies when more players play.",
     "options": [
       {

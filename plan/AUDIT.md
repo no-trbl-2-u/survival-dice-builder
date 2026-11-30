@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 482, cloud tick)
+
+Pass 481 named the open checks and recent rulings in the / Decisions gloss (fb7a0da), and expand pass 41 ran after it (1f827e9). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 6 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 0 commits ago. The pass 62 LOW row on /config proposal names is the top finding (impact 4, ease 9: 3.6): two proposals were named differently from the field they set ("Player scaling" sets "Spawns scale with players", "New tiles wait a round" sets "New tile waits"). Both proposals now carry their field's label, and a proposals test pins that every proposal name is the start of its field's label. Next in line: the pass 61 LOW row on the two wordings of the /config "changes nothing" notes.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /config proposal names differ from the fields they set
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: name each proposal by its field label; pin it in proposals.test.ts
+- issue: #540
+- fixed: (this commit)
+
 # Site audit — 2026-11-29 (pass 481, cloud tick)
 
 Pass 480 named the shared level in the elite level-up option (5b803e2). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 40 ran 14 commits and under 48 hours ago. The pass 63 LOW row on the / "Also:" gloss of the Decisions page is the top finding (impact 4, ease 9: 3.6): the gloss "rule readings that wait on the designer" covered only the open half of /decisions, which also lists open checks and a "Decided recently" section. The gloss now reads "open rule readings, open checks and recent rulings", in the page's own words (rule readings, checks, Decided recently). The HomePage test pins the new gloss and that the old one is gone. Next in line: the pass 62 LOW row on /config proposal names that differ from their field labels.

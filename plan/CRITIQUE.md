@@ -18,15 +18,6 @@
 - suggested fix: /oversight edits the locked URL contract to drop /summary (or note that the summary lives in /play).
 - source: web-fetch
 
-### [LOW] /config — some proposal names do not match the field they set
-- pass: 62 (commit 538c199)
-- viewport: desktop
-- category: comprehension
-- observation: Under "Proposals to try", Apply changes fields further down, but some proposals use a different name from their field, so a visitor cannot easily find what changed.
-- evidence: Proposal "Player scaling" vs field "Spawns scale with players"; proposal "New tiles wait a round" vs field "New tile waits" (`packages/content/data/proposals.json`, `config.meta.json`).
-- suggested fix: Use the field label as the proposal name, or add "Sets: <field label>" under each proposal.
-- source: web-fetch
-
 ### [LOW] /config — the Skills kept field changes nothing, and its note says "yet" where the Exchange range note does not
 - pass: 61 (commit 968ac44)
 - viewport: desktop
@@ -91,6 +82,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — some proposal names do not match the field they set
+- pass: 62 (commit 538c199)
+- viewport: desktop
+- category: comprehension
+- observation: Under "Proposals to try", Apply changes fields further down, but some proposals use a different name from their field, so a visitor cannot easily find what changed.
+- evidence: Proposal "Player scaling" vs field "Spawns scale with players"; proposal "New tiles wait a round" vs field "New tile waits" (`packages/content/data/proposals.json`, `config.meta.json`).
+- suggested fix: Use the field label as the proposal name, or add "Sets: <field label>" under each proposal.
+- source: web-fetch
+- issue: #540
+- fixed: (this commit) — both proposals now use their field label; proposals.test.ts pins that each name starts its field's label
 
 ### [x] [LOW] / — the "Also:" line glosses the Decisions page as readings that wait on the designer; the page also lists recent rulings
 - pass: 63 (commit 46dd7c1)

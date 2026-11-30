@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raw from '../data/proposals.json' with { type: 'json' }
+import { metaFor } from './configMeta.ts'
 import { defaultContent } from './content.ts'
 import { openQuestions, parseQuestions } from './decisions.ts'
 import {
@@ -66,6 +67,16 @@ describe('proposals (rule 18.1)', () => {
       'none: no measured effect under the default Combat model',
     ])
       expect(problems).toContain(text)
+  })
+
+  it('rule 18.1: each proposal is named by the start of the field it sets', () => {
+    for (const p of defaultProposals) {
+      const path = p.options[0]?.path ?? ''
+      const field = metaFor(path)?.entry.label ?? ''
+      expect(field.startsWith(p.label), `${p.id}: "${p.label}" vs "${field}"`).toBe(true)
+    }
+    expect(byId('seat-scaling').label).toBe('Spawns scale with players')
+    expect(byId('new-tile-delay').label).toBe('New tile waits')
   })
 
   it('rule 18.1: no proposal sets a default value (drift guard)', () => {
