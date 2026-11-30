@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-11-29 at commit 46dd7c1
-> Pass count: 63
+> Last pass: 2026-11-30 at commit 990287d
+> Pass count: 64
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — "Gather off a node" does nothing while "Gather needs a node" is unticked; neither help says so
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: Two fields control Gather off a node and neither help names the other. With "Gather needs a node" unticked every Gather gives the card's full amount, so the "Gather off a node" amount (and its proposal) has no effect, and the page gives no sign of it.
+- evidence: "Gather off a node" help: "Materials a Gather gives on a spent node or off any node. Nodes stay single-use. Off (default): 0, as in the written rules." "Gather needs a node" help: "When not ticked, Gather also works off a node." (`packages/content/data/config.meta.json`); engine `const gained = allowed ? amount : offNode` (`packages/engine/src/gather/gather.ts:25`).
+- suggested fix: Add "Used only while 'Gather needs a node' is ticked." to the "Gather off a node" help, and "When not ticked, 'Gather off a node' has no effect." to the "Gather needs a node" help.
+- source: web-fetch
+
+### [MED] /config — proposals give a "median run ends in round N" when most runs never ended
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: When most of the 200 runs were stopped by the sim with the base standing, the median is the stop round, not an end round, and the lines never say at which round the sim stops a run. A reader takes "ends in round 23" as the base falling in round 23.
+- evidence: `packages/content/src/proposals.ts:151` batchText: "the median run ends in round ${...}. Runs stopped with the base still standing: ${...}." Gather off a node renders "the median run ends in round 10, now 23. Runs stopped with the base still standing: 26, now 157." of "200 bot runs each" (`packages/content/data/proposals.json`).
+- suggested fix: Name the sim's stop round once in the Proposals intro, and when more than half the runs stopped, say "most runs did not end by round N" instead of a median end round.
+- source: web-fetch
+
+### [LOW] /config — the Spawn range proposal says "the Base tile"; the field help says "the base"
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: voice
+- observation: Two names for the same anchor on one page. A reader cannot tell if the range counts from the base centre or from any hex of the Base tile; the engine uses every Base tile hex.
+- evidence: Proposal: "Only nodes near a player figure, a Barricade, a Tower or the Base tile spawn, so fewer enemies are on the map." (`packages/content/data/proposals.json`). Field help: "A spawn node spawns only when a player figure, a Barricade, a Tower or the base is within this many hexes." (`config.meta.json`). Engine: `...baseHexes(state)` (`packages/engine/src/enemies/spawning.ts:53`).
+- suggested fix: Use one phrase ("any hex of the Base tile") in the proposal, the field help and the ruleText spawn-range clause.
+- source: web-fetch
+
+### [LOW] /config — the Forced reveal proposal says a run "cannot stall"; its measured line still shows a stopped run
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: The about line uses "stall" for the map not growing; the measured line under it counts runs the sim stopped. Read together they contradict each other.
+- evidence: About: "When no tile was revealed for a while, the top tile is placed next to the map, in the free tile space nearest the base, so a run cannot stall." Measured: "Defender bot: the median run ends in round 10 (no change). Runs stopped with the base still standing: 26, now 1." (`packages/content/data/proposals.json`).
+- suggested fix: Reword the about line to its effect ("so the map keeps growing when nobody explores") and keep stall/stop for sim-stopped runs only.
+- source: web-fetch
+
+### [LOW] /config — the Smallest deck help says a starter card "is returned" but not where or how
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: No page a visitor reads says a player can return starter cards. In the engine it is a Shop action on starter cards in the deck or discard pile.
+- evidence: "A player never has fewer cards than this. A starter card is returned only while the player has more." (`config.meta.json`). Engine: "The starter cards a player may return (deck or discard pile, not hand or table)" (`packages/engine/src/progression/shop.ts:57`). The / Shop line only says "Pay for cards with currency ... buy at any time you stand on the Base tile."
+- suggested fix: "In the Shop, a player can return a starter card from their deck or discard pile only while they have more cards than this."
+- source: web-fetch
+
+### [LOW] / — the milestone line says 3 milestones are out of reach but not which
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: Follow-up to the pass row "the home page counts 8 milestones but not that 3 are out of reach": the count now shows, but a first-time reader has to go to /config or /play to learn which goals cannot be met.
+- evidence: "Along the way the run tracks 8 milestones (3 are out of reach with these rules), such as Survive to round 5 and Defeat an elite." (`packages/content/src/ruleText.ts:1136`, milestoneText).
+- suggested fix: Name the out-of-reach milestones after the count, built from the same out-of-reach check /config uses.
+- source: web-fetch
 
 ### [LOW] /summary — the bearings URL contract still lists /summary; the route returns 404 (waits for /oversight)
 - pass: 63 (commit 46dd7c1)
