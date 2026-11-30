@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — "Gather off a node" does nothing while "Gather needs a node" is unticked; neither help says so
-- pass: 64 (commit 990287d)
-- viewport: desktop
-- category: comprehension
-- observation: Two fields control Gather off a node and neither help names the other. With "Gather needs a node" unticked every Gather gives the card's full amount, so the "Gather off a node" amount (and its proposal) has no effect, and the page gives no sign of it.
-- evidence: "Gather off a node" help: "Materials a Gather gives on a spent node or off any node. Nodes stay single-use. Off (default): 0, as in the written rules." "Gather needs a node" help: "When not ticked, Gather also works off a node." (`packages/content/data/config.meta.json`); engine `const gained = allowed ? amount : offNode` (`packages/engine/src/gather/gather.ts:25`).
-- suggested fix: Add "Used only while 'Gather needs a node' is ticked." to the "Gather off a node" help, and "When not ticked, 'Gather off a node' has no effect." to the "Gather needs a node" help.
-- source: web-fetch
-
 ### [MED] /config — proposals give a "median run ends in round N" when most runs never ended
 - pass: 64 (commit 990287d)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — "Gather off a node" does nothing while "Gather needs a node" is unticked; neither help says so
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: Two fields control Gather off a node and neither help names the other. With "Gather needs a node" unticked every Gather gives the card's full amount, so the "Gather off a node" amount (and its proposal) has no effect, and the page gives no sign of it.
+- evidence: "Gather off a node" help: "Materials a Gather gives on a spent node or off any node. Nodes stay single-use. Off (default): 0, as in the written rules." "Gather needs a node" help: "When not ticked, Gather also works off a node." (`packages/content/data/config.meta.json`); engine `const gained = allowed ? amount : offNode` (`packages/engine/src/gather/gather.ts:25`).
+- suggested fix: Add "Used only while 'Gather needs a node' is ticked." to the "Gather off a node" help, and "When not ticked, 'Gather off a node' has no effect." to the "Gather needs a node" help.
+- source: web-fetch
+- issue: #545
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Skills kept field changes nothing, and its note says "yet" where the Exchange range note does not
 - pass: 61 (commit 968ac44)

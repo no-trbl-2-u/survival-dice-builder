@@ -302,7 +302,7 @@
   },
   "gather.offNodeAmount": {
     "label": "Gather off a node",
-    "help": "Materials a Gather gives on a spent node or off any node. Nodes stay single-use. Off (default): 0, as in the written rules.",
+    "help": "Materials a Gather gives on a spent node or off any node. Used only while Gather needs a node is ticked. Nodes stay single-use. Off (default): 0, as in the written rules.",
     "rule": "6.7 (open question 67)",
     "range": [0, 5]
   },
@@ -552,7 +552,7 @@
   },
   "rulings.gatherNeedsNode": {
     "label": "Gather needs a node",
-    "help": "When ticked (default), Gather gives materials only on an unspent gathering node, and spends it. When not ticked, Gather also works off a node.",
+    "help": "When ticked (default), Gather gives materials only on an unspent gathering node, and spends it. When not ticked, Gather also works off a node and gives the card's full amount, so Gather off a node has no effect.",
     "rule": "6.7, Table 8 (open question 59)"
   },
   "rulings.targetTieBreak": {

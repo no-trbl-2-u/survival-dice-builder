@@ -143,6 +143,15 @@ describe('config.meta.json marks the Spec v2 rule as the written one', () => {
     expect(help).toContain('an enemy hits a Barricade first, then a Tower, then the base')
   })
 
+  it('6.7: the two Gather helps name each other, and say when Gather off a node has no effect', () => {
+    const offNode = defaultConfigMeta['gather.offNodeAmount']?.help ?? ''
+    const needsNode = defaultConfigMeta['rulings.gatherNeedsNode']?.help ?? ''
+    expect(defaultConfigMeta['rulings.gatherNeedsNode']?.label).toBe('Gather needs a node')
+    expect(defaultConfigMeta['gather.offNodeAmount']?.label).toBe('Gather off a node')
+    expect(offNode).toContain('Used only while Gather needs a node is ticked.')
+    expect(needsNode).toContain('so Gather off a node has no effect')
+  })
+
   it('every option label writes the older-rule tag one way', () => {
     const labels = Object.values(defaultConfigMeta).flatMap((entry) =>
       Object.values(entry?.options ?? {}),

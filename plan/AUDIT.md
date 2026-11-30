@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 487, cloud tick)
+
+Pass 486 pinned that guard from two cards in one exchange adds up (990287d). Critique pass 64 (7293cba) filed 6 rows. No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 1 commit ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 7 commits and under 48 hours ago. Top of the queue is the pass 64 MED row: on /config the "Gather off a node" help never says it only counts while "Gather needs a node" is ticked, and the "Gather needs a node" help never says that unticking it makes the other field do nothing (engine: `gained = allowed ? amount : offNode`). Impact 6, ease 9: 5.4, times 1.5 for the external-critique MED bias: 8.1. Both helps now name each other, and a content test pins it. Next in line: the pass 64 MED row on proposals giving a "median run ends in round N" when most runs were stopped by the sim.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: the two Gather helps on /config do not name each other
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: say in each help when Gather off a node has no effect; pin it in configMetaText.test.ts
+- issue: #545
+- fixed: (this commit)
+
+### [ ] [8.1] external-critique: proposals give a median end round when most runs were stopped
+- category: external-critique
+- impact: 6
+- ease: 6
+- next: name the sim's stop round in the Proposals intro; say "most runs did not end by round N" when over half stopped
+
 # Site audit — 2026-11-30 (pass 486, cloud tick)
 
 Pass 485 pinned that "reroll N" rerolls at most the dice in the engagement (5aa7912). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 10 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 5 commits ago. The Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight. The heal rule id, guard sum and extra-die rng in `applyBottomEffect` do not belong to the rule 9 prune: exchanges stay a playtest option (OPEN-QUESTIONS row 72), and `playCard` reaches every bottom half under it. A mutation probe kills the damage sum and leaves 3 survivors. Replacing the guard sum with the card's amount leaves all engine tests green, because no test plays two guard cards in one exchange, so a second guard card could replace the first instead of adding to it (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test plays Guard (2) then Mason (3) in one exchange and expects guard 5; the mutation fails it. Next in line: the extra-die rng (Scout's die must advance the run's rng) and the heal event's rule id.
