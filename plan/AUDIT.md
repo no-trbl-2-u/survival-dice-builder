@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 492, cloud tick)
+
+Pass 491 made the /config Smallest deck help say when and from where a starter card is returned (e59937b). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 6 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 12 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: the milestone line on / and the /play start panel says "3 are out of reach with these rules" but not which 3. Impact 4, ease 9: 3.6. `milestoneText` now names them in a sentence after the examples, from the same `milestoneOutOfReach` check and `milestoneLabel` names /config and /play use: "With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles." The ruleText, StartPanel and a11y e2e tests pin it. The pass 64 rows are drained; the remaining Pending rows wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: the milestone line says 3 are out of reach but not which
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: name the out-of-reach milestones after the examples; pin it in ruleText, StartPanel and a11y tests
+- issue: #550
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 491, cloud tick)
 
 Pass 490 made the Forced reveal about line say the map keeps growing (402e8bc). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 5 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 11 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: the /config Smallest deck help says "a starter card is returned" but not when or from where. The engine returns one only after a Shop buy while Bought cards is "Replace a starter card" (`buyCard` sets `pendingReturn`; `returnableStarters` picks from the deck or discard pile). The critique's suggested wording made it sound like a free Shop action, which it is not. Impact 4, ease 9: 3.6. The help now says it is used only under Replace a starter card, and that after each Shop buy the player returns a starter card from their deck or discard pile while they have more cards than this; a configMetaText test pins it. Next in line: the pass 64 LOW row on out-of-reach milestones.

@@ -904,7 +904,7 @@ describe('rule text from config', () => {
 
   it('milestones: the goal line names the count and 2 kinds from config (17)', () => {
     expect(milestoneText(base, defaultContent)).toBe(
-      'Along the way the run tracks 8 milestones (3 are out of reach with these rules), such as Survive to round 5 and Defeat an elite. The run summary lists each one, met or not.',
+      'Along the way the run tracks 8 milestones, such as Survive to round 5 and Defeat an elite. With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles. The run summary lists each one, met or not.',
     )
     const any = With((c) => ({
       ...c,
@@ -912,15 +912,16 @@ describe('rule text from config', () => {
       milestones: { ...c.milestones, tilesRevealed: 8 },
     }))
     expect(milestoneText(any, defaultContent)).toMatch(
-      /^Along the way the run tracks 8 milestones, such as /,
+      /^Along the way the run tracks 8 milestones, such as .*\. The run summary lists/,
     )
+    expect(milestoneText(any, defaultContent)).not.toMatch(/out of reach/)
     const tiles = With((c) => ({ ...c, rulings: { ...c.rulings, buildLevels: 'any' as const } }))
     expect(milestoneText(tiles, defaultContent)).toMatch(
-      /tracks 8 milestones \(1 is out of reach with these rules\), such as /,
+      /tracks 8 milestones, such as .*\. With these rules 1 is out of reach: Reveal 10 tiles\. The run/,
     )
     const one = With((c) => ({ ...c, milestones: { ...c.milestones, surviveRounds: [7] } }))
     expect(milestoneText(one, defaultContent)).toMatch(
-      /tracks 6 milestones \(3 are out of reach with these rules\), such as Survive to round 7 and Defeat an elite\./,
+      /tracks 6 milestones, such as Survive to round 7 and Defeat an elite\. With these rules 3 are out of reach: /,
     )
     const none = With((c) => ({ ...c, milestones: { ...c.milestones, surviveRounds: [] } }))
     expect(milestoneText(none, defaultContent)).toMatch(/such as Defeat an elite and Fire /)

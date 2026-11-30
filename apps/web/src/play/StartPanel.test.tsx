@@ -73,7 +73,7 @@ describe('StartPanel', () => {
     expect(intro).toMatch(/They lose all their materials\./)
     expect(intro).not.toMatch(/currency/)
     expect(intro).toMatch(
-      /tracks 8 milestones \(3 are out of reach with these rules\), such as Survive to round 5/,
+      /tracks 8 milestones, such as Survive to round 5 and Defeat an elite\. With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles\./,
     )
   })
 

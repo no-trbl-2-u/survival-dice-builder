@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the milestone line says 3 milestones are out of reach but not which
-- pass: 64 (commit 990287d)
-- viewport: desktop
-- category: comprehension
-- observation: Follow-up to the pass row "the home page counts 8 milestones but not that 3 are out of reach": the count now shows, but a first-time reader has to go to /config or /play to learn which goals cannot be met.
-- evidence: "Along the way the run tracks 8 milestones (3 are out of reach with these rules), such as Survive to round 5 and Defeat an elite." (`packages/content/src/ruleText.ts:1136`, milestoneText).
-- suggested fix: Name the out-of-reach milestones after the count, built from the same out-of-reach check /config uses.
-- source: web-fetch
-
 ### [LOW] /summary — the bearings URL contract still lists /summary; the route returns 404 (waits for /oversight)
 - pass: 63 (commit 46dd7c1)
 - viewport: desktop
@@ -82,6 +73,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the milestone line says 3 milestones are out of reach but not which
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: Follow-up to the pass row "the home page counts 8 milestones but not that 3 are out of reach": the count now shows, but a first-time reader has to go to /config or /play to learn which goals cannot be met.
+- evidence: "Along the way the run tracks 8 milestones (3 are out of reach with these rules), such as Survive to round 5 and Defeat an elite." (`packages/content/src/ruleText.ts:1136`, milestoneText).
+- suggested fix: Name the out-of-reach milestones after the count, built from the same out-of-reach check /config uses.
+- source: web-fetch
+- issue: #550
+- fixed: (this commit). The line now says "With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles.", built from milestoneOutOfReach and milestoneLabel, the same check and labels /config and /play use.
 
 ### [x] [LOW] /config — the Smallest deck help says a starter card "is returned" but not where or how
 - pass: 64 (commit 990287d)

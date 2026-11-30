@@ -1114,10 +1114,11 @@ export function milestoneLabel(
 }
 
 /**
- * What a milestone is, with the count, how many `milestoneOutOfReach` rules out, and 2 of a
- * different kind from the config: "Along the way the run tracks 8 milestones (3 are out of reach
- * with these rules), such as Survive to round 5 and Defeat an elite. The run summary lists each
- * one, met or not." The bracket is dropped when every milestone is in reach.
+ * What a milestone is, with the count, 2 of a different kind from the config, and the ones
+ * `milestoneOutOfReach` rules out, by name: "Along the way the run tracks 8 milestones, such as
+ * Survive to round 5 and Defeat an elite. With these rules 3 are out of reach: Buy 3 base
+ * upgrades, Reveal 10 tiles and Fire Arcane Rain. The run summary lists each one, met or not."
+ * The out-of-reach sentence is dropped when every milestone is in reach.
  *
  * @rule 17, OPEN-QUESTIONS row 78
  */
@@ -1131,10 +1132,14 @@ export function milestoneText(
   const shown = ids
     .filter((_, i) => i === 0 || i === other)
     .map((id) => milestoneLabel(id, m, content))
-  const out = ids.filter((id) => milestoneOutOfReach(id, config, content) !== null).length
+  const out = ids
+    .filter((id) => milestoneOutOfReach(id, config, content) !== null)
+    .map((id) => milestoneLabel(id, m, content))
   const reach =
-    out === 0 ? '' : ` (${out} ${out === 1 ? 'is' : 'are'} out of reach with these rules)`
-  return `Along the way the run tracks ${plural(ids.length, 'milestone', 'milestones')}${reach}, such as ${shown.join(' and ')}. The run summary lists each one, met or not.`
+    out.length === 0
+      ? ''
+      : ` With these rules ${out.length} ${out.length === 1 ? 'is' : 'are'} out of reach: ${andList(out)}.`
+  return `Along the way the run tracks ${plural(ids.length, 'milestone', 'milestones')}, such as ${shown.join(' and ')}.${reach} The run summary lists each one, met or not.`
 }
 
 /**
