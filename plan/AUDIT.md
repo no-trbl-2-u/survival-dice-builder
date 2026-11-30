@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 491, cloud tick)
+
+Pass 490 made the Forced reveal about line say the map keeps growing (402e8bc). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 5 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 11 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: the /config Smallest deck help says "a starter card is returned" but not when or from where. The engine returns one only after a Shop buy while Bought cards is "Replace a starter card" (`buyCard` sets `pendingReturn`; `returnableStarters` picks from the deck or discard pile). The critique's suggested wording made it sound like a free Shop action, which it is not. Impact 4, ease 9: 3.6. The help now says it is used only under Replace a starter card, and that after each Shop buy the player returns a starter card from their deck or discard pile while they have more cards than this; a configMetaText test pins it. Next in line: the pass 64 LOW row on out-of-reach milestones.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: Smallest deck help does not say when or where a starter card is returned
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: say the help applies under Replace a starter card, after each Shop buy, from the deck or discard pile; pin it
+- issue: #549
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 490, cloud tick)
 
 Pass 489 made Spawn range name its base anchor as any hex of the Base tile (c869702). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 9 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: on /config the Forced reveal about line says "so a run cannot stall" while the measured line under it counts runs the sim stopped with the base standing. Impact 4, ease 9: 3.6. The about line now says "so the map keeps growing when nobody explores"; a proposals test keeps "stall" and "stop" out of every about line. Next in line: the pass 64 LOW rows (Smallest deck return, out-of-reach milestones).

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Smallest deck help says a starter card "is returned" but not where or how
-- pass: 64 (commit 990287d)
-- viewport: desktop
-- category: comprehension
-- observation: No page a visitor reads says a player can return starter cards. In the engine it is a Shop action on starter cards in the deck or discard pile.
-- evidence: "A player never has fewer cards than this. A starter card is returned only while the player has more." (`config.meta.json`). Engine: "The starter cards a player may return (deck or discard pile, not hand or table)" (`packages/engine/src/progression/shop.ts:57`). The / Shop line only says "Pay for cards with currency ... buy at any time you stand on the Base tile."
-- suggested fix: "In the Shop, a player can return a starter card from their deck or discard pile only while they have more cards than this."
-- source: web-fetch
-
 ### [LOW] / — the milestone line says 3 milestones are out of reach but not which
 - pass: 64 (commit 990287d)
 - viewport: desktop
@@ -91,6 +82,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Smallest deck help says a starter card "is returned" but not where or how
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: No page a visitor reads says a player can return starter cards. In the engine it is a Shop action on starter cards in the deck or discard pile.
+- evidence: "A player never has fewer cards than this. A starter card is returned only while the player has more." (`config.meta.json`). Engine: "The starter cards a player may return (deck or discard pile, not hand or table)" (`packages/engine/src/progression/shop.ts:57`). The / Shop line only says "Pay for cards with currency ... buy at any time you stand on the Base tile."
+- suggested fix: "In the Shop, a player can return a starter card from their deck or discard pile only while they have more cards than this."
+- source: web-fetch
+- issue: #549
+- fixed: (this commit). The help now says it is used only while Bought cards is Replace a starter card, and that after each Shop buy the player returns a starter card from their deck or discard pile while they have more cards than this. Returning is not a free Shop action, so the suggested wording was adjusted.
 
 ### [x] [LOW] /config — the Forced reveal proposal says a run "cannot stall"; its measured line still shows a stopped run
 - pass: 64 (commit 990287d)
