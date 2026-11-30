@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 488, cloud tick)
+
+Pass 487 made the two Gather helps on /config name each other (e72d362). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 2 commits ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 8 commits and under 48 hours ago. Top of the queue is the pass 64 MED row: a proposal's measured line says "the median run ends in round 23" when 157 of 200 runs were stopped by the sim with the base standing. The sim stops a run by action count (`MAX_ACTIONS` per seat in `tools/sim/src/run.ts`), not at a round, so there is no stop round to name. Impact 6, ease 8: 4.8, times 1.5 for the external-critique MED bias: 7.2. When more than half of either batch was stopped, the line now says "reaches round" and that the median is where the sim stopped a run, not where the base fell; a proposals test pins both forms. Next in line: the pass 64 LOW rows (Spawn range "Base tile" wording, Forced reveal "cannot stall", Smallest deck return, out-of-reach milestones).
+
+## Top 5 findings (scored)
+
+### [x] [7.2] external-critique: proposals give a median end round when most runs were stopped
+- category: external-critique
+- impact: 6
+- ease: 8
+- next: say "reaches round" and name the stop when over half the runs stopped; pin it in proposals.test.ts
+- issue: #546
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 487, cloud tick)
 
 Pass 486 pinned that guard from two cards in one exchange adds up (990287d). Critique pass 64 (7293cba) filed 6 rows. No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 1 commit ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 7 commits and under 48 hours ago. Top of the queue is the pass 64 MED row: on /config the "Gather off a node" help never says it only counts while "Gather needs a node" is ticked, and the "Gather needs a node" help never says that unticking it makes the other field do nothing (engine: `gained = allowed ? amount : offNode`). Impact 6, ease 9: 5.4, times 1.5 for the external-critique MED bias: 8.1. Both helps now name each other, and a content test pins it. Next in line: the pass 64 MED row on proposals giving a "median run ends in round N" when most runs were stopped by the sim.

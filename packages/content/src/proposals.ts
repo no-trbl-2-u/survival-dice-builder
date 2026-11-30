@@ -147,9 +147,22 @@ export const BOTS_TEXT =
 const change = (before: number, after: number) =>
   before === after ? `${before} (no change)` : `${before}, now ${after}`
 
-/** One bot's two batches in short sentences; a stalled run is one the sim stopped mid-run. */
-const batchText = (bot: string, a: Batch, b: Batch) =>
-  `${bot}: the median run ends in round ${change(a.median, b.median)}. Runs stopped with the base still standing: ${change(a.stalled, b.stalled)}.`
+/**
+ * One bot's two batches in short sentences; a stalled run is one the sim stopped mid-run. When
+ * more than half of a batch's runs were stopped, its median is a stop round, not the round the
+ * base fell, so the line says "reaches" and names that.
+ */
+const batchText = (bot: string, runs: number, a: Batch, b: Batch) => {
+  const mostStopped = [a, b].some((batch) => batch.stalled * 2 > runs)
+  const median = mostStopped
+    ? `the median run reaches round ${change(a.median, b.median)}`
+    : `the median run ends in round ${change(a.median, b.median)}`
+  const stopped = `Runs stopped with the base still standing: ${change(a.stalled, b.stalled)}.`
+  const note = mostStopped
+    ? ' More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell.'
+    : ''
+  return `${bot}: ${median}. ${stopped}${note}`
+}
 
 /** The measured effect in plain words, or the reason there is none. */
 export function measuredText(
@@ -161,7 +174,17 @@ export function measuredText(
   const seats = measured.seats === 1 ? 'solo' : `${measured.seats} players`
   return [
     `Measured with Engagements Combat, ${measured.runs} bot runs each, ${seats}.`,
-    batchText('Default bot', measured.bots.default.standard, measured.bots.default.proposal),
-    batchText('Defender bot', measured.bots.defender.standard, measured.bots.defender.proposal),
+    batchText(
+      'Default bot',
+      measured.runs,
+      measured.bots.default.standard,
+      measured.bots.default.proposal,
+    ),
+    batchText(
+      'Defender bot',
+      measured.runs,
+      measured.bots.defender.standard,
+      measured.bots.defender.proposal,
+    ),
   ].join(' ')
 }

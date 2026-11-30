@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — proposals give a "median run ends in round N" when most runs never ended
-- pass: 64 (commit 990287d)
-- viewport: desktop
-- category: comprehension
-- observation: When most of the 200 runs were stopped by the sim with the base standing, the median is the stop round, not an end round, and the lines never say at which round the sim stops a run. A reader takes "ends in round 23" as the base falling in round 23.
-- evidence: `packages/content/src/proposals.ts:151` batchText: "the median run ends in round ${...}. Runs stopped with the base still standing: ${...}." Gather off a node renders "the median run ends in round 10, now 23. Runs stopped with the base still standing: 26, now 157." of "200 bot runs each" (`packages/content/data/proposals.json`).
-- suggested fix: Name the sim's stop round once in the Proposals intro, and when more than half the runs stopped, say "most runs did not end by round N" instead of a median end round.
-- source: web-fetch
-
 ### [LOW] /config — the Spawn range proposal says "the Base tile"; the field help says "the base"
 - pass: 64 (commit 990287d)
 - viewport: desktop
@@ -118,6 +109,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — proposals give a "median run ends in round N" when most runs never ended
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: comprehension
+- observation: When most of the 200 runs were stopped by the sim with the base standing, the median is the stop round, not an end round, and the lines never say at which round the sim stops a run. A reader takes "ends in round 23" as the base falling in round 23.
+- evidence: `packages/content/src/proposals.ts:151` batchText: "the median run ends in round ${...}. Runs stopped with the base still standing: ${...}." Gather off a node renders "the median run ends in round 10, now 23. Runs stopped with the base still standing: 26, now 157." of "200 bot runs each" (`packages/content/data/proposals.json`).
+- suggested fix: Name the sim's stop round once in the Proposals intro, and when more than half the runs stopped, say "most runs did not end by round N" instead of a median end round.
+- source: web-fetch
+- issue: #546
+- fixed: (this commit)
+- resolution: When more than half of either batch was stopped, the line says "the median run reaches round N" and adds that the median is the round the sim stopped a run, not the round the base fell. The sim stops a run by action count, not at a set round, so there is no stop round to name in an intro. Lines with few stopped runs keep "ends in round".
 
 ### [x] [MED] /config — "Gather off a node" does nothing while "Gather needs a node" is unticked; neither help says so
 - pass: 64 (commit 990287d)
