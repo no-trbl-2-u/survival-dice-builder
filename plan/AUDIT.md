@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 486, cloud tick)
+
+Pass 485 pinned that "reroll N" rerolls at most the dice in the engagement (5aa7912). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 10 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 5 commits ago. The Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight. The heal rule id, guard sum and extra-die rng in `applyBottomEffect` do not belong to the rule 9 prune: exchanges stay a playtest option (OPEN-QUESTIONS row 72), and `playCard` reaches every bottom half under it. A mutation probe kills the damage sum and leaves 3 survivors. Replacing the guard sum with the card's amount leaves all engine tests green, because no test plays two guard cards in one exchange, so a second guard card could replace the first instead of adding to it (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test plays Guard (2) then Mason (3) in one exchange and expects guard 5; the mutation fails it. Next in line: the extra-die rng (Scout's die must advance the run's rng) and the heal event's rule id.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: no test stacks guard from two cards in one exchange
+- category: tests
+- impact: 3
+- ease: 9
+- next: play Guard and Mason in one exchange and expect guard 5
+- issue: #544
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 485, cloud tick)
 
 Pass 484 played Mason and Blink to pin the decision each card opens (9f6964f). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 9 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 3 commits ago. The Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight. Of the `applyBottomEffect` survivors, only the numbered reroll branch is reached under the default engagement model (`playOption` calls it for a "reroll N" card option; damage, guard, heal and extra-die bottom halves belong to the older exchange model). There, dropping the cap that limits "reroll N" to the dice in the exchange leaves all 462 engine, bot and sim tests green: with 1 die, Haul's "reroll 2" would leave a reroll owed after the only die is rerolled, holding the engagement in the reroll step until the player ends it (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new engagement test plays Haul's reroll 2 with 1 die and expects 1 reroll, then the engagement back in the assign step; the mutation fails it. The empty-dice step guard is equivalent while an engagement always rolls at least 1 die. Next in line: the heal rule id and guard sum in `applyBottomEffect`, which only the older exchange model reaches, checked for whether they belong to the rule 9 prune.

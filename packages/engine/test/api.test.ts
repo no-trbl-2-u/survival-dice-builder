@@ -496,6 +496,16 @@ describe('Combat card effects (7.8 step 5)', () => {
     expect(state.players[0]!.guard).toBe(0)
   })
 
+  it('7.8 steps 5, 9 guard from two cards in one exchange adds up', () => {
+    let s = atCards(['starter-build', 'mason'], ['Blank'])
+    s = applyAction(s, { type: 'playCard', card: 'x0' }).state
+    const { state, events } = applyAction(s, { type: 'playCard', card: 'x1' })
+    expect(state.players[0]!.guard).toBe(5)
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: 'guardGained', amount: 3, guard: 5 }),
+    )
+  })
+
   it('7.8 step 5 +damage with no damage Skill fired has no effect', () => {
     let s = atCards(['starter-gather'], ['Blank'])
     s = applyAction(s, { type: 'playCard', card: 'x0' }).state
