@@ -175,6 +175,12 @@ describe('Move (6.7-6.9)', () => {
     }
     expect(moves(s)).toContain('1,0')
   })
+
+  it('Table 8 playing Blink opens a Move of 5 that ignores the enemy surcharge', () => {
+    const s = withPlayer(world(), { hand: [{ id: 'x1', def: 'blink' }] })
+    const { state } = applyAction(s, { type: 'playCard', card: 'x1' })
+    expect(state.active).toEqual({ kind: 'move', hexesLeft: 5, ignoreEnemyCost: true })
+  })
 })
 
 describe('no skirmish (Spec v2 6.9, 6.10, ruling 12)', () => {
@@ -410,14 +416,14 @@ describe('Build (12.1-12.4)', () => {
   })
 
   it('Table 8 a cost reduction lowers the price (Mason: Barricade costs 1)', () => {
-    const s = withPlayer(
-      world({ active: { kind: 'build', buildsLeft: 1, costReduction: 1, level: 1 } }),
-      {
-        hex: { q: 1, r: 1 },
-        materials: 1,
-      },
-    )
-    const { state } = applyAction(s, { type: 'build', defense: 'barricade', q: 1, r: 1 })
+    const s = withPlayer(world(), {
+      hex: { q: 1, r: 1 },
+      materials: 1,
+      hand: [{ id: 'x1', def: 'mason' }],
+    })
+    const played = applyAction(s, { type: 'playCard', card: 'x1' }).state
+    expect(played.active).toEqual({ kind: 'build', buildsLeft: 1, costReduction: 1, level: 1 })
+    const { state } = applyAction(played, { type: 'build', defense: 'barricade', q: 1, r: 1 })
     expect(state.players[0]!.materials).toBe(0)
   })
 

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 484, cloud tick)
+
+Pass 483 said why the two /config do-nothing notes differ (52fd193). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 8 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 2 commits ago. The Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight. A mutation probe of `combat/cardEffects.ts` (17 mutations) kills 8. The 3 survivors tied to cards that are in the game sit in `applyTopEffect`, which copies a card's top half into the open decision: dropping Blink's `ignoreEnemyCost`, Mason's `costReduction`, or the Build `level` leaves all engine and bot tests green, because every Move and Build test sets `state.active` by hand (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The Mason test now plays the card from the hand and expects the Build it opens (cost reduction 1, level 1) before it builds, and a new test plays Blink and expects a Move of 5 that ignores the enemy surcharge. The `ignoreEnemyCost` and `costReduction` mutations and `level: 2` now fail. `level: 1` is equivalent while no card has a Build level above 1. Next in line: the bottom-half survivors in `applyBottomEffect` (the empty-dice reroll step, the reroll count cap, the `rerolled` reset, the guard sum, the extra-die rng and the heal rule id), each checked for whether the default engagement model reaches it.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: no test plays the card that opens a Move or Build
+- category: tests
+- impact: 3
+- ease: 9
+- next: play Mason and Blink from the hand and pin the decision each opens
+- issue: #542
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 483, cloud tick)
 
 Pass 482 named each /config proposal by the field it sets (56c8621). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 63 ran 7 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 1 commit ago. The pass 61 LOW row on the /config do-nothing notes is the top finding (impact 4, ease 9: 3.6): the Skills kept help said only that changing it changes nothing, while / says the draft keeps 1, and the two do-nothing notes were worded two ways ("Not used by the engine yet" and "Not used by the engine") with no visible reason. The retired note (Exchange range, a rule no Combat model reads) now reads "No longer used by the engine: changing it changes nothing.", beside "Not used by the engine yet: changing it changes nothing." for rulings the engine may play later, so the two wordings say why they differ. The Skills kept help adds "Under every setting, the engine keeps the Skill the player picks and no other." The rule is unchanged. A configMeta test pins the help and the e2e test pins the retired note. Next in line: the remaining Pending critique rows edit `[needs-user-call]` /decisions items or the locked URL contract and wait for /oversight.
