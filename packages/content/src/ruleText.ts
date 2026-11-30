@@ -91,7 +91,7 @@ function spawnSiteText(enemy: 'grunt' | 'elite', config: GameConfig): string {
   const range =
     s.nodeRange === null
       ? ''
-      : `, if a player figure, a Barricade, a Tower or the base is within ${plural(s.nodeRange, 'hex', 'hexes')}`
+      : `, if a player figure, a Barricade, a Tower or any hex of the Base tile is within ${plural(s.nodeRange, 'hex', 'hexes')}`
   return `gets 1 ${enemy}${seats} at each Combat${ramp}${delay}${range}`
 }
 

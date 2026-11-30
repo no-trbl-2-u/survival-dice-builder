@@ -409,7 +409,7 @@ describe('rule text from config', () => {
       spawn: { ...c.spawn, perSeat: true, newTileDelay: 1, nodeRange: 3 },
     }))
     expect(siteText('spawn-node', varied, defaultContent)).toBe(
-      'gets 1 grunt for each 2 players, rounded up, at each Combat, from 1 round after its tile is revealed, if a player figure, a Barricade, a Tower or the base is within 3 hexes',
+      'gets 1 grunt for each 2 players, rounded up, at each Combat, from 1 round after its tile is revealed, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 3 hexes',
     )
     const ramped = With((c) => ({ ...c, spawn: { ...c.spawn, rampEvery: 3 } }))
     expect(siteText('elite-spawn-node', ramped, defaultContent)).toBe(

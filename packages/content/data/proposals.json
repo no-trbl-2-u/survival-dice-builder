@@ -218,7 +218,7 @@
     "id": "spawn-range",
     "row": 70,
     "label": "Spawn range",
-    "about": "Only nodes near a player figure, a Barricade, a Tower or the Base tile spawn, so fewer enemies are on the map.",
+    "about": "Only nodes near a player figure, a Barricade, a Tower or any hex of the Base tile spawn, so fewer enemies are on the map.",
     "options": [
       {
         "path": "spawn.nodeRange",

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-11-30 (pass 489, cloud tick)
+
+Pass 488 made a proposal median say "reaches round" when most runs were stopped (2ee236b). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 8 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: on /config the Spawn range proposal says "the Base tile" while the field help and the ruleText clause say "the base", and the engine counts from every Base tile hex (`nodeInRange` spreads `baseHexes`). Impact 4, ease 9: 3.6. All three now say "any hex of the Base tile"; the ruleText test pins the clause. Next in line: the pass 64 LOW rows (Forced reveal "cannot stall", Smallest deck return, out-of-reach milestones).
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: Spawn range names its base anchor two ways on /config
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: say "any hex of the Base tile" in the proposal, the field help and the ruleText clause
+- issue: #547
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 488, cloud tick)
 
 Pass 487 made the two Gather helps on /config name each other (e72d362). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 2 commits ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 8 commits and under 48 hours ago. Top of the queue is the pass 64 MED row: a proposal's measured line says "the median run ends in round 23" when 157 of 200 runs were stopped by the sim with the base standing. The sim stops a run by action count (`MAX_ACTIONS` per seat in `tools/sim/src/run.ts`), not at a round, so there is no stop round to name. Impact 6, ease 8: 4.8, times 1.5 for the external-critique MED bias: 7.2. When more than half of either batch was stopped, the line now says "reaches round" and that the median is where the sim stopped a run, not where the base fell; a proposals test pins both forms. Next in line: the pass 64 LOW rows (Spawn range "Base tile" wording, Forced reveal "cannot stall", Smallest deck return, out-of-reach milestones).

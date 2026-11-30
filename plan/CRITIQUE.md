@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Spawn range proposal says "the Base tile"; the field help says "the base"
-- pass: 64 (commit 990287d)
-- viewport: desktop
-- category: voice
-- observation: Two names for the same anchor on one page. A reader cannot tell if the range counts from the base centre or from any hex of the Base tile; the engine uses every Base tile hex.
-- evidence: Proposal: "Only nodes near a player figure, a Barricade, a Tower or the Base tile spawn, so fewer enemies are on the map." (`packages/content/data/proposals.json`). Field help: "A spawn node spawns only when a player figure, a Barricade, a Tower or the base is within this many hexes." (`config.meta.json`). Engine: `...baseHexes(state)` (`packages/engine/src/enemies/spawning.ts:53`).
-- suggested fix: Use one phrase ("any hex of the Base tile") in the proposal, the field help and the ruleText spawn-range clause.
-- source: web-fetch
-
 ### [LOW] /config — the Forced reveal proposal says a run "cannot stall"; its measured line still shows a stopped run
 - pass: 64 (commit 990287d)
 - viewport: desktop
@@ -109,6 +100,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Spawn range proposal says "the Base tile"; the field help says "the base"
+- pass: 64 (commit 990287d)
+- viewport: desktop
+- category: voice
+- observation: Two names for the same anchor on one page. A reader cannot tell if the range counts from the base centre or from any hex of the Base tile; the engine uses every Base tile hex.
+- evidence: Proposal: "Only nodes near a player figure, a Barricade, a Tower or the Base tile spawn, so fewer enemies are on the map." (`packages/content/data/proposals.json`). Field help: "A spawn node spawns only when a player figure, a Barricade, a Tower or the base is within this many hexes." (`config.meta.json`). Engine: `...baseHexes(state)` (`packages/engine/src/enemies/spawning.ts:53`).
+- suggested fix: Use one phrase ("any hex of the Base tile") in the proposal, the field help and the ruleText spawn-range clause.
+- source: web-fetch
+- issue: #547
+- fixed: (this commit)
+- resolution: The proposal, the Spawn range field help and the ruleText spawn-range clause now all say "any hex of the Base tile", which matches `nodeInRange` (every Base tile hex is an anchor). The ruleText test pins the clause.
 
 ### [x] [MED] /config — proposals give a "median run ends in round N" when most runs never ended
 - pass: 64 (commit 990287d)
