@@ -57,7 +57,7 @@
   },
   "deck.minimumSize": {
     "label": "Smallest deck",
-    "help": "Used only while Bought cards is Replace a starter card. After each Shop buy, the player returns a starter card from their deck or discard pile, but only while they have more cards than this, so a deck never drops below it.",
+    "help": "Used only while the Bought cards field is set to \"Replace a starter card\". After each Shop buy, the player returns a starter card from their deck or discard pile, but only while they have more cards than this, so a deck never drops below it.",
     "rule": "18.1 (core loop v2)",
     "range": [1, 30]
   },

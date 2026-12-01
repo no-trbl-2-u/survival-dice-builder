@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Smallest deck help runs a field name and an option name into the sentence
-- pass: 65 (commit a387a17)
-- viewport: desktop
-- category: voice
-- observation: Nothing marks "Bought cards" as a field or "Replace a starter card" as one of its options, so the sentence reads as broken grammar.
-- evidence: /config Smallest deck: "Used only while Bought cards is Replace a starter card."
-- suggested fix: "Used only while the Bought cards field is set to "Replace a starter card"." (update the help in config.meta.json and its test).
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -91,6 +82,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Smallest deck help runs a field name and an option name into the sentence
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: voice
+- observation: Nothing marks "Bought cards" as a field or "Replace a starter card" as one of its options, so the sentence reads as broken grammar.
+- evidence: /config Smallest deck: "Used only while Bought cards is Replace a starter card."
+- suggested fix: "Used only while the Bought cards field is set to "Replace a starter card"." (update the help in config.meta.json and its test).
+- source: web-fetch
+- issue: #558
+- fixed: (this commit). The /config Smallest deck help now reads "Used only while the Bought cards field is set to \"Replace a starter card\"." in config.meta.json; the configMetaText test pins the new wording and forbids the old.
 
 ### [x] [LOW] / — the page gives the hand size but not when you draw
 - pass: 65 (commit a387a17)

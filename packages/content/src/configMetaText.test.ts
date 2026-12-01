@@ -152,13 +152,16 @@ describe('config.meta.json marks the Spec v2 rule as the written one', () => {
     expect(needsNode).toContain('so Gather off a node has no effect')
   })
 
-  it('18.1: the Smallest deck help says when a starter card is returned, and from where (critique pass 64)', () => {
+  it('18.1: the Smallest deck help says when a starter card is returned, and from where (critique passes 64, 65)', () => {
     const help = defaultConfigMeta['deck.minimumSize']?.help ?? ''
     expect(defaultConfigMeta['options.boughtCards']?.label).toBe('Bought cards')
     expect(defaultConfigMeta['options.boughtCards']?.options?.['replace-starter']).toBe(
       'Replace a starter card',
     )
-    expect(help).toContain('Used only while Bought cards is Replace a starter card.')
+    expect(help).toContain(
+      'Used only while the Bought cards field is set to "Replace a starter card".',
+    )
+    expect(help).not.toContain('while Bought cards is Replace')
     expect(help).toContain(
       'After each Shop buy, the player returns a starter card from their deck or discard pile',
     )

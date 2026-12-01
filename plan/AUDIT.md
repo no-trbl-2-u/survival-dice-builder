@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 500, cloud tick)
+
+Pass 499 said on the / deck line when the next 5 cards come (a55209b). No issues wait for triage, critique pass 65 ran at a387a17 (6 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 ran 4 commits ago. The remaining Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 65 LOW row: the /config Smallest deck help says "Used only while Bought cards is Replace a starter card.", which runs a field name and an option name into the sentence. Impact 3, ease 10: 3.0. The help now reads "Used only while the Bought cards field is set to "Replace a starter card".", matching the quoted-name style of the Event Calendar help. The configMetaText test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [3.0] external-critique: /config Smallest deck help runs a field and option name into the sentence
+- category: external-critique
+- impact: 3
+- ease: 10
+- next: name the field and quote the option in config.meta.json; pin it
+- issue: #558
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 499, cloud tick)
 
 Pass 498 glossed Fire Arcane Rain on the / milestone line (08c7b9f). No issues wait for triage, critique pass 65 ran at a387a17 (5 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 ran 3 commits ago. The remaining Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 65 LOW row: / gives the hand size ("You draw 5 at a time") but not when the next 5 come. Impact 4, ease 9: 3.6. The deck line now adds "and the next 5 when your hand is empty", rule 6.4 and the engine's draw step (Prepare and Combat both draw when the hand is empty). The ruleText test pins it.
