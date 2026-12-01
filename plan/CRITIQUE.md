@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-11-30 at commit 990287d
-> Pass count: 64
+> Last pass: 2026-12-01 at commit a387a17
+> Pass count: 65
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] / — the Skills line says a kept Skill can replace a drafted Skill, but not where the replaced Skill goes
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: The rewritten Skills line says that with all 6 draft slots full, a kept Skill replaces one of your drafted Skills. It does not say where the replaced Skill goes. The next sentence sends Skills you do not keep to your pool, so a visitor will guess the replaced Skill goes there too. /config says it goes to the bottom of its supply, a word the home page never uses.
+- evidence: /: "With all 6 full, it replaces one of your drafted Skills, your choice; a starter Skill is never replaced. The Skills you do not keep go to your pool." /config Draft Skill slots: "With all 6 draft slots full, a newly kept Skill replaces one of your drafted Skills, which goes to the bottom of its supply."
+- suggested fix: In trainingText, say where the replaced Skill goes, in words the home page already uses (for example "it leaves your board and does not go to your pool"), so it matches /config.
+- source: web-fetch
+
+### [MED] /decisions — row 67 blames the 10-card minimum and 6 upgrades that the default rules do not use
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: Row 67 says the 10-card minimum stops players from thinning dead starter cards. /config says the Smallest deck limit is used only when Bought cards is "Replace a starter card", and the default is "Add to the deck", so the minimum does not apply under the default rules. The same row compares the 20-material budget with the cost of all 6 upgrades (33), but row 78 and the home page say only Shop I and Training I can be bought.
+- evidence: /decisions row 67: "Spent nodes leave 4 of 10 starter cards dead in Prepare, and the 10-card minimum forbids thinning them." "10 single-use nodes give 20 materials per run with starter Gather, and the 6 upgrades cost 33." /config Smallest deck: "Used only while Bought cards is Replace a starter card." Row 78: "Then no card buys Shop II, Shop III, Training II or Training III".
+- suggested fix: In `OPEN-QUESTIONS.md` row 67, say that under the default rules no starter card leaves the deck, so the 4 Gather cards stay. Compare the 20 materials with the 2 upgrades a run can buy (Shop I 4 + Training I 3), and point to row 78 for the other 4.
+- source: web-fetch
+
+### [LOW] / — the milestone line names "Fire Arcane Rain" as out of reach, but the home page never says what Arcane Rain is
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: The home page names Arcane Rain only in this sentence. A visitor can work out why the other two milestones are out of reach from the page, but not this one.
+- evidence: /: "With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles." /config: "Fire Arcane Rain (out of reach: a level 3 Skill needs Training III, and Build cards can buy only Training I)."
+- suggested fix: Gloss it on the home page as /config does, for example "Fire Arcane Rain (a level 3 Skill, which needs Training III)".
+- source: web-fetch
+
+### [LOW] / — the page gives the hand size but not when you draw
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: "You draw 5 at a time" is the only draw rule on the page. It does not say when the next 5 come: at the start of a phase, when your hand is empty, or after each engagement. Each phase goes once through a 10-card deck and unplayed cards stay in hand, so a visitor cannot tell how the 10 cards split across a phase.
+- evidence: /: "Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest. You draw 5 at a time." "Each round is Prepare, then Combat, and each phase goes once through your deck." "Cards you do not play yet stay in your hand between engagements."
+- suggested fix: Add one sentence, from the engine's draw rule, that says when the next 5 cards are drawn.
+- source: web-fetch
+
+### [LOW] /config — the Smallest deck help runs a field name and an option name into the sentence
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: voice
+- observation: Nothing marks "Bought cards" as a field or "Replace a starter card" as one of its options, so the sentence reads as broken grammar.
+- evidence: /config Smallest deck: "Used only while Bought cards is Replace a starter card."
+- suggested fix: "Used only while the Bought cards field is set to "Replace a starter card"." (update the help in config.meta.json and its test).
+- source: web-fetch
+
+### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: voice
+- observation: Rows 59 and 66 now name pages instead of paths, but this check still uses paths, including the page it is on. It also uses "the glance check", which no page defines. This is a different check from the pass 21 "Reset /config once" row.
+- evidence: /decisions: "Designer reviews (never blocking): the tile layouts at /tiles, the bot batch results, the glance check and the playtest sessions." "Every open reading and check is listed at /decisions." (`plan/AUDIT.md`, `[needs-user-call]` item)
+- suggested fix: Write "the tile layouts on the Tile sheet", drop the line that points to /decisions, and name the glance check in words. The item is `[needs-user-call]`, so /oversight edits it.
+- source: web-fetch
 
 ### [LOW] /summary — the bearings URL contract still lists /summary; the route returns 404 (waits for /oversight)
 - pass: 63 (commit 46dd7c1)
