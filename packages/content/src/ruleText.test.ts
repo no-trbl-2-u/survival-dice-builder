@@ -44,6 +44,7 @@ import {
   repairText,
   revealText,
   tileDeckText,
+  tileSitesText,
   roundText,
   configRuleNote,
   ruleCitation,
@@ -322,6 +323,25 @@ describe('rule text from config', () => {
     expect(tileDeckText(one)).toMatch(/the 1 Countryside tile, shuffled/)
     for (const path of ['tiles.countryside', 'tiles.core'])
       expect(ruleLineFor(path, base, defaultContent)).toBe(tileDeckText(defaultContent))
+  })
+
+  it('tile sites: the Base tile starts alone and each revealed tile brings its nodes (3.5, Table 1)', () => {
+    expect(tileSitesText(defaultContent)).toBe(
+      'The run starts with the Base tile alone, which has no gathering node or spawn node. Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node; each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node.',
+    )
+    const noCoreElite = {
+      tiles: defaultContent.tiles.map((t) =>
+        t.kind === 'core' && t.id === defaultContent.tiles.find((u) => u.kind === 'core')?.id
+          ? {
+              ...t,
+              hexes: t.hexes.map((h) => (h.site === 'elite-spawn-node' ? { ...h, site: null } : h)),
+            }
+          : t,
+      ),
+    }
+    expect(tileSitesText(noCoreElite)).toMatch(
+      /each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and up to 1 elite spawn node\.$/,
+    )
   })
 
   it('the Event Calendar fields: each system line from config, and a note when not in play', () => {

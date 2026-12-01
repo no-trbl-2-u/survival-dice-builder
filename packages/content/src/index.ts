@@ -116,6 +116,7 @@ export {
   combatOpenText,
   revealText,
   tileDeckText,
+  tileSitesText,
   roundText,
   configRuleNote,
   READING_REF,

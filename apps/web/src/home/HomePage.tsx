@@ -20,6 +20,7 @@ import {
   spawnText,
   startText,
   targetText,
+  tileSitesText,
   trainingText,
 } from '@survival/content'
 import { rulesUrl } from '../decisions/Inline.tsx'
@@ -78,7 +79,7 @@ export function HomePage() {
             <strong>Defenses:</strong> {defenseText(config, defaultContent)}
           </li>
           <li>
-            <strong>The map:</strong> {revealText(config)}
+            <strong>The map:</strong> {tileSitesText(defaultContent)} {revealText(config)}
           </li>
           <li>
             <strong>Enemies:</strong> {spawnText(config)} {miniatureLimitText(config)}{' '}

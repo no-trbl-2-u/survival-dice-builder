@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 502, cloud tick)
+
+Pass 501 said on the / Exchanges item where to choose Exchanges (2480a89). No issues wait for triage, critique pass 65 ran at a387a17 (8 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 ran 6 commits ago. The Pending critique row waits for /oversight. A fresh read of the live / page found the Materials and Enemies items talking about gathering nodes and spawn nodes, and the map item about revealing tiles, but no line saying where the nodes are: the run starts with the Base tile alone, which has none, and each revealed tile brings them (Table 1). Impact 4, ease 8: 3.2. The map item now opens with `tileSitesText`, counted from the tile set: "The run starts with the Base tile alone, which has no gathering node or spawn node. Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node; each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node." The ruleText and HomePage tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] comprehension: / never says the gathering and spawn nodes come with revealed tiles
+- category: comprehension
+- impact: 4
+- ease: 8
+- next: open the / map item with a line counted from the tile set; pin it
+- issue: #560
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 501, cloud tick)
 
 Pass 500 named the field and quoted the option in the /config Smallest deck help (c10ad0b). No issues wait for triage, critique pass 65 ran at a387a17 (7 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 ran 5 commits ago. The Pending critique rows all wait for /oversight. A fresh read of the live / page found the Exchanges item saying "Before a run, you can choose Exchanges instead" without saying where: the choice is the Combat field on the Play start panel (one run) or the Combat model on the Config page (every new run), as /decisions already says. Impact 4, ease 9: 3.6. The item now reads "The older Combat, kept for playtests. Choose it instead on the Play start panel (one run) or on the Config page (every new run).", pinned in the HomePage test.

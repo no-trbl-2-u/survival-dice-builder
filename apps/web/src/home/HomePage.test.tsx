@@ -49,7 +49,11 @@ describe('HomePage', () => {
     expect(items.find((text) => text.startsWith('Defenses: A Barricade costs'))).toMatch(
       /The base starts with \d+ health\. The base upgrades are the Shop and Training tiers; each adds \d+ to the base's maximum health and to its health\. Build cards can buy only Shop I and Training I\.$/,
     )
-    expect(items.find((text) => text.startsWith('The map: Step off the edge'))).toBeTruthy()
+    expect(
+      items.find((text) => text.startsWith('The map: The run starts with the Base tile alone')),
+    ).toMatch(
+      /Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node; each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node\. Step off the edge/,
+    )
     expect(items.find((text) => text.startsWith('Enemies: A spawn node gets'))).toBeTruthy()
   })
 

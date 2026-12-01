@@ -64,6 +64,36 @@ export function tileDeckText(content: Pick<Content, 'tiles'>): string {
 }
 
 /**
+ * Where the gathering nodes and spawn nodes come from, counted from the tile set: the Base tile
+ * starts the map alone, and each revealed tile brings its printed sites. For the map line on /.
+ *
+ * @rule 3.5, Table 1, core loop v2 (base-only start)
+ */
+export function tileSitesText(content: Pick<Content, 'tiles'>): string {
+  const sites = [
+    ['gathering-node', 'gathering node', 'gathering nodes'],
+    ['spawn-node', 'spawn node', 'spawn nodes'],
+    ['elite-spawn-node', 'elite spawn node', 'elite spawn nodes'],
+  ] as const
+  const brings = (kind: 'countryside' | 'core') => {
+    const tiles = content.tiles.filter((t) => t.kind === kind)
+    const parts = sites.flatMap(([site, one, many]) => {
+      const counts = tiles.map((t) => t.hexes.filter((h) => h.site === site).length)
+      const low = Math.min(...counts)
+      const high = Math.max(...counts)
+      if (high === 0) return []
+      if (low === high) return [plural(low, one, many)]
+      if (low === 0) return [`up to ${plural(high, one, many)}`]
+      return [`${low} ${high === low + 1 ? 'or' : 'to'} ${high} ${many}`]
+    })
+    if (parts.length === 0) return 'no gathering node or spawn node'
+    const last = parts.pop()
+    return parts.length > 0 ? `${parts.join(', ')} and ${last}` : `${last}`
+  }
+  return `The run starts with the Base tile alone, which has no gathering node or spawn node. Each Countryside tile brings ${brings('countryside')}; each Core tile, drawn after them, brings ${brings('core')}.`
+}
+
+/**
  * What spawn nodes and elite spawn nodes get at each Combat, for the Enemies line on / and the
  * spawn options on /config: the same counts, seat scaling, ramp, new tile delay and range the
  * /tiles legend gives (`siteText`).
