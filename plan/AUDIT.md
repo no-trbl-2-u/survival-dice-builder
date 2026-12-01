@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 495, cloud tick)
+
+Pass 494 split the /tiles Base legend's Shop clause from the Build card clause (0d14d4a). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 9 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 15 commits and under 48 hours ago. The Pending critique rows all wait for /oversight. A fresh read of the live / page found the Skills line saying a draft lets you "look at 2 new Skills plus your pool and keep 1" without saying where the kept Skill goes: `keepSkill` puts it in one of 6 draft slots (`player.draftSlots`) beside the 4 starter Skills, and once all 6 are full `replaceSkill` swaps out a drafted Skill the player picks (rule 11.9). Impact 4, ease 9: 3.6. `trainingText` now adds "The Skill you keep goes in one of your 6 draft slots, beside your 4 starter Skills. With all 6 full, it replaces one of your drafted Skills, your choice; a starter Skill is never replaced." from config, with the skip ruling, 1 slot and 0 slots pinned in the ruleText test. The same line shows as the /config Skill draft rule.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] comprehension: / Skills line does not say where a kept Skill goes or the 6-slot limit
+- category: comprehension
+- impact: 4
+- ease: 9
+- next: say the kept Skill fills a draft slot beside the starter Skills and what a full board does; pin config variants
+- issue: #553
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 494, cloud tick)
 
 Pass 493 named the Config and Play pages in /decisions rows 59 and 66 (7ff28ee). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 8 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 14 commits and under 48 hours ago. The Pending critique rows all wait for /oversight. A fresh read of the live /tiles page found the Base legend saying "play a Build card to buy upgrades, and buy cards once Shop I is bought": the "and" hangs the card purchase on the Build card clause, while rule 6.8 says buying uses no card and `buyCard` spends currency only. Impact 4, ease 9: 3.6. `siteText` now says "once Shop I is bought, buy cards there with currency, without playing a card"; the ruleText and TileView tests pin it.

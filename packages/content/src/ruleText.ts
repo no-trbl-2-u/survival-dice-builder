@@ -192,7 +192,27 @@ export function trainingText(config: GameConfig, content: Upgrades): string {
   const open = training
     ? `Stand on the Base tile and buy ${training.name} (a Build card and ${plural(training.cost, 'material', 'materials')}) to open the Training Ground`
     : 'Open the Training Ground from the Base tile'
-  return `${open}: ${draftWhenText(config)}. ${draftPoolText(config)}`
+  return `${open}: ${draftWhenText(config)}.${draftKeptText(config)} ${draftPoolText(config)}`
+}
+
+/**
+ * Where a kept Skill goes: a free draft slot beside the starter Skills, and what happens once
+ * every draft slot is full. Starts with a space; with 0 draft slots, says no player drafts.
+ *
+ * @rule 11.7, 11.9
+ */
+function draftKeptText(config: GameConfig): string {
+  const n = config.player.draftSlots
+  if (n === 0) return ` ${draftSlotsText(config)}`
+  const starters = config.player.starterSkills.length
+  const slots = n === 1 ? 'your 1 draft slot' : `one of your ${n} draft slots`
+  const beside =
+    starters > 0 ? `, beside your ${plural(starters, 'starter Skill', 'starter Skills')}` : ''
+  const full =
+    config.rulings.fullBoardDraft === 'skip'
+      ? 'you have no Skill draft'
+      : 'it replaces one of your drafted Skills, your choice; a starter Skill is never replaced'
+  return ` The Skill you keep goes in ${slots}${beside}. With ${n === 1 ? 'that slot' : `all ${n}`} full, ${full}.`
 }
 
 /** "at the end of rounds 2, 4, 6 and so on, you look at 2 new Skills plus your pool and keep 1". */

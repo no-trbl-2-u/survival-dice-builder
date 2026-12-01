@@ -113,11 +113,23 @@ describe('rule text from config', () => {
 
   it('training: the draft round, the Skills shown and where the rest go follow config (10.8, 11.6, 11.7)', () => {
     expect(trainingText(base, defaultContent)).toBe(
-      'Stand on the Base tile and buy Training I (a Build card and 3 materials) to open the Training Ground: at the end of rounds 2, 4, 6 and so on, you look at 2 new Skills plus your pool and keep 1. The Skills you do not keep go to your pool. Later drafts offer them again.',
+      'Stand on the Base tile and buy Training I (a Build card and 3 materials) to open the Training Ground: at the end of rounds 2, 4, 6 and so on, you look at 2 new Skills plus your pool and keep 1. The Skill you keep goes in one of your 6 draft slots, beside your 4 starter Skills. With all 6 full, it replaces one of your drafted Skills, your choice; a starter Skill is never replaced. The Skills you do not keep go to your pool. Later drafts offer them again.',
+    )
+    const skip = With((c) => ({ ...c, rulings: { ...c.rulings, fullBoardDraft: 'skip' } }))
+    expect(trainingText(skip, defaultContent)).toMatch(
+      /With all 6 full, you have no Skill draft\. /,
+    )
+    const one = With((c) => ({ ...c, player: { ...c.player, draftSlots: 1 } }))
+    expect(trainingText(one, defaultContent)).toMatch(
+      /goes in your 1 draft slot, beside your 4 starter Skills\. With that slot full,/,
+    )
+    const none = With((c) => ({ ...c, player: { ...c.player, draftSlots: 0 } }))
+    expect(trainingText(none, defaultContent)).toMatch(
+      /keep 1\. With 0 draft slots, no player drafts a Skill\. The Skills/,
     )
     const supply = With((c) => ({ ...c, draft: { ...c.draft, unpicked: 'supply' } }))
     expect(trainingText(supply, defaultContent)).toMatch(
-      /you look at 2 Skills and keep 1\. The Skills you do not keep go back to the supply\.$/,
+      /you look at 2 Skills and keep 1\. .* The Skills you do not keep go back to the supply\.$/,
     )
     const often = With((c) => ({ ...c, draft: { ...c.draft, everyNRounds: 1, reveal: 3 } }))
     expect(trainingText(often, defaultContent)).toMatch(
