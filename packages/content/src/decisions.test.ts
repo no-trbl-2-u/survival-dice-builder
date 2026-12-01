@@ -242,6 +242,14 @@ describe('decisions', () => {
     )
   })
 
+  it('names a page by its name, never by its URL path, in every question and reading (audit 2026-12-01)', () => {
+    const path = /(^|[\s("])\/(config|play|tiles|decisions|debug|credits|summary)\b/
+    for (const { number, question, reading } of parseQuestions(questionsMd)) {
+      expect(question, `row ${number} question`).not.toMatch(path)
+      expect(reading, `row ${number} reading`).not.toMatch(path)
+    }
+  })
+
   it('Spec v2: row 49 gives the current Build rule in tiers only (critique pass 62)', () => {
     const { reading } = parseQuestions(questionsMd).find((r) => r.number === 49)!
     expect(reading).toMatch(/^\*\*Spec v2:\*\* a Build has a tier, /)

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 493, cloud tick)
+
+Pass 492 named the out-of-reach milestones on / and the /play start panel (3b7f31c). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 7 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 13 commits and under 48 hours ago. The Pending critique rows all wait for /oversight (the MED rows edit `[needs-user-call]` items). A fresh read of the live /decisions page found two readings that name a page by its URL path: row 59 said "on /config" and row 66 said "/play names the node", while every other row, row 67 included, says "the Config page". Impact 4, ease 9: 3.6. Both now name the page; a decisions test fails when any row's question or reading names a route path, and `docs/DECISIONS.md` is regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] voice: /decisions rows 59 and 66 name pages by URL path
+- category: voice
+- impact: 4
+- ease: 9
+- next: name the Config and Play pages in rows 59 and 66; pin every row against route paths
+- issue: #551
+- fixed: (this commit)
+
 # Site audit — 2026-11-30 (pass 492, cloud tick)
 
 Pass 491 made the /config Smallest deck help say when and from where a starter card is returned (e59937b). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 6 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 12 commits and under 48 hours ago. The Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 64 LOW row: the milestone line on / and the /play start panel says "3 are out of reach with these rules" but not which 3. Impact 4, ease 9: 3.6. `milestoneText` now names them in a sentence after the examples, from the same `milestoneOutOfReach` check and `milestoneLabel` names /config and /play use: "With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles." The ruleText, StartPanel and a11y e2e tests pin it. The pass 64 rows are drained; the remaining Pending rows wait for /oversight.
