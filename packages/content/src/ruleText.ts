@@ -104,16 +104,17 @@ const firstUpgrade = (track: string, content: Upgrades) =>
 /**
  * What a printed site does, for the site legend: "gets 1 grunt at each Combat", with the seat
  * scaling and the spawn ramp named when they are on (`spawnCount`). The Base names the upgrades,
- * the Shop and the Training Ground's Skill draft that Training I opens.
+ * the Shop and the Training Ground's Skill draft that Training I opens. Buying a card uses no
+ * card (6.8), so the Shop clause stands apart from the Build card clause.
  *
- * @rule Table 1, 6.7, 6.9, 7.3, 11.2, OPEN-QUESTIONS rows 59, 64, 66, 68, 70
+ * @rule Table 1, 6.7, 6.8, 6.9, 7.3, 11.2, OPEN-QUESTIONS rows 59, 64, 66, 68, 70
  */
 export function siteText(site: Site, config: GameConfig, content: Upgrades): string {
   if (site === 'base') {
     const shop = firstUpgrade('shop', content)
     const cards = shop
-      ? `, and buy cards once ${shop.name} is bought`
-      : ', and buy cards once the Shop opens'
+      ? `; once ${shop.name} is bought, buy cards there with currency, without playing a card`
+      : '; once the Shop opens, buy cards there with currency, without playing a card'
     const training = firstUpgrade('training', content)
     const draft = training
       ? `; ${training.name} opens the Training Ground's Skill draft`

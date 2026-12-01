@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 494, cloud tick)
+
+Pass 493 named the Config and Play pages in /decisions rows 59 and 66 (7ff28ee). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 8 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 14 commits and under 48 hours ago. The Pending critique rows all wait for /oversight. A fresh read of the live /tiles page found the Base legend saying "play a Build card to buy upgrades, and buy cards once Shop I is bought": the "and" hangs the card purchase on the Build card clause, while rule 6.8 says buying uses no card and `buyCard` spends currency only. Impact 4, ease 9: 3.6. `siteText` now says "once Shop I is bought, buy cards there with currency, without playing a card"; the ruleText and TileView tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] voice: /tiles Base legend reads as if buying cards needs a Build card
+- category: voice
+- impact: 4
+- ease: 9
+- next: split the Shop clause from the Build card clause and say no card is played; pin it
+- issue: #552
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 493, cloud tick)
 
 Pass 492 named the out-of-reach milestones on / and the /play start panel (3b7f31c). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 7 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 13 commits and under 48 hours ago. The Pending critique rows all wait for /oversight (the MED rows edit `[needs-user-call]` items). A fresh read of the live /decisions page found two readings that name a page by its URL path: row 59 said "on /config" and row 66 said "/play names the node", while every other row, row 67 included, says "the Config page". Impact 4, ease 9: 3.6. Both now name the page; a decisions test fails when any row's question or reading names a route path, and `docs/DECISIONS.md` is regenerated.
