@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] / — the Skills line says a kept Skill can replace a drafted Skill, but not where the replaced Skill goes
-- pass: 65 (commit a387a17)
-- viewport: desktop
-- category: comprehension
-- observation: The rewritten Skills line says that with all 6 draft slots full, a kept Skill replaces one of your drafted Skills. It does not say where the replaced Skill goes. The next sentence sends Skills you do not keep to your pool, so a visitor will guess the replaced Skill goes there too. /config says it goes to the bottom of its supply, a word the home page never uses.
-- evidence: /: "With all 6 full, it replaces one of your drafted Skills, your choice; a starter Skill is never replaced. The Skills you do not keep go to your pool." /config Draft Skill slots: "With all 6 draft slots full, a newly kept Skill replaces one of your drafted Skills, which goes to the bottom of its supply."
-- suggested fix: In trainingText, say where the replaced Skill goes, in words the home page already uses (for example "it leaves your board and does not go to your pool"), so it matches /config.
-- source: web-fetch
-
 ### [MED] /decisions — row 67 blames the 10-card minimum and 6 upgrades that the default rules do not use
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] / — the Skills line says a kept Skill can replace a drafted Skill, but not where the replaced Skill goes
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: The rewritten Skills line says that with all 6 draft slots full, a kept Skill replaces one of your drafted Skills. It does not say where the replaced Skill goes. The next sentence sends Skills you do not keep to your pool, so a visitor will guess the replaced Skill goes there too. /config says it goes to the bottom of its supply, a word the home page never uses.
+- evidence: /: "With all 6 full, it replaces one of your drafted Skills, your choice; a starter Skill is never replaced. The Skills you do not keep go to your pool." /config Draft Skill slots: "With all 6 draft slots full, a newly kept Skill replaces one of your drafted Skills, which goes to the bottom of its supply."
+- suggested fix: In trainingText, say where the replaced Skill goes, in words the home page already uses (for example "it leaves your board and does not go to your pool"), so it matches /config.
+- source: web-fetch
+- issue: #554
+- fixed: (this commit). The line now says "With all 6 full, it replaces one of your drafted Skills, your choice; the replaced Skill goes back to the supply, not to your pool. A starter Skill is never replaced." With unpicked Skills going to the supply, "not to your pool" drops out. Matches `replaceSkill`, which sends the old Skill to the bottom of its level's supply.
 
 ### [x] [LOW] / — the milestone line says 3 milestones are out of reach but not which
 - pass: 64 (commit 990287d)

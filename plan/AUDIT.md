@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 496, cloud tick)
+
+Pass 495 said where a kept Skill goes on the / Skills line (a387a17). No issues wait for triage, critique pass 65 ran at a387a17 (1 commit ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 17 commits and under 48 hours ago. The top Pending critique row (pass 65, MED, comprehension, bias x1.5) says the / Skills line tells a visitor a kept Skill can replace a drafted Skill but not where the replaced Skill goes, while the next sentence sends unkept Skills to the pool. `replaceSkill` sends it to the bottom of its level's supply in both unpicked modes. Impact 6, ease 9, bias 1.5: 8.1. `draftKeptText` now says "the replaced Skill goes back to the supply, not to your pool" (the "not to your pool" clause only when unpicked Skills go to the pool), pinned for both modes in the ruleText test.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: / Skills line does not say where a replaced drafted Skill goes
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: say the replaced Skill goes back to the supply, not the pool; pin both unpicked modes
+- issue: #554
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 495, cloud tick)
 
 Pass 494 split the /tiles Base legend's Shop clause from the Build card clause (0d14d4a). No issues wait for triage (#223 waits for the user), the critique gate is closed (pass 64 ran 9 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 15 commits and under 48 hours ago. The Pending critique rows all wait for /oversight. A fresh read of the live / page found the Skills line saying a draft lets you "look at 2 new Skills plus your pool and keep 1" without saying where the kept Skill goes: `keepSkill` puts it in one of 6 draft slots (`player.draftSlots`) beside the 4 starter Skills, and once all 6 are full `replaceSkill` swaps out a drafted Skill the player picks (rule 11.9). Impact 4, ease 9: 3.6. `trainingText` now adds "The Skill you keep goes in one of your 6 draft slots, beside your 4 starter Skills. With all 6 full, it replaces one of your drafted Skills, your choice; a starter Skill is never replaced." from config, with the skip ruling, 1 slot and 0 slots pinned in the ruleText test. The same line shows as the /config Skill draft rule.
