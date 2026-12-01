@@ -919,7 +919,7 @@ describe('rule text from config', () => {
 
   it('milestones: the goal line names the count and 2 kinds from config (17)', () => {
     expect(milestoneText(base, defaultContent)).toBe(
-      'Along the way the run tracks 8 milestones, such as Survive to round 5 and Defeat an elite. With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles. The run summary lists each one, met or not.',
+      'Along the way the run tracks 8 milestones, such as Survive to round 5 and Defeat an elite. With these rules 3 are out of reach: Fire Arcane Rain (a level 3 Skill, which needs Training III), Buy 3 base upgrades and Reveal 10 tiles. The run summary lists each one, met or not.',
     )
     const any = With((c) => ({
       ...c,

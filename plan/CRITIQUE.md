@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the milestone line names "Fire Arcane Rain" as out of reach, but the home page never says what Arcane Rain is
-- pass: 65 (commit a387a17)
-- viewport: desktop
-- category: comprehension
-- observation: The home page names Arcane Rain only in this sentence. A visitor can work out why the other two milestones are out of reach from the page, but not this one.
-- evidence: /: "With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles." /config: "Fire Arcane Rain (out of reach: a level 3 Skill needs Training III, and Build cards can buy only Training I)."
-- suggested fix: Gloss it on the home page as /config does, for example "Fire Arcane Rain (a level 3 Skill, which needs Training III)".
-- source: web-fetch
-
 ### [LOW] / — the page gives the hand size but not when you draw
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the milestone line names "Fire Arcane Rain" as out of reach, but the home page never says what Arcane Rain is
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: The home page names Arcane Rain only in this sentence. A visitor can work out why the other two milestones are out of reach from the page, but not this one.
+- evidence: /: "With these rules 3 are out of reach: Fire Arcane Rain, Buy 3 base upgrades and Reveal 10 tiles." /config: "Fire Arcane Rain (out of reach: a level 3 Skill needs Training III, and Build cards can buy only Training I)."
+- suggested fix: Gloss it on the home page as /config does, for example "Fire Arcane Rain (a level 3 Skill, which needs Training III)".
+- source: web-fetch
+- issue: #556
+- fixed: (this commit). The out-of-reach sentence now reads "Fire Arcane Rain (a level 3 Skill, which needs Training III), Buy 3 base upgrades and Reveal 10 tiles." The level and the Training upgrade come from content, the same lookup milestoneOutOfReach uses; pinned in the ruleText, StartPanel and a11y e2e tests. The /play start panel shows the same line.
 
 ### [x] [MED] /decisions — row 67 blames the 10-card minimum and 6 upgrades that the default rules do not use
 - pass: 65 (commit a387a17)

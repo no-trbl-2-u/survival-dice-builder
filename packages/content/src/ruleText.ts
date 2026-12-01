@@ -1138,9 +1138,11 @@ export function milestoneLabel(
 /**
  * What a milestone is, with the count, 2 of a different kind from the config, and the ones
  * `milestoneOutOfReach` rules out, by name: "Along the way the run tracks 8 milestones, such as
- * Survive to round 5 and Defeat an elite. With these rules 3 are out of reach: Buy 3 base
- * upgrades, Reveal 10 tiles and Fire Arcane Rain. The run summary lists each one, met or not."
- * The out-of-reach sentence is dropped when every milestone is in reach.
+ * Survive to round 5 and Defeat an elite. With these rules 3 are out of reach: Fire Arcane Rain
+ * (a level 3 Skill, which needs Training III), Buy 3 base upgrades and Reveal 10 tiles. The run
+ * summary lists each one, met or not." A Fire milestone carries its Skill's level and the
+ * Training upgrade that opens it, since the page names that Skill nowhere else. The
+ * out-of-reach sentence is dropped when every milestone is in reach.
  *
  * @rule 17, OPEN-QUESTIONS row 78
  */
@@ -1156,7 +1158,17 @@ export function milestoneText(
     .map((id) => milestoneLabel(id, m, content))
   const out = ids
     .filter((id) => milestoneOutOfReach(id, config, content) !== null)
-    .map((id) => milestoneLabel(id, m, content))
+    .map((id) => {
+      const label = milestoneLabel(id, m, content)
+      if (!id.startsWith('fire-')) return label
+      const skill = content.skills.find((s) => s.id === id.slice('fire-'.length))
+      if (!skill) return label
+      const needs = content.upgrades.find(
+        (u) => u.track === 'training' && u.opensLevel >= skill.level,
+      )
+      const what = `a level ${skill.level} Skill`
+      return needs ? `${label} (${what}, which needs ${needs.name})` : `${label} (${what})`
+    })
   const reach =
     out.length === 0
       ? ''

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 498, cloud tick)
+
+Pass 497 restated reading 67 for the default rules (b7ae7e4). No issues wait for triage (#223 waits for the user), critique pass 65 ran at a387a17 (4 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 ran 2 commits ago. The remaining Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 65 LOW row: the milestone line on / names "Fire Arcane Rain" as out of reach, but the page never says what Arcane Rain is. Impact 4, ease 9: 3.6. `milestoneText` now glosses a Fire milestone with its Skill's level and the Training upgrade that opens it: "Fire Arcane Rain (a level 3 Skill, which needs Training III)". The ruleText, StartPanel and a11y e2e tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: / milestone line names Fire Arcane Rain without saying what it is
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: gloss the Fire milestone with its Skill level and the Training upgrade it needs; pin it
+- issue: #556
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 497, cloud tick)
 
 Pass 496 said where a replaced drafted Skill goes on the / Skills line (35da320). No issues wait for triage, critique pass 65 ran at a387a17 (3 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 just ran (2b9699f). The top Pending critique row (pass 65, MED, comprehension, bias x1.5) says reading 67 on /decisions blames the 10-card minimum, which the default Bought cards ("Add to the deck") never uses, and compares the 20 materials per run with all 6 upgrades (33) where row 78 says only Shop I (4) and Training I (3) can be bought. Impact 5, ease 9, bias 1.5: 6.8. Row 67 now compares the 20 materials with the 2 upgrades a run can buy (7), points to row 78 for the other 4, and says that under the default no starter card leaves the deck. A decisions test pins the wording; docs/DECISIONS.md regenerated.
