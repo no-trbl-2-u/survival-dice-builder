@@ -117,7 +117,7 @@ describe('HomePage', () => {
     expect((hits ?? []).filter((hit) => !hit.endsWith('Prepare, then Combat, and'))).toEqual([])
   })
 
-  it('names both Combat models the start panel offers, Exchanges in its own item (critique pass 55)', () => {
+  it('names both Combat models and where to choose Exchanges, in its own item (critique pass 55)', () => {
     const { container } = render(<HomePage />)
     const items = [...container.querySelectorAll('li')].map((li) => li.textContent ?? '')
     const combat = items.find((text) => text.startsWith('Combat:'))
@@ -127,7 +127,7 @@ describe('HomePage', () => {
     expect(combat).toMatch(/This is the Combat in the written rules \(on GitHub\)\.$/)
     expect(combat).not.toMatch(/exchange/i)
     expect(items.find((text) => text.startsWith('Exchanges:'))).toBe(
-      'Exchanges: Before a run, you can choose Exchanges instead, the older Combat kept for playtests. In each exchange you roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. When the exchanges end, each enemy next to a Barricade, a Tower or the base hits one of them, as in the Combat step.',
+      'Exchanges: The older Combat, kept for playtests. Choose it instead on the Play start panel (one run) or on the Config page (every new run). In each exchange you roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. When the exchanges end, each enemy next to a Barricade, a Tower or the base hits one of them, as in the Combat step.',
     )
   })
 

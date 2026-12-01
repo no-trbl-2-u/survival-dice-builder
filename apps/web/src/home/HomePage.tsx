@@ -63,10 +63,10 @@ export function HomePage() {
             <strong>Repair:</strong> {repairText()}
           </li>
           <li>
-            <strong>Exchanges:</strong> Before a run, you can choose Exchanges instead, the older
-            Combat kept for playtests. {combatText(config, 'exchange', defaultContent)} When the
-            exchanges end, each enemy next to a Barricade, a Tower or the base hits one of them, as
-            in the Combat step.
+            <strong>Exchanges:</strong> The older Combat, kept for playtests. Choose it instead on
+            the Play start panel (one run) or on the Config page (every new run).{' '}
+            {combatText(config, 'exchange', defaultContent)} When the exchanges end, each enemy next
+            to a Barricade, a Tower or the base hits one of them, as in the Combat step.
           </li>
         </ul>
         <p id="home-board">On the board, every round:</p>
