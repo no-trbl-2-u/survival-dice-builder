@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 497, cloud tick)
+
+Pass 496 said where a replaced drafted Skill goes on the / Skills line (35da320). No issues wait for triage, critique pass 65 ran at a387a17 (3 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 just ran (2b9699f). The top Pending critique row (pass 65, MED, comprehension, bias x1.5) says reading 67 on /decisions blames the 10-card minimum, which the default Bought cards ("Add to the deck") never uses, and compares the 20 materials per run with all 6 upgrades (33) where row 78 says only Shop I (4) and Training I (3) can be bought. Impact 5, ease 9, bias 1.5: 6.8. Row 67 now compares the 20 materials with the 2 upgrades a run can buy (7), points to row 78 for the other 4, and says that under the default no starter card leaves the deck. A decisions test pins the wording; docs/DECISIONS.md regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [6.8] external-critique: /decisions row 67 blames the 10-card minimum and 6 upgrades the default rules do not use
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: reword row 67 for the default rules; pin with a decisions test
+- issue: #555
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 496, cloud tick)
 
 Pass 495 said where a kept Skill goes on the / Skills line (a387a17). No issues wait for triage, critique pass 65 ran at a387a17 (1 commit ago), no build plan phase is pending (35 is blocked), and expand pass 41 ran 17 commits and under 48 hours ago. The top Pending critique row (pass 65, MED, comprehension, bias x1.5) says the / Skills line tells a visitor a kept Skill can replace a drafted Skill but not where the replaced Skill goes, while the next sentence sends unkept Skills to the pool. `replaceSkill` sends it to the bottom of its level's supply in both unpicked modes. Impact 6, ease 9, bias 1.5: 8.1. `draftKeptText` now says "the replaced Skill goes back to the supply, not to your pool" (the "not to your pool" clause only when unpicked Skills go to the pool), pinned for both modes in the ruleText test.

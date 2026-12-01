@@ -250,6 +250,15 @@ describe('decisions', () => {
     }
   })
 
+  it('row 67 states the problem under the default rules: 2 upgrades in reach, no starter card leaves (critique pass 65)', () => {
+    const { question } = parseQuestions(questionsMd).find((r) => r.number === 67)!
+    expect(question).not.toMatch(/10-card minimum|6 upgrades|cost 33/)
+    expect(question).toContain(
+      'the 2 upgrades a run can buy cost 7 (Shop I 4, Training I 3; row 78',
+    )
+    expect(question).toContain('no starter card ever leaves the deck')
+  })
+
   it('Spec v2: row 49 gives the current Build rule in tiers only (critique pass 62)', () => {
     const { reading } = parseQuestions(questionsMd).find((r) => r.number === 49)!
     expect(reading).toMatch(/^\*\*Spec v2:\*\* a Build has a tier, /)

@@ -84,7 +84,7 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Proposed: new tiles wait one round**. A tile's nodes first spawn at the Combat of the round after its reveal; the Play page names the node "spawns from round N".
 - Setting: `spawn.newTileDelay` = `0`
 
-### 67. Materials are a fixed budget: 10 single-use nodes give 20 materials per run with starter Gather, and the 6 upgrades cost 33. Spent nodes leave 4 of 10 starter cards dead in Prepare, and the 10-card minimum forbids thinning them (rule 6.7, Table 6, core loop v2)
+### 67. Materials are a fixed budget: 10 single-use nodes give 20 materials per run with starter Gather, and the 2 upgrades a run can buy cost 7 (Shop I 4, Training I 3; row 78 says why the other 4 are out of reach). Spent nodes leave the 4 starter Gather cards dead in Prepare, and with the default for Bought cards ("Add to the deck") no starter card ever leaves the deck (rule 6.7, Table 6, core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
 - Reading: **Proposed: Gather off a node gives 1**. A Gather on a spent node or off any node gives the materials set in "Gather off a node" on the Config page; nodes stay single-use.

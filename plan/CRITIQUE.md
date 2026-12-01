@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — row 67 blames the 10-card minimum and 6 upgrades that the default rules do not use
-- pass: 65 (commit a387a17)
-- viewport: desktop
-- category: comprehension
-- observation: Row 67 says the 10-card minimum stops players from thinning dead starter cards. /config says the Smallest deck limit is used only when Bought cards is "Replace a starter card", and the default is "Add to the deck", so the minimum does not apply under the default rules. The same row compares the 20-material budget with the cost of all 6 upgrades (33), but row 78 and the home page say only Shop I and Training I can be bought.
-- evidence: /decisions row 67: "Spent nodes leave 4 of 10 starter cards dead in Prepare, and the 10-card minimum forbids thinning them." "10 single-use nodes give 20 materials per run with starter Gather, and the 6 upgrades cost 33." /config Smallest deck: "Used only while Bought cards is Replace a starter card." Row 78: "Then no card buys Shop II, Shop III, Training II or Training III".
-- suggested fix: In `OPEN-QUESTIONS.md` row 67, say that under the default rules no starter card leaves the deck, so the 4 Gather cards stay. Compare the 20 materials with the 2 upgrades a run can buy (Shop I 4 + Training I 3), and point to row 78 for the other 4.
-- source: web-fetch
-
 ### [LOW] / — the milestone line names "Fire Arcane Rain" as out of reach, but the home page never says what Arcane Rain is
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — row 67 blames the 10-card minimum and 6 upgrades that the default rules do not use
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: Row 67 says the 10-card minimum stops players from thinning dead starter cards. /config says the Smallest deck limit is used only when Bought cards is "Replace a starter card", and the default is "Add to the deck", so the minimum does not apply under the default rules. The same row compares the 20-material budget with the cost of all 6 upgrades (33), but row 78 and the home page say only Shop I and Training I can be bought.
+- evidence: /decisions row 67: "Spent nodes leave 4 of 10 starter cards dead in Prepare, and the 10-card minimum forbids thinning them." "10 single-use nodes give 20 materials per run with starter Gather, and the 6 upgrades cost 33." /config Smallest deck: "Used only while Bought cards is Replace a starter card." Row 78: "Then no card buys Shop II, Shop III, Training II or Training III".
+- suggested fix: In `OPEN-QUESTIONS.md` row 67, say that under the default rules no starter card leaves the deck, so the 4 Gather cards stay. Compare the 20 materials with the 2 upgrades a run can buy (Shop I 4 + Training I 3), and point to row 78 for the other 4.
+- source: web-fetch
+- issue: #555
+- fixed: (this commit). Row 67 now reads "the 2 upgrades a run can buy cost 7 (Shop I 4, Training I 3; row 78 says why the other 4 are out of reach)" and "with the default for Bought cards ("Add to the deck") no starter card ever leaves the deck". Pinned in decisions.test.ts; docs/DECISIONS.md regenerated.
 
 ### [x] [MED] / — the Skills line says a kept Skill can replace a drafted Skill, but not where the replaced Skill goes
 - pass: 65 (commit a387a17)
