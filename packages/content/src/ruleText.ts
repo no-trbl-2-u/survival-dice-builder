@@ -1018,7 +1018,9 @@ export function startText(config: GameConfig, content: Pick<Content, 'cards' | '
       (e) => `${e.quantity} ${content.cards.find((c) => c.id === e.card)?.name ?? e.card}`,
     ),
   )
-  const hand = preset ? ` You draw ${preset.handSize} at a time.` : ''
+  const hand = preset
+    ? ` You draw ${preset.handSize} at a time, and the next ${preset.handSize} when your hand is empty.`
+    : ''
   const tops = [
     ...new Map(
       entries.flatMap((e) => {

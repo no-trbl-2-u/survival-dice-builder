@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-01 (pass 499, cloud tick)
+
+Pass 498 glossed Fire Arcane Rain on the / milestone line (08c7b9f). No issues wait for triage, critique pass 65 ran at a387a17 (5 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 ran 3 commits ago. The remaining Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 65 LOW row: / gives the hand size ("You draw 5 at a time") but not when the next 5 come. Impact 4, ease 9: 3.6. The deck line now adds "and the next 5 when your hand is empty", rule 6.4 and the engine's draw step (Prepare and Combat both draw when the hand is empty). The ruleText test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: / gives the hand size but not when the next hand is drawn
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: say on the deck line that the next 5 come when the hand is empty; pin it
+- issue: #557
+- fixed: (this commit)
+
 # Site audit — 2026-12-01 (pass 498, cloud tick)
 
 Pass 497 restated reading 67 for the default rules (b7ae7e4). No issues wait for triage (#223 waits for the user), critique pass 65 ran at a387a17 (4 commits ago, same day), no build plan phase is pending (35 is blocked), and expand pass 42 ran 2 commits ago. The remaining Pending MED critique rows edit `[needs-user-call]` items, which /oversight owns. Top of the actionable queue is the pass 65 LOW row: the milestone line on / names "Fire Arcane Rain" as out of reach, but the page never says what Arcane Rain is. Impact 4, ease 9: 3.6. `milestoneText` now glosses a Fire milestone with its Skill's level and the Training upgrade that opens it: "Fire Arcane Rain (a level 3 Skill, which needs Training III)". The ruleText, StartPanel and a11y e2e tests pin it.

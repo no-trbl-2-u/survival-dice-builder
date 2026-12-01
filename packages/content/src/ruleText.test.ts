@@ -247,7 +247,7 @@ describe('rule text from config', () => {
         'Strike (Sword: 2 damage to 1 enemy within 1 hex), Shot (Bow: 1 damage to 1 enemy within 2 hexes), Mend (Wand: heal 1 health) and Guard (Shield: gain 2 guard). ' +
         'An action die has 6 faces: Sword, Wand, Bow, Shield, Star (fits any Skill slot) and Blank (no effect). ' +
         'The Guard Skill gives you guard: points that take enemy damage before your health and are lost when the engagement ends. ' +
-        'Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest. You draw 5 at a time. ' +
+        'Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest. You draw 5 at a time, and the next 5 when your hand is empty. ' +
         'Each card has two halves: the top half is for Prepare, the bottom half for Combat. ' +
         'In Prepare, Move gives 2 movement (1 per step), Gather gathers 2 materials, ' +
         'Build builds a Barricade or Tower (or buys a base upgrade on the Base tile) and Rest heals you 2 health. ' +

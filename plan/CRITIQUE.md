@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the page gives the hand size but not when you draw
-- pass: 65 (commit a387a17)
-- viewport: desktop
-- category: comprehension
-- observation: "You draw 5 at a time" is the only draw rule on the page. It does not say when the next 5 come: at the start of a phase, when your hand is empty, or after each engagement. Each phase goes once through a 10-card deck and unplayed cards stay in hand, so a visitor cannot tell how the 10 cards split across a phase.
-- evidence: /: "Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest. You draw 5 at a time." "Each round is Prepare, then Combat, and each phase goes once through your deck." "Cards you do not play yet stay in your hand between engagements."
-- suggested fix: Add one sentence, from the engine's draw rule, that says when the next 5 cards are drawn.
-- source: web-fetch
-
 ### [LOW] /config — the Smallest deck help runs a field name and an option name into the sentence
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the page gives the hand size but not when you draw
+- pass: 65 (commit a387a17)
+- viewport: desktop
+- category: comprehension
+- observation: "You draw 5 at a time" is the only draw rule on the page. It does not say when the next 5 come: at the start of a phase, when your hand is empty, or after each engagement. Each phase goes once through a 10-card deck and unplayed cards stay in hand, so a visitor cannot tell how the 10 cards split across a phase.
+- evidence: /: "Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest. You draw 5 at a time." "Each round is Prepare, then Combat, and each phase goes once through your deck." "Cards you do not play yet stay in your hand between engagements."
+- suggested fix: Add one sentence, from the engine's draw rule, that says when the next 5 cards are drawn.
+- source: web-fetch
+- issue: #557
+- fixed: (this commit). The deck line on / (and the /play start panel) now reads "You draw 5 at a time, and the next 5 when your hand is empty.", rule 6.4 and the engine draw step in both phases; the hand size comes from the deck preset. Pinned in the ruleText test.
 
 ### [x] [LOW] / — the milestone line names "Fire Arcane Rain" as out of reach, but the home page never says what Arcane Rain is
 - pass: 65 (commit a387a17)
