@@ -27,15 +27,6 @@
 - suggested fix: In shopText and trainingText, write "(play a Build card and pay 4 materials)" and "(play a Build card and pay 3 materials)", if the engine plays the card rather than spending it; update tests.
 - source: web-fetch
 
-### [LOW] / — the Skills line says a replaced Skill "goes back to the supply"; /config and /play say "to the bottom of its supply"
-- pass: 66 (commit f0b36f2)
-- viewport: desktop
-- category: voice
-- observation: The two pages use different words for one rule. "Back to the supply" is also the label of a non-default /config option for a different field (Skills you do not keep), so a reader comparing pages can think that option is on.
-- evidence: /: "the replaced Skill goes back to the supply, not to your pool." (`ruleText.ts` line 277). /config Draft Skill slots: "a newly kept Skill replaces one of your drafted Skills, which goes to the bottom of its supply." /config option label: "Back to the supply (older rule)".
-- suggested fix: In trainingText, write "the replaced Skill goes to the bottom of its supply, not to your pool" to match /config and the /play replace dialog.
-- source: web-fetch
-
 ### [LOW] / — the Exchanges item says "when the exchanges end" but not what ends them
 - pass: 66 (commit f0b36f2)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the Skills line says a replaced Skill "goes back to the supply"; /config and /play say "to the bottom of its supply"
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: voice
+- observation: The two pages use different words for one rule. "Back to the supply" is also the label of a non-default /config option for a different field (Skills you do not keep), so a reader comparing pages can think that option is on.
+- evidence: /: "the replaced Skill goes back to the supply, not to your pool." (`ruleText.ts` line 277). /config Draft Skill slots: "a newly kept Skill replaces one of your drafted Skills, which goes to the bottom of its supply." /config option label: "Back to the supply (older rule)".
+- suggested fix: In trainingText, write "the replaced Skill goes to the bottom of its supply, not to your pool" to match /config and the /play replace dialog.
+- source: web-fetch
+- issue: #564
+- fixed: (this commit). trainingText now says "the replaced Skill goes to the bottom of its supply, not to your pool" on / (Skills line), matching /config Draft Skill slots and the /play replace dialog; the ruleText test pins the new wording.
 
 ### [x] [MED] / — the map item says you cannot step onto Lake or Mountain, then says what happens when the step you take is onto one
 - pass: 66 (commit f0b36f2)

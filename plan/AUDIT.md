@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 506, cloud tick)
+
+Pass 505 said on the / map item that a reveal step stays put when the new tile puts Lake or Mountain under it (a99a499). No issues wait for triage, critique pass 66 ran at f0b36f2 (2 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 11 commits and under 48 hours ago. The /decisions Pending rows wait for /oversight. Of the four pass 66 LOW rows on /, the Skills line wording tops the audit: / says a replaced Skill "goes back to the supply", while /config Draft Skill slots and the /play replace dialog say "to the bottom of its supply", and "Back to the supply (older rule)" is the label of a non-default /config option for a different field. Impact 4, ease 9: 3.6. trainingText (draftKeptText) now reads "the replaced Skill goes to the bottom of its supply, not to your pool", matching the engine event text. The ruleText test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: / Skills line says a replaced Skill "goes back to the supply"; /config and /play say "to the bottom of its supply"
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: reword draftKeptText to "goes to the bottom of its supply"; pin it
+- issue: #564
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 505, cloud tick)
 
 Pass 504 said on the / map item which hexes a player cannot step onto (f0b36f2). Critique pass 66 then ran at f0b36f2 (f2bed69) and filed a MED row against that change. No issues wait for triage, critique ran 1 commit and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 42 ran under 48 hours ago. The MED row, boosted by the external-critique MED bias, tops the audit: the / map item says "You cannot step onto a Lake or Mountain hex" and then "If the hex you step onto is Lake or Mountain, ... you stay where you were", so it forbids a step and then describes taking it. Impact 6, ease 9: 5.4, x1.5 bias = 8.1. revealText now puts the reveal case down to the new tile: "If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were." The line also feeds /tiles and the playtest PROTOCOL.md (regenerated). The ruleText test pins it.

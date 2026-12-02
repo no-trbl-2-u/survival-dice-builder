@@ -261,7 +261,7 @@ export function trainingText(config: GameConfig, content: Upgrades): string {
 
 /**
  * Where a kept Skill goes: a free draft slot beside the starter Skills, and what happens once
- * every draft slot is full (the replaced Skill goes back to the supply, never to the pool).
+ * every draft slot is full (the replaced Skill goes to the bottom of its supply, never to the pool).
  * Starts with a space; with 0 draft slots, says no player drafts.
  *
  * @rule 11.7, 11.9
@@ -276,7 +276,7 @@ function draftKeptText(config: GameConfig): string {
   const full =
     config.rulings.fullBoardDraft === 'skip'
       ? 'you have no Skill draft'
-      : `it replaces one of your drafted Skills, your choice; the replaced Skill goes back to the supply${config.draft.unpicked === 'pool' ? ', not to your pool' : ''}. A starter Skill is never replaced`
+      : `it replaces one of your drafted Skills, your choice; the replaced Skill goes to the bottom of its supply${config.draft.unpicked === 'pool' ? ', not to your pool' : ''}. A starter Skill is never replaced`
   return ` The Skill you keep goes in ${slots}${beside}. With ${n === 1 ? 'that slot' : `all ${n}`} full, ${full}.`
 }
 
