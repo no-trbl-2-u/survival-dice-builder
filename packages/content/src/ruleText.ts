@@ -43,12 +43,13 @@ export function knockoutText(config: GameConfig): string {
  * How the map grows: stepping off its edge. When the new tile puts Lake or Mountain under the step,
  * the tile is still placed and the movement spent, but the figure stays where it was (`moveTo`,
  * OPEN-QUESTIONS row 61). Worded as the new tile's doing, so it does not read as a step the / map
- * item has just forbidden.
+ * item has just forbidden. Once the tile deck is empty, `legalMoves` offers no step off the edge
+ * (10.3), so the line ends there.
  *
- * @rule core loop v2 (exploring), 10.1, 3.4, OPEN-QUESTIONS row 61
+ * @rule core loop v2 (exploring), 10.1, 10.3, 3.4, OPEN-QUESTIONS row 61
  */
 export function revealText(config: GameConfig): string {
-  return `Step off the edge of the map to reveal a new tile; the step costs ${config.tiles.revealMoveCost} movement. If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were.`
+  return `Step off the edge of the map to reveal a new tile; the step costs ${config.tiles.revealMoveCost} movement. If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were. When the tile deck is empty, you cannot step off the edge.`
 }
 
 /**

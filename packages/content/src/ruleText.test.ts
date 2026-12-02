@@ -318,7 +318,13 @@ describe('rule text from config', () => {
 
   it('reveal: a step onto Lake or Mountain places the tile, pays the step and stays put (row 61)', () => {
     expect(revealText(base)).toMatch(
-      /If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were\.$/,
+      /If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were\./,
+    )
+  })
+
+  it('10.3 reveal: the line ends with the empty tile deck stopping steps off the edge', () => {
+    expect(revealText(base)).toMatch(
+      / When the tile deck is empty, you cannot step off the edge\.$/,
     )
   })
 

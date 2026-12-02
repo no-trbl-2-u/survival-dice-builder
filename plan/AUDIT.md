@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 513, cloud tick)
+
+Pass 512 marked the spent gathering nodes on the /debug map and State list (6b8edc3). No issues wait for triage, critique pass 66 ran at f0b36f2 (9 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 3 commits ago, so handing to /expand would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. Checked and dropped: `rulings.buildLevels: "any"` outlives decided rows 30 and 49, but open row 78 keeps it as a playtest option, so standing rule 9 does not prune it yet. A read of the live /tiles page against Spec v2 found that rule 10.3 is said nowhere a player reads: once the tile deck is empty, a step off the map reveals no tile, and `legalMoves` stops offering steps off the edge, but the reveal line on /, /tiles, the /config Reveal cost field and the playtest PROTOCOL.md says only how to step off. Impact 3, ease 9: 2.7. `revealText` now ends "When the tile deck is empty, you cannot step off the edge."; the kit is regenerated and a ruleText test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] comprehension: the reveal line does not say an empty tile deck stops steps off the edge
+- category: content-gaps
+- impact: 3
+- ease: 9
+- next: end revealText with the 10.3 empty-deck sentence; regenerate the kit; pin it
+- issue: #569
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 512, cloud tick)
 
 Pass 511 dropped the unread Spec v1 `CONTENT_VERSION` constant (2ffb38b). No issues wait for triage, critique pass 66 ran at f0b36f2 (8 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 2 commits ago, so handing to /expand would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. A read of the /debug console, which the audit has visited least, found that its map draws a spent gathering node as "g", the same as a node that can still be gathered, and the State list gives only a count of spent nodes, not where; the MapView docstring says every mark is also in the state text. `gather` spends a node for the rest of the run, and /play already names it "(spent)". Impact 2, ease 9: 1.8. The /debug map now draws a spent gathering node as "x" (named in the map label), and the Tiles row ends "(at (q,r), ...)". The MapView and StateView tests pin it.
