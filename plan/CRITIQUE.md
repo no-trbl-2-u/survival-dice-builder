@@ -1,13 +1,58 @@
 # Critique log
 
-> Last pass: 2026-12-01 at commit a387a17
-> Pass count: 65
+> Last pass: 2026-12-02 at commit f0b36f2
+> Pass count: 66
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] / — the map item says you cannot step onto Lake or Mountain, then says what happens when the step you take is onto one
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: comprehension
+- observation: The new "You cannot step onto a Lake or Mountain hex" sentence comes right before the reveal rule "If the hex you step onto is Lake or Mountain...". Read in order, the item forbids a step and then describes taking it. The reveal case is about the new tile putting Lake or Mountain under the step, but the wording does not say so.
+- evidence: / map item: "You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too); you can step onto a Barricade or a Tower. Step off the edge of the map to reveal a new tile; the step costs 1 movement. If the hex you step onto is Lake or Mountain, the tile is still placed and the step still paid, but you stay where you were." (`packages/content/src/ruleText.ts` revealText)
+- suggested fix: In revealText, write "If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were." and update its tests.
+- source: web-fetch
+
+### [LOW] / — the Shop item says "no starter card leaves it" before the home page ever says one could
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: comprehension
+- observation: The new last clause of the Shop item denies something / never raises: that buying a card can remove a starter card. That only happens under the /config "Replace a starter card" option. A first-time reader meets the denial before the idea, which raises a question.
+- evidence: / Shop item: "A card you buy goes to your discard pile and adds to your deck; no starter card leaves it." (`packages/content/src/ruleText.ts` line 695)
+- suggested fix: On /, end the line at "A card you buy goes to your discard pile and adds to your deck." Keep the starter-card point on /config beside Bought cards and Smallest deck.
+- source: web-fetch
+
+### [LOW] / — the upgrade brackets read as a price list, so the Build card looks paid away like the materials
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: voice
+- observation: "(a Build card and 4 materials)" puts the card and the materials in one cost list. The /tiles Base legend says the card is played.
+- evidence: /: "Stand on the Base tile and buy Shop I (a Build card and 4 materials)"; "buy Training I (a Build card and 3 materials)". /tiles Base legend: "stand on the Base tile and play a Build card to buy upgrades".
+- suggested fix: In shopText and trainingText, write "(play a Build card and pay 4 materials)" and "(play a Build card and pay 3 materials)", if the engine plays the card rather than spending it; update tests.
+- source: web-fetch
+
+### [LOW] / — the Skills line says a replaced Skill "goes back to the supply"; /config and /play say "to the bottom of its supply"
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: voice
+- observation: The two pages use different words for one rule. "Back to the supply" is also the label of a non-default /config option for a different field (Skills you do not keep), so a reader comparing pages can think that option is on.
+- evidence: /: "the replaced Skill goes back to the supply, not to your pool." (`ruleText.ts` line 277). /config Draft Skill slots: "a newly kept Skill replaces one of your drafted Skills, which goes to the bottom of its supply." /config option label: "Back to the supply (older rule)".
+- suggested fix: In trainingText, write "the replaced Skill goes to the bottom of its supply, not to your pool" to match /config and the /play replace dialog.
+- source: web-fetch
+
+### [LOW] / — the Exchanges item says "when the exchanges end" but not what ends them
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: comprehension
+- observation: The Combat item gives its end condition; the Exchanges item places the siege at the end of the exchanges without saying when that is.
+- evidence: / Exchanges item: "In each exchange you roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. When the exchanges end, each enemy next to a Barricade, a Tower or the base hits one of them, as in the Combat step."
+- suggested fix: Add the engine's real end condition to the item (for example "Exchanges go on until ..."), read from the engine rather than guessed.
+- source: web-fetch
 
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
