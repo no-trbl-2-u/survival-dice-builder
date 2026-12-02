@@ -18,15 +18,6 @@
 - suggested fix: In shopText and trainingText, write "(play a Build card and pay 4 materials)" and "(play a Build card and pay 3 materials)", if the engine plays the card rather than spending it; update tests.
 - source: web-fetch
 
-### [LOW] / — the Exchanges item says "when the exchanges end" but not what ends them
-- pass: 66 (commit f0b36f2)
-- viewport: desktop
-- category: comprehension
-- observation: The Combat item gives its end condition; the Exchanges item places the siege at the end of the exchanges without saying when that is.
-- evidence: / Exchanges item: "In each exchange you roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. When the exchanges end, each enemy next to a Barricade, a Tower or the base hits one of them, as in the Combat step."
-- suggested fix: Add the engine's real end condition to the item (for example "Exchanges go on until ..."), read from the engine rather than guessed.
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the Exchanges item says "when the exchanges end" but not what ends them
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: comprehension
+- observation: The Combat item gives its end condition; the Exchanges item places the siege at the end of the exchanges without saying when that is.
+- evidence: / Exchanges item: "In each exchange you roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. When the exchanges end, each enemy next to a Barricade, a Tower or the base hits one of them, as in the Combat step."
+- suggested fix: Add the engine's real end condition to the item (for example "Exchanges go on until ..."), read from the engine rather than guessed.
+- source: web-fetch
+- issue: #566
+- fixed: (this commit) — the exchange combatText now says each exchange draws a new hand and the exchanges go on until every deck is empty
 
 ### [x] [LOW] / — the Shop item says "no starter card leaves it" before the home page ever says one could
 - pass: 66 (commit f0b36f2)

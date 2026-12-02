@@ -408,7 +408,7 @@ export function combatText(
   { guard = true }: Readonly<{ guard?: boolean }> = {},
 ): string {
   if (model === 'exchange') {
-    return 'In each exchange you roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you.'
+    return 'In each exchange you draw a new hand, roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. The exchanges go on until every deck is empty.'
   }
   const dice = enemyDiceText(content)
   const holders = engageCardNames(config, content)

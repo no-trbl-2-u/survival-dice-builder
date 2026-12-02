@@ -523,7 +523,7 @@ describe('rule text from config', () => {
     expect(rollsText(base)).toMatch(/keep the dice you want and roll the others again/)
     expect(combatText(base, 'exchange', defaultContent)).not.toContain(rollsText(base))
     expect(combatText(base, 'exchange', defaultContent)).toBe(
-      'In each exchange you roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you.',
+      'In each exchange you draw a new hand, roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. The exchanges go on until every deck is empty.',
     )
   })
 

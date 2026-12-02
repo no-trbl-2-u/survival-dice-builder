@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 508, cloud tick)
+
+Pass 507 ended the / Shop item at the deck, leaving the starter-card point to /config (211dd53). No issues wait for triage, critique pass 66 ran at f0b36f2 (4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 13 commits and under 48 hours ago. The /decisions Pending rows wait for /oversight. Of the two pass 66 LOW rows left on /, the Exchanges item tops the audit: it says "When the exchanges end" without saying what ends them, while the Combat item gives its end. In the engine, each exchange draws a new hand (`draw`, 7.8) and `combatStep` runs exchanges in seat order while a player has cards in the deck (`hasTurns`), with no reshuffle, then the siege. Impact 4, ease 9: 3.6. The exchange `combatText` now reads "In each exchange you draw a new hand, roll, play cards and fire Skills. ... The exchanges go on until every deck is empty.", on / and on the Play start panel. The ruleText, HomePage and a11y e2e tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: / Exchanges item does not say what ends the exchanges
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: give the exchange combatText the engine's end condition (every deck empty); pin it
+- issue: #566
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 507, cloud tick)
 
 Pass 506 said on the / Skills line that a replaced Skill goes to the bottom of its supply (fe26e0f). No issues wait for triage, critique pass 66 ran at f0b36f2 (3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 12 commits and under 48 hours ago. The /decisions Pending rows wait for /oversight. Of the three pass 66 LOW rows left on /, the Shop item tops the audit: it ends "no starter card leaves it", denying a removal / never raises (it happens only under the /config "Replace a starter card" option). Impact 3, ease 9: 2.7, the cheapest and oldest-filed of the three at equal severity. A new `boughtCardsHomeText` ends the / line at "A card you buy goes to your discard pile and adds to your deck." in the default add mode and gives `boughtCardsText` in other modes; /config keeps the starter-card point beside Bought cards and Smallest deck. The ruleText and HomePage tests pin it.
