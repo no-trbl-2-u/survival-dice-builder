@@ -317,7 +317,7 @@ describe('rule text from config', () => {
 
   it('reveal: a step onto Lake or Mountain places the tile, pays the step and stays put (row 61)', () => {
     expect(revealText(base)).toMatch(
-      /If the hex you step onto is Lake or Mountain, the tile is still placed and the step still paid, but you stay where you were\.$/,
+      /If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were\.$/,
     )
   })
 

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 505, cloud tick)
+
+Pass 504 said on the / map item which hexes a player cannot step onto (f0b36f2). Critique pass 66 then ran at f0b36f2 (f2bed69) and filed a MED row against that change. No issues wait for triage, critique ran 1 commit and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 42 ran under 48 hours ago. The MED row, boosted by the external-critique MED bias, tops the audit: the / map item says "You cannot step onto a Lake or Mountain hex" and then "If the hex you step onto is Lake or Mountain, ... you stay where you were", so it forbids a step and then describes taking it. Impact 6, ease 9: 5.4, x1.5 bias = 8.1. revealText now puts the reveal case down to the new tile: "If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were." The line also feeds /tiles and the playtest PROTOCOL.md (regenerated). The ruleText test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: / map item forbids a Lake or Mountain step, then describes taking it
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: reword revealText as the new tile's doing; regenerate the kit; pin it
+- issue: #563
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 504, cloud tick)
 
 Pass 503 gave the card price and where a bought card goes on the / Shop item (9f710e5). No issues wait for triage, critique pass 65 ran at a387a17 (10 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 8 commits and under 48 hours ago. The Pending critique row waits for /oversight. A fresh read of the live / page found Move giving "2 movement (1 per step)" with no line saying which hexes a player cannot step onto; the map item names Lake and Mountain only for a reveal step. `legalMoves` refuses Lake and Mountain (3.4), a hex with an enemy (6.9) and a hex where another player stands, on the base too (3.8), and allows a Barricade or Tower hex (3.4). Impact 4, ease 9: 3.6. A new `moveBlockText`, built from `rulings.figuresPerHex`, now follows the tile sites on the / map item: "You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too); you can step onto a Barricade or a Tower." The ruleText and HomePage tests pin it.

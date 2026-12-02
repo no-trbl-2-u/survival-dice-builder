@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] / — the map item says you cannot step onto Lake or Mountain, then says what happens when the step you take is onto one
-- pass: 66 (commit f0b36f2)
-- viewport: desktop
-- category: comprehension
-- observation: The new "You cannot step onto a Lake or Mountain hex" sentence comes right before the reveal rule "If the hex you step onto is Lake or Mountain...". Read in order, the item forbids a step and then describes taking it. The reveal case is about the new tile putting Lake or Mountain under the step, but the wording does not say so.
-- evidence: / map item: "You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too); you can step onto a Barricade or a Tower. Step off the edge of the map to reveal a new tile; the step costs 1 movement. If the hex you step onto is Lake or Mountain, the tile is still placed and the step still paid, but you stay where you were." (`packages/content/src/ruleText.ts` revealText)
-- suggested fix: In revealText, write "If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were." and update its tests.
-- source: web-fetch
-
 ### [LOW] / — the Shop item says "no starter card leaves it" before the home page ever says one could
 - pass: 66 (commit f0b36f2)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] / — the map item says you cannot step onto Lake or Mountain, then says what happens when the step you take is onto one
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: comprehension
+- observation: The new "You cannot step onto a Lake or Mountain hex" sentence comes right before the reveal rule "If the hex you step onto is Lake or Mountain...". Read in order, the item forbids a step and then describes taking it. The reveal case is about the new tile putting Lake or Mountain under the step, but the wording does not say so.
+- evidence: / map item: "You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too); you can step onto a Barricade or a Tower. Step off the edge of the map to reveal a new tile; the step costs 1 movement. If the hex you step onto is Lake or Mountain, the tile is still placed and the step still paid, but you stay where you were." (`packages/content/src/ruleText.ts` revealText)
+- suggested fix: In revealText, write "If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were." and update its tests.
+- source: web-fetch
+- issue: #563
+- fixed: (this commit). revealText now reads "If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were." on / (map item), /tiles and the playtest PROTOCOL.md (regenerated with pnpm sim -- kit); the ruleText test pins the new wording.
 
 ### [x] [LOW] /config — the Smallest deck help runs a field name and an option name into the sentence
 - pass: 65 (commit a387a17)
