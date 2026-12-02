@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 507, cloud tick)
+
+Pass 506 said on the / Skills line that a replaced Skill goes to the bottom of its supply (fe26e0f). No issues wait for triage, critique pass 66 ran at f0b36f2 (3 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 12 commits and under 48 hours ago. The /decisions Pending rows wait for /oversight. Of the three pass 66 LOW rows left on /, the Shop item tops the audit: it ends "no starter card leaves it", denying a removal / never raises (it happens only under the /config "Replace a starter card" option). Impact 3, ease 9: 2.7, the cheapest and oldest-filed of the three at equal severity. A new `boughtCardsHomeText` ends the / line at "A card you buy goes to your discard pile and adds to your deck." in the default add mode and gives `boughtCardsText` in other modes; /config keeps the starter-card point beside Bought cards and Smallest deck. The ruleText and HomePage tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: / Shop item says "no starter card leaves it" before / ever says one could
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: give / a bought-card line that ends at the deck; keep the starter point on /config; pin it
+- issue: #565
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 506, cloud tick)
 
 Pass 505 said on the / map item that a reveal step stays put when the new tile puts Lake or Mountain under it (a99a499). No issues wait for triage, critique pass 66 ran at f0b36f2 (2 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 11 commits and under 48 hours ago. The /decisions Pending rows wait for /oversight. Of the four pass 66 LOW rows on /, the Skills line wording tops the audit: / says a replaced Skill "goes back to the supply", while /config Draft Skill slots and the /play replace dialog say "to the bottom of its supply", and "Back to the supply (older rule)" is the label of a non-default /config option for a different field. Impact 4, ease 9: 3.6. trainingText (draftKeptText) now reads "the replaced Skill goes to the bottom of its supply, not to your pool", matching the engine event text. The ruleText test pins it.

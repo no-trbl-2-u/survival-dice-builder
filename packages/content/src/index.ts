@@ -103,6 +103,7 @@ export {
   playersText,
   returnStarterText,
   boughtCardsText,
+  boughtCardsHomeText,
   figuresPerHexText,
   moveBlockText,
   blockedPathText,

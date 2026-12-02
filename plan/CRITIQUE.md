@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the Shop item says "no starter card leaves it" before the home page ever says one could
-- pass: 66 (commit f0b36f2)
-- viewport: desktop
-- category: comprehension
-- observation: The new last clause of the Shop item denies something / never raises: that buying a card can remove a starter card. That only happens under the /config "Replace a starter card" option. A first-time reader meets the denial before the idea, which raises a question.
-- evidence: / Shop item: "A card you buy goes to your discard pile and adds to your deck; no starter card leaves it." (`packages/content/src/ruleText.ts` line 695)
-- suggested fix: On /, end the line at "A card you buy goes to your discard pile and adds to your deck." Keep the starter-card point on /config beside Bought cards and Smallest deck.
-- source: web-fetch
-
 ### [LOW] / — the upgrade brackets read as a price list, so the Build card looks paid away like the materials
 - pass: 66 (commit f0b36f2)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the Shop item says "no starter card leaves it" before the home page ever says one could
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: comprehension
+- observation: The new last clause of the Shop item denies something / never raises: that buying a card can remove a starter card. That only happens under the /config "Replace a starter card" option. A first-time reader meets the denial before the idea, which raises a question.
+- evidence: / Shop item: "A card you buy goes to your discard pile and adds to your deck; no starter card leaves it." (`packages/content/src/ruleText.ts` line 695)
+- suggested fix: On /, end the line at "A card you buy goes to your discard pile and adds to your deck." Keep the starter-card point on /config beside Bought cards and Smallest deck.
+- source: web-fetch
+- issue: #565
+- fixed: (this commit)
 
 ### [x] [LOW] / — the Skills line says a replaced Skill "goes back to the supply"; /config and /play say "to the bottom of its supply"
 - pass: 66 (commit f0b36f2)

@@ -699,6 +699,19 @@ export function boughtCardsText(config: GameConfig): string {
 }
 
 /**
+ * The bought-card line for the home page: in the default add mode it ends at "A card you buy goes
+ * to your discard pile and adds to your deck." and leaves the starter-card point to /config, so
+ * the page never denies a removal it has not raised. Other modes give `boughtCardsText`.
+ *
+ * @rule 13.1, 18.1, OPEN-QUESTIONS row 44
+ */
+export function boughtCardsHomeText(config: GameConfig): string {
+  if (config.options.boughtCards === 'add')
+    return 'A card you buy goes to your discard pile and adds to your deck.'
+  return boughtCardsText(config)
+}
+
+/**
  * How many player figures share a hex: "A hex holds at most 1 player figure, on the base too:
  * you cannot move into a hex where another figure stands, and a knocked-out player who finds no
  * free base hex stays out 1 more round." Above 1 it names the limit, as

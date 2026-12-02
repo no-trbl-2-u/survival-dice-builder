@@ -1,5 +1,5 @@
 import {
-  boughtCardsText,
+  boughtCardsHomeText,
   combatOpenText,
   combatText,
   defaultContent,
@@ -98,7 +98,7 @@ export function HomePage() {
             <strong>Levels:</strong> {levelText(config, defaultContent)}
           </li>
           <li>
-            <strong>Shop:</strong> {shopText(config, defaultContent)} {boughtCardsText(config)}
+            <strong>Shop:</strong> {shopText(config, defaultContent)} {boughtCardsHomeText(config)}
           </li>
           <li>
             <strong>Skills:</strong> {trainingText(config, defaultContent)}

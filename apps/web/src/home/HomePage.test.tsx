@@ -175,9 +175,10 @@ describe('HomePage', () => {
     ).toBeTruthy()
     expect(
       screen.getAllByText(
-        /A card costs 3 currency, which .* Base tile\. A card you buy goes to your discard pile and adds to your deck; no starter card leaves it\./,
+        /A card costs 3 currency, which .* Base tile\. A card you buy goes to your discard pile and adds to your deck\./,
       )[0],
     ).toBeTruthy()
+    expect(screen.queryByText(/no starter card leaves it/)).toBeNull()
     expect(screen.queryByText(/Level up, buy cards in the Shop, and draft Skills/)).toBeNull()
   })
 

@@ -31,6 +31,7 @@ import {
   playersText,
   returnStarterText,
   boughtCardsText,
+  boughtCardsHomeText,
   figuresPerHexText,
   moveBlockText,
   blockedPathText,
@@ -761,6 +762,17 @@ describe('rule text from config', () => {
     )
     expect(ruleLineFor('deck.minimumSize', replace, defaultContent)).toBe(boughtCardsText(replace))
     expect(ruleLineFor('options.boughtCards', base, defaultContent)).toBe(boughtCardsText(base))
+  })
+
+  it('bought cards on /: the add-mode line ends at the deck and leaves the starter point to /config (critique pass 66)', () => {
+    expect(boughtCardsHomeText(base)).toBe(
+      'A card you buy goes to your discard pile and adds to your deck.',
+    )
+    const replace = With((c) => ({
+      ...c,
+      options: { ...c.options, boughtCards: 'replace-starter' as const },
+    }))
+    expect(boughtCardsHomeText(replace)).toBe(boughtCardsText(replace))
   })
 
   it('figures per hex: the line names the limit, on the base too (3.8, 4.6)', () => {
