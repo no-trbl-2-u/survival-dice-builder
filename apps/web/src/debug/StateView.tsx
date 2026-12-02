@@ -92,7 +92,7 @@ export function StateView({ state }: Props) {
         <dd>
           {state.map.tiles.length} placed, {state.tileDeck.length} in the tile deck,{' '}
           {state.spentNodes.length} gathering {state.spentNodes.length === 1 ? 'node' : 'nodes'}{' '}
-          spent
+          spent{state.spentNodes.length > 0 ? ` (at ${state.spentNodes.map(at).join(', ')})` : ''}
         </dd>
         {unplaced.length > 0 ? (
           <>

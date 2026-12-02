@@ -43,7 +43,9 @@ describe('debug map view', () => {
     render(<MapView state={twoTiles()} />)
     const label = screen.getByRole('img').getAttribute('aria-label') ?? ''
     expect(label).toMatch(/^Map: 2 tiles\./)
-    expect(label).toContain('B base, g gathering node, s spawn node, E elite spawn node, P player')
+    expect(label).toContain(
+      'B base, g gathering node, x spent gathering node, s spawn node, E elite spawn node, P player',
+    )
   })
 
   it('marks the base "B", a gathering node "g" and a spawn node "s"', () => {
@@ -53,6 +55,13 @@ describe('debug map view', () => {
     expect(base).not.toBe('')
     expect(hexText(base)).toContain('B')
     expect(hexText('6,0')).toBe('g')
+    expect(hexText('6,1')).toBe('s')
+  })
+
+  it('marks a spent gathering node "x", not "g"', () => {
+    const game = twoTiles()
+    render(<MapView state={{ ...game, spentNodes: [{ q: 6, r: 0 }] }} />)
+    expect(hexText('6,0')).toBe('x')
     expect(hexText('6,1')).toBe('s')
   })
 

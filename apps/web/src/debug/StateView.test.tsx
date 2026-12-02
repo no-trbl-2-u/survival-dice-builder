@@ -166,3 +166,29 @@ describe('debug state in words', () => {
     expect(screen.getByTestId('state').textContent).not.toContain('Figures to place')
   })
 })
+
+describe('debug spent gathering nodes', () => {
+  it('says where each spent gathering node is', () => {
+    const game = createGame(defaultContent.config, 1)
+    render(
+      <StateView
+        state={{
+          ...game,
+          spentNodes: [
+            { q: 1, r: 0 },
+            { q: 2, r: -1 },
+          ],
+        }}
+      />,
+    )
+    const text = screen.getByTestId('state').textContent ?? ''
+    expect(text).toContain('2 gathering nodes spent (at (1,0), (2,-1))')
+  })
+
+  it('names no place while no node is spent', () => {
+    render(<StateView state={createGame(defaultContent.config, 1)} />)
+    const text = screen.getByTestId('state').textContent ?? ''
+    expect(text).toContain('0 gathering nodes spent')
+    expect(text).not.toContain('spent (at')
+  })
+})

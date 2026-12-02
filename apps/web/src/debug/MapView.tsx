@@ -14,12 +14,16 @@ const SITE_MARK: Record<string, string> = {
   'elite-spawn-node': 'E',
 }
 
+/** The mark on a gathering node a player has already gathered from (a node gathers once). */
+const SPENT_MARK = 'x'
+
 type Props = Readonly<{ state: GameState }>
 
 /**
- * A plain SVG of the map for the debug console: terrain colours, site letters, the player (P),
- * enemies (their id), and defenses (their id). Every mark is also listed in the state text (the
- * impassable lake and mountain hexes too), so nothing here is colour-only or hover-only.
+ * A plain SVG of the map for the debug console: terrain colours, site letters (a spent gathering
+ * node as x, not g), the player (P), enemies (their id), and defenses (their id). Every mark is
+ * also listed in the state text (the impassable lake and mountain hexes and the spent nodes too),
+ * so nothing here is colour-only or hover-only.
  */
 export function MapView({ state }: Props) {
   const keys = Object.keys(state.map.hexes)
@@ -39,13 +43,14 @@ export function MapView({ state }: Props) {
   state.players.forEach((p) => mark(hexKey(p.hex), 'P'))
   state.enemies.forEach((e) => mark(hexKey(e.hex), e.id))
   state.defenses.forEach((d) => mark(hexKey(d.hex), d.id))
+  const spent = new Set(state.spentNodes.map(hexKey))
 
   return (
     <svg
       className={styles.map}
       viewBox={`${minX} ${minY} ${width} ${height}`}
       role="img"
-      aria-label={`Map: ${state.map.tiles.length} ${state.map.tiles.length === 1 ? 'tile' : 'tiles'}. Letters: B base, g gathering node, s spawn node, E elite spawn node, P player; enemy and defense ids are shown on their hex.`}
+      aria-label={`Map: ${state.map.tiles.length} ${state.map.tiles.length === 1 ? 'tile' : 'tiles'}. Letters: B base, g gathering node, x spent gathering node, s spawn node, E elite spawn node, P player; enemy and defense ids are shown on their hex.`}
       data-testid="map"
     >
       {points.map(({ key, center }) => {
@@ -60,7 +65,7 @@ export function MapView({ state }: Props) {
             />
             {hex.site ? (
               <text className={styles.site} x={center.x} y={center.y - HEX_SIZE * 0.4}>
-                {SITE_MARK[hex.site]}
+                {hex.site === 'gathering-node' && spent.has(key) ? SPENT_MARK : SITE_MARK[hex.site]}
               </text>
             ) : null}
             {here ? (

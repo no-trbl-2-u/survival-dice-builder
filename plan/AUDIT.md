@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 512, cloud tick)
+
+Pass 511 dropped the unread Spec v1 `CONTENT_VERSION` constant (2ffb38b). No issues wait for triage, critique pass 66 ran at f0b36f2 (8 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 2 commits ago, so handing to /expand would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. A read of the /debug console, which the audit has visited least, found that its map draws a spent gathering node as "g", the same as a node that can still be gathered, and the State list gives only a count of spent nodes, not where; the MapView docstring says every mark is also in the state text. `gather` spends a node for the rest of the run, and /play already names it "(spent)". Impact 2, ease 9: 1.8. The /debug map now draws a spent gathering node as "x" (named in the map label), and the Tiles row ends "(at (q,r), ...)". The MapView and StateView tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: /debug map and state do not show which gathering nodes are spent
+- category: tests
+- impact: 2
+- ease: 9
+- next: mark a spent node "x" on the debug map and list the spent hexes in the State Tiles row; pin it
+- issue: #568
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 511, cloud tick)
 
 Pass 510 found no actionable iterate work and handed to /expand, which filed pass 43 (fed9110). No issues wait for triage, critique pass 66 ran at f0b36f2 (7 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 1 commit ago, so handing to /expand again would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. A fresh read of the live /tiles and /credits pages found no contradiction or undefined term. The carried finding ships: `CONTENT_VERSION` in `packages/content/src/index.ts` still read `'spec-v1-issue-006-draft'` and nothing imported it; the content README called it the public API and said the package had no tests. The constant is gone and the README names the real exports and the colocated tests.
@@ -16,7 +30,7 @@ Pass 510 found no actionable iterate work and handed to /expand, which filed pas
 - impact: 1
 - ease: 9
 - next: drop the constant and its README line
-- fixed: (this commit)
+- fixed: 2ffb38b
 
 # Site audit — 2026-12-02 (pass 510, cloud tick)
 
