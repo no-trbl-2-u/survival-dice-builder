@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-01 at commit 35da320
-> Pass count: 42
+> Last pass: 2026-12-02 at commit 200ea6a
+> Pass count: 43
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -43,7 +43,8 @@
 - re-evidence (expand pass 40): critique passes 60 (a6a547a) and 61 (2a9a1b5) left the six `[needs-user-call]` /decisions rows Pending and added two more from the same source: the "Write the Event Calendar experiment" check is done (reading 79 says it shipped) and the Event Calendar check cites ruling numbers a visitor cannot look up, both waiting for /oversight. Audit passes 463-469 each skip them for that reason. Score held at 3.5.
 - re-evidence (expand pass 41): critique passes 62 (b27e82a) and 63 (94d1424) filed 7 /decisions rows; `/iterate` fixed all 7 by hand in `OPEN-QUESTIONS.md`, each with its own `decisions.test.ts` phrase check. 4 of them are the guard pass 37 named, a decided row that does not lead with what was decided: row 49 opened with the pre-Spec-v2 answer (b34e0b1), rows 65 and 69 still read as open proposals with a bot report and a recommendation (bde4ccd), rows 73 and 74 printed a config key and a repo path (529c7e6), and row 59 gave a document the visitor cannot see as its reason (43e2847). Five phrase tests now guard five rows; nothing yet checks every decided row. The eight `[needs-user-call]` rows are still Pending and wait for /oversight. Score held at 3.5.
 - re-evidence (expand pass 42): critique passes 64 (7293cba) and 65 (a47c871) filed another reading of this class, still Pending: row 67 blames the 10-card minimum, which the default "Add to the deck" never uses, and compares the 20 materials with all 6 upgrades where row 78 says only Shop I and Training I are in reach (MED). The window before pass 41 fixed 6 more readings by hand (538c199, bde4ccd, b34e0b1, 529c7e6, 43e2847, 46dd7c1) and this window 1 (7ff28ee, rows 59 and 66 named pages by path). A reading that leans on a config option the defaults do not use is a new shape the `citedRows` guard does not see. Score held at 3.5.
-- last re-evidenced: 2026-12-01
+- re-evidence (expand pass 43): b7ae7e4 fixed reading 67 by hand (critique pass 65 MED): it now states its problem under the default rules, with the 2 upgrades in reach. The four `[needs-user-call]` /decisions rows from critique passes 20-21 and the four from passes 25-65 are still Pending; audit passes 497-509 each skip them for /oversight. Score held at 3.5.
+- last re-evidenced: 2026-12-02
 
 ### [ ] [score 1.0] Milestones a default run can reach: every milestone reachable, or marked out of reach with its reason
 - proposed: 2026-10-17, expand pass 13
@@ -69,7 +70,8 @@
 - re-evidence (expand pass 39): critique pass 58 (289cac7) filed a MED row from the same gap: / counted 8 milestones and gave two reachable examples, while /config marks 3 of the 8 out of reach under the shipped values. 62a5d04 builds the home line from the same out-of-reach check. Score held at 1.0: the loop-side guard holds; the designer question on rows 4 and 78 is still open.
 - re-evidence (expand pass 40): 40d9801 (critique pass 61 MED, closes #526) adds the sentence "Build cards can buy only Shop I and Training I." to the /config Skills revealed line and the base lines on / and /config, the same reach gap behind row 78, again fixed one surface at a time. Score held at 1.0.
 - re-evidence (expand pass 42): 3b7f31c names the out-of-reach milestones on / and the start panel, and critique pass 65 (a47c871) at once filed a LOW row that the new line names "Fire Arcane Rain" without any page saying what Arcane Rain is. Critique pass 65 also traces /decisions row 67's upgrade count to the same row 78 reach gap. Score held at 1.0: the loop-side guard holds; the designer question on rows 4 and 78 is still open.
-- last re-evidenced: 2026-12-01
+- re-evidence (expand pass 43): 08c7b9f closed critique pass 65's row by glossing a Fire milestone with its Skill's level and the Training tier it needs; 200ea6a then reworded the Shop and Training brackets around the same Build-card reach. Score held at 1.0: the loop-side guard holds; the designer question on rows 4 and 78 is still open.
+- last re-evidenced: 2026-12-02
 
 ### [ ] [score 1.0] The engagement modal reads on its own: who took the damage, what "in range" counts, when cards play
 - proposed: 2026-10-14, expand pass 11
@@ -422,9 +424,10 @@
 - re-evidence (expand pass 39): critique passes 58 and 59 filed 2 more rows of this class, both fixed by hand: the /config Knockout help said "the next round start" where the rule line says "the start of the next round" (7caa64d), and the /tiles terrain legend said "no effect on moves" where every other page counts movement (84a6bee, a string in `apps/web/src/tiles/TileSheet.tsx`, outside content). That is 27 rows of this class across 12 critique passes (48 to 59). Score held at 4.0.
 - re-evidence (expand pass 40): critique passes 60 and 61 filed 5 rows of this class. Fixed by hand: "slot" became "free tile space" on /config (56d238e), the Shop and Training tiers named as the base upgrades (ab32669). Still pending (LOW): /decisions row 63 keeps "open slot" and a "slot order" tie no page defines, and rows 7 and 73 keep "structure", the word / and /config replaced. Each fix reached one page, and critique found the other page next pass.
 - re-evidence (expand pass 41): critique passes 62 and 63 filed 4 rows of this class. Fixed by hand: rows 7 and 73 said "structure" (538c199), then rows 56, 69 and 73 still did one pass later (46dd7c1), and row 63 kept "open slot" and "slot order" (16a48ee). The word was gone from / and /config since pass 35 (bfba728, cf8efd5), but `OPEN-QUESTIONS.md` text reaches /decisions with no term check, so it took 3 passes to clear one word from one page. Still pending (LOW): /config proposal names that differ from the field they set ("Player scaling" against "Spawns scale with players", `proposals.json` against `config.meta.json`). Scope gains one line: the term check also scans `OPEN-QUESTIONS.md` readings and proposal names. Score held at 4.0.
-- last re-evidenced: 2026-11-29
+- re-evidence (expand pass 43): critique pass 66 (f2bed69) filed one more row of this class, fixed by hand: / said a replaced Skill "goes back to the supply" where /config and /play say "to the bottom of its supply", and "Back to the supply" is the label of a /config option for a different field (fe26e0f). Critique pass 65's /config Smallest deck help ran a field name and an option name into the sentence (c10ad0b). A term check across `ruleText` and `config.meta.json` labels would have flagged the first. Score held at 4.0.
+- last re-evidenced: 2026-12-02
 
-### [ ] [score 3.5] What a player reads before round 1: a checked list of the rules a first round uses, each tied to the line that says it
+### [ ] [score 4.0] What a player reads before round 1: a checked list of the rules a first round uses, each tied to the line that says it
 - proposed: 2026-11-18, expand pass 35
 - source signals:
   - Critique pass 52 (e0f3528) filed 3 MED rows on rules a player uses in round 1 that no page before the run said: the action die faces (Star and Blank never introduced; 3b2fa56), that you may keep dice and roll the rest up to the roll limit (aa7f6ec), and that you can Engage with no enemy near while a Skill reaches any enemy in range (1a9cc83).
@@ -443,7 +446,8 @@
 - re-evidence (expand pass 38): critique pass 57 (5e30218) filed 3 rows of this class on / and /play, each fixed by hand in `ruleText` with its own phrase test: no page said what a milestone is (MED, 32b39e9, a new helper read by / and the start panel), the Defenses line gave the base's starting health but not that upgrades add to it (005ab4c), and the Skill draft said "keep 1 for free" when no Skill has a price (bf83524). Score held at 3.5: the class keeps arriving at about 3 rows a pass, and nothing yet lists the rules a first round needs.
 - re-evidence (expand pass 39): critique pass 58 (289cac7) filed 2 rows of this class, each fixed by hand with its own phrase test: / named "the currency" twice before any line said what currency is (6eda85c, the Tower line now gives the grunt and elite amounts), and the /config Skills revealed help leaned on Skill levels and open supplies no page explains (bede975, names the upgrade that opens each level). Score held at 3.5.
 - re-evidence (expand pass 42): the / Skills line took 2 hand fixes in one window (a387a17 where a kept Skill goes and what a full draft board does; 35da320 that a replaced Skill goes back to the supply), and 0d14d4a fixed the /tiles Base legend that read as if buying cards needs a Build card. Critique pass 65 (a47c871) left a LOW row Pending of the same class: / gives the hand size but not when a player draws.
-- last re-evidenced: 2026-12-01
+- re-evidence (expand pass 43): 9 of the 15 commits since pass 42 were hand fixes to / rule lines of this class, each with its own phrase test: when the next hand is drawn (a55209b), where the gathering and spawn nodes are (80a9a95), what a card costs and where a bought card goes (9f710e5), which hexes a player cannot step onto (f0b36f2), where to choose Exchanges (2480a89) and what ends them (8abf482), and, from critique pass 66 (f2bed69), a reveal step onto Lake or Mountain (a99a499), the Shop line's starter-card clause (211dd53) and the Build card played, not paid (200ea6a). New this window: 3 of pass 66's 5 rows were raised by sentences the previous hand fixes had just added ("The new last clause", "The new ... sentence"), so one-line fixes now spawn the next pass's rows. A checked list of the rules a first round needs, read in one order, is what stops the loop rewriting / a clause at a time. Score raised from 3.5 to 4.0.
+- last re-evidenced: 2026-12-02
 
 ### [ ] [score 4.5] Mutation probes as a repo tool: a scripted engine mutation run, a ledger of equivalent survivors, off the per-commit gate
 - proposed: 2026-11-27, expand pass 40
