@@ -104,6 +104,7 @@ export {
   returnStarterText,
   boughtCardsText,
   figuresPerHexText,
+  moveBlockText,
   blockedPathText,
   forcedRevealText,
   buildLevelsText,

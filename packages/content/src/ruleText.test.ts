@@ -32,6 +32,7 @@ import {
   returnStarterText,
   boughtCardsText,
   figuresPerHexText,
+  moveBlockText,
   blockedPathText,
   forcedRevealText,
   buildLevelsText,
@@ -771,6 +772,14 @@ describe('rule text from config', () => {
       'A hex holds at most 2 player figures, on the base too: you cannot move into a hex where 2 other figures stand, and a knocked-out player who finds no free base hex stays out 1 more round.',
     )
     expect(ruleLineFor('rulings.figuresPerHex', two, defaultContent)).toBe(figuresPerHexText(two))
+  })
+
+  it('move blocks: Lake, Mountain, an enemy and the figure limit block a step; defenses do not (3.4, 3.8, 6.9)', () => {
+    expect(moveBlockText(base)).toBe(
+      'You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too); you can step onto a Barricade or a Tower.',
+    )
+    const two = With((c) => ({ ...c, rulings: { ...c.rulings, figuresPerHex: 2 } }))
+    expect(moveBlockText(two)).toMatch(/a hex where 2 other players stand \(on the base too\);/)
   })
 
   it('blocked enemy: the line names the blockers and what a blocked enemy does (9.7)', () => {

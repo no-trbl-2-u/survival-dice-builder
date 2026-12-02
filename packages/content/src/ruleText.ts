@@ -713,6 +713,19 @@ export function figuresPerHexText(config: GameConfig): string {
 }
 
 /**
+ * Where a player figure cannot step: "You cannot step onto a Lake or Mountain hex, a hex with an
+ * enemy, or a hex where another player stands (on the base too); you can step onto a Barricade or
+ * a Tower." Above 1 figure per hex it names the limit, as `legalMoves` plays it.
+ *
+ * @rule Spec v2 3.4, 3.8, 6.9, OPEN-QUESTIONS row 16
+ */
+export function moveBlockText(config: GameConfig): string {
+  const limit = config.rulings.figuresPerHex
+  const figures = limit === 1 ? 'another player stands' : `${limit} other players stand`
+  return `You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where ${figures} (on the base too); you can step onto a Barricade or a Tower.`
+}
+
+/**
  * What an enemy does when its path is blocked: "Enemies, player figures, Barricades, Towers,
  * Lake and Mountain hexes block an enemy. If every path to its target is blocked, the enemy moves
  * toward the next nearest target; if no path reaches any target, it does not move." With

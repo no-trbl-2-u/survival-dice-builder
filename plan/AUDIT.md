@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 504, cloud tick)
+
+Pass 503 gave the card price and where a bought card goes on the / Shop item (9f710e5). No issues wait for triage, critique pass 65 ran at a387a17 (10 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 8 commits and under 48 hours ago. The Pending critique row waits for /oversight. A fresh read of the live / page found Move giving "2 movement (1 per step)" with no line saying which hexes a player cannot step onto; the map item names Lake and Mountain only for a reveal step. `legalMoves` refuses Lake and Mountain (3.4), a hex with an enemy (6.9) and a hex where another player stands, on the base too (3.8), and allows a Barricade or Tower hex (3.4). Impact 4, ease 9: 3.6. A new `moveBlockText`, built from `rulings.figuresPerHex`, now follows the tile sites on the / map item: "You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too); you can step onto a Barricade or a Tower." The ruleText and HomePage tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] comprehension: / never says which hexes a player cannot step onto
+- category: comprehension
+- impact: 4
+- ease: 9
+- next: add a moveBlockText from config to the / map item; pin it
+- issue: #562
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 503, cloud tick)
 
 Pass 502 said on the / map item that revealed tiles bring the gathering and spawn nodes (80a9a95). No issues wait for triage, critique pass 65 ran at a387a17 (9 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 7 commits and under 48 hours ago. The Pending critique row waits for /oversight. A fresh read of the live / page found the Shop item saying "Pay for cards with currency" without the price or where a bought card goes, while every defense and upgrade line gives its cost. Shop I opens level 1 cards, which all cost 3 (cards.json), and `buyCard` puts the card in the discard pile. Impact 4, ease 8: 3.2. A new `cardPriceText`, counted from the card records of each Shop tier the run can buy, makes the line read "A card costs 3 currency, which you get..." ("(5 once Shop II opens, 8 once Shop III opens)" under Build levels "any"; the old wording when a level's cards do not share one cost). The / Shop item also adds the existing `boughtCardsText`. The ruleText and HomePage tests pin it; the /config Shop offers rule line picks up the price too.

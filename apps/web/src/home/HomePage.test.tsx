@@ -52,7 +52,7 @@ describe('HomePage', () => {
     expect(
       items.find((text) => text.startsWith('The map: The run starts with the Base tile alone')),
     ).toMatch(
-      /Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node; each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node\. Step off the edge/,
+      /Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node; each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node\. You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands \(on the base too\); you can step onto a Barricade or a Tower\. Step off the edge/,
     )
     expect(items.find((text) => text.startsWith('Enemies: A spawn node gets'))).toBeTruthy()
   })
