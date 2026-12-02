@@ -196,7 +196,7 @@ export function shopText(
 ): string {
   const shop = firstUpgrade('shop', content)
   const open = shop
-    ? `Stand on the Base tile and buy ${shop.name} (a Build card and ${plural(shop.cost, 'material', 'materials')}) to open the Shop`
+    ? `Stand on the Base tile and buy ${shop.name} (play a Build card and pay ${plural(shop.cost, 'material', 'materials')}) to open the Shop`
     : 'Open the Shop from the Base tile'
   const when =
     config.rulings.shopTiming === 'prepare-only'
@@ -254,7 +254,7 @@ function currencyGains(content: Pick<Content, 'enemies'>): string {
 export function trainingText(config: GameConfig, content: Upgrades): string {
   const training = firstUpgrade('training', content)
   const open = training
-    ? `Stand on the Base tile and buy ${training.name} (a Build card and ${plural(training.cost, 'material', 'materials')}) to open the Training Ground`
+    ? `Stand on the Base tile and buy ${training.name} (play a Build card and pay ${plural(training.cost, 'material', 'materials')}) to open the Training Ground`
     : 'Open the Training Ground from the Base tile'
   return `${open}: ${draftWhenText(config)}.${draftKeptText(config)} ${draftPoolText(config)}`
 }

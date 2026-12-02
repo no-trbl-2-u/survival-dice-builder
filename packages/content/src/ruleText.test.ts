@@ -97,7 +97,7 @@ describe('rule text from config', () => {
 
   it('shop: the opening upgrade, offers and timing follow content and config (6.8, Table 6)', () => {
     expect(shopText(base, defaultContent)).toBe(
-      'Stand on the Base tile and buy Shop I (a Build card and 4 materials) to open the Shop with 3 card offers. A card costs 3 currency, which you get for each enemy you defeat (a grunt 1, an elite 4); buy at any time you stand on the Base tile.',
+      'Stand on the Base tile and buy Shop I (play a Build card and pay 4 materials) to open the Shop with 3 card offers. A card costs 3 currency, which you get for each enemy you defeat (a grunt 1, an elite 4); buy at any time you stand on the Base tile.',
     )
     const any = With((c) => ({ ...c, rulings: { ...c.rulings, buildLevels: 'any' } }))
     expect(cardPriceText(any, defaultContent)).toBe(
@@ -127,7 +127,7 @@ describe('rule text from config', () => {
 
   it('training: the draft round, the Skills shown and where the rest go follow config (10.8, 11.6, 11.7)', () => {
     expect(trainingText(base, defaultContent)).toBe(
-      'Stand on the Base tile and buy Training I (a Build card and 3 materials) to open the Training Ground: at the end of rounds 2, 4, 6 and so on, you look at 2 new Skills plus your pool and keep 1. The Skill you keep goes in one of your 6 draft slots, beside your 4 starter Skills. With all 6 full, it replaces one of your drafted Skills, your choice; the replaced Skill goes to the bottom of its supply, not to your pool. A starter Skill is never replaced. The Skills you do not keep go to your pool. Later drafts offer them again.',
+      'Stand on the Base tile and buy Training I (play a Build card and pay 3 materials) to open the Training Ground: at the end of rounds 2, 4, 6 and so on, you look at 2 new Skills plus your pool and keep 1. The Skill you keep goes in one of your 6 draft slots, beside your 4 starter Skills. With all 6 full, it replaces one of your drafted Skills, your choice; the replaced Skill goes to the bottom of its supply, not to your pool. A starter Skill is never replaced. The Skills you do not keep go to your pool. Later drafts offer them again.',
     )
     const skip = With((c) => ({ ...c, rulings: { ...c.rulings, fullBoardDraft: 'skip' } }))
     expect(trainingText(skip, defaultContent)).toMatch(

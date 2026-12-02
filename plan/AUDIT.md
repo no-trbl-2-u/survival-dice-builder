@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 509, cloud tick)
+
+Pass 508 said on the / Exchanges item that the exchanges go on until every deck is empty (8abf482). No issues wait for triage, critique pass 66 ran at f0b36f2 (5 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 14 commits and under 48 hours ago. The /decisions Pending rows wait for /oversight. The last pass 66 row on / tops the audit: the Shop and Training brackets "(a Build card and 4 materials)" read as one price list, as if the card were paid away like the materials, while rule 11.2 and the /tiles Base legend say the card is played. In the engine a Build card is played from the hand and its top half buys the upgrade on the Base tile (`applyTopEffect`, 11.2). Impact 3, ease 9: 2.7. shopText and trainingText now read "(play a Build card and pay 4 materials)" and "(play a Build card and pay 3 materials)", on / and on the Play start panel. The ruleText and HomePage tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: / upgrade brackets read as a price list that spends the Build card
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "play a Build card and pay N materials" in shopText and trainingText; pin it
+- issue: #567
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 508, cloud tick)
 
 Pass 507 ended the / Shop item at the deck, leaving the starter-card point to /config (211dd53). No issues wait for triage, critique pass 66 ran at f0b36f2 (4 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 13 commits and under 48 hours ago. The /decisions Pending rows wait for /oversight. Of the two pass 66 LOW rows left on /, the Exchanges item tops the audit: it says "When the exchanges end" without saying what ends them, while the Combat item gives its end. In the engine, each exchange draws a new hand (`draw`, 7.8) and `combatStep` runs exchanges in seat order while a player has cards in the deck (`hasTurns`), with no reshuffle, then the siege. Impact 4, ease 9: 3.6. The exchange `combatText` now reads "In each exchange you draw a new hand, roll, play cards and fire Skills. ... The exchanges go on until every deck is empty.", on / and on the Play start panel. The ruleText, HomePage and a11y e2e tests pin it.

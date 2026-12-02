@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the upgrade brackets read as a price list, so the Build card looks paid away like the materials
-- pass: 66 (commit f0b36f2)
-- viewport: desktop
-- category: voice
-- observation: "(a Build card and 4 materials)" puts the card and the materials in one cost list. The /tiles Base legend says the card is played.
-- evidence: /: "Stand on the Base tile and buy Shop I (a Build card and 4 materials)"; "buy Training I (a Build card and 3 materials)". /tiles Base legend: "stand on the Base tile and play a Build card to buy upgrades".
-- suggested fix: In shopText and trainingText, write "(play a Build card and pay 4 materials)" and "(play a Build card and pay 3 materials)", if the engine plays the card rather than spending it; update tests.
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -91,6 +82,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the upgrade brackets read as a price list, so the Build card looks paid away like the materials
+- pass: 66 (commit f0b36f2)
+- viewport: desktop
+- category: voice
+- observation: "(a Build card and 4 materials)" puts the card and the materials in one cost list. The /tiles Base legend says the card is played.
+- evidence: /: "Stand on the Base tile and buy Shop I (a Build card and 4 materials)"; "buy Training I (a Build card and 3 materials)". /tiles Base legend: "stand on the Base tile and play a Build card to buy upgrades".
+- suggested fix: In shopText and trainingText, write "(play a Build card and pay 4 materials)" and "(play a Build card and pay 3 materials)", if the engine plays the card rather than spending it; update tests.
+- source: web-fetch
+- issue: #567
+- fixed: (this commit)
 
 ### [x] [LOW] / — the Exchanges item says "when the exchanges end" but not what ends them
 - pass: 66 (commit f0b36f2)

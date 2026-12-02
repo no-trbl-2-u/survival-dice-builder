@@ -170,7 +170,7 @@ describe('HomePage', () => {
     ).toBeTruthy()
     expect(
       screen.getAllByText(
-        /Stand on the Base tile and buy Training I \(a Build card and 3 materials\)/,
+        /Stand on the Base tile and buy Training I \(play a Build card and pay 3 materials\)/,
       )[0],
     ).toBeTruthy()
     expect(
