@@ -123,6 +123,7 @@ export {
   ruleCitation,
   ruleLineFor,
   shopText,
+  cardPriceText,
   siegeText,
   skillEffectText,
   siteText,

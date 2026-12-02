@@ -188,7 +188,10 @@ export function levelText(config: GameConfig, content: Enemies): string {
  *
  * @rule 6.8, 8.2, 11.2, Table 6
  */
-export function shopText(config: GameConfig, content: Upgrades & Enemies): string {
+export function shopText(
+  config: GameConfig,
+  content: Pick<Content, 'cards' | 'upgrades' | 'enemies'>,
+): string {
   const shop = firstUpgrade('shop', content)
   const open = shop
     ? `Stand on the Base tile and buy ${shop.name} (a Build card and ${plural(shop.cost, 'material', 'materials')}) to open the Shop`
@@ -197,7 +200,36 @@ export function shopText(config: GameConfig, content: Upgrades & Enemies): strin
     config.rulings.shopTiming === 'prepare-only'
       ? 'while you stand on the Base tile in the Prepare phase'
       : 'at any time you stand on the Base tile'
-  return `${open} with ${plural(config.shop.offers, 'card offer', 'card offers')}. Pay for cards with currency, which you get for each enemy you defeat (${currencyGains(content)}); buy ${when}.`
+  const pay = cardPriceText(config, content) ?? 'Pay for cards with currency'
+  return `${open} with ${plural(config.shop.offers, 'card offer', 'card offers')}. ${pay}, which you get for each enemy you defeat (${currencyGains(content)}); buy ${when}.`
+}
+
+/**
+ * What a Shop card costs, from the card records of each Shop tier a run can buy: "A card costs 3
+ * currency", or "A card costs 3 currency (5 once Shop II opens)" when a higher tier is in reach.
+ * The Shop offers cards from its highest open level (row 41). Null when a reachable level's
+ * cards do not share one cost.
+ *
+ * @rule 6.8, 13.1, Table 6, OPEN-QUESTIONS rows 41 and 78
+ */
+export function cardPriceText(
+  config: GameConfig,
+  content: Pick<Content, 'cards' | 'upgrades'>,
+): string | null {
+  const tiers = upgradesReachable(config, content)
+    .filter((u) => u.track === 'shop')
+    .sort((a, b) => a.tier - b.tier)
+  const prices = tiers.map((u) => {
+    const costs = new Set(content.cards.filter((c) => c.level === u.opensLevel).map((c) => c.cost))
+    return costs.size === 1 ? [...costs][0] : null
+  })
+  const [first, ...rest] = prices
+  if (first === undefined || first === null || rest.some((p) => p === null)) return null
+  const later = tiers
+    .slice(1)
+    .map((u, i) => `${prices[i + 1]} once ${u.name} opens`)
+    .join(', ')
+  return `A card costs ${first} currency${later ? ` (${later})` : ''}`
 }
 
 /**

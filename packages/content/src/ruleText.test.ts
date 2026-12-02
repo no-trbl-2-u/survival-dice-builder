@@ -51,6 +51,7 @@ import {
   replaceSkillText,
   ruleLineFor,
   shopText,
+  cardPriceText,
   siegeText,
   siteText,
   skillEffectText,
@@ -94,8 +95,18 @@ describe('rule text from config', () => {
 
   it('shop: the opening upgrade, offers and timing follow content and config (6.8, Table 6)', () => {
     expect(shopText(base, defaultContent)).toBe(
-      'Stand on the Base tile and buy Shop I (a Build card and 4 materials) to open the Shop with 3 card offers. Pay for cards with currency, which you get for each enemy you defeat (a grunt 1, an elite 4); buy at any time you stand on the Base tile.',
+      'Stand on the Base tile and buy Shop I (a Build card and 4 materials) to open the Shop with 3 card offers. A card costs 3 currency, which you get for each enemy you defeat (a grunt 1, an elite 4); buy at any time you stand on the Base tile.',
     )
+    const any = With((c) => ({ ...c, rulings: { ...c.rulings, buildLevels: 'any' } }))
+    expect(cardPriceText(any, defaultContent)).toBe(
+      'A card costs 3 currency (5 once Shop II opens, 8 once Shop III opens)',
+    )
+    const mixed = {
+      ...defaultContent,
+      cards: defaultContent.cards.map((c, i) => (c.level === 1 && i % 2 ? { ...c, cost: 4 } : c)),
+    }
+    expect(cardPriceText(base, mixed)).toBeNull()
+    expect(shopText(base, mixed)).toMatch(/3 card offers\. Pay for cards with currency, which/)
     const prepare = With((c) => ({ ...c, rulings: { ...c.rulings, shopTiming: 'prepare-only' } }))
     expect(shopText(prepare, defaultContent)).toMatch(/in the Prepare phase\.$/)
     const rich = {
