@@ -5,17 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-02 (pass 511, cloud tick)
+
+Pass 510 found no actionable iterate work and handed to /expand, which filed pass 43 (fed9110). No issues wait for triage, critique pass 66 ran at f0b36f2 (7 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 1 commit ago, so handing to /expand again would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. A fresh read of the live /tiles and /credits pages found no contradiction or undefined term. The carried finding ships: `CONTENT_VERSION` in `packages/content/src/index.ts` still read `'spec-v1-issue-006-draft'` and nothing imported it; the content README called it the public API and said the package had no tests. The constant is gone and the README names the real exports and the colocated tests.
+
+## Top 5 findings (scored)
+
+### [x] [0.9] refactor: CONTENT_VERSION still names Spec v1 and nothing reads it
+- category: tests
+- impact: 1
+- ease: 9
+- next: drop the constant and its README line
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 510, cloud tick)
 
 Pass 509 said on the / Shop and Training items that the Build card is played and the materials paid (200ea6a). No issues wait for triage, critique pass 66 ran at f0b36f2 (6 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 42 ran 15 commits and under 48 hours ago. Every pass 65 and 66 row has shipped; the eight Pending critique rows left are all on /decisions and edit `[needs-user-call]` items, which only /oversight may change. A fresh probe rendered the home page with the default content and read every line against the rest of the page: no contradiction, undefined term or missing amount was found. The one other finding is `CONTENT_VERSION` in `packages/content/src/index.ts`, still `'spec-v1-issue-006-draft'` and read by nothing but the content README (impact 1, ease 9: 0.9). No actionable iterate work, so the tick handed to /expand (iterate failure mode 6, bold posture): expand pass 43 filed no new candidate and re-evidenced 4, raising "What a player reads before round 1" from 3.5 to 4.0.
 
 ## Top 5 findings (scored)
 
-### [ ] [0.9] refactor: CONTENT_VERSION still names Spec v1 and nothing reads it
+### [x] [0.9] refactor: CONTENT_VERSION still names Spec v1 and nothing reads it
 - category: tests
 - impact: 1
 - ease: 9
 - next: drop the constant and its README line, or set it from the content version, when nothing else is due
+- fixed: pass 511
 
 # Site audit — 2026-12-02 (pass 509, cloud tick)
 

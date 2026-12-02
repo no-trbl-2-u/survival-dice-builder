@@ -2,8 +2,6 @@
  * @survival/content — game content and every rule number, as JSON validated by Zod.
  * No rule number lives in code: the engine reads them from `Content.config`.
  */
-export const CONTENT_VERSION = 'spec-v1-issue-006-draft'
-
 export { defaultContent, defaultRawContent } from './content.ts'
 export {
   formatContentError,

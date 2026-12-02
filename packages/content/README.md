@@ -3,10 +3,11 @@
 **Purpose:** all game content (cards, Skills, enemies, tiles, upgrades, defenses) and every
 number from the rules, as JSON validated by Zod. No rule number lives in code.
 
-**Public API:** `CONTENT_VERSION` (phase 2 placeholder). Phase 4 adds the Zod schemas, the
-content files, `config.default.json`, and a validating loader.
+**Public API:** `src/index.ts` exports the Zod schemas, the default content and
+`config.default.json` (`defaultContent`), the validating loader (`loadContent`) and the rule
+text builders.
 
-**Tests:** none yet; phase 4 adds schema and loader tests.
+**Tests:** colocated `src/*.test.ts` files, beside the modules they test.
 
 **Config metadata (phase 19):** `data/config.meta.json` gives every config path a plain label,
 a one-line help, its rules section, and a phrase for each select value. `/config` and
