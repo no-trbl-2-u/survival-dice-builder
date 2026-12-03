@@ -29,7 +29,7 @@ describe('CreditsPage', () => {
   it('excludes the icons drawn for this game from the icon license sentence', () => {
     render(<CreditsPage />)
     expect(screen.getByText(/Every icon by a named artist is under/).textContent).toBe(
-      'Every icon by a named artist is under CC BY 3.0; the icons drawn for this game are not. Each title links to its source.',
+      'Every icon by a named artist is under CC BY 3.0; the icons drawn for this game are owned by the project and need no credit. Each title links to its source.',
     )
     expect(screen.queryByText(/Unless a line says otherwise/)).toBeNull()
     expect(screen.getByText(/Every texture is under/).textContent).toBe(

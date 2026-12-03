@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 519, cloud tick)
+
+Pass 518 said on the / multiplayer line what one Combat turn is (9598c01). No issues wait for triage, critique pass 67 ran 5 commits ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 10 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. Of the pass 67 rows, the /credits Icons intro says the icons drawn for this game are not CC BY 3.0 but not what they are under, while the lede promises every asset's license. ASSETS.md records them as Project-owned, attribution none required. Impact 3, ease 7: 2.0. The intro now reads "the icons drawn for this game are owned by the project and need no credit"; the CreditsPage test pins the sentence.
+
+## Top 5 findings (scored)
+
+### [x] [2.0] external-critique: /credits promises every asset's license; the drawn icons give none
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: say what the icons drawn for this game are under on /credits
+- issue: #575
+- fixed: (this commit)
+
+### [ ] [1.8] external-critique: /tiles Base and Gathering node legend entries are long bracketed clauses
+- category: external-critique
+- impact: 3
+- ease: 6
+- next: write each legend entry as short sentences in siteText; reuse the / gather sentence
+
 # Site audit — 2026-12-03 (pass 518, cloud tick)
 
 Pass 517 wrote the /config table-led rule notes as "Rules: Table 4." (e4d22f9). No issues wait for triage, critique pass 67 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 9 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. Of the pass 67 rows, the / multiplayer line names the Prepare turn (one hand at a time) but says only "in Combat you take turns too". The engine (16.4) gives a Combat turn as one hand under the default Engage model and one exchange under Exchanges. Impact 3, ease 7: 2.1. `roundText` now says "in Prepare and in Combat you take turns one hand at a time", and names one exchange under Exchanges; ruleText tests pin all three wordings.

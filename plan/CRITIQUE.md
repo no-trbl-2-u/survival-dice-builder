@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /credits — the lede promises every asset with its license; the icons drawn for this game have none
-- pass: 67 (commit 77d0dbe)
-- viewport: desktop
-- category: comprehension
-- observation: The /credits lede and the / "Also:" line say every asset's license is listed. The Icons intro says the drawn icons are not CC BY 3.0 but does not say what they are under.
-- evidence: /credits: "Every asset in the game, with its license." "Every icon by a named artist is under CC BY 3.0; the icons drawn for this game are not." "Blank die face (empty): drawn for this game"; /: "Credits (every asset and its license)"
-- suggested fix: Name the license of the in-house icons (from ASSETS.md or the repo license) in the Icons intro.
-- source: web-fetch
-
 ### [LOW] /tiles — the Base and Gathering node legend entries are long bracketed clauses, and the node entry gives no amount
 - pass: 67 (commit 77d0dbe)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /credits — the lede promises every asset with its license; the icons drawn for this game have none
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: comprehension
+- observation: The /credits lede and the / "Also:" line say every asset's license is listed. The Icons intro says the drawn icons are not CC BY 3.0 but does not say what they are under.
+- evidence: /credits: "Every asset in the game, with its license." "Every icon by a named artist is under CC BY 3.0; the icons drawn for this game are not." "Blank die face (empty): drawn for this game"; /: "Credits (every asset and its license)"
+- suggested fix: Name the license of the in-house icons (from ASSETS.md or the repo license) in the Icons intro.
+- source: web-fetch
+- issue: #575
+- addressed: (this commit); the Icons intro says the icons drawn for this game are owned by the project and need no credit, as ASSETS.md records them.
 
 ### [x] [LOW] / — the multiplayer line says what a Prepare turn is but only "too" for Combat
 - pass: 67 (commit 77d0dbe)

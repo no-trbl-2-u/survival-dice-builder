@@ -67,7 +67,8 @@ function CreditList({
 }: Readonly<{ credits: readonly Credit[]; noun: string; testId: string }>) {
   const shared = commonLicense(credits)
   const all = shared !== null && credits.every((c) => c.license === shared.license)
-  // In-house lines name no license, so the intro excludes them in words rather than leaving
+  // In-house lines name no license, so the intro says what they are under (owned by the project,
+  // as ASSETS.md records them) rather than leaving
   // "unless a line says otherwise" to cover them.
   const own = credits.some(inHouse)
   const othersShare =
@@ -83,8 +84,10 @@ function CreditList({
         <p>
           {lead}
           <a href={shared.licenseUrl}>{shared.license}</a>
-          {own && !all ? `; the ${noun}s drawn for this game are not` : ''}. Each title links to its
-          source.
+          {own && !all
+            ? `; the ${noun}s drawn for this game are owned by the project and need no credit`
+            : ''}
+          . Each title links to its source.
         </p>
       ) : null}
       <ul className={styles.list} data-testid={testId}>
