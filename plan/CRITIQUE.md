@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-02 at commit f0b36f2
-> Pass count: 66
+> Last pass: 2026-12-03 at commit 77d0dbe
+> Pass count: 67
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /config — the Gather off a node help runs a field name into the sentence
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: voice
+- observation: Nothing marks "Gather needs a node" as a field name, so the sentence reads as broken grammar. The Smallest deck help already writes "the Bought cards field is set to ...".
+- evidence: /config Gather off a node: "Materials a Gather gives on a spent node or off any node. Used only while Gather needs a node is ticked." (`packages/content/data/config.meta.json:305`)
+- suggested fix: Write "Used only while the Gather needs a node field is ticked." and pin it in the config meta text test.
+- source: web-fetch
+
+### [LOW] /config — fields that cite only a table read "Rule Table 4."
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: voice
+- observation: The rules note puts "Rule" or "Rules" before the citation. When the citation is only a table, the note reads like a rule named Table 4. Mixed citations read "Rules Table 6, 11.5."
+- evidence: /config Enemy die faces and Hit damage: "Rule Table 4."; Shop offers: "Rules Table 6, 11.5." (`configRuleNote`, pinned at `packages/content/src/ruleText.test.ts:910`)
+- suggested fix: When a citation starts with a table, write "Rules: Table 4." or "Rules: Table 6, section 11.5."; update the test.
+- source: web-fetch
+
+### [LOW] / — the multiplayer line says what a Prepare turn is but only "too" for Combat
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: comprehension
+- observation: The page names the Prepare turn unit (one hand at a time) but not the Combat one. A group cannot tell if a Combat turn is one engagement, one card or one hand.
+- evidence: /: "When 2 or more play, you share one screen: in Prepare you take turns one hand at a time, and in Combat you take turns too." (`packages/content/src/ruleText.ts:1169`)
+- suggested fix: In roundText, say what one Combat turn is, from the engine's rule.
+- source: web-fetch
+
+### [LOW] / — the Prepare card line says "Gather gathers 2 materials" with no node condition
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: comprehension
+- observation: The first Gather rule a visitor reads has no condition. Later the page says Gather needs a gathering node with no enemy on it. Under the defaults a Gather off a node gives 0.
+- evidence: /: "In Prepare, Move gives 2 movement (1 per step), Gather gathers 2 materials, Build builds a Barricade or Tower" vs later "Play a card's Gather option on a gathering node with no enemy on it to get its materials"
+- suggested fix: In startText, write "Gather gathers 2 materials on a gathering node" when gatherNeedsNode is on.
+- source: web-fetch
+
+### [LOW] /credits — the lede promises every asset with its license; the icons drawn for this game have none
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: comprehension
+- observation: The /credits lede and the / "Also:" line say every asset's license is listed. The Icons intro says the drawn icons are not CC BY 3.0 but does not say what they are under.
+- evidence: /credits: "Every asset in the game, with its license." "Every icon by a named artist is under CC BY 3.0; the icons drawn for this game are not." "Blank die face (empty): drawn for this game"; /: "Credits (every asset and its license)"
+- suggested fix: Name the license of the in-house icons (from ASSETS.md or the repo license) in the Icons intro.
+- source: web-fetch
+
+### [LOW] /tiles — the Base and Gathering node legend entries are long bracketed clauses, and the node entry gives no amount
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: voice
+- observation: The Base legend puts three clauses joined by semicolons in one bracket. The Gathering node entry makes "a card's Gather option" the subject and gives no amount; / says the same rule as a short imperative with the amount.
+- evidence: /tiles: "Gathering node (a card's Gather option played here with no enemy on the node gets its materials once; then the node is spent for the rest of the run)" (`packages/content/src/ruleText.ts:159`) vs /: "Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card)"
+- suggested fix: In siteText, write each legend entry as short sentences after the site name, and reuse the / gather sentence with its amount.
+- source: web-fetch
 
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
