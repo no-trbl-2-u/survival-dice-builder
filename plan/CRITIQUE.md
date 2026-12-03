@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Gather off a node help runs a field name into the sentence
-- pass: 67 (commit 77d0dbe)
-- viewport: desktop
-- category: voice
-- observation: Nothing marks "Gather needs a node" as a field name, so the sentence reads as broken grammar. The Smallest deck help already writes "the Bought cards field is set to ...".
-- evidence: /config Gather off a node: "Materials a Gather gives on a spent node or off any node. Used only while Gather needs a node is ticked." (`packages/content/data/config.meta.json:305`)
-- suggested fix: Write "Used only while the Gather needs a node field is ticked." and pin it in the config meta text test.
-- source: web-fetch
-
 ### [LOW] /config — fields that cite only a table read "Rule Table 4."
 - pass: 67 (commit 77d0dbe)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Gather off a node help runs a field name into the sentence
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: voice
+- observation: Nothing marks "Gather needs a node" as a field name, so the sentence reads as broken grammar. The Smallest deck help already writes "the Bought cards field is set to ...".
+- evidence: /config Gather off a node: "Materials a Gather gives on a spent node or off any node. Used only while Gather needs a node is ticked." (`packages/content/data/config.meta.json:305`)
+- suggested fix: Write "Used only while the Gather needs a node field is ticked." and pin it in the config meta text test.
+- source: web-fetch
+- issue: #572
+- fixed: (this commit)
 
 ### [x] [LOW] / — the Prepare card line says "Gather gathers 2 materials" with no node condition
 - pass: 67 (commit 77d0dbe)

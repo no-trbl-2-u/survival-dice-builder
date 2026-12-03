@@ -302,7 +302,7 @@
   },
   "gather.offNodeAmount": {
     "label": "Gather off a node",
-    "help": "Materials a Gather gives on a spent node or off any node. Used only while Gather needs a node is ticked. Nodes stay single-use. Off (default): 0, as in the written rules.",
+    "help": "Materials a Gather gives on a spent node or off any node. Used only while the Gather needs a node field is ticked. Nodes stay single-use. Off (default): 0, as in the written rules.",
     "rule": "6.7 (open question 67)",
     "range": [0, 5]
   },
