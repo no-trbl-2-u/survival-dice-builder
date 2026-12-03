@@ -5,6 +5,14 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 523, cloud tick)
+
+Pass 522 showed the / Materials sentence on the /config Gather fields (492d063). No issues wait for triage (#223 waits for the user), critique pass 67 ran 9 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 43 ran 14 commits and under 48 hours ago. Every pass 67 row has shipped; the eight Pending critique rows are all on /decisions and edit `[needs-user-call]` items, which only /oversight may change. A fresh read of the live /, /tiles, /credits and /decisions pages found no contradiction, undefined term or missing amount; the four "(no effect on movement)" terrain entries on /tiles are accurate and below 1.0. No actionable iterate work, so the tick handed to /expand (iterate failure mode 6, bold posture): expand pass 44 filed no new candidate and re-evidenced 3.
+
+## Top 5 findings (scored)
+
+No finding at or above 1.0.
+
 # Site audit — 2026-12-03 (pass 522, cloud tick)
 
 Pass 521 named on the /tiles Base legend what Shop I and Training I cost in materials (1136315). No issues wait for triage, critique pass 67 ran 8 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 43 ran 13 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A read of the live /config page found the "Gather off a node" and "Gather needs a node" fields ending on card shorthand: "With these values: Gather 2 on an unspent gathering node with no enemy on it (the node is spent).", where / and the /tiles Gathering node entry say the rule as a sentence. The 2 is written into `ruleLineFor` (`gatherText(2, config)`), not read from the starter Gather card, against standing rule 7. Checked and left: the retired Exchange range field is the designer's Combat model call (candidate on file). Impact 3, ease 8: 2.4. Both fields now show the / Materials sentence (`materialsText`), which reads the amount from the starter deck; a ruleText test pins both paths, the off-node amount and a changed card amount.
