@@ -137,7 +137,8 @@ const firstUpgrade = (track: string, content: Upgrades) =>
 /**
  * What a printed site does, for the site legend, as short sentences: "Gets 1 grunt at each
  * Combat.", with the seat scaling and the spawn ramp named when they are on (`spawnCount`). The
- * Base names the upgrades, the Shop and the Training Ground's Skill draft that Training I opens.
+ * Base names the upgrades and what Shop I and Training I cost in materials (as / does), the Shop
+ * and the Training Ground's Skill draft that Training I opens.
  * Buying a card uses no card (6.8), so the Shop sentence stands apart from the Build card one. A
  * gathering node gives the Materials sentence on / (`materialsText`), with the starter amount.
  *
@@ -157,7 +158,18 @@ export function siteText(
     const draft = training
       ? ` ${training.name} opens the Training Ground's Skill draft.`
       : " A Training upgrade opens the Training Ground's Skill draft."
-    return `The players defend it. Stand on the Base tile and play a Build card to buy upgrades.${cards}${draft}`
+    const costs = [shop, training]
+      .filter((u) => u !== undefined)
+      .map((u, i) =>
+        i === 0
+          ? `${u.name} costs ${plural(u.cost, 'material', 'materials')}`
+          : `${u.name} ${u.cost}`,
+      )
+      .join(', ')
+    const buy = costs
+      ? `play a Build card to buy an upgrade with materials: ${costs}.`
+      : 'play a Build card to buy upgrades.'
+    return `The players defend it. Stand on the Base tile and ${buy}${cards}${draft}`
   }
   if (site === 'gathering-node') return materialsText(config, content)
   const gets = spawnSiteText(site === 'spawn-node' ? 'grunt' : 'elite', config)

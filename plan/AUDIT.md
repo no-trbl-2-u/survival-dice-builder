@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 521, cloud tick)
+
+Pass 520 wrote the /tiles site legend as short sentences, with the node's amount (e0d455f). No issues wait for triage, critique pass 67 ran 7 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 43 ran 12 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A fresh read of the live /tiles page found the Base legend saying "play a Build card to buy upgrades" with no cost, while / says Shop I needs 4 materials and Training I 3 (`upgrades.json`). A player reading the legend alone thinks the Build card is the whole price. Impact 3, ease 7: 2.1. `siteText` now reads "play a Build card to buy an upgrade with materials: Shop I costs 4 materials, Training I 3.", from the upgrade records; the ruleText and TileView tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] audit: /tiles Base legend leaves out what an upgrade costs in materials
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: name each first upgrade's material cost in siteText, from the upgrade records
+- issue: #577
+- fixed: (this commit)
+
 # Site audit — 2026-12-03 (pass 520, cloud tick)
 
 Pass 519 said on /credits that the icons drawn for this game are owned by the project (5f14932). No issues wait for triage, critique pass 67 ran 6 commits ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 11 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. The last pass 67 row: the /tiles Base legend entry is three clauses joined by semicolons in a bracket, and the Gathering node entry gives no amount while / says the same rule with one. Impact 3, ease 6: 1.8. `siteText` now writes each entry as short sentences, rendered after the site name and a colon; the Gathering node entry is the / Materials sentence (`materialsText`) with the starter amount. ruleText and TileSheet tests and the /tiles e2e pin the wording.
