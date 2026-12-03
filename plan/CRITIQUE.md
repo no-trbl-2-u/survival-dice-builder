@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /tiles — the Base and Gathering node legend entries are long bracketed clauses, and the node entry gives no amount
-- pass: 67 (commit 77d0dbe)
-- viewport: desktop
-- category: voice
-- observation: The Base legend puts three clauses joined by semicolons in one bracket. The Gathering node entry makes "a card's Gather option" the subject and gives no amount; / says the same rule as a short imperative with the amount.
-- evidence: /tiles: "Gathering node (a card's Gather option played here with no enemy on the node gets its materials once; then the node is spent for the rest of the run)" (`packages/content/src/ruleText.ts:159`) vs /: "Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card)"
-- suggested fix: In siteText, write each legend entry as short sentences after the site name, and reuse the / gather sentence with its amount.
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -91,6 +82,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles — the Base and Gathering node legend entries are long bracketed clauses, and the node entry gives no amount
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: voice
+- observation: The Base legend puts three clauses joined by semicolons in one bracket. The Gathering node entry makes "a card's Gather option" the subject and gives no amount; / says the same rule as a short imperative with the amount.
+- evidence: /tiles: "Gathering node (a card's Gather option played here with no enemy on the node gets its materials once; then the node is spent for the rest of the run)" (`packages/content/src/ruleText.ts:159`) vs /: "Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card)"
+- suggested fix: In siteText, write each legend entry as short sentences after the site name, and reuse the / gather sentence with its amount.
+- source: web-fetch
+- issue: #576
+- fixed: (this commit); each /tiles site legend entry is short sentences after the site name, and the Gathering node entry is the / Materials sentence with the starter amount.
 
 ### [x] [LOW] /credits — the lede promises every asset with its license; the icons drawn for this game have none
 - pass: 67 (commit 77d0dbe)

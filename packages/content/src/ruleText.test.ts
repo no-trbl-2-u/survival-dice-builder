@@ -439,9 +439,7 @@ describe('rule text from config', () => {
     expect(spawnText(base)).toBe(
       'A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat.',
     )
-    expect(spawnText(base)).toBe(
-      `A spawn node ${siteText('spawn-node', base, defaultContent)}; an elite spawn node ${siteText('elite-spawn-node', base, defaultContent)}.`,
-    )
+    expect(siteText('spawn-node', base, defaultContent)).toBe('Gets 1 grunt at each Combat.')
     const late = With((c) => ({ ...c, spawn: { ...c.spawn, newTileDelay: 2 } }))
     expect(spawnText(late)).toMatch(
       /grunt at each Combat, from 2 rounds after its tile is revealed;/,
@@ -450,34 +448,34 @@ describe('rule text from config', () => {
 
   it('sites: Table 1 functions, with spawn options named (rows 64, 66, 68, 70)', () => {
     expect(siteText('base', base, defaultContent)).toBe(
-      "the players defend it; stand on the Base tile and play a Build card to buy upgrades; once Shop I is bought, buy cards there with currency, without playing a card; Training I opens the Training Ground's Skill draft",
+      "The players defend it. Stand on the Base tile and play a Build card to buy upgrades. Once Shop I is bought, buy cards there with currency, without playing a card. Training I opens the Training Ground's Skill draft.",
     )
     expect(siteText('gathering-node', base, defaultContent)).toBe(
-      "a card's Gather option played here with no enemy on the node gets its materials once; then the node is spent for the rest of the run",
+      materialsText(base, defaultContent),
     )
-    expect(
-      siteText(
-        'gathering-node',
-        With((c) => ({ ...c, rulings: { ...c.rulings, gatherNeedsNode: false } })),
-        defaultContent,
-      ),
-    ).toBe('the first Gather option played here with no enemy on the node spends it')
-    expect(siteText('spawn-node', base, defaultContent)).toBe('gets 1 grunt at each Combat')
-    expect(siteText('elite-spawn-node', base, defaultContent)).toBe('gets 1 elite at each Combat')
+    expect(siteText('gathering-node', base, defaultContent)).toContain(
+      '(2 materials for the starter Gather card)',
+    )
+    const free = With((c) => ({ ...c, rulings: { ...c.rulings, gatherNeedsNode: false } }))
+    expect(siteText('gathering-node', free, defaultContent)).toBe(
+      materialsText(free, defaultContent),
+    )
+    expect(siteText('spawn-node', base, defaultContent)).toBe('Gets 1 grunt at each Combat.')
+    expect(siteText('elite-spawn-node', base, defaultContent)).toBe('Gets 1 elite at each Combat.')
     const varied = With((c) => ({
       ...c,
       spawn: { ...c.spawn, perSeat: true, newTileDelay: 1, nodeRange: 3 },
     }))
     expect(siteText('spawn-node', varied, defaultContent)).toBe(
-      'gets 1 grunt for each 2 players, rounded up, at each Combat, from 1 round after its tile is revealed, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 3 hexes',
+      'Gets 1 grunt for each 2 players, rounded up, at each Combat, from 1 round after its tile is revealed, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 3 hexes.',
     )
     const ramped = With((c) => ({ ...c, spawn: { ...c.spawn, rampEvery: 3 } }))
     expect(siteText('elite-spawn-node', ramped, defaultContent)).toBe(
-      'gets 1 elite at each Combat, and 1 more for every 3 rounds after round 1',
+      'Gets 1 elite at each Combat, and 1 more for every 3 rounds after round 1.',
     )
     const both = With((c) => ({ ...c, spawn: { ...c.spawn, rampEvery: 1, perSeat: true } }))
     expect(siteText('spawn-node', both, defaultContent)).toBe(
-      'gets 1 grunt for each 2 players, rounded up, at each Combat, and 1 more each round after round 1',
+      'Gets 1 grunt for each 2 players, rounded up, at each Combat, and 1 more each round after round 1.',
     )
     for (const path of [
       'spawn.rampEvery',
@@ -506,9 +504,7 @@ describe('rule text from config', () => {
     for (const config of [base, off, free]) {
       expect(gatherText(2, config)).toContain('with no enemy on it')
       expect(materialsText(config, defaultContent)).toContain('with no enemy on it')
-      expect(siteText('gathering-node', config, defaultContent)).toContain(
-        'with no enemy on the node',
-      )
+      expect(siteText('gathering-node', config, defaultContent)).toContain('with no enemy on it')
     }
   })
 

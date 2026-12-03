@@ -135,30 +135,33 @@ const firstUpgrade = (track: string, content: Upgrades) =>
   content.upgrades.find((u) => u.track === track && u.tier === 1)
 
 /**
- * What a printed site does, for the site legend: "gets 1 grunt at each Combat", with the seat
- * scaling and the spawn ramp named when they are on (`spawnCount`). The Base names the upgrades,
- * the Shop and the Training Ground's Skill draft that Training I opens. Buying a card uses no
- * card (6.8), so the Shop clause stands apart from the Build card clause.
+ * What a printed site does, for the site legend, as short sentences: "Gets 1 grunt at each
+ * Combat.", with the seat scaling and the spawn ramp named when they are on (`spawnCount`). The
+ * Base names the upgrades, the Shop and the Training Ground's Skill draft that Training I opens.
+ * Buying a card uses no card (6.8), so the Shop sentence stands apart from the Build card one. A
+ * gathering node gives the Materials sentence on / (`materialsText`), with the starter amount.
  *
  * @rule Table 1, 6.7, 6.8, 6.9, 7.3, 11.2, OPEN-QUESTIONS rows 59, 64, 66, 68, 70
  */
-export function siteText(site: Site, config: GameConfig, content: Upgrades): string {
+export function siteText(
+  site: Site,
+  config: GameConfig,
+  content: Upgrades & Pick<Content, 'cards'>,
+): string {
   if (site === 'base') {
     const shop = firstUpgrade('shop', content)
     const cards = shop
-      ? `; once ${shop.name} is bought, buy cards there with currency, without playing a card`
-      : '; once the Shop opens, buy cards there with currency, without playing a card'
+      ? ` Once ${shop.name} is bought, buy cards there with currency, without playing a card.`
+      : ' Once the Shop opens, buy cards there with currency, without playing a card.'
     const training = firstUpgrade('training', content)
     const draft = training
-      ? `; ${training.name} opens the Training Ground's Skill draft`
-      : "; a Training upgrade opens the Training Ground's Skill draft"
-    return `the players defend it; stand on the Base tile and play a Build card to buy upgrades${cards}${draft}`
+      ? ` ${training.name} opens the Training Ground's Skill draft.`
+      : " A Training upgrade opens the Training Ground's Skill draft."
+    return `The players defend it. Stand on the Base tile and play a Build card to buy upgrades.${cards}${draft}`
   }
-  if (site === 'gathering-node')
-    return config.rulings.gatherNeedsNode
-      ? "a card's Gather option played here with no enemy on the node gets its materials once; then the node is spent for the rest of the run"
-      : 'the first Gather option played here with no enemy on the node spends it'
-  return spawnSiteText(site === 'spawn-node' ? 'grunt' : 'elite', config)
+  if (site === 'gathering-node') return materialsText(config, content)
+  const gets = spawnSiteText(site === 'spawn-node' ? 'grunt' : 'elite', config)
+  return `${gets.charAt(0).toUpperCase()}${gets.slice(1)}.`
 }
 
 /**

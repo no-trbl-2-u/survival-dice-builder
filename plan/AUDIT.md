@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 520, cloud tick)
+
+Pass 519 said on /credits that the icons drawn for this game are owned by the project (5f14932). No issues wait for triage, critique pass 67 ran 6 commits ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 11 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. The last pass 67 row: the /tiles Base legend entry is three clauses joined by semicolons in a bracket, and the Gathering node entry gives no amount while / says the same rule with one. Impact 3, ease 6: 1.8. `siteText` now writes each entry as short sentences, rendered after the site name and a colon; the Gathering node entry is the / Materials sentence (`materialsText`) with the starter amount. ruleText and TileSheet tests and the /tiles e2e pin the wording.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: /tiles Base and Gathering node legend entries are long bracketed clauses
+- category: external-critique
+- impact: 3
+- ease: 6
+- next: write each legend entry as short sentences in siteText; reuse the / gather sentence
+- issue: #576
+- fixed: (this commit)
+
 # Site audit — 2026-12-03 (pass 519, cloud tick)
 
 Pass 518 said on the / multiplayer line what one Combat turn is (9598c01). No issues wait for triage, critique pass 67 ran 5 commits ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 10 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. Of the pass 67 rows, the /credits Icons intro says the icons drawn for this game are not CC BY 3.0 but not what they are under, while the lede promises every asset's license. ASSETS.md records them as Project-owned, attribution none required. Impact 3, ease 7: 2.0. The intro now reads "the icons drawn for this game are owned by the project and need no credit"; the CreditsPage test pins the sentence.
