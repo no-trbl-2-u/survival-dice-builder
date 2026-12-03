@@ -1520,7 +1520,7 @@ export function ruleLineFor(
   if (group === 'experience' || path === 'options.maxLevel') return levelText(config, content)
   if (group === 'knockout') return knockoutText(config)
   if (path === 'gather.offNodeAmount' || path === 'rulings.gatherNeedsNode')
-    return `${gatherText(2, config)}.`
+    return materialsText(config, content)
   if (path === 'player.draftSlots' || path === 'rulings.fullBoardDraft')
     return draftSlotsText(config)
   if (path === 'draft.everyNRounds') return trainingText(config, content)

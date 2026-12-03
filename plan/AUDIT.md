@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 522, cloud tick)
+
+Pass 521 named on the /tiles Base legend what Shop I and Training I cost in materials (1136315). No issues wait for triage, critique pass 67 ran 8 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 43 ran 13 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A read of the live /config page found the "Gather off a node" and "Gather needs a node" fields ending on card shorthand: "With these values: Gather 2 on an unspent gathering node with no enemy on it (the node is spent).", where / and the /tiles Gathering node entry say the rule as a sentence. The 2 is written into `ruleLineFor` (`gatherText(2, config)`), not read from the starter Gather card, against standing rule 7. Checked and left: the retired Exchange range field is the designer's Combat model call (candidate on file). Impact 3, ease 8: 2.4. Both fields now show the / Materials sentence (`materialsText`), which reads the amount from the starter deck; a ruleText test pins both paths, the off-node amount and a changed card amount.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] audit: /config Gather fields show card shorthand with a hardcoded 2
+- category: voice
+- impact: 3
+- ease: 8
+- next: return materialsText for gather.offNodeAmount and rulings.gatherNeedsNode in ruleLineFor
+- issue: #578
+- fixed: (this commit)
+
 # Site audit — 2026-12-03 (pass 521, cloud tick)
 
 Pass 520 wrote the /tiles site legend as short sentences, with the node's amount (e0d455f). No issues wait for triage, critique pass 67 ran 7 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 43 ran 12 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A fresh read of the live /tiles page found the Base legend saying "play a Build card to buy upgrades" with no cost, while / says Shop I needs 4 materials and Training I 3 (`upgrades.json`). A player reading the legend alone thinks the Build card is the whole price. Impact 3, ease 7: 2.1. `siteText` now reads "play a Build card to buy an upgrade with materials: Shop I costs 4 materials, Training I 3.", from the upgrade records; the ruleText and TileView tests pin it.

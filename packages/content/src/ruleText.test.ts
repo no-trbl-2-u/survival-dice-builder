@@ -669,6 +669,23 @@ describe('rule text from config', () => {
     expect(materialsText(base, one)).toMatch(/\(1 material for the starter Gather card\);/)
   })
 
+  it('the /config Gather fields read the / Materials sentence, with the starter amount from the cards (6.7)', () => {
+    const off = With((c) => ({ ...c, gather: { offNodeAmount: 1 } }))
+    for (const path of ['gather.offNodeAmount', 'rulings.gatherNeedsNode']) {
+      expect(ruleLineFor(path, base, defaultContent)).toBe(materialsText(base, defaultContent))
+      expect(ruleLineFor(path, off, defaultContent)).toMatch(/a Gather option gets 1 material\.$/)
+    }
+    const one = {
+      ...defaultContent,
+      cards: defaultContent.cards.map((c) =>
+        c.top.kind === 'gather' ? { ...c, top: { ...c.top, amount: 1 } } : c,
+      ),
+    }
+    expect(ruleLineFor('gather.offNodeAmount', base, one)).toMatch(
+      /\(1 material for the starter Gather card\);/,
+    )
+  })
+
   it('Combat end: discarding is named unless every card must be played (row 10)', () => {
     expect(combatEndText(base)).toBe(
       'Play or discard each card. Cards you do not play yet stay in your hand between engagements, and Combat ends when every hand and deck is empty.',
