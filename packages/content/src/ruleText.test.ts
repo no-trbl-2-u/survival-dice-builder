@@ -251,7 +251,7 @@ describe('rule text from config', () => {
       },
     }))
     expect(startText(deck, content)).toMatch(
-      /In Prepare, Fort builds a defense up to level 2, 2 times \(or buys a base upgrade on the Base tile\), Charge starts an engagement, Run gives 1 movement \(1 per step\) and Dig gathers 1 material\. In Combat,/,
+      /In Prepare, Fort builds a defense up to level 2, 2 times \(or buys a base upgrade on the Base tile\), Charge starts an engagement, Run gives 1 movement \(1 per step\) and Dig gathers 1 material on a gathering node\. In Combat,/,
     )
   })
 
@@ -263,11 +263,13 @@ describe('rule text from config', () => {
         'The Guard Skill gives you guard: points that take enemy damage before your health and are lost when the engagement ends. ' +
         'Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest. You draw 5 at a time, and the next 5 when your hand is empty. ' +
         'Each card has two halves: the top half is for Prepare, the bottom half for Combat. ' +
-        'In Prepare, Move gives 2 movement (1 per step), Gather gathers 2 materials, ' +
+        'In Prepare, Move gives 2 movement (1 per step), Gather gathers 2 materials on a gathering node, ' +
         'Build builds a Barricade or Tower (or buys a base upgrade on the Base tile) and Rest heals you 2 health. ' +
         'In Combat, Move gives 2 movement or starts an engagement, Gather starts an engagement or rerolls 1 die, ' +
         'Build repairs 2 health and Rest heals you 2 health or rerolls all your dice.',
     )
+    const anyHex = With((c) => ({ ...c, rulings: { ...c.rulings, gatherNeedsNode: false } }))
+    expect(startText(anyHex, defaultContent)).toMatch(/Gather gathers 2 materials, Build builds/)
     const two = With((c) => ({
       ...c,
       player: { ...c.player, maxHealth: 12, startingDice: 2, starterSkills: ['strike'] },

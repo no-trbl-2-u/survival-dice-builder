@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 515, cloud tick)
+
+Pass 514 built the playtest teach Skills line from trainingText (77d0dbe), and critique pass 67 filed 6 low findings (545f66b). No issues wait for triage, critique pass 67 ran 1 commit ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 6 commits ago, so handing to /expand would repeat it. Of the pass 67 rows, the one on the Prepare card line matters most to a new player: the first Gather rule on / says "Gather gathers 2 materials" with no condition, but under the defaults (`rulings.gatherNeedsNode` on, `gather.offNodeAmount` 0) a Gather off a node gives nothing. Impact 4, ease 9: 3.6. `prepareClause` in startText now adds "on a gathering node" while the ruling is on; a ruleText test pins both readings.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: the / Prepare card line gives Gather with no node condition
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: add "on a gathering node" to the Gather clause in startText under gatherNeedsNode; pin it
+- issue: #571
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: the /config Gather off a node help runs a field name into the sentence
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "the Gather needs a node field" in config.meta.json; pin it
+
+### [ ] [2.4] external-critique: /config table-only rule notes read "Rule Table 4."
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: write "Rules: Table 4." in configRuleNote; update the test
+
 # Site audit — 2026-12-03 (pass 514, cloud tick)
 
 Pass 513 said on the reveal line that an empty tile deck stops steps off the edge (7a0c263). No issues wait for triage, critique pass 66 ran at f0b36f2 (10 commits and just under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 4 commits ago, so handing to /expand would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. A read of the playtest teach list (`docs/playtests/PROTOCOL.md`, built by `playtestKit.ts`) found its last line hand-written: "Every 2 rounds, once the Training Ground is open, each player drafts a Skill." No teach line says how the Training Ground opens, and the timing is not read through ruleText, which gives the end of rounds 2, 4, 6 (10.8). `trainingText` already says both on / and the Play start panel. Impact 3, ease 9: 2.7. The teach line is now `trainingText`; the kit is regenerated and a playtestKit test pins it.

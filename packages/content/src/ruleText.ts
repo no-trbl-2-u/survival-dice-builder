@@ -1036,16 +1036,23 @@ const skillLine = (s: Content['skills'][number], model: GameConfig['combat']['mo
 
 /**
  * What one card's top half does in Prepare, in a short clause for the starter deck line:
- * "Move gives 2 movement (1 per step)", "Rest heals you 2 health".
+ * "Move gives 2 movement (1 per step)", "Rest heals you 2 health". A Gather card says "on a
+ * gathering node" while `rulings.gatherNeedsNode` is on.
  *
- * @rule 6.2, 6.7, 11.2, 11.4, 12.1
+ * @rule 6.2, 6.7, 11.2, 11.4, 12.1, OPEN-QUESTIONS row 67
  */
-const prepareClause = (name: string, top: Content['cards'][number]['top']): string => {
+const prepareClause = (
+  name: string,
+  top: Content['cards'][number]['top'],
+  config: GameConfig,
+): string => {
   switch (top.kind) {
     case 'move':
       return `${name} gives ${top.hexes} movement (1 per step)`
-    case 'gather':
-      return `${name} gathers ${plural(top.amount, 'material', 'materials')}`
+    case 'gather': {
+      const where = config.rulings.gatherNeedsNode ? ' on a gathering node' : ''
+      return `${name} gathers ${plural(top.amount, 'material', 'materials')}${where}`
+    }
     case 'build': {
       const what = top.level === 1 ? 'a Barricade or Tower' : `a defense up to level ${top.level}`
       const times = top.times > 1 ? `, ${top.times} times` : ''
@@ -1116,7 +1123,7 @@ export function startText(config: GameConfig, content: Pick<Content, 'cards' | '
     ...new Map(
       entries.flatMap((e) => {
         const card = content.cards.find((c) => c.id === e.card)
-        return card ? [[card.id, prepareClause(card.name, card.top)] as const] : []
+        return card ? [[card.id, prepareClause(card.name, card.top, config)] as const] : []
       }),
     ).values(),
   ]

@@ -36,15 +36,6 @@
 - suggested fix: In roundText, say what one Combat turn is, from the engine's rule.
 - source: web-fetch
 
-### [LOW] / — the Prepare card line says "Gather gathers 2 materials" with no node condition
-- pass: 67 (commit 77d0dbe)
-- viewport: desktop
-- category: comprehension
-- observation: The first Gather rule a visitor reads has no condition. Later the page says Gather needs a gathering node with no enemy on it. Under the defaults a Gather off a node gives 0.
-- evidence: /: "In Prepare, Move gives 2 movement (1 per step), Gather gathers 2 materials, Build builds a Barricade or Tower" vs later "Play a card's Gather option on a gathering node with no enemy on it to get its materials"
-- suggested fix: In startText, write "Gather gathers 2 materials on a gathering node" when gatherNeedsNode is on.
-- source: web-fetch
-
 ### [LOW] /credits — the lede promises every asset with its license; the icons drawn for this game have none
 - pass: 67 (commit 77d0dbe)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the Prepare card line says "Gather gathers 2 materials" with no node condition
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: comprehension
+- observation: The first Gather rule a visitor reads has no condition. Later the page says Gather needs a gathering node with no enemy on it. Under the defaults a Gather off a node gives 0.
+- evidence: /: "In Prepare, Move gives 2 movement (1 per step), Gather gathers 2 materials, Build builds a Barricade or Tower" vs later "Play a card's Gather option on a gathering node with no enemy on it to get its materials"
+- suggested fix: In startText, write "Gather gathers 2 materials on a gathering node" when gatherNeedsNode is on.
+- source: web-fetch
+- issue: #571
+- fixed: (this commit)
 
 ### [x] [LOW] / — the upgrade brackets read as a price list, so the Build card looks paid away like the materials
 - pass: 66 (commit f0b36f2)
