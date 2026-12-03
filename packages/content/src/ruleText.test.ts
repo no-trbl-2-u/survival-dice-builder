@@ -909,7 +909,11 @@ describe('rule text from config', () => {
     expect(configRuleNote('Core loop v2 (open question 55)', new Set([55]))).toBe(
       'Not in the written rules (rule reading 55).',
     )
-    expect(configRuleNote('Table 4')).toBe('Rule Table 4.')
+    expect(configRuleNote('Table 4')).toBe('Rules: Table 4.')
+    expect(configRuleNote('Table 6, 11.5')).toBe('Rules: Table 6, section 11.5.')
+    expect(configRuleNote('Table 3, 6.7 (open question 12)', new Set([12]))).toBe(
+      'Rules: Table 3, section 6.7 (rule reading 12).',
+    )
     expect(configRuleNote('Combat v3')).toBe('Not in the written rules.')
     expect(configRuleNote('4.10, Table 3')).toBe('Rules 4.10, Table 3.')
     expect(configRuleNote('18.1, 13.1 (open question 44)')).toBe('Rules 18.1, 13.1.')

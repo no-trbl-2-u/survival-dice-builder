@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — fields that cite only a table read "Rule Table 4."
-- pass: 67 (commit 77d0dbe)
-- viewport: desktop
-- category: voice
-- observation: The rules note puts "Rule" or "Rules" before the citation. When the citation is only a table, the note reads like a rule named Table 4. Mixed citations read "Rules Table 6, 11.5."
-- evidence: /config Enemy die faces and Hit damage: "Rule Table 4."; Shop offers: "Rules Table 6, 11.5." (`configRuleNote`, pinned at `packages/content/src/ruleText.test.ts:910`)
-- suggested fix: When a citation starts with a table, write "Rules: Table 4." or "Rules: Table 6, section 11.5."; update the test.
-- source: web-fetch
-
 ### [LOW] / — the multiplayer line says what a Prepare turn is but only "too" for Combat
 - pass: 67 (commit 77d0dbe)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — fields that cite only a table read "Rule Table 4."
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: voice
+- observation: The rules note puts "Rule" or "Rules" before the citation. When the citation is only a table, the note reads like a rule named Table 4. Mixed citations read "Rules Table 6, 11.5."
+- evidence: /config Enemy die faces and Hit damage: "Rule Table 4."; Shop offers: "Rules Table 6, 11.5." (`configRuleNote`, pinned at `packages/content/src/ruleText.test.ts:910`)
+- suggested fix: When a citation starts with a table, write "Rules: Table 4." or "Rules: Table 6, section 11.5."; update the test.
+- source: web-fetch
+- issue: #573
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Gather off a node help runs a field name into the sentence
 - pass: 67 (commit 77d0dbe)
