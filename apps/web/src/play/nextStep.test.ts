@@ -132,7 +132,7 @@ describe('nextStep', () => {
     }
     expect(nextStep(surcharge, legalActions(surcharge)).step).toBe(
       'Move: click a highlighted hex (1 movement left), or stop moving. ' +
-        'A hex next to an enemy costs 2, more than you have left',
+        'A hex next to an enemy costs 2 movement, more than you have left',
     )
     expect(nextStep(moving, legalActions(moving)).step).toBe(
       'Move: click a highlighted hex (1 movement left), or stop moving',

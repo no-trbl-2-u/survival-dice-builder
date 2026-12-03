@@ -64,7 +64,7 @@ export function nextStep(state: GameState, legal: readonly Action[]): NextStep {
     const { hexesLeft, ignoreEnemyCost } = state.active
     const costly =
       stepsOutOfReach(state, hexesLeft, ignoreEnemyCost).length > 0
-        ? `. A hex next to an enemy costs ${state.config.combat.moveCostNextToEnemy}, more than you have left`
+        ? `. A hex next to an enemy costs ${state.config.combat.moveCostNextToEnemy} movement, more than you have left`
         : ''
     return step(
       state.phase === 'combat' ? 'Combat' : 'Prepare',

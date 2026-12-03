@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 524, cloud tick)
+
+Pass 523 handed to /expand, which filed no new candidate (511bb22). No issues wait for triage, critique pass 67 ran 10 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 44 ran 1 commit ago. The /decisions rows still wait for /oversight. A read of the /play banner copy found the Move line, when a hex next to an enemy costs more than the movement left, saying "A hex next to an enemy costs 2, more than you have left": the number has no unit, while the same line says "movement left" and the / and /config rule text (`moveCostText`) says "costs 2 movement". Impact 2, ease 9: 1.8. The banner now says "costs 2 movement, more than you have left", still read from `combat.moveCostNextToEnemy`; the nextStep test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] audit: /play move banner gives the next-to-enemy cost with no unit
+- category: voice
+- impact: 2
+- ease: 9
+- next: add "movement" after the cost in the nextStep Move line
+- issue: #579
+- fixed: (this commit)
+
 # Site audit — 2026-12-03 (pass 523, cloud tick)
 
 Pass 522 showed the / Materials sentence on the /config Gather fields (492d063). No issues wait for triage (#223 waits for the user), critique pass 67 ran 9 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 43 ran 14 commits and under 48 hours ago. Every pass 67 row has shipped; the eight Pending critique rows are all on /decisions and edit `[needs-user-call]` items, which only /oversight may change. A fresh read of the live /, /tiles, /credits and /decisions pages found no contradiction, undefined term or missing amount; the four "(no effect on movement)" terrain entries on /tiles are accurate and below 1.0. No actionable iterate work, so the tick handed to /expand (iterate failure mode 6, bold posture): expand pass 44 filed no new candidate and re-evidenced 3.
