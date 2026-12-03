@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 514, cloud tick)
+
+Pass 513 said on the reveal line that an empty tile deck stops steps off the edge (7a0c263). No issues wait for triage, critique pass 66 ran at f0b36f2 (10 commits and just under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 4 commits ago, so handing to /expand would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. A read of the playtest teach list (`docs/playtests/PROTOCOL.md`, built by `playtestKit.ts`) found its last line hand-written: "Every 2 rounds, once the Training Ground is open, each player drafts a Skill." No teach line says how the Training Ground opens, and the timing is not read through ruleText, which gives the end of rounds 2, 4, 6 (10.8). `trainingText` already says both on / and the Play start panel. Impact 3, ease 9: 2.7. The teach line is now `trainingText`; the kit is regenerated and a playtestKit test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] comprehension: the playtest teach never says how the Training Ground opens
+- category: content-gaps
+- impact: 3
+- ease: 9
+- next: build the teach Skills line from trainingText; regenerate the kit; pin it
+- issue: #570
+- fixed: (this commit)
+
 # Site audit — 2026-12-02 (pass 513, cloud tick)
 
 Pass 512 marked the spent gathering nodes on the /debug map and State list (6b8edc3). No issues wait for triage, critique pass 66 ran at f0b36f2 (9 commits and under 24 hours ago), no build plan phase is pending (35 is blocked), and expand pass 43 ran 3 commits ago, so handing to /expand would repeat it. The eight Pending critique rows are all on /decisions and wait for /oversight. Checked and dropped: `rulings.buildLevels: "any"` outlives decided rows 30 and 49, but open row 78 keeps it as a playtest option, so standing rule 9 does not prune it yet. A read of the live /tiles page against Spec v2 found that rule 10.3 is said nowhere a player reads: once the tile deck is empty, a step off the map reveals no tile, and `legalMoves` stops offering steps off the edge, but the reveal line on /, /tiles, the /config Reveal cost field and the playtest PROTOCOL.md says only how to step off. Impact 3, ease 9: 2.7. `revealText` now ends "When the tile deck is empty, you cannot step off the edge."; the kit is regenerated and a ruleText test pins it.

@@ -14,6 +14,13 @@ describe('kitBlock', () => {
     expect(teach).not.toMatch(/wave track|6-card/)
   })
 
+  it('says how the Training Ground opens and when its draft runs', () => {
+    const teach = kitBlock('teach', content)
+    expect(teach).toMatch(/buy Training I \(play a Build card and pay \d+ materials\)/)
+    expect(teach).toContain('at the end of rounds 2, 4, 6 and so on')
+    expect(teach).not.toContain('once the Training Ground is open')
+  })
+
   it('follows a changed config', () => {
     const knockout = { ...config.knockout, returnHealthDivisor: 3 }
     expect(kitBlock('teach', { ...content, config: { ...config, knockout } })).toContain(

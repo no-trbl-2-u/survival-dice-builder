@@ -1,12 +1,12 @@
 import {
   combatText,
-  draftPoolText,
   gatherText,
   goalText,
   knockoutText,
   revealText,
   spawnText,
   targetText,
+  trainingText,
 } from './ruleText.ts'
 import type { Content } from './load.ts'
 import type { GameConfig } from './schemas/config.ts'
@@ -137,7 +137,7 @@ function teach(content: Content): string[] {
     `- ${gatherText(starterGather(content), config)}. Each node gives materials once.`,
     `- Combat: ${combatText(config, config.combat.model, content)}`,
     `- ${knockoutText(config)}`,
-    `- Every ${config.draft.everyNRounds} rounds, once the Training Ground is open, each player drafts a Skill. ${draftPoolText(config)}`,
+    `- ${trainingText(config, content)}`,
   ]
 }
 
