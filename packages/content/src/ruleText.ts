@@ -1167,7 +1167,8 @@ export function startText(config: GameConfig, content: Pick<Content, 'cards' | '
 }
 
 /**
- * How a round turns over, and how players share one screen.
+ * How a round turns over, and how players share one screen: a Prepare turn is one hand (or a
+ * whole deck), a Combat turn is one hand (or one exchange under Exchanges).
  *
  * @rule 5.1, 5.3, 16.4, 16.8
  */
@@ -1178,7 +1179,13 @@ export function roundText(config: GameConfig): string {
     config.rulings.coopPrepareOrder === 'full-turn'
       ? 'each player plays a whole deck in turn'
       : 'you take turns one hand at a time'
-  return `${round} When 2 or more play, you share one screen: in Prepare ${prepare}, and in Combat you take turns too.`
+  const combat =
+    config.combat.model === 'exchange' ? 'one exchange at a time' : 'one hand at a time'
+  const turns =
+    prepare === `you take turns ${combat}`
+      ? `in Prepare and in Combat you take turns ${combat}`
+      : `in Prepare ${prepare}, and in Combat you take turns ${combat}`
+  return `${round} When 2 or more play, you share one screen: ${turns}.`
 }
 
 /**

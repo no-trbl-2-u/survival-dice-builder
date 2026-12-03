@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-03 (pass 518, cloud tick)
+
+Pass 517 wrote the /config table-led rule notes as "Rules: Table 4." (e4d22f9). No issues wait for triage, critique pass 67 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 9 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. Of the pass 67 rows, the / multiplayer line names the Prepare turn (one hand at a time) but says only "in Combat you take turns too". The engine (16.4) gives a Combat turn as one hand under the default Engage model and one exchange under Exchanges. Impact 3, ease 7: 2.1. `roundText` now says "in Prepare and in Combat you take turns one hand at a time", and names one exchange under Exchanges; ruleText tests pin all three wordings.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] external-critique: the / multiplayer line names no Combat turn unit
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: say in roundText what one Combat turn is, from the engine's rule
+- issue: #574
+- fixed: (this commit)
+
+### [ ] [2.0] external-critique: /credits promises every asset's license; the drawn icons give none
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: say what the icons drawn for this game are under on /credits
+
+### [ ] [1.8] external-critique: /tiles Base and Gathering node legend entries are long bracketed clauses
+- category: external-critique
+- impact: 3
+- ease: 6
+- next: write each legend entry as short sentences in siteText; reuse the / gather sentence
+
 # Site audit — 2026-12-03 (pass 517, cloud tick)
 
 Pass 516 named the Gather needs a node field in the /config Gather off a node help (1323335). No issues wait for triage, critique pass 67 ran 3 commits ago, no build plan phase is pending (35 is blocked), and expand pass 43 ran 8 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. Of the pass 67 rows, the /config rules note for a field that cites only a table reads "Rule Table 4.", as if a rule were named Table 4, and the Shop offers note reads "Rules Table 6, 11.5.". Impact 3, ease 8: 2.4. `configRuleNote` now writes a note that opens on a table as "Rules: Table 4." and "Rules: Table 6, section 11.5."; a ruleText test pins the three table-led fields.

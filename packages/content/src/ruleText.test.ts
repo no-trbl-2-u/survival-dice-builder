@@ -302,11 +302,15 @@ describe('rule text from config', () => {
 
   it('round: Prepare then Combat, and the co-op turn order follows rulings (5.1, 16.4, 16.8)', () => {
     expect(roundText(base)).toMatch(/^Each round is Prepare, then Combat/)
-    expect(roundText(base)).toMatch(
-      /in Prepare you take turns one hand at a time, and in Combat you take turns too\./,
+    expect(roundText(base)).toMatch(/in Prepare and in Combat you take turns one hand at a time\./)
+    const exchange = With((c) => ({ ...c, combat: { ...c.combat, model: 'exchange' } }))
+    expect(roundText(exchange)).toMatch(
+      /in Prepare you take turns one hand at a time, and in Combat you take turns one exchange at a time\./,
     )
     const full = With((c) => ({ ...c, rulings: { ...c.rulings, coopPrepareOrder: 'full-turn' } }))
-    expect(roundText(full)).toMatch(/each player plays a whole deck in turn/)
+    expect(roundText(full)).toMatch(
+      /in Prepare each player plays a whole deck in turn, and in Combat you take turns one hand at a time\./,
+    )
     const solo = With((c) => ({ ...c, players: { min: 1, max: 1 } }))
     expect(roundText(solo)).not.toMatch(/take turns/)
     expect(ruleLineFor('rulings.coopPrepareOrder', full, defaultContent)).toBe(roundText(full))

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the multiplayer line says what a Prepare turn is but only "too" for Combat
-- pass: 67 (commit 77d0dbe)
-- viewport: desktop
-- category: comprehension
-- observation: The page names the Prepare turn unit (one hand at a time) but not the Combat one. A group cannot tell if a Combat turn is one engagement, one card or one hand.
-- evidence: /: "When 2 or more play, you share one screen: in Prepare you take turns one hand at a time, and in Combat you take turns too." (`packages/content/src/ruleText.ts:1169`)
-- suggested fix: In roundText, say what one Combat turn is, from the engine's rule.
-- source: web-fetch
-
 ### [LOW] /credits — the lede promises every asset with its license; the icons drawn for this game have none
 - pass: 67 (commit 77d0dbe)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the multiplayer line says what a Prepare turn is but only "too" for Combat
+- pass: 67 (commit 77d0dbe)
+- viewport: desktop
+- category: comprehension
+- observation: The page names the Prepare turn unit (one hand at a time) but not the Combat one. A group cannot tell if a Combat turn is one engagement, one card or one hand.
+- evidence: /: "When 2 or more play, you share one screen: in Prepare you take turns one hand at a time, and in Combat you take turns too." (`packages/content/src/ruleText.ts:1169`)
+- suggested fix: In roundText, say what one Combat turn is, from the engine's rule.
+- source: web-fetch
+- issue: #574
+- fixed: (this commit) — roundText names one hand (Engage) or one exchange (Exchanges) per Combat turn
 
 ### [x] [LOW] /config — fields that cite only a table read "Rule Table 4."
 - pass: 67 (commit 77d0dbe)
