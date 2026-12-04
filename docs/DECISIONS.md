@@ -120,8 +120,8 @@ Readings the designer decided on the last 2 decision dates, newest first. The ga
 
 - **7. Enemy damage to structures** (rule 7.11, 9.5, 2026-10-11)
   - Now in the written rules: when Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (7.11, Table 5): a grunt deals 1 damage, an elite 3.
-- **30. On the base hex, Build is always a base upgrade (never a defense on an adjacent hex)?** (rule 6.7, 12.1, 2026-10-11)
-  - Now in the written rules: yes. On the base, Build buys 1 base upgrade; on other hexes it builds 1 defense, and no defense can be built on the base (6.7, 12.1, 12.2). Repair is its own card: on the base it restores base health (12.5).
+- **30. On the Base tile, Build is always a base upgrade (never a defense on an adjacent hex)?** (rule 6.7, 12.1, 2026-10-11)
+  - Now in the written rules: yes. On the base, Build buys 1 base upgrade; on other hexes it builds 1 defense, and no defense can be built on the base (6.7, 12.1, 12.2). Repair is a card option (the Combat half of a Build card): on the Base tile it gives the base health (12.5).
 - **49. May Architect ("Build 2 times") buy tier I and tier II of a track with one card?** (rule 11.4, Table 8, 2026-10-11)
   - Now in the written rules: a Build has a tier, and Build I buys tier I upgrades only (11.4); Build II and Build III are not designed yet. Architect is a Shop card that builds 2 times with Build I, so it buys two tier I upgrades, never tier I and tier II of one track. Repair is its own action (12.5).
 - **50. Every open Skill supply is empty at a draft** (rule 11.8, 2026-10-11)

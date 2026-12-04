@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — decided row 30 says "Repair is its own card" and "the base hex"; / makes Repair a card option and /tiles makes the whole Base tile the base
-- pass: 68 (commit 6816997)
-- viewport: desktop
-- category: comprehension
-- observation: Row 30 says Repair is its own card. The home page lists Repair as an option on a card (the starter deck has no Repair card), and Spec v2 Table 4 puts Repair on the Combat half of the Build card. The row heading also says "On the base hex", while /tiles says all 7 hexes are the base and rows 56 and 69 say "the Base tile".
-- evidence: /decisions row 30: "On the base hex, Build is always a base upgrade ...?" and "Repair is its own card: on the base it restores base health (12.5)." / : "A card's Repair option gives the base that much health when you stand on the Base tile;" /tiles: "All 7 hexes are the base".
-- suggested fix: Write "Repair is a card option (the Combat half of a Build card): on the Base tile it gives the base health (12.5)." and change "On the base hex" to "On the Base tile".
-- source: web-fetch
-
 ### [LOW] /config — several field helps open on a unit noun with no main verb ("Movement a Move pays to enter ...")
 - pass: 68 (commit 6816997)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — decided row 30 says "Repair is its own card" and "the base hex"; / makes Repair a card option and /tiles makes the whole Base tile the base
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: Row 30 says Repair is its own card. The home page lists Repair as an option on a card (the starter deck has no Repair card), and Spec v2 Table 4 puts Repair on the Combat half of the Build card. The row heading also says "On the base hex", while /tiles says all 7 hexes are the base and rows 56 and 69 say "the Base tile".
+- evidence: /decisions row 30: "On the base hex, Build is always a base upgrade ...?" and "Repair is its own card: on the base it restores base health (12.5)." / : "A card's Repair option gives the base that much health when you stand on the Base tile;" /tiles: "All 7 hexes are the base".
+- suggested fix: Write "Repair is a card option (the Combat half of a Build card): on the Base tile it gives the base health (12.5)." and change "On the base hex" to "On the Base tile".
+- source: web-fetch
+- issue: #582
+- fixed: (this commit)
 
 ### [x] [MED] /decisions — decided row 76 calls the surcharge of 2 "written", but Spec v2 6.9 and /config say the written rule is no surcharge
 - pass: 68 (commit 6816997)

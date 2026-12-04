@@ -117,6 +117,12 @@ describe('DecisionsPage', () => {
     expect(row76).toContain('1, like any step, as in the written rules (6.9).')
     expect(row76).toContain('The older cost of 2 stays an option on the Config page.')
     expect(row76).not.toContain('written surcharge')
+    // Spec v2 Table 2 puts Repair on the Combat half of the Build card (critique pass 68).
+    const row30 = container.querySelector('[data-decided="30"]')?.textContent ?? ''
+    expect(row30).toContain('On the Base tile, Build is always a base upgrade')
+    expect(row30).toContain('Repair is a card option (the Combat half of a Build card)')
+    expect(row30).not.toContain('Repair is its own card')
+    expect(row30).not.toContain('base hex')
     // Open readings are not listed as decided.
     expect(numbers).not.toContain(63)
     expect(container.querySelector('nav a[href="#recent"]')).not.toBeNull()

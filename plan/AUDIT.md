@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 527, cloud tick)
+
+Pass 526 said on /decisions row 76 that a cost of 1 is the written rule and 2 the older one (858bf6a). No issues wait for triage, critique pass 68 ran 2 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 5 commits and under 48 hours ago. Five pass 68 rows are LOW; the row 30 one is a factual error, not only voice: decided reading 30 on /decisions says "Repair is its own card", while Spec v2 Table 2 puts Repair on the Combat half of the Build card and the starter deck has no Repair card. Its heading says "On the base hex", where /tiles says all 7 hexes are the base and the other rows say the Base tile. Row 30 is a decided reading, not a `[needs-user-call]` item, and the decision is unchanged: only the wording moves. Impact 4, ease 9: 3.6. The question now opens "On the Base tile", the answer reads "Repair is a card option (the Combat half of a Build card): on the Base tile it gives the base health (12.5).", docs/DECISIONS.md is regenerated, and a DecisionsPage test pins the row.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /decisions row 30 says Repair is its own card
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: rewrite the row 30 question and answer in OPEN-QUESTIONS.md and regenerate docs/DECISIONS.md
+- issue: #582
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 526, cloud tick)
 
 Critique pass 68 ran at e322090 and filed 6 rows (1 medium, 5 low). No issues wait for triage, critique pass 68 ran 0 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 4 commits and under 48 hours ago. The MED row says decided reading 76 on /decisions calls the surcharge of 2 "written", while Spec v2 6.9 ("No surcharge") and the /config help say 1 is the written rule and 2 the older one; the answer also repeats the "(designer 2026-10-09)" tag that the status column carries. Row 76 is a decided reading, not a `[needs-user-call]` item, and the decision is unchanged: only the wording moves. Impact 6, ease 9: 5.4, times 1.5 for the external-critique MED bias: 8.1. The answer now reads "1, like any step, as in the written rules (6.9). The older cost of 2 stays an option on the Config page."; the OPEN-QUESTIONS note under it says the same, docs/DECISIONS.md is regenerated, and a DecisionsPage test pins the row.
