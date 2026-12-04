@@ -100,7 +100,7 @@
   },
   "combat.moveCostNextToEnemy": {
     "label": "Move cost next to an enemy",
-    "help": "Movement a Move pays to enter a hex next to an enemy. 1 (default): no extra cost, as in the written rules. 2: the older rule, kept for playtests.",
+    "help": "A Move pays this much movement to enter a hex next to an enemy. 1 (default): no extra cost, as in the written rules. 2: the older rule, kept for playtests.",
     "rule": "6.9",
     "range": [1, 6]
   },
@@ -123,13 +123,13 @@
   },
   "combat.engage.hitDamage": {
     "label": "Hit damage",
-    "help": "Damage a Hit face deals to the player.",
+    "help": "A Hit face deals this much damage to the player.",
     "rule": "Table 4",
     "range": [0, 6]
   },
   "combat.engage.specialDamage": {
     "label": "Special damage",
-    "help": "Damage a Special face deals to the player.",
+    "help": "A Special face deals this much damage to the player.",
     "rule": "Table 4",
     "range": [0, 6]
   },
@@ -302,7 +302,7 @@
   },
   "gather.offNodeAmount": {
     "label": "Gather off a node",
-    "help": "Materials a Gather gives on a spent node or off any node. Used only while the Gather needs a node field is ticked. Nodes stay single-use. Off (default): 0, as in the written rules.",
+    "help": "A Gather gives this many materials on a spent node or off any node. Used only while the Gather needs a node field is ticked. Nodes stay single-use. Off (default): 0, as in the written rules.",
     "rule": "6.7 (open question 67)",
     "range": [0, 5]
   },
@@ -397,7 +397,7 @@
   },
   "tiles.revealMoveCost": {
     "label": "Movement to reveal a tile",
-    "help": "Movement a step off the map edge costs. The step reveals the top tile of the tile deck under the hex entered.",
+    "help": "A step off the map edge costs this much movement. The step reveals the top tile of the tile deck under the hex entered.",
     "rule": "6.7 (core loop v2)",
     "range": [1, 4]
   },

@@ -149,7 +149,7 @@ export const GameConfigSchema = z.object({
   tiles: z.object({
     countryside: PositiveInt,
     core: PositiveInt,
-    /** Movement a step off the map edge costs (core loop v2: 1). */
+    /** The movement a step off the map edge costs (core loop v2: 1). */
     revealMoveCost: PositiveInt,
   }),
   milestones: z.object({

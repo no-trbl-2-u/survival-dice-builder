@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 530, cloud tick)
+
+Pass 529 wrote the /tiles Base legend upgrade prices as one full sentence each (ef25f22). No issues wait for triage, critique pass 68 ran 5 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 8 commits and under 48 hours ago. Two pass 68 LOW rows stay actionable; the verbless /config helps score higher. The row names three helps; a scan found two more of the same shape (Hit damage, Special damage). Impact 3, ease 8: 2.4. All five now open on a full sentence with "this much" / "this many", the same voice the other /config helps use, the e2e /config pin follows, and a configMetaText test fails on any help that opens on a bare unit noun.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: /config helps open on a unit noun with no main verb
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: open each help with a full sentence; update configMetaText and e2e config pins
+- issue: #585
+- fixed: (this commit)
+
+### [ ] [2.1] external-critique: /config Knockout label "Health on return: 1 part in" is unfinished
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: relabel so the divisor reads in words
+
 # Site audit — 2026-12-04 (pass 529, cloud tick)
 
 Pass 528 added the Gather off a node sentence to the /config Gather needs a node help (40147a4). No issues wait for triage, critique pass 68 ran 4 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 10 commits and under 48 hours ago. Of the three actionable pass 68 LOW rows, the Base price line is the cheapest: `siteText` wrote the first upgrade as "Shop I costs 4 materials" and every later one as "Training I 3", with no verb and no unit, on both / and the /tiles legend. Impact 3, ease 9: 2.7. Each upgrade is now its own sentence ("Shop I costs 4 materials. Training I costs 3 materials."), and the ruleText and TileView tests pin it.

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — several field helps open on a unit noun with no main verb ("Movement a Move pays to enter ...")
-- pass: 68 (commit 6816997)
-- viewport: desktop
-- category: voice
-- observation: Some helps start with a bare noun and a relative clause, so the first sentence has no main verb. Read aloud, they sound broken, which is not the short, plain ASD-STE100 voice.
-- evidence: "Movement a Move pays to enter a hex next to an enemy." "Movement a step off the map edge costs." "Materials a Gather gives on a spent node or off any node."
-- suggested fix: Open each with a full sentence, for example "The movement that a step next to an enemy costs." and "The materials that a Gather gives on a spent node or off any node." Update the pinned tests in configMetaText.test.ts and e2e/config.spec.ts.
-- source: web-fetch
-
 ### [LOW] /config — the Knockout label "Health on return: 1 part in" is an unfinished phrase
 - pass: 68 (commit 6816997)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — several field helps open on a unit noun with no main verb ("Movement a Move pays to enter ...")
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: voice
+- observation: Some helps start with a bare noun and a relative clause, so the first sentence has no main verb. Read aloud, they sound broken, which is not the short, plain ASD-STE100 voice.
+- evidence: "Movement a Move pays to enter a hex next to an enemy." "Movement a step off the map edge costs." "Materials a Gather gives on a spent node or off any node."
+- suggested fix: Open each with a full sentence, for example "The movement that a step next to an enemy costs." and "The materials that a Gather gives on a spent node or off any node." Update the pinned tests in configMetaText.test.ts and e2e/config.spec.ts.
+- source: web-fetch
+- issue: #585
+- fixed: (this commit). The five verbless helps now open on a full sentence: "A Move pays this much movement to enter a hex next to an enemy.", "A step off the map edge costs this much movement.", "A Gather gives this many materials on a spent node or off any node.", "A Hit face deals this much damage to the player." and the same for a Special face. A configMetaText test fails on any help that opens on a bare unit noun.
 
 ### [x] [LOW] /tiles — the Base legend price line "Shop I costs 4 materials, Training I 3." drops the verb and unit for Training I
 - pass: 68 (commit 6816997)

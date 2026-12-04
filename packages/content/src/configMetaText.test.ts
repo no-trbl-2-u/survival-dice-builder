@@ -242,7 +242,9 @@ describe('config.meta.json placeholders and help read as player text (critique p
       ['combat.engage.specialDamage', 'Special'],
     ] as const) {
       expect(faces).toContain(face)
-      expect(defaultConfigMeta[path]?.help).toBe(`Damage a ${face} face deals to the player.`)
+      expect(defaultConfigMeta[path]?.help).toBe(
+        `A ${face} face deals this much damage to the player.`,
+      )
     }
   })
 
@@ -364,5 +366,21 @@ describe('config.meta.json placeholders and help read as player text (critique p
     const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
     expect(defaultContent.defenses.every((d) => d.level <= 1)).toBe(true)
     expect(help).not.toContain('defenses')
+  })
+
+  it('no help opens on a bare unit noun with no main verb (critique pass 68)', () => {
+    const verbless = Object.entries(defaultConfigMeta)
+      .map(([key, entry]) => ({ key, help: entry?.help ?? '' }))
+      .filter(({ help }) => /^(Movement|Materials|Damage|Health) (a|an|the) /.test(help))
+    expect(verbless).toEqual([])
+    expect(defaultConfigMeta['combat.moveCostNextToEnemy']?.help).toMatch(
+      /^A Move pays this much movement to enter a hex next to an enemy\./,
+    )
+    expect(defaultConfigMeta['tiles.revealMoveCost']?.help).toMatch(
+      /^A step off the map edge costs this much movement\./,
+    )
+    expect(defaultConfigMeta['gather.offNodeAmount']?.help).toMatch(
+      /^A Gather gives this many materials on a spent node or off any node\./,
+    )
   })
 })
