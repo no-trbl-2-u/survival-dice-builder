@@ -93,7 +93,7 @@ export const routes: readonly Route[] = [
   {
     path: '/credits',
     title: 'Credits',
-    description: 'Every asset in the game, with its license.',
+    description: 'This page lists every asset in the game and its license.',
     served: 'page',
     load: credits.load,
     render: () => <credits.Page />,

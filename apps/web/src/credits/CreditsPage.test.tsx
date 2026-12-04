@@ -5,6 +5,13 @@ import { CreditsPage } from './CreditsPage.tsx'
 describe('CreditsPage', () => {
   afterEach(cleanup)
 
+  it('opens the lede on a full sentence', () => {
+    render(<CreditsPage />)
+    expect(screen.getByText(/every asset in the game/).textContent).toBe(
+      'This page lists every asset in the game and its license. If a credit is missing or wrong, open an issue (on GitHub).',
+    )
+  })
+
   it('ends an in-house line at "drawn for this game", with no gloss or license note', () => {
     render(<CreditsPage />)
     const list = screen.getByTestId('credits-assets').textContent

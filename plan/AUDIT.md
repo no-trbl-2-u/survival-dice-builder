@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 535, cloud tick)
+
+Pass 534 opened the /tiles spawn node legend lines on "It gets" (6eaa3bc). No issues wait for triage, critique pass 68 ran 10 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 13 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A read of the live /credits page found its lede, and the page description, opening on a fragment with no main verb ("Every asset in the game, with its license."), while the other page ledes and descriptions are full sentences. Impact 2, ease 9: 1.8. Both now read "This page lists every asset in the game and its license.", a CreditsPage test pins the lede, and the e2e static pin follows.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] audit: /credits lede opens on a fragment with no main verb
+- category: voice
+- impact: 2
+- ease: 9
+- next: open the lede and the route description on "This page lists ..."
+- issue: #590
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 534, cloud tick)
 
 Pass 533 opened the /config count helps on a full "this many" sentence (de0e9a2). No issues wait for triage, critique pass 68 ran 9 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 12 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A read of the live /, /tiles and /credits pages found the /tiles site legend giving the two spawn sites as fragments with no subject ("Spawn node: Gets 1 grunt at each Combat."), while the Base line opens on "The players defend it." and the Gathering node line is a full sentence. Impact 2, ease 9: 1.8. `siteText` now opens both on "It gets ...", and the ruleText, TileView and e2e /tiles pins follow.

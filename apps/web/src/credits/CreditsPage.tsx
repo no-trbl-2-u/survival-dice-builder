@@ -112,7 +112,7 @@ export function CreditsPage() {
   return (
     <div className={styles.page}>
       <p>
-        Every asset in the game, with its license. If a credit is missing or wrong,{' '}
+        This page lists every asset in the game and its license. If a credit is missing or wrong,{' '}
         <a href={issuesUrl}>open an issue</a> (on GitHub).
       </p>
       <h2>Icons</h2>

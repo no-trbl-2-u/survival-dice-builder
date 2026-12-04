@@ -11,7 +11,11 @@ const ROUTES: readonly (readonly [path: string, title: string, copy: string | nu
     'The game on the Play page builds its map from these',
   ],
   ['/decisions', 'Decisions - Survival Dice-Builder', 'wait on the designer'],
-  ['/credits', 'Credits - Survival Dice-Builder', 'Every asset in the game, with its license.'],
+  [
+    '/credits',
+    'Credits - Survival Dice-Builder',
+    'This page lists every asset in the game and its license.',
+  ],
   ['/config', 'Config - Survival Dice-Builder', 'Playing with the standard rules.'],
   ['/play', 'Play - Survival Dice-Builder', null],
   ['/debug', 'Engine console - Survival Dice-Builder', null],
