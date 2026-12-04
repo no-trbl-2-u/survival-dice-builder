@@ -439,7 +439,7 @@ describe('rule text from config', () => {
     expect(spawnText(base)).toBe(
       'A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat.',
     )
-    expect(siteText('spawn-node', base, defaultContent)).toBe('Gets 1 grunt at each Combat.')
+    expect(siteText('spawn-node', base, defaultContent)).toBe('It gets 1 grunt at each Combat.')
     const late = With((c) => ({ ...c, spawn: { ...c.spawn, newTileDelay: 2 } }))
     expect(spawnText(late)).toMatch(
       /grunt at each Combat, from 2 rounds after its tile is revealed;/,
@@ -460,22 +460,24 @@ describe('rule text from config', () => {
     expect(siteText('gathering-node', free, defaultContent)).toBe(
       materialsText(free, defaultContent),
     )
-    expect(siteText('spawn-node', base, defaultContent)).toBe('Gets 1 grunt at each Combat.')
-    expect(siteText('elite-spawn-node', base, defaultContent)).toBe('Gets 1 elite at each Combat.')
+    expect(siteText('spawn-node', base, defaultContent)).toBe('It gets 1 grunt at each Combat.')
+    expect(siteText('elite-spawn-node', base, defaultContent)).toBe(
+      'It gets 1 elite at each Combat.',
+    )
     const varied = With((c) => ({
       ...c,
       spawn: { ...c.spawn, perSeat: true, newTileDelay: 1, nodeRange: 3 },
     }))
     expect(siteText('spawn-node', varied, defaultContent)).toBe(
-      'Gets 1 grunt for each 2 players, rounded up, at each Combat, from 1 round after its tile is revealed, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 3 hexes.',
+      'It gets 1 grunt for each 2 players, rounded up, at each Combat, from 1 round after its tile is revealed, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 3 hexes.',
     )
     const ramped = With((c) => ({ ...c, spawn: { ...c.spawn, rampEvery: 3 } }))
     expect(siteText('elite-spawn-node', ramped, defaultContent)).toBe(
-      'Gets 1 elite at each Combat, and 1 more for every 3 rounds after round 1.',
+      'It gets 1 elite at each Combat, and 1 more for every 3 rounds after round 1.',
     )
     const both = With((c) => ({ ...c, spawn: { ...c.spawn, rampEvery: 1, perSeat: true } }))
     expect(siteText('spawn-node', both, defaultContent)).toBe(
-      'Gets 1 grunt for each 2 players, rounded up, at each Combat, and 1 more each round after round 1.',
+      'It gets 1 grunt for each 2 players, rounded up, at each Combat, and 1 more each round after round 1.',
     )
     for (const path of [
       'spawn.rampEvery',

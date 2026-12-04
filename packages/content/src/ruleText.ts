@@ -135,7 +135,7 @@ const firstUpgrade = (track: string, content: Upgrades) =>
   content.upgrades.find((u) => u.track === track && u.tier === 1)
 
 /**
- * What a printed site does, for the site legend, as short sentences: "Gets 1 grunt at each
+ * What a printed site does, for the site legend, as short sentences: "It gets 1 grunt at each
  * Combat.", with the seat scaling and the spawn ramp named when they are on (`spawnCount`). The
  * Base names the upgrades and what Shop I and Training I cost in materials (as / does), the Shop
  * and the Training Ground's Skill draft that Training I opens.
@@ -168,8 +168,7 @@ export function siteText(
     return `The players defend it. Stand on the Base tile and ${buy}${cards}${draft}`
   }
   if (site === 'gathering-node') return materialsText(config, content)
-  const gets = spawnSiteText(site === 'spawn-node' ? 'grunt' : 'elite', config)
-  return `${gets.charAt(0).toUpperCase()}${gets.slice(1)}.`
+  return `It ${spawnSiteText(site === 'spawn-node' ? 'grunt' : 'elite', config)}.`
 }
 
 /**
