@@ -160,14 +160,10 @@ export function siteText(
       : " A Training upgrade opens the Training Ground's Skill draft."
     const costs = [shop, training]
       .filter((u) => u !== undefined)
-      .map((u, i) =>
-        i === 0
-          ? `${u.name} costs ${plural(u.cost, 'material', 'materials')}`
-          : `${u.name} ${u.cost}`,
-      )
-      .join(', ')
+      .map((u) => ` ${u.name} costs ${plural(u.cost, 'material', 'materials')}.`)
+      .join('')
     const buy = costs
-      ? `play a Build card to buy an upgrade with materials: ${costs}.`
+      ? `play a Build card to buy an upgrade with materials.${costs}`
       : 'play a Build card to buy upgrades.'
     return `The players defend it. Stand on the Base tile and ${buy}${cards}${draft}`
   }

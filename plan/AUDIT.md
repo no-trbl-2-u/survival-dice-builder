@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 529, cloud tick)
+
+Pass 528 added the Gather off a node sentence to the /config Gather needs a node help (40147a4). No issues wait for triage, critique pass 68 ran 4 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 10 commits and under 48 hours ago. Of the three actionable pass 68 LOW rows, the Base price line is the cheapest: `siteText` wrote the first upgrade as "Shop I costs 4 materials" and every later one as "Training I 3", with no verb and no unit, on both / and the /tiles legend. Impact 3, ease 9: 2.7. Each upgrade is now its own sentence ("Shop I costs 4 materials. Training I costs 3 materials."), and the ruleText and TileView tests pin it.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: /tiles Base legend price line drops the verb and unit for Training I
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write each upgrade price as its own sentence in `siteText`
+- issue: #584
+- fixed: (this commit)
+
+### [ ] [2.4] external-critique: /config helps open on a unit noun with no main verb
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: open each help with a full sentence; update configMetaText and e2e config pins
+
+### [ ] [2.1] external-critique: /config Knockout label "Health on return: 1 part in" is unfinished
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: relabel so the divisor reads in words
+
 # Site audit — 2026-12-04 (pass 528, cloud tick)
 
 Pass 527 said on /decisions row 30 that Repair is a Build card option, on the Base tile (333be3b). No issues wait for triage, critique pass 68 ran 3 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 6 commits and under 48 hours ago. Of the four actionable pass 68 LOW rows, the Gather one is a contradiction, not only voice: the /config "Gather needs a node" help says that while ticked Gather gives materials only on an unspent node, yet "Gather off a node" works only while that box is ticked and then gives materials off a node. The engine (`gather`) gives `gather.offNodeAmount` on a spent node or off a node whenever the full amount is not allowed. Impact 4, ease 8: 3.2. The help now reads "When ticked (default), Gather gives the card's materials only on an unspent gathering node, and spends it. If Gather off a node is above 0, Gather also gives that many materials on a spent node or off a node.", and a configMetaText test pins both sentences.

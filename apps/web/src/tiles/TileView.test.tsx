@@ -192,7 +192,7 @@ describe('TileSheet site legend', () => {
     expect(legend.querySelectorAll('li')).toHaveLength(4)
     expect(legend.querySelectorAll('svg[data-icon]')).toHaveLength(4)
     expect([...legend.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
-      "Base: The players defend it. Stand on the Base tile and play a Build card to buy an upgrade with materials: Shop I costs 4 materials, Training I 3. Once Shop I is bought, buy cards there with currency, without playing a card. Training I opens the Training Ground's Skill draft.",
+      "Base: The players defend it. Stand on the Base tile and play a Build card to buy an upgrade with materials. Shop I costs 4 materials. Training I costs 3 materials. Once Shop I is bought, buy cards there with currency, without playing a card. Training I opens the Training Ground's Skill draft.",
       "Gathering node: Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card); each node gives its materials once, then it is spent for the rest of the run.",
       'Spawn node: Gets 1 grunt at each Combat.',
       'Elite spawn node: Gets 1 elite at each Combat.',

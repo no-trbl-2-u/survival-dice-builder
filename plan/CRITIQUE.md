@@ -27,15 +27,6 @@
 - suggested fix: Label it "Health on return (2 = half)", or show the options as Full, Half, One third and One quarter if the field renderer supports labelled choices for a number field.
 - source: web-fetch
 
-### [LOW] /tiles — the Base legend price line "Shop I costs 4 materials, Training I 3." drops the verb and unit for Training I
-- pass: 68 (commit 6816997)
-- viewport: desktop
-- category: voice
-- observation: "Training I 3" reads as a name followed by a number. The same sentence is in ruleText, so the / page and the /tiles legend share it.
-- evidence: /tiles Base legend: "Stand on the Base tile and play a Build card to buy an upgrade with materials: Shop I costs 4 materials, Training I 3."
-- suggested fix: Write "Shop I costs 4 materials. Training I costs 3 materials." and update ruleText.test.ts and TileView.test.tsx.
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles — the Base legend price line "Shop I costs 4 materials, Training I 3." drops the verb and unit for Training I
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: voice
+- observation: "Training I 3" reads as a name followed by a number. The same sentence is in ruleText, so the / page and the /tiles legend share it.
+- evidence: /tiles Base legend: "Stand on the Base tile and play a Build card to buy an upgrade with materials: Shop I costs 4 materials, Training I 3."
+- suggested fix: Write "Shop I costs 4 materials. Training I costs 3 materials." and update ruleText.test.ts and TileView.test.tsx.
+- source: web-fetch
+- issue: #584
+- fixed: (this commit)
 
 ### [x] [LOW] /config — "Gather needs a node" is ticked, yet "Gather off a node" above 0 lets Gather give materials off a node; the tick box help does not say so
 - pass: 68 (commit 6816997)

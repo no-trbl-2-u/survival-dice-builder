@@ -448,7 +448,7 @@ describe('rule text from config', () => {
 
   it('sites: Table 1 functions, with spawn options named (rows 64, 66, 68, 70)', () => {
     expect(siteText('base', base, defaultContent)).toBe(
-      "The players defend it. Stand on the Base tile and play a Build card to buy an upgrade with materials: Shop I costs 4 materials, Training I 3. Once Shop I is bought, buy cards there with currency, without playing a card. Training I opens the Training Ground's Skill draft.",
+      "The players defend it. Stand on the Base tile and play a Build card to buy an upgrade with materials. Shop I costs 4 materials. Training I costs 3 materials. Once Shop I is bought, buy cards there with currency, without playing a card. Training I opens the Training Ground's Skill draft.",
     )
     expect(siteText('gathering-node', base, defaultContent)).toBe(
       materialsText(base, defaultContent),
