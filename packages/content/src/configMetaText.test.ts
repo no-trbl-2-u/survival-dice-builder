@@ -384,4 +384,32 @@ describe('config.meta.json placeholders and help read as player text (critique p
       /^A Gather gives this many materials on a spent node or off any node\./,
     )
   })
+
+  it('the count helps open on a full sentence that says "this many" or "this much"', () => {
+    const keys = [
+      'player.startingDice',
+      'experience.firstStep',
+      'experience.eliteBonus',
+      'spawn.newTileDelay',
+      'calendar.sundial.eraEvery',
+      'calendar.threatDice.startDice',
+      'shop.offers',
+      'draft.reveal',
+      'draft.keep',
+      'supplies.copiesPerCard',
+      'supplies.copiesPerSkill',
+      'tiles.countryside',
+      'tiles.core',
+      'milestones.upgradesBought',
+      'milestones.tilesRevealed',
+    ]
+    const missing = keys.filter((key) => {
+      const first = (defaultConfigMeta[key]?.help ?? '').split('. ')[0] ?? ''
+      return !/\bthis (many|much)\b/.test(first)
+    })
+    expect(missing).toEqual([])
+    expect(defaultConfigMeta['player.startingDice']?.help).toBe(
+      'Each player has this many action dice at level 1.',
+    )
+  })
 })

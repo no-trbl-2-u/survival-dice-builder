@@ -413,7 +413,7 @@ describe('rule text from config', () => {
       `${calendarText(calendar, 'sundial')} Not in play: the Event Calendar is Off.`,
     )
     expect(defaultConfigMeta['calendar.sundial.eraEvery']?.help).toBe(
-      'Rounds in one lap of the Sundial. After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0.',
+      'One lap of the Sundial lasts this many rounds. After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0.',
     )
     expect(calendarText(calendar, 'sundial')).toContain(
       'each number of grunts or elites a day spawns rises by 1, unless it is 0.',

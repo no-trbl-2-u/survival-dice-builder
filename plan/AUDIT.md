@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 533, cloud tick)
+
+Pass 532 said on the /config move cost line that the default cost of 1 is in movement (e8f9607). No issues wait for triage, critique pass 68 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 11 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A read of the live /config page found fifteen number-field helps that open on a fragment with no main verb ("Action dice each player has at level 1.", "Experience needed to reach level 2.", "Countryside tiles in the game."), the shape pass 530 fixed for five unit-noun helps, while their siblings say "this many" / "this much" in a full sentence. Impact 2, ease 9: 1.8. Each now opens on a full sentence ("Each player has this many action dice at level 1.", "Level 2 takes this much experience.", "The game has this many Countryside tiles."), and a configMetaText test fails if any of the fifteen loses its "this many" / "this much" opening sentence. Checked and left: the "The most ..." / "The smallest ..." helps read as definitions, not fragments.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] audit: fifteen /config count helps open on a fragment with no main verb
+- category: voice
+- impact: 2
+- ease: 9
+- next: open each help on a "this many" / "this much" sentence; pin with configMetaText
+- issue: #588
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 532, cloud tick)
 
 Pass 531 labelled the /config Knockout return health "Health on return (2 = half)" (ce02179). No issues wait for triage, critique pass 68 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 10 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A read of the live / , /tiles and /config pages found the /config "Move cost next to an enemy" line, at the default of 1, saying "a step onto a hex next to an enemy costs 1, the same as each step": no unit, while the same line at 2 says "costs 2 movement instead of 1" and the /play move banner (pass 524) says "costs 2 movement". Checked and left: the retired Exchange range field is the designer's Combat model call (candidate on file). Impact 2, ease 9: 1.8. `moveCostText` now says "costs 1 movement, the same as each step.", and the ruleText test pins it.

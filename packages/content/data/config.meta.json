@@ -25,7 +25,7 @@
   },
   "player.startingDice": {
     "label": "Starting dice",
-    "help": "Action dice each player has at level 1.",
+    "help": "Each player has this many action dice at level 1.",
     "rule": "2.1, 4.7",
     "range": [1, 6]
   },
@@ -148,7 +148,7 @@
   },
   "experience.firstStep": {
     "label": "Experience for level 2",
-    "help": "Experience needed to reach level 2.",
+    "help": "Level 2 takes this much experience.",
     "rule": "8.5",
     "range": [1, 20]
   },
@@ -160,7 +160,7 @@
   },
   "experience.eliteBonus": {
     "label": "Extra experience for an elite",
-    "help": "Experience added when an elite is defeated, on top of its normal experience. Off (default): 0, as in the written rules.",
+    "help": "A defeated elite gives this much experience on top of its normal experience. Off (default): 0, as in the written rules.",
     "rule": "8.1 (open question 17)",
     "range": [0, 10]
   },
@@ -197,7 +197,7 @@
   },
   "spawn.newTileDelay": {
     "label": "New tile waits",
-    "help": "Rounds a newly revealed tile waits before its spawn nodes spawn. Off (default): 0, as in the written rules.",
+    "help": "A newly revealed tile waits this many rounds before its spawn nodes spawn. Off (default): 0, as in the written rules.",
     "rule": "6.7, 7.3 (open question 66)",
     "range": [0, 6]
   },
@@ -247,7 +247,7 @@
   },
   "calendar.sundial.eraEvery": {
     "label": "Sundial lap",
-    "help": "Rounds in one lap of the Sundial. After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0.",
+    "help": "One lap of the Sundial lasts this many rounds. After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0.",
     "rule": "7.3 (Event Calendar experiment)",
     "range": [2, 16]
   },
@@ -261,7 +261,7 @@
   },
   "calendar.threatDice.startDice": {
     "label": "Threat dice at the start",
-    "help": "Threat dice rolled in round 1.",
+    "help": "Round 1 rolls this many threat dice.",
     "rule": "7.3 (Event Calendar experiment)",
     "range": [1, 6]
   },
@@ -330,7 +330,7 @@
   },
   "shop.offers": {
     "label": "Shop offers",
-    "help": "Cards the open Shop shows at a time.",
+    "help": "The open Shop shows this many cards at a time.",
     "rule": "Table 6, 11.5",
     "range": [1, 8]
   },
@@ -339,13 +339,13 @@
   },
   "draft.reveal": {
     "label": "Skills revealed",
-    "help": "New Skills each player looks at in a draft, from the top of the highest open level Skill supply. Each Training upgrade opens the Skill supply of its level.",
+    "help": "In a draft each player looks at this many new Skills, from the top of the highest open level Skill supply. Each Training upgrade opens the Skill supply of its level.",
     "rule": "11.6",
     "range": [1, 6]
   },
   "draft.keep": {
     "label": "Skills kept",
-    "help": "Skills each player keeps from a draft. Under every setting, the engine keeps the Skill the player picks and no other.",
+    "help": "Each player keeps this many Skills from a draft. Under every setting, the engine keeps the Skill the player picks and no other.",
     "rule": "11.7",
     "range": [1, 6],
     "unused": true
@@ -370,13 +370,13 @@
   },
   "supplies.copiesPerCard": {
     "label": "Copies of each card",
-    "help": "Copies of each card in the card supplies.",
+    "help": "The card supplies hold this many copies of each card.",
     "rule": "2.2, Table 8 (open question 18)",
     "range": [1, 6]
   },
   "supplies.copiesPerSkill": {
     "label": "Copies of each Skill",
-    "help": "Copies of each Skill in the Skill supplies.",
+    "help": "The Skill supplies hold this many copies of each Skill.",
     "rule": "2.2, Table 9 (open question 18)",
     "range": [1, 4]
   },
@@ -385,13 +385,13 @@
   },
   "tiles.countryside": {
     "label": "Countryside tiles",
-    "help": "Countryside tiles in the game.",
+    "help": "The game has this many Countryside tiles.",
     "rule": "2.2",
     "range": [1, 10]
   },
   "tiles.core": {
     "label": "Core tiles",
-    "help": "Core tiles in the game.",
+    "help": "The game has this many Core tiles.",
     "rule": "2.2",
     "range": [1, 10]
   },
@@ -412,13 +412,13 @@
   },
   "milestones.upgradesBought": {
     "label": "Base upgrades bought",
-    "help": "Base upgrades the players must buy for this milestone.",
+    "help": "The players must buy this many base upgrades for this milestone.",
     "rule": "17",
     "range": [1, 10]
   },
   "milestones.tilesRevealed": {
     "label": "Tiles revealed",
-    "help": "Tiles the players must reveal for this milestone.",
+    "help": "The players must reveal this many tiles for this milestone.",
     "rule": "17 (open question 4)",
     "range": [1, 20]
   },

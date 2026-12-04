@@ -87,7 +87,7 @@ describe('config metadata (rule 18.1)', () => {
     const entry = defaultConfigMeta['draft.keep']
     expect(entry?.unused).toBe(true)
     expect(entry?.help).toBe(
-      'Skills each player keeps from a draft. Under every setting, the engine keeps the Skill the player picks and no other.',
+      'Each player keeps this many Skills from a draft. Under every setting, the engine keeps the Skill the player picks and no other.',
     )
   })
 
