@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-03 at commit 77d0dbe
-> Pass count: 67
+> Last pass: 2026-12-04 at commit 6816997
+> Pass count: 68
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /decisions — decided row 76 calls the surcharge of 2 "written", but Spec v2 6.9 and /config say the written rule is no surcharge
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: Row 76 says "The written surcharge of 2 stays an option." Spec v2 6.9 (Table: "No surcharge") and the /config help both say 1 is the written rule and 2 is the older rule. A reader cannot tell which is written. The row also keeps the "(designer 2026-10-09)" tag in its answer.
+- evidence: /decisions row 76: "1, like any step (designer 2026-10-09). The written surcharge of 2 stays an option." /config Move cost next to an enemy: "1 (default): no extra cost, as in the written rules. 2: the older rule, kept for playtests."
+- suggested fix: Rewrite the row 76 answer as "1, like any step, as in the written rules (6.9). The older cost of 2 stays an option on the Config page." Keep the decided date in the status column.
+- source: web-fetch
+
+### [LOW] /decisions — decided row 30 says "Repair is its own card" and "the base hex"; / makes Repair a card option and /tiles makes the whole Base tile the base
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: Row 30 says Repair is its own card. The home page lists Repair as an option on a card (the starter deck has no Repair card), and Spec v2 Table 4 puts Repair on the Combat half of the Build card. The row heading also says "On the base hex", while /tiles says all 7 hexes are the base and rows 56 and 69 say "the Base tile".
+- evidence: /decisions row 30: "On the base hex, Build is always a base upgrade ...?" and "Repair is its own card: on the base it restores base health (12.5)." / : "A card's Repair option gives the base that much health when you stand on the Base tile;" /tiles: "All 7 hexes are the base".
+- suggested fix: Write "Repair is a card option (the Combat half of a Build card): on the Base tile it gives the base health (12.5)." and change "On the base hex" to "On the Base tile".
+- source: web-fetch
+
+### [LOW] /config — several field helps open on a unit noun with no main verb ("Movement a Move pays to enter ...")
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: voice
+- observation: Some helps start with a bare noun and a relative clause, so the first sentence has no main verb. Read aloud, they sound broken, which is not the short, plain ASD-STE100 voice.
+- evidence: "Movement a Move pays to enter a hex next to an enemy." "Movement a step off the map edge costs." "Materials a Gather gives on a spent node or off any node."
+- suggested fix: Open each with a full sentence, for example "The movement that a step next to an enemy costs." and "The materials that a Gather gives on a spent node or off any node." Update the pinned tests in configMetaText.test.ts and e2e/config.spec.ts.
+- source: web-fetch
+
+### [LOW] /config — the Knockout label "Health on return: 1 part in" is an unfinished phrase
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: The label only makes sense after you read the help below it. The value is a divisor (2 = half), and the label does not say so in words.
+- evidence: Label: "Health on return: 1 part in". Help: "2 (default): a knocked-out player comes back ... with half their maximum health ... 1: full health. 3: one third. 4: one quarter."
+- suggested fix: Label it "Health on return (2 = half)", or show the options as Full, Half, One third and One quarter if the field renderer supports labelled choices for a number field.
+- source: web-fetch
+
+### [LOW] /config — "Gather needs a node" is ticked, yet "Gather off a node" above 0 lets Gather give materials off a node; the tick box help does not say so
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: The tick box help says Gather gives materials only on an unspent node. The Gather off a node field works only while that box is ticked, and then gives materials off a node. The two helps contradict each other unless you read both.
+- evidence: Gather needs a node: "When ticked (default), Gather gives materials only on an unspent gathering node, and spends it." Gather off a node: "Materials a Gather gives on a spent node or off any node. Used only while the Gather needs a node field is ticked."
+- suggested fix: Add to the Gather needs a node help: "If Gather off a node is above 0, Gather also gives that many materials on a spent node or off a node."
+- source: web-fetch
+
+### [LOW] /tiles — the Base legend price line "Shop I costs 4 materials, Training I 3." drops the verb and unit for Training I
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: voice
+- observation: "Training I 3" reads as a name followed by a number. The same sentence is in ruleText, so the / page and the /tiles legend share it.
+- evidence: /tiles Base legend: "Stand on the Base tile and play a Build card to buy an upgrade with materials: Shop I costs 4 materials, Training I 3."
+- suggested fix: Write "Shop I costs 4 materials. Training I costs 3 materials." and update ruleText.test.ts and TileView.test.tsx.
+- source: web-fetch
 
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
