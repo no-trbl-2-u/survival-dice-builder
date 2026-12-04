@@ -27,15 +27,6 @@
 - suggested fix: Label it "Health on return (2 = half)", or show the options as Full, Half, One third and One quarter if the field renderer supports labelled choices for a number field.
 - source: web-fetch
 
-### [LOW] /config — "Gather needs a node" is ticked, yet "Gather off a node" above 0 lets Gather give materials off a node; the tick box help does not say so
-- pass: 68 (commit 6816997)
-- viewport: desktop
-- category: comprehension
-- observation: The tick box help says Gather gives materials only on an unspent node. The Gather off a node field works only while that box is ticked, and then gives materials off a node. The two helps contradict each other unless you read both.
-- evidence: Gather needs a node: "When ticked (default), Gather gives materials only on an unspent gathering node, and spends it." Gather off a node: "Materials a Gather gives on a spent node or off any node. Used only while the Gather needs a node field is ticked."
-- suggested fix: Add to the Gather needs a node help: "If Gather off a node is above 0, Gather also gives that many materials on a spent node or off a node."
-- source: web-fetch
-
 ### [LOW] /tiles — the Base legend price line "Shop I costs 4 materials, Training I 3." drops the verb and unit for Training I
 - pass: 68 (commit 6816997)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — "Gather needs a node" is ticked, yet "Gather off a node" above 0 lets Gather give materials off a node; the tick box help does not say so
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: The tick box help says Gather gives materials only on an unspent node. The Gather off a node field works only while that box is ticked, and then gives materials off a node. The two helps contradict each other unless you read both.
+- evidence: Gather needs a node: "When ticked (default), Gather gives materials only on an unspent gathering node, and spends it." Gather off a node: "Materials a Gather gives on a spent node or off any node. Used only while the Gather needs a node field is ticked."
+- suggested fix: Add to the Gather needs a node help: "If Gather off a node is above 0, Gather also gives that many materials on a spent node or off a node."
+- source: web-fetch
+- issue: #583
+- fixed: (this commit)
 
 ### [x] [LOW] /decisions — decided row 30 says "Repair is its own card" and "the base hex"; / makes Repair a card option and /tiles makes the whole Base tile the base
 - pass: 68 (commit 6816997)

@@ -152,6 +152,16 @@ describe('config.meta.json marks the Spec v2 rule as the written one', () => {
     expect(needsNode).toContain('so Gather off a node has no effect')
   })
 
+  it('6.7: the Gather needs a node help says what Gather off a node above 0 adds while ticked (critique pass 68)', () => {
+    const needsNode = defaultConfigMeta['rulings.gatherNeedsNode']?.help ?? ''
+    expect(needsNode).toContain(
+      "Gather gives the card's materials only on an unspent gathering node",
+    )
+    expect(needsNode).toContain(
+      'If Gather off a node is above 0, Gather also gives that many materials on a spent node or off a node.',
+    )
+  })
+
   it('18.1: the Smallest deck help says when a starter card is returned, and from where (critique passes 64, 65)', () => {
     const help = defaultConfigMeta['deck.minimumSize']?.help ?? ''
     expect(defaultConfigMeta['options.boughtCards']?.label).toBe('Bought cards')

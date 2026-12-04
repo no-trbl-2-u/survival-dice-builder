@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 528, cloud tick)
+
+Pass 527 said on /decisions row 30 that Repair is a Build card option, on the Base tile (333be3b). No issues wait for triage, critique pass 68 ran 3 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 6 commits and under 48 hours ago. Of the four actionable pass 68 LOW rows, the Gather one is a contradiction, not only voice: the /config "Gather needs a node" help says that while ticked Gather gives materials only on an unspent node, yet "Gather off a node" works only while that box is ticked and then gives materials off a node. The engine (`gather`) gives `gather.offNodeAmount` on a spent node or off a node whenever the full amount is not allowed. Impact 4, ease 8: 3.2. The help now reads "When ticked (default), Gather gives the card's materials only on an unspent gathering node, and spends it. If Gather off a node is above 0, Gather also gives that many materials on a spent node or off a node.", and a configMetaText test pins both sentences.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] external-critique: /config Gather needs a node help contradicts Gather off a node
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: add the Gather off a node sentence to the rulings.gatherNeedsNode help
+- issue: #583
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 527, cloud tick)
 
 Pass 526 said on /decisions row 76 that a cost of 1 is the written rule and 2 the older one (858bf6a). No issues wait for triage, critique pass 68 ran 2 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 5 commits and under 48 hours ago. Five pass 68 rows are LOW; the row 30 one is a factual error, not only voice: decided reading 30 on /decisions says "Repair is its own card", while Spec v2 Table 2 puts Repair on the Combat half of the Build card and the starter deck has no Repair card. Its heading says "On the base hex", where /tiles says all 7 hexes are the base and the other rows say the Base tile. Row 30 is a decided reading, not a `[needs-user-call]` item, and the decision is unchanged: only the wording moves. Impact 4, ease 9: 3.6. The question now opens "On the Base tile", the answer reads "Repair is a card option (the Combat half of a Build card): on the Base tile it gives the base health (12.5).", docs/DECISIONS.md is regenerated, and a DecisionsPage test pins the row.
