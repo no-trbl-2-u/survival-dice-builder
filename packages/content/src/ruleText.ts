@@ -626,8 +626,8 @@ export function targetText(config: GameConfig): string {
 
 /**
  * What a step next to an enemy costs, and that no step enters an enemy's hex: "You cannot move
- * into a hex that has an enemy, and a step onto a hex next to an enemy costs 1, the same as each
- * step." Above 1 it names the cost and the cards that ignore it (Blink).
+ * into a hex that has an enemy, and a step onto a hex next to an enemy costs 1 movement, the same
+ * as each step." Above 1 it names the cost and the cards that ignore it (Blink).
  *
  * @rule 6.9 (Spec v2), Table 8 (Blink), OPEN-QUESTIONS row 76
  */
@@ -635,7 +635,7 @@ export function moveCostText(config: GameConfig, content: Pick<Content, 'cards'>
   const cost = config.combat.moveCostNextToEnemy
   const head =
     'You cannot move into a hex that has an enemy, and a step onto a hex next to an enemy costs'
-  if (cost === 1) return `${head} 1, the same as each step.`
+  if (cost === 1) return `${head} 1 movement, the same as each step.`
   const ignore = content.cards
     .filter((c) => c.top.kind === 'move' && c.top.ignoreEnemyCost)
     .map((c) => c.name)

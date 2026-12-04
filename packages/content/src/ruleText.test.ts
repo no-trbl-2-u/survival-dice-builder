@@ -755,7 +755,7 @@ describe('rule text from config', () => {
 
   it('move cost: a step next to an enemy follows config, and the field shows the line (6.9, row 76)', () => {
     expect(moveCostText(base, defaultContent)).toBe(
-      'You cannot move into a hex that has an enemy, and a step onto a hex next to an enemy costs 1, the same as each step.',
+      'You cannot move into a hex that has an enemy, and a step onto a hex next to an enemy costs 1 movement, the same as each step.',
     )
     const two = With((c) => ({ ...c, combat: { ...c.combat, moveCostNextToEnemy: 2 } }))
     expect(moveCostText(two, defaultContent)).toBe(

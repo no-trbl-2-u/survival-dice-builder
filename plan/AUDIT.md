@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 532, cloud tick)
+
+Pass 531 labelled the /config Knockout return health "Health on return (2 = half)" (ce02179). No issues wait for triage, critique pass 68 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 10 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A read of the live / , /tiles and /config pages found the /config "Move cost next to an enemy" line, at the default of 1, saying "a step onto a hex next to an enemy costs 1, the same as each step": no unit, while the same line at 2 says "costs 2 movement instead of 1" and the /play move banner (pass 524) says "costs 2 movement". Checked and left: the retired Exchange range field is the designer's Combat model call (candidate on file). Impact 2, ease 9: 1.8. `moveCostText` now says "costs 1 movement, the same as each step.", and the ruleText test pins it.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] audit: /config move cost line gives the default cost of 1 with no unit
+- category: voice
+- impact: 2
+- ease: 9
+- next: add "movement" after the 1 in `moveCostText`
+- issue: #587
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 531, cloud tick)
 
 Pass 530 opened the /config unit helps on a full sentence (66fde0e). No issues wait for triage, critique pass 68 ran 6 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 9 commits and under 48 hours ago. The one actionable pass 68 row left is the Knockout label: "Health on return: 1 part in" is an unfinished phrase that only reads after the help. Impact 3, ease 7: 2.1. The label now reads "Health on return (2 = half)", and the configMetaText test pins it. The other Pending critique rows edit `[needs-user-call]` items and wait for /oversight.
