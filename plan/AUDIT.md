@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 526, cloud tick)
+
+Critique pass 68 ran at e322090 and filed 6 rows (1 medium, 5 low). No issues wait for triage, critique pass 68 ran 0 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 4 commits and under 48 hours ago. The MED row says decided reading 76 on /decisions calls the surcharge of 2 "written", while Spec v2 6.9 ("No surcharge") and the /config help say 1 is the written rule and 2 the older one; the answer also repeats the "(designer 2026-10-09)" tag that the status column carries. Row 76 is a decided reading, not a `[needs-user-call]` item, and the decision is unchanged: only the wording moves. Impact 6, ease 9: 5.4, times 1.5 for the external-critique MED bias: 8.1. The answer now reads "1, like any step, as in the written rules (6.9). The older cost of 2 stays an option on the Config page."; the OPEN-QUESTIONS note under it says the same, docs/DECISIONS.md is regenerated, and a DecisionsPage test pins the row.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: /decisions row 76 calls the surcharge of 2 written
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: rewrite the row 76 answer in OPEN-QUESTIONS.md and regenerate docs/DECISIONS.md
+- issue: #581
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 525, cloud tick)
 
 Pass 524 said on the /play move banner that the next-to-enemy cost is in movement (5acb8fa). No issues wait for triage, critique pass 67 ran 11 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 2 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. A read of the card face copy found the Mason and Engineer Build effect printed as "Build I, cost -1" and "Build I, cost -2": no unit, on the same face as "Cost 3 currency", so the cut reads like a currency discount on the card. The engine takes it off the material cost, and the /debug state line already says "each costs 1 material less". Impact 3, ease 8: 2.4. `topText` now prints "Build I, costs 1 material less" (plural for 2, "each" when the card builds more than once), read from `costReduction`; CardView tests pin both cards and the multi-build case.

@@ -112,6 +112,11 @@ describe('DecisionsPage', () => {
     expect(container.querySelector('[data-decided="76"]')?.textContent).toContain(
       'decided 2026-10-09',
     )
+    // Rule 6.9 writes no surcharge, so the cost of 2 is the older rule (critique pass 68).
+    const row76 = container.querySelector('[data-decided="76"]')?.textContent ?? ''
+    expect(row76).toContain('1, like any step, as in the written rules (6.9).')
+    expect(row76).toContain('The older cost of 2 stays an option on the Config page.')
+    expect(row76).not.toContain('written surcharge')
     // Open readings are not listed as decided.
     expect(numbers).not.toContain(63)
     expect(container.querySelector('nav a[href="#recent"]')).not.toBeNull()

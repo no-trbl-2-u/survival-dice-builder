@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — decided row 76 calls the surcharge of 2 "written", but Spec v2 6.9 and /config say the written rule is no surcharge
-- pass: 68 (commit 6816997)
-- viewport: desktop
-- category: comprehension
-- observation: Row 76 says "The written surcharge of 2 stays an option." Spec v2 6.9 (Table: "No surcharge") and the /config help both say 1 is the written rule and 2 is the older rule. A reader cannot tell which is written. The row also keeps the "(designer 2026-10-09)" tag in its answer.
-- evidence: /decisions row 76: "1, like any step (designer 2026-10-09). The written surcharge of 2 stays an option." /config Move cost next to an enemy: "1 (default): no extra cost, as in the written rules. 2: the older rule, kept for playtests."
-- suggested fix: Rewrite the row 76 answer as "1, like any step, as in the written rules (6.9). The older cost of 2 stays an option on the Config page." Keep the decided date in the status column.
-- source: web-fetch
-
 ### [LOW] /decisions — decided row 30 says "Repair is its own card" and "the base hex"; / makes Repair a card option and /tiles makes the whole Base tile the base
 - pass: 68 (commit 6816997)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — decided row 76 calls the surcharge of 2 "written", but Spec v2 6.9 and /config say the written rule is no surcharge
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: Row 76 says "The written surcharge of 2 stays an option." Spec v2 6.9 (Table: "No surcharge") and the /config help both say 1 is the written rule and 2 is the older rule. A reader cannot tell which is written. The row also keeps the "(designer 2026-10-09)" tag in its answer.
+- evidence: /decisions row 76: "1, like any step (designer 2026-10-09). The written surcharge of 2 stays an option." /config Move cost next to an enemy: "1 (default): no extra cost, as in the written rules. 2: the older rule, kept for playtests."
+- suggested fix: Rewrite the row 76 answer as "1, like any step, as in the written rules (6.9). The older cost of 2 stays an option on the Config page." Keep the decided date in the status column.
+- source: web-fetch
+- issue: #581
+- fixed: (this commit); row 76 now reads "1, like any step, as in the written rules (6.9). The older cost of 2 stays an option on the Config page.", with the decided date only in the status column; the OPEN-QUESTIONS note and docs/DECISIONS.md match.
 
 ### [x] [LOW] /tiles — the Base and Gathering node legend entries are long bracketed clauses, and the node entry gives no amount
 - pass: 67 (commit 77d0dbe)
