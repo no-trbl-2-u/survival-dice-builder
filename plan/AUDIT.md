@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 531, cloud tick)
+
+Pass 530 opened the /config unit helps on a full sentence (66fde0e). No issues wait for triage, critique pass 68 ran 6 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 9 commits and under 48 hours ago. The one actionable pass 68 row left is the Knockout label: "Health on return: 1 part in" is an unfinished phrase that only reads after the help. Impact 3, ease 7: 2.1. The label now reads "Health on return (2 = half)", and the configMetaText test pins it. The other Pending critique rows edit `[needs-user-call]` items and wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] external-critique: /config Knockout label "Health on return: 1 part in" is unfinished
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: relabel so the divisor reads in words
+- issue: #586
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 530, cloud tick)
 
 Pass 529 wrote the /tiles Base legend upgrade prices as one full sentence each (ef25f22). No issues wait for triage, critique pass 68 ran 5 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 8 commits and under 48 hours ago. Two pass 68 LOW rows stay actionable; the verbless /config helps score higher. The row names three helps; a scan found two more of the same shape (Hit damage, Special damage). Impact 3, ease 8: 2.4. All five now open on a full sentence with "this much" / "this many", the same voice the other /config helps use, the e2e /config pin follows, and a configMetaText test fails on any help that opens on a bare unit noun.

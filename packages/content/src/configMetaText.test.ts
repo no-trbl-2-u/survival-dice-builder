@@ -85,9 +85,10 @@ describe('config.meta.json marks the Spec v2 rule as the written one', () => {
     expect(labels.filter((l) => /\bclock\b/i.test(l))).toEqual([])
   })
 
-  it('14.4: the Knockout return health has a plain label and starts with the written default', () => {
+  it('14.4: the Knockout return health label says 2 = half in words (critique pass 68) and the help starts with the written default', () => {
     const entry = defaultConfigMeta['knockout.returnHealthDivisor']
-    expect(entry?.label).toBe('Health on return: 1 part in')
+    expect(entry?.label).toBe('Health on return (2 = half)')
+    expect(entry?.label).not.toMatch(/part in/)
     expect(entry?.label).not.toMatch(/divisor/i)
     expect(entry?.help).toMatch(/^2 \(default\): .*half their maximum health, rounded up/)
     expect(entry?.help).toContain('comes back at the start of the next round with half')

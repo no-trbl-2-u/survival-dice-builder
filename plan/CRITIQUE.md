@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Knockout label "Health on return: 1 part in" is an unfinished phrase
-- pass: 68 (commit 6816997)
-- viewport: desktop
-- category: comprehension
-- observation: The label only makes sense after you read the help below it. The value is a divisor (2 = half), and the label does not say so in words.
-- evidence: Label: "Health on return: 1 part in". Help: "2 (default): a knocked-out player comes back ... with half their maximum health ... 1: full health. 3: one third. 4: one quarter."
-- suggested fix: Label it "Health on return (2 = half)", or show the options as Full, Half, One third and One quarter if the field renderer supports labelled choices for a number field.
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -91,6 +82,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Knockout label "Health on return: 1 part in" is an unfinished phrase
+- pass: 68 (commit 6816997)
+- viewport: desktop
+- category: comprehension
+- observation: The label only makes sense after you read the help below it. The value is a divisor (2 = half), and the label does not say so in words.
+- evidence: Label: "Health on return: 1 part in". Help: "2 (default): a knocked-out player comes back ... with half their maximum health ... 1: full health. 3: one third. 4: one quarter."
+- suggested fix: Label it "Health on return (2 = half)", or show the options as Full, Half, One third and One quarter if the field renderer supports labelled choices for a number field.
+- source: web-fetch
+- issue: #586
+- fixed: (this commit). The label now reads "Health on return (2 = half)", so the divisor reads in words before the help; a configMetaText test pins it and fails on "part in".
 
 ### [x] [LOW] /config — several field helps open on a unit noun with no main verb ("Movement a Move pays to enter ...")
 - pass: 68 (commit 6816997)
