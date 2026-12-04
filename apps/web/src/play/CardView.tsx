@@ -18,8 +18,14 @@ export function topText(e: PrepareEffect, config: GameConfig): string {
       return `Move ${e.hexes}${e.ignoreEnemyCost ? ', no extra cost next to enemies' : ''}`
     case 'gather':
       return gatherText(e.amount, config)
-    case 'build':
-      return `Build ${LEVEL_NAMES[e.level] ?? e.level}${e.costReduction > 0 ? `, cost -${e.costReduction}` : ''}${e.times > 1 ? ` ${e.times} times` : ''}`
+    case 'build': {
+      // The cut is in materials, not the card's currency price printed on the same face.
+      const cut =
+        e.costReduction > 0
+          ? `, ${e.times > 1 ? 'each ' : ''}costs ${e.costReduction} ${e.costReduction === 1 ? 'material' : 'materials'} less`
+          : ''
+      return `Build ${LEVEL_NAMES[e.level] ?? e.level}${e.times > 1 ? ` ${e.times} times` : ''}${cut}`
+    }
     case 'rest':
       return `Rest: heal ${e.amount}`
     case 'engage':

@@ -38,6 +38,11 @@ describe('CardView', () => {
   it('writes effects in plain text', () => {
     expect(topText(card('blink').top, config)).toBe('Move 5, no extra cost next to enemies')
     expect(topText(card('architect').top, config)).toBe('Build I 2 times')
+    expect(topText(card('mason').top, config)).toBe('Build I, costs 1 material less')
+    expect(topText(card('engineer').top, config)).toBe('Build I, costs 2 materials less')
+    expect(topText({ kind: 'build', level: 1, costReduction: 1, times: 2 }, config)).toBe(
+      'Build I 2 times, each costs 1 material less',
+    )
     expect(topText({ kind: 'gather', amount: 2 }, config)).toBe(
       'Gather 2 on an unspent gathering node with no enemy on it (the node is spent)',
     )

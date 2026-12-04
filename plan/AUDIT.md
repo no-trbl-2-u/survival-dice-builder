@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-04 (pass 525, cloud tick)
+
+Pass 524 said on the /play move banner that the next-to-enemy cost is in movement (5acb8fa). No issues wait for triage, critique pass 67 ran 11 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 2 commits ago, so handing to /expand would repeat it. The /decisions rows still wait for /oversight. A read of the card face copy found the Mason and Engineer Build effect printed as "Build I, cost -1" and "Build I, cost -2": no unit, on the same face as "Cost 3 currency", so the cut reads like a currency discount on the card. The engine takes it off the material cost, and the /debug state line already says "each costs 1 material less". Impact 3, ease 8: 2.4. `topText` now prints "Build I, costs 1 material less" (plural for 2, "each" when the card builds more than once), read from `costReduction`; CardView tests pin both cards and the multi-build case.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] audit: Mason and Engineer card faces print the material cut as "cost -1"
+- category: voice
+- impact: 3
+- ease: 8
+- next: write the cut in topText as "costs N material(s) less"
+- issue: #580
+- fixed: (this commit)
+
 # Site audit — 2026-12-03 (pass 524, cloud tick)
 
 Pass 523 handed to /expand, which filed no new candidate (511bb22). No issues wait for triage, critique pass 67 ran 10 commits ago (under 24 hours), no build plan phase is pending (35 is blocked), and expand pass 44 ran 1 commit ago. The /decisions rows still wait for /oversight. A read of the /play banner copy found the Move line, when a hex next to an enemy costs more than the movement left, saying "A hex next to an enemy costs 2, more than you have left": the number has no unit, while the same line says "movement left" and the / and /config rule text (`moveCostText`) says "costs 2 movement". Impact 2, ease 9: 1.8. The banner now says "costs 2 movement, more than you have left", still read from `combat.moveCostNextToEnemy`; the nextStep test pins it.
