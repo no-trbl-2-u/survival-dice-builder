@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-03 at commit 492d063
-> Pass count: 44
+> Last pass: 2026-12-05 at commit 1d6ae69
+> Pass count: 45
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -45,7 +45,8 @@
 - re-evidence (expand pass 42): critique passes 64 (7293cba) and 65 (a47c871) filed another reading of this class, still Pending: row 67 blames the 10-card minimum, which the default "Add to the deck" never uses, and compares the 20 materials with all 6 upgrades where row 78 says only Shop I and Training I are in reach (MED). The window before pass 41 fixed 6 more readings by hand (538c199, bde4ccd, b34e0b1, 529c7e6, 43e2847, 46dd7c1) and this window 1 (7ff28ee, rows 59 and 66 named pages by path). A reading that leans on a config option the defaults do not use is a new shape the `citedRows` guard does not see. Score held at 3.5.
 - re-evidence (expand pass 43): b7ae7e4 fixed reading 67 by hand (critique pass 65 MED): it now states its problem under the default rules, with the 2 upgrades in reach. The four `[needs-user-call]` /decisions rows from critique passes 20-21 and the four from passes 25-65 are still Pending; audit passes 497-509 each skip them for /oversight. Score held at 3.5.
 - re-evidence (expand pass 44): the eight `[needs-user-call]` /decisions rows from critique passes 20 to 65 are still Pending; audit passes 511-523 each skip them for /oversight. Score held at 3.5.
-- last re-evidenced: 2026-12-03
+- re-evidence (expand pass 45): critique passes 68 (e322090) and 69 (01f9dc8) filed no new /decisions check row; the eight `[needs-user-call]` rows from critique passes 20 to 65 are still the whole Pending queue, and audit passes 537-540 each skip them for /oversight. Score held at 3.5.
+- last re-evidenced: 2026-12-05
 
 ### [ ] [score 1.0] Milestones a default run can reach: every milestone reachable, or marked out of reach with its reason
 - proposed: 2026-10-17, expand pass 13
@@ -466,6 +467,8 @@
   - Seed the ledger from the equivalences already argued in AUDIT passes 446-468.
 - estimated phases: 1
 - conflicts: rule 3 (the gate must not grow; this stays off it). Adds a devDependency (license check). A new `.github/workflows/` file may be outside the cloud token's scope ([needs-user-call] for the schedule half only). Not the Considered "A test for every module" row: that class was untested modules and has closed; this one is tested modules whose tests miss a broken rule.
+- re-evidence (expand pass 45): 4 of the 20 commits since pass 44 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 537-540: 8d20e4c (the exchange +1 die rng advance and a bottom-half heal in `api.ts`, 7.8), 08ed72c (`knockOut` could drop the in-play pile, 14.2), a4d2f6c (`allTargets` player health tie-break, 9.3 row 15) and 1d6ae69 (`adjacentStructures` Barricade-before-Tower order, 7.12, scored 3.2). Each probe again leaves its equivalent and unreachable survivors in AUDIT prose only (pass 540: 4 survivors of 13 in `structures.ts`; the `freeFigurePlaces` clamp at 1.6, `damageBase` and `towerShoots` paths at 0.8 carried as "next in line"). Still no mutation script in the repo. Score held at 4.5.
+- last re-evidenced: 2026-12-05
 
 ## Considered (below threshold)
 
