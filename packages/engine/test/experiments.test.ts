@@ -10,7 +10,7 @@ import {
 } from '../src/enemies/spawning.ts'
 import { forcedReveal, forcedRevealDue } from '../src/explore/explore.ts'
 import { gather } from '../src/gather/gather.ts'
-import { hexDistance, type Axial } from '../src/hex.ts'
+import { hexDistance, tileHexes, type Axial } from '../src/hex.ts'
 import { createGame, deserialize, legalActions, serialize, type GameState } from '../src/index.ts'
 import { scriptedChoice, walk } from './helpers/policy.ts'
 import { spawnEnemy } from '../src/map/spawn.ts'
@@ -249,6 +249,17 @@ describe('row 70 spawn range (spawn.nodeRange)', () => {
     expect(nodeInRange(tower, node)).toBe(true)
     const knocked = { ...figure, players: [{ ...figure.players[0]!, knockedOut: true }] }
     expect(nodeInRange(knocked, node)).toBe(false)
+  })
+
+  it('a Base tile hex alone keeps a node in range, with no figure or defense near', () => {
+    const s = board(far(), { q: 0, r: 0 }, [])
+    const empty = { ...s, players: [{ ...s.players[0]!, knockedOut: true }], defenses: [] }
+    const node = spawnNodes(empty)[0]!
+    const reach = Math.min(...tileHexes(BASE_HEX).map((h) => hexDistance(h, node.hex)))
+    const at = (nodeRange: number) => ({ ...empty, config: withConfig({ spawn: { nodeRange } }) })
+    expect(nodeInRange(at(reach), node)).toBe(true)
+    expect(activeSpawnNodes(at(reach))).toEqual([node])
+    expect(nodeInRange(at(reach - 1), node)).toBe(false)
   })
 })
 

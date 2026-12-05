@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 542, cloud tick)
+
+Pass 541 pinned the `freeFigurePlaces` clamp on an over-full Base tile hex (3acd03a). No issues wait for triage, critique pass 69 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 1 commit ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A mutation probe of `enemies/movement.ts` (13 mutants) left 1 survivor, `chooseRoute` staying at distance `< 1` instead of `<= 1`, and it is equivalent: `pathNextTo` already returns an empty path at distance 1. A mutation probe of `enemies/spawning.ts` (17 mutants) left 4 survivors across the engine and bot suites. The worst one: `nodeInRange` (row 70, `spawn.nodeRange`) can drop the Base tile hexes from its anchors with every test green, because the row 70 test names a Base tile hex as an anchor but checks only a figure and a Tower. With the option on and every figure away or knocked out, a node next to the base would then stop spawning. Impact 3, ease 9: 2.7. A new row 70 test knocks out the only player, clears the defenses, and expects the node to spawn at a range equal to its distance from the nearest Base tile hex, and not at 1 less; the mutation fails it. Next in line: under the threat dice calendar an elite node can spawn `day.grunts` elites instead of `day.elites` (2 raids give each elite node 2 elites, not 1), and the extra elites can go to the node nearest the base among all nodes, not the active ones (impact 3, ease 8: 2.4). The `calendarDay` event's `faces` is unpinned too (impact 1, ease 9: 0.9).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the row 70 spawn range Base tile hex anchor is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: add a row 70 test with no figure or defense, a node exactly `nodeRange` from the nearest Base tile hex
+- issue: #597
+- fixed: (this commit)
+
+### [ ] [2.4] tests: an elite node's count under the threat dice calendar is unpinned
+- category: tests
+- impact: 3
+- ease: 8
+- next: roll a 2-raid threat dice day with a grunt and an elite node active; expect 2 grunts and 1 elite, and the extra elites at the nearest active node
+
 # Site audit — 2026-12-05 (pass 541, cloud tick)
 
 Pass 540 pinned the 7.12 Barricade-before-Tower order in a siege (1d6ae69), and expand pass 45 ran right after it (f11d9da). No issues wait for triage, critique pass 69 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 0 commits ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. The pass 538 `freeFigurePlaces` clamp is next in line: `freeFigurePlaces` (3.8, 4.6) can drop its `Math.max(0, ...)` with every test green, because no knockout test puts more figures on a Base tile hex than `rulings.figuresPerHex`. A hex over the limit (a 2-figure hex after the designer lowers the limit, or a figure put there under an older save) would then take free places from the other hexes, and a knocked-out player would wait a round with a free hex open. Impact 2, ease 8: 1.6. A new knockout test puts p1 and p2 on the base centre (limit 1) and an enemy on 5 of the 6 outer Base tile hexes, then expects the knocked-out p3 to return to the one free place; the mutation fails it. Next in line: a base knockout leaves `active` set (`damageBase` can drop `active: null`) and a missing Tower in `towerShoots` keeps its queue entry; neither path is reachable in play today (impact 1, ease 8: 0.8).
