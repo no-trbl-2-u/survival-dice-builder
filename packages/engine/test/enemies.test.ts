@@ -123,6 +123,25 @@ describe('targets (9.3)', () => {
     expect(rankTargets(even, { q: 3, r: 0 }).map((t) => t.id)).toEqual(['t-a', 't-b', 'base', 'p1'])
   })
 
+  it('9.3 row 15 two players at equal distance: the one with less health, then id', () => {
+    // From (3,0) both players are 2 away and the base 3; with no pull the players come first.
+    const two = (h1: number, h2: number) => {
+      const s = board(corridor(-6, 6), { q: 5, r: 0 }, [], { config: pull(0) })
+      const p = s.players[0]!
+      return {
+        ...s,
+        players: [
+          { ...p, id: 'p2', hex: { q: 1, r: 0 }, health: h2 },
+          { ...p, id: 'p1', hex: { q: 5, r: 0 }, health: h1 },
+        ],
+      }
+    }
+    expect(rankTargets(two(5, 2), { q: 3, r: 0 }).map((t) => t.id)).toEqual(['p2', 'p1', 'base'])
+    expect(rankTargets(two(2, 5), { q: 3, r: 0 }).map((t) => t.id)).toEqual(['p1', 'p2', 'base'])
+    // Equal health: id order, not seat order.
+    expect(rankTargets(two(4, 4), { q: 3, r: 0 }).map((t) => t.id)).toEqual(['p1', 'p2', 'base'])
+  })
+
   it('core loop v2 row 56 enemies prefer a structure unless a player is 2 hexes nearer', () => {
     // From (3,0): the base is 3 away. A player 2 away (1 nearer) does not pull the enemy.
     const near = board(corridor(-6, 6), { q: 5, r: 0 }, [])

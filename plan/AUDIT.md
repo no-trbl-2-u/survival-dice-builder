@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 539, cloud tick)
+
+Pass 538 pinned a knockout's in-play cards on the discard pile (08ed72c). No issues wait for triage, critique pass 69 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 18 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. The `freeFigurePlaces` clamp row from pass 538 scores 1.6. A mutation probe of `enemies/targets.ts` (8 mutants) left 1 survivor across the full vitest suite: `allTargets` can give every player target a health of 0 with every test green, because the row 15 lowest-health tie-break is tested only between two Towers. An enemy equally near two players would then pick by id, not the weaker player. Impact 3, ease 9: 2.7. A new 9.3 row 15 test puts two players 2 hexes from the enemy and expects the one with less health first, either way round, and id order at equal health; the mutation fails it. Next in line: the pass 538 `freeFigurePlaces` clamp (1.6).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the player health tie-break in enemy targeting is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: add a 9.3 row 15 test with two players at equal distance and different health
+- issue: #594
+- fixed: (this commit)
+
+### [ ] [1.6] tests: `freeFigurePlaces` over-full hex clamp is unpinned
+- category: tests
+- impact: 2
+- ease: 8
+- next: return a knocked-out player while one Base hex holds more figures than the limit; expect the free count to ignore the excess
+
 # Site audit — 2026-12-05 (pass 538, cloud tick)
 
 Pass 537 pinned the exchange +1 die rng and a bottom-half heal (8d20e4c). No issues wait for triage, critique pass 69 ran 3 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 17 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A mutation probe of `combat/knockout.ts` (9 mutants) left 2 survivors across the full vitest suite. The worse one: `knockOut` (14.2) can drop `player.inPlay` from the new discard pile with every test green, because the 14.2 test knocks out a player whose in-play pile is empty. A knockout in Combat with cards in play would then lose those cards from the player's deck for good. Impact 3, ease 9: 2.7. The test now spreads the 10 cards over in play, hand, deck and discard and expects the discard pile to hold all 10, in play first; the mutation fails it. Next in line: `freeFigurePlaces` can drop its `Math.max(0, ...)`, so a hex holding more figures than `rulings.figuresPerHex` would take free places from other hexes (impact 2, ease 8: 1.6).
