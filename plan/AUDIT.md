@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 540, cloud tick)
+
+Pass 539 pinned the player health tie-break in enemy targeting (a4d2f6c). No issues wait for triage, critique pass 69 ran 5 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 19 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A mutation probe of `enemies/structures.ts` (13 mutants) left 4 survivors across the full vitest suite. The worse one: `adjacentStructures` can treat every defense as a Tower with every test green, because the only 7.12 test puts a Barricade next to the base, never next to a Tower. An enemy next to both would then attack whichever has the lower id, so a Tower with a lower id would be hit before the Barricade, against the written 7.12 order. The id tie-break between 2 structures of the same kind is unpinned too. Impact 4, ease 8: 3.2. A new 7.12 test puts a Tower `a1` and a Barricade `b1` next to an enemy and expects `b1` attacked. It then puts 2 Barricades next to the enemy, the higher id listed first, and expects the lower id attacked. Both mutations fail it. Next in line: the pass 538 `freeFigurePlaces` clamp (1.6). After that, a base knockout leaves `active` set (`damageBase` can drop `active: null`) and a missing Tower in `towerShoots` keeps its queue entry; neither path is reachable in play today (impact 1, ease 8: 0.8).
+
+## Top 5 findings (scored)
+
+### [x] [3.2] tests: the 7.12 Barricade-before-Tower order is unpinned
+- category: tests
+- impact: 4
+- ease: 8
+- next: add a 7.12 test with a Barricade and a lower-id Tower next to one enemy, and 2 Barricades in reverse id order
+- issue: #595
+- fixed: (this commit)
+
+### [ ] [1.6] tests: `freeFigurePlaces` over-full hex clamp is unpinned
+- category: tests
+- impact: 2
+- ease: 8
+- next: return a knocked-out player while one Base hex holds more figures than the limit; expect the free count to ignore the excess
+
 # Site audit — 2026-12-05 (pass 539, cloud tick)
 
 Pass 538 pinned a knockout's in-play cards on the discard pile (08ed72c). No issues wait for triage, critique pass 69 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 18 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. The `freeFigurePlaces` clamp row from pass 538 scores 1.6. A mutation probe of `enemies/targets.ts` (8 mutants) left 1 survivor across the full vitest suite: `allTargets` can give every player target a health of 0 with every test green, because the row 15 lowest-health tie-break is tested only between two Towers. An enemy equally near two players would then pick by id, not the weaker player. Impact 3, ease 9: 2.7. A new 9.3 row 15 test puts two players 2 hexes from the enemy and expects the one with less health first, either way round, and id order at equal health; the mutation fails it. Next in line: the pass 538 `freeFigurePlaces` clamp (1.6).

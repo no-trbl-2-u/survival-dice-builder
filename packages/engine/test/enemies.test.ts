@@ -387,6 +387,19 @@ describe('Towers and structures (7.6, 7.11-7.12, 12.3, 14.1)', () => {
     expect(siege(s)[1][0]).toMatchObject({ structure: 'd1' })
   })
 
+  it('7.12 an enemy attacks a Barricade before a Tower, and 2 Barricades in id order', () => {
+    // The Tower's id sorts first, so only the structure kind puts the Barricade ahead of it.
+    const kinds = board(corridor(-6, 6), { q: -6, r: 0 }, [grunt('e1', 3, 0)], {
+      defenses: [defense('a1', 'tower', 2, 0, 3), defense('b1', 'barricade', 4, 0, 4)],
+    })
+    expect(siege(kinds)[1][0]).toMatchObject({ type: 'structureAttacked', structure: 'b1' })
+    // The Barricade listed first has the higher id; the lower id is attacked.
+    const ids = board(corridor(-6, 6), { q: -6, r: 0 }, [grunt('e1', 3, 0)], {
+      defenses: [defense('d2', 'barricade', 2, 0, 4), defense('d1', 'barricade', 4, 0, 4)],
+    })
+    expect(siege(ids)[1][0]).toMatchObject({ type: 'structureAttacked', structure: 'd1' })
+  })
+
   it('Spec v2 7.11 an enemy next to a player also does the siege', () => {
     const s = board(corridor(-6, 6), { q: 2, r: 0 }, [grunt('e1', 1, 0)])
     expect(siege(s)[1][0]).toMatchObject({ type: 'structureAttacked', structure: 'base' })
