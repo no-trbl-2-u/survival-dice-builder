@@ -179,12 +179,20 @@ describe('limits and options with the calendar on', () => {
     ).toEqual([false, true])
   })
 
-  it('7.3 threat dice with no Raid spawn nothing at any node', () => {
-    const s = board('threat-dice', { round: 1 })
+  it('7.3 threat dice with no Raid spawn nothing at any node, an elite spawn node included', () => {
+    // Ash Waste has a spawn node and an elite spawn node.
+    const map = placeTile(
+      placeTile(EMPTY_MAP, tile('broken-village'), BASE_HEX, 0),
+      tile('ash-waste'),
+      { q: 2, r: 1 },
+      0,
+    )
+    const s = board('threat-dice', { round: 1, map })
     const calm = Array.from({ length: 50 }, (_, rng) => ({ ...s, rng }))
       .filter((t) => threatDiceDay(t)[0].faces?.[0] === 'calm')
       .at(0)
     expect(calm).toBeDefined()
+    expect(threatDiceDay(calm ?? s)[0]).toMatchObject({ grunts: 0, elites: 0, extraElites: 0 })
     expect(spawnAtNodes(calm ?? s)[0].enemies).toEqual([])
   })
 
@@ -209,6 +217,14 @@ describe('limits and options with the calendar on', () => {
     const kinds = after.enemies.map((e) => e.kind)
     expect(kinds.filter((k) => k === 'grunt')).toHaveLength(2)
     expect(kinds.filter((k) => k === 'elite')).toHaveLength(1)
+  })
+
+  it('7.3 threat dice: 1 Boon gives a Respite; 2 Boons give a Respite and a Harvest', () => {
+    const s = board('threat-dice', { round: 4, spentNodes: [{ q: 3, r: 1 }] })
+    expect(threatDiceDay(rolling(s, ['boon', 'calm']))[0].boons).toEqual(['respite'])
+    const twice = rolling(s, ['boon', 'boon'])
+    expect(threatDiceDay(twice)[0].boons).toEqual(['respite', 'harvest'])
+    expect(spawnAtNodes(twice)[0].spentNodes).toEqual([])
   })
 
   it('7.3 threat dice: an Elite face spawns at the active node nearest the base, not a waiting one', () => {
