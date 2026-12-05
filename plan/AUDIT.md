@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 543, cloud tick)
+
+Pass 542 pinned the row 70 spawn range Base tile hex anchor (94d5041). No issues wait for triage, critique pass 69 ran 9 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 2 commits ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. Pass 542's next in line: under the threat dice calendar, `threatDiceDay` can give elite nodes `raids` elites (2 Raids would put 2 elites on each elite node, not 1), and `spawnAtNodes` can send a day's extra elites to the node nearest the base among all nodes, a waiting one included, with every test green. Impact 3, ease 8: 2.4. Two calendar tests now roll the threat dice from a found seed: 2 Raids with Ash Waste active expect 2 grunts and 1 elite, and an Elite face with Ash Waste waiting (`newTileDelay` 1) beside the base expects the one elite on Stony Fields, 2 tiles out. Each mutation fails its test. Next in line: the `calendarDay` event's `faces` is unpinned (impact 1, ease 9: 0.9).
+
+## Top 5 findings (scored)
+
+### [x] [2.4] tests: an elite node's count under the threat dice calendar is unpinned
+- category: tests
+- impact: 3
+- ease: 8
+- next: roll a 2-raid threat dice day with a grunt and an elite node active; expect 2 grunts and 1 elite, and the extra elites at the nearest active node
+- issue: #598
+- fixed: (this commit)
+
+### [ ] [0.9] tests: the `calendarDay` event's `faces` is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: expect the threat dice faces on the calendarDay event from spawnAtNodes
+
 # Site audit — 2026-12-05 (pass 542, cloud tick)
 
 Pass 541 pinned the `freeFigurePlaces` clamp on an over-full Base tile hex (3acd03a). No issues wait for triage, critique pass 69 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 1 commit ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A mutation probe of `enemies/movement.ts` (13 mutants) left 1 survivor, `chooseRoute` staying at distance `< 1` instead of `<= 1`, and it is equivalent: `pathNextTo` already returns an empty path at distance 1. A mutation probe of `enemies/spawning.ts` (17 mutants) left 4 survivors across the engine and bot suites. The worst one: `nodeInRange` (row 70, `spawn.nodeRange`) can drop the Base tile hexes from its anchors with every test green, because the row 70 test names a Base tile hex as an anchor but checks only a figure and a Tower. With the option on and every figure away or knocked out, a node next to the base would then stop spawning. Impact 3, ease 9: 2.7. A new row 70 test knocks out the only player, clears the defenses, and expects the node to spawn at a range equal to its distance from the nearest Base tile hex, and not at 1 less; the mutation fails it. Next in line: under the threat dice calendar an elite node can spawn `day.grunts` elites instead of `day.elites` (2 raids give each elite node 2 elites, not 1), and the extra elites can go to the node nearest the base among all nodes, not the active ones (impact 3, ease 8: 2.4). The `calendarDay` event's `faces` is unpinned too (impact 1, ease 9: 0.9).

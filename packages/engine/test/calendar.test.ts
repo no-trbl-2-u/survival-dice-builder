@@ -12,6 +12,7 @@ import {
 } from '../src/enemies/calendar.ts'
 import { spawnAtNodes, spawnCount } from '../src/enemies/spawning.ts'
 import { createGame, type GameState } from '../src/index.ts'
+import { hexKey } from '../src/hex.ts'
 import { BASE_HEX, EMPTY_MAP, placeTile } from '../src/map/tiles.ts'
 
 /** Event Calendar experiment (7.3, designer 2026-10-11): the 3 systems the model ranked first. */
@@ -185,6 +186,55 @@ describe('limits and options with the calendar on', () => {
       .at(0)
     expect(calm).toBeDefined()
     expect(spawnAtNodes(calm ?? s)[0].enemies).toEqual([])
+  })
+
+  /** The first of 200 RNG seeds whose round 4 threat dice (2 dice) roll `faces`. */
+  const rolling = (s: GameState, faces: readonly string[]): GameState => {
+    const hit = Array.from({ length: 200 }, (_, rng) => ({ ...s, rng })).find(
+      (t) => JSON.stringify(threatDiceDay(t)[0].faces) === JSON.stringify(faces),
+    )
+    expect(hit).toBeDefined()
+    return hit ?? s
+  }
+
+  it('7.3 threat dice: 2 Raids give a grunt node 2 grunts and an elite node 1 elite', () => {
+    const map = placeTile(
+      placeTile(EMPTY_MAP, tile('broken-village'), BASE_HEX, 0),
+      tile('ash-waste'),
+      { q: 2, r: 1 },
+      0,
+    )
+    const s = rolling(board('threat-dice', { round: 4, map }), ['raid', 'raid'])
+    const [after] = spawnAtNodes(s)
+    const kinds = after.enemies.map((e) => e.kind)
+    expect(kinds.filter((k) => k === 'grunt')).toHaveLength(2)
+    expect(kinds.filter((k) => k === 'elite')).toHaveLength(1)
+  })
+
+  it('7.3 threat dice: an Elite face spawns at the active node nearest the base, not a waiting one', () => {
+    // Ash Waste touches the base but was revealed this round, so with newTileDelay 1 it waits;
+    // Stony Fields, 2 tiles out, is the only active node.
+    const map = placeTile(
+      placeTile(
+        placeTile(EMPTY_MAP, tile('broken-village'), BASE_HEX, 0),
+        tile('stony-fields'),
+        { q: 4, r: 2 },
+        0,
+      ),
+      tile('ash-waste'),
+      { q: 2, r: 1 },
+      4,
+    )
+    const base = board('threat-dice', { round: 4, map })
+    const delayed = {
+      ...base,
+      config: { ...base.config, spawn: { ...base.config.spawn, newTileDelay: 1 } },
+    }
+    const s = rolling(delayed, ['elite', 'calm'])
+    const [after] = spawnAtNodes(s)
+    expect(after.enemies.map((e) => [e.kind, after.map.hexes[hexKey(e.hex)]?.tile])).toEqual([
+      ['elite', 'stony-fields'],
+    ])
   })
 
   it('7.3 the calendar ramp replaces spawn.rampEvery; off keeps it', () => {
