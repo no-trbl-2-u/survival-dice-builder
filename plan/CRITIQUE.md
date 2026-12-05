@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — "Enemy miniature limit" has no heading of its own, so in heading order it falls under Experience
-- pass: 69 (commit 6ff71a4)
-- viewport: desktop
-- category: comprehension
-- observation: The field is a top-level key, so it renders loose in the root Rules group, between the Experience box and the "Forced reveal (experiment)" box. On screen it sits outside both boxes with no label of its own. In the heading outline (screen reader, page text) it comes after the Experience h2 and before the next h2, so it reads as an experience setting.
-- evidence: /config page text order: Experience > "Experience for level 2", "Step increase", "Extra experience for an elite", "Level up when an elite spawns", "Enemy miniature limit" ("The most enemies on the map. ..."), then "Forced reveal (experiment)". `packages/content/data/config.meta.json:146-177` (`miniatureLimit` is top level, between `experience.*` and `clock`).
-- suggested fix: Give the root-level fields a heading of their own (for example "Enemies" or "General"), or render them before the first group, so no loose field sits between two sections; pin the order in the ConfigPage test.
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -91,6 +82,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — "Enemy miniature limit" has no heading of its own, so in heading order it falls under Experience
+- pass: 69 (commit 6ff71a4)
+- viewport: desktop
+- category: comprehension
+- observation: The field is a top-level key, so it renders loose in the root Rules group, between the Experience box and the "Forced reveal (experiment)" box. On screen it sits outside both boxes with no label of its own. In the heading outline (screen reader, page text) it comes after the Experience h2 and before the next h2, so it reads as an experience setting.
+- evidence: /config page text order: Experience > "Experience for level 2", "Step increase", "Extra experience for an elite", "Level up when an elite spawns", "Enemy miniature limit" ("The most enemies on the map. ..."), then "Forced reveal (experiment)". `packages/content/data/config.meta.json:146-177` (`miniatureLimit` is top level, between `experience.*` and `clock`).
+- suggested fix: Give the root-level fields a heading of their own (for example "Enemies" or "General"), or render them before the first group, so no loose field sits between two sections; pin the order in the ConfigPage test.
+- source: web-fetch
+- issue: #591
+- fixed: (this commit). The /config form renders a group's own fields before its nested groups, so the limit sits first, under the plain Rules legend and before the Players section; a ConfigPage test pins it and fails if any field follows a nested group.
 
 ### [x] [LOW] /config — the Knockout label "Health on return: 1 part in" is an unfinished phrase
 - pass: 68 (commit 6816997)

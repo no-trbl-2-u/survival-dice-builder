@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 536, cloud tick)
+
+Critique pass 69 ran at 6ff71a4 and filed 1 row (low). No issues wait for triage, critique pass 69 ran 1 commit ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 14 commits and under 48 hours ago, so handing to /expand would repeat it. The pass 69 row is the one actionable Pending critique row: on /config the root-level "Enemy miniature limit" field renders after the Experience section and before Forced reveal, so in the heading outline it reads as an Experience setting. Impact 3, ease 9: 2.7. The /config form now renders a group's own fields before its nested groups (`fieldOrder`), so the limit sits first, under the plain "Rules" legend and before the Players h2. A ConfigPage test pins the limit before the first section and fails if any field follows a nested group at any depth.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] critique pass 69: /config Enemy miniature limit reads as an Experience setting
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: render root-level fields before the first group in the /config form
+- issue: #591
+- fixed: (this commit)
+
 # Site audit — 2026-12-04 (pass 535, cloud tick)
 
 Pass 534 opened the /tiles spawn node legend lines on "It gets" (6eaa3bc). No issues wait for triage, critique pass 68 ran 10 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 13 commits and under 48 hours ago, so handing to /expand would repeat it. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A read of the live /credits page found its lede, and the page description, opening on a fragment with no main verb ("Every asset in the game, with its license."), while the other page ledes and descriptions are full sentences. Impact 2, ease 9: 1.8. Both now read "This page lists every asset in the game and its license.", a CreditsPage test pins the lede, and the e2e static pin follows.

@@ -227,6 +227,31 @@ export function groupHeading(depth: number, label: string): ReactNode {
   return <Heading className={styles.groupHeading}>{label}</Heading>
 }
 
+/** Whether a schema node renders as a settings group (a fieldset with a heading). */
+function isGroup(schema: SchemaNode): boolean {
+  const type = schema.def.type
+  if ((type === 'default' || type === 'optional') && schema.def.innerType) {
+    return isGroup(schema.def.innerType)
+  }
+  return type === 'object' && schema.shape !== undefined
+}
+
+/**
+ * The order a group's children render in: its own fields first, then its
+ * nested groups, each in schema order. A field after a group would sit under
+ * that group's heading in the heading outline (the root-level miniature limit
+ * read as an Experience setting, critique pass 69).
+ */
+export function fieldOrder(
+  shape: Readonly<Record<string, SchemaNode>>,
+): readonly (readonly [string, SchemaNode])[] {
+  const entries = Object.entries(shape)
+  return [
+    ...entries.filter(([, child]) => !isGroup(child)),
+    ...entries.filter(([, child]) => isGroup(child)),
+  ]
+}
+
 function Field({ schema, value, path, draft, problems, onChange }: FieldProps): ReactNode {
   const id = fieldId(path)
   const meta = path.length > 0 ? defaultConfigMeta[path.join('.')] : undefined
@@ -253,7 +278,7 @@ function Field({ schema, value, path, draft, problems, onChange }: FieldProps): 
             {meta.help}
           </p>
         ) : null}
-        {Object.entries(schema.shape).map(([key, child]) => (
+        {fieldOrder(schema.shape).map(([key, child]) => (
           <Field
             key={key}
             schema={child}

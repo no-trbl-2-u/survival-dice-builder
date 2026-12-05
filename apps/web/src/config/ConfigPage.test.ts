@@ -1,8 +1,14 @@
-import { defaultContent } from '@survival/content'
+import { defaultContent, GameConfigSchema } from '@survival/content'
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
-import { cardCount, draftCombatModel, groupHeading, SundialDaysEditor } from './ConfigPage.tsx'
+import {
+  cardCount,
+  draftCombatModel,
+  fieldOrder,
+  groupHeading,
+  SundialDaysEditor,
+} from './ConfigPage.tsx'
 
 describe('draftCombatModel', () => {
   it("reads the draft's Combat model, else the default config's", () => {
@@ -33,6 +39,38 @@ describe('groupHeading', () => {
     expect(html(1)).toMatch(/^<h2 [^>]*>Combat<\/h2>$/)
     expect(html(2)).toMatch(/^<h3 [^>]*>Combat<\/h3>$/)
     expect(html(3)).toMatch(/^<h3 [^>]*>Combat<\/h3>$/)
+  })
+})
+
+describe('fieldOrder', () => {
+  type Node = Parameters<typeof fieldOrder>[0][string]
+  const group = (node: Node): Node | undefined => {
+    const inner = node.def.innerType
+    if ((node.def.type === 'default' || node.def.type === 'optional') && inner) return group(inner)
+    return node.def.type === 'object' && node.shape ? node : undefined
+  }
+
+  it('puts the root-level miniature limit before the first section, not under Experience (critique pass 69)', () => {
+    const root = GameConfigSchema as unknown as Node
+    const keys = fieldOrder(root.shape!).map(([key]) => key)
+    expect(keys[0]).toBe('miniatureLimit')
+    expect(keys.indexOf('miniatureLimit')).toBeLessThan(keys.indexOf('players'))
+  })
+
+  it('never renders a field after a nested group, at any depth', () => {
+    const check = (node: Node, path: string): void => {
+      let seenGroup = ''
+      for (const [key, child] of fieldOrder(node.shape!)) {
+        const sub = group(child)
+        if (sub) {
+          seenGroup = key
+          check(sub, `${path}${key}.`)
+        } else {
+          expect(seenGroup, `${path}${key} follows the ${seenGroup} group`).toBe('')
+        }
+      }
+    }
+    check(GameConfigSchema as unknown as Node, '')
   })
 })
 
