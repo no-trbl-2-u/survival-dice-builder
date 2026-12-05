@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 538, cloud tick)
+
+Pass 537 pinned the exchange +1 die rng and a bottom-half heal (8d20e4c). No issues wait for triage, critique pass 69 ran 3 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 17 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A mutation probe of `combat/knockout.ts` (9 mutants) left 2 survivors across the full vitest suite. The worse one: `knockOut` (14.2) can drop `player.inPlay` from the new discard pile with every test green, because the 14.2 test knocks out a player whose in-play pile is empty. A knockout in Combat with cards in play would then lose those cards from the player's deck for good. Impact 3, ease 9: 2.7. The test now spreads the 10 cards over in play, hand, deck and discard and expects the discard pile to hold all 10, in play first; the mutation fails it. Next in line: `freeFigurePlaces` can drop its `Math.max(0, ...)`, so a hex holding more figures than `rulings.figuresPerHex` would take free places from other hexes (impact 2, ease 8: 1.6).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: a knockout's in-play cards are unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: spread the cards over every pile in the 14.2 knockout test and expect all 10 on the discard pile
+- issue: #593
+- fixed: (this commit)
+
+### [ ] [1.6] tests: `freeFigurePlaces` over-full hex clamp is unpinned
+- category: tests
+- impact: 2
+- ease: 8
+- next: return a knocked-out player while one Base hex holds more figures than the limit; expect the free count to ignore the excess
+
 # Site audit — 2026-12-05 (pass 537, cloud tick)
 
 Pass 536 rendered the /config root-level fields before the first section (0a159ff). No issues wait for triage, critique pass 69 ran 2 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 16 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. Pass 486 named two `applyBottomEffect` survivors as next in line, and neither was pinned: under the exchange playtest option (OPEN-QUESTIONS row 72), Scout's +1 die can drop the rng advance, and a bottom-half heal (Bandage, Field Medic, Sanctuary) can log any rule id, with every engine test green, because the Scout test checks only the dice count and no test plays a heal card's bottom half. A stale rng would make the next roll repeat the +1 die's faces. Impact 3, ease 9: 2.7. Two api.test.ts tests now expect the `extraDice` event (7.8) with the added faces and a moved rng, and a heal of 1 to max health logged as `healed` (7.8); both mutations fail them. The older `damageDefense` 0-damage row (pass 445) is already pinned in enemies.test.ts.

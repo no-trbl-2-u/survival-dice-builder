@@ -25,8 +25,17 @@ describe('knockout (core loop v2, row 55)', () => {
   it('Spec v2 14.2 a knocked-out player loses all guard, materials and currency and puts every card on the discard pile', () => {
     const s = duo()
     const p1 = s.players[0]!
+    // Every pile holds cards: 2 in play (a Combat knockout), 3 in hand, 3 in the deck, 2 discarded.
+    const cards = [...p1.hand, ...p1.deck, ...p1.discard, ...p1.inPlay]
+    expect(cards).toHaveLength(10)
+    const piles = {
+      inPlay: cards.slice(0, 2),
+      hand: cards.slice(2, 5),
+      deck: cards.slice(5, 8),
+      discard: cards.slice(8),
+    }
     const [out, events] = knockOut(
-      { ...s, players: [{ ...p1, guard: 3, materials: 4, currency: 5 }, s.players[1]!] },
+      { ...s, players: [{ ...p1, ...piles, guard: 3, materials: 4, currency: 5 }, s.players[1]!] },
       'p1',
     )
     expect(out.players[0]).toMatchObject({
@@ -38,7 +47,13 @@ describe('knockout (core loop v2, row 55)', () => {
     })
     expect(out.players[0]!.deck).toEqual([])
     expect(out.players[0]!.hand).toEqual([])
-    expect(out.players[0]!.discard).toHaveLength(10)
+    expect(out.players[0]!.inPlay).toEqual([])
+    expect(out.players[0]!.discard).toEqual([
+      ...piles.inPlay,
+      ...piles.hand,
+      ...piles.deck,
+      ...piles.discard,
+    ])
     expect(out.active).toBeNull()
     expect(events).toEqual([
       { type: 'playerKnockedOut', rule: '14.2', player: 'p1', materialsLost: 4, currencyLost: 5 },
