@@ -1,13 +1,22 @@
 # Critique log
 
-> Last pass: 2026-12-04 at commit 6816997
-> Pass count: 68
+> Last pass: 2026-12-05 at commit 6ff71a4
+> Pass count: 69
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /config — "Enemy miniature limit" has no heading of its own, so in heading order it falls under Experience
+- pass: 69 (commit 6ff71a4)
+- viewport: desktop
+- category: comprehension
+- observation: The field is a top-level key, so it renders loose in the root Rules group, between the Experience box and the "Forced reveal (experiment)" box. On screen it sits outside both boxes with no label of its own. In the heading outline (screen reader, page text) it comes after the Experience h2 and before the next h2, so it reads as an experience setting.
+- evidence: /config page text order: Experience > "Experience for level 2", "Step increase", "Extra experience for an elite", "Level up when an elite spawns", "Enemy miniature limit" ("The most enemies on the map. ..."), then "Forced reveal (experiment)". `packages/content/data/config.meta.json:146-177` (`miniatureLimit` is top level, between `experience.*` and `clock`).
+- suggested fix: Give the root-level fields a heading of their own (for example "Enemies" or "General"), or render them before the first group, so no loose field sits between two sections; pin the order in the ConfigPage test.
+- source: web-fetch
 
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
