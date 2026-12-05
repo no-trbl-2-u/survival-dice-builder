@@ -144,6 +144,33 @@ describe('knockout (core loop v2, row 55)', () => {
     expect(hexes).not.toContain('0,1')
   })
 
+  it('3.8 a Base tile hex holding more figures than the limit takes no free place from the other hexes', () => {
+    let s = createGame(config, 4, defaultContent, { players: 3 })
+    s = applyAction(s, { type: 'placeFigure', q: 0, r: 0 }).state
+    s = applyAction(s, { type: 'placeFigure', q: 1, r: 0 }).state
+    s = applyAction(s, { type: 'placeFigure', q: -1, r: 0 }).state
+    const [out] = knockOut(s, 'p3')
+    // p1 and p2 both on the base centre (2 figures, limit 1), an enemy on 5 of the 6 outer
+    // Base tile hexes: the one free place left is (0,1), so p3 returns.
+    const outer = [
+      [1, 0],
+      [1, -1],
+      [0, -1],
+      [-1, 0],
+      [-1, 1],
+    ] as const
+    const crowded: GameState = {
+      ...out,
+      enemies: outer.map(([q, r], i) => grunt(`e${i + 1}`, q, r)),
+      players: out.players.map((p) => (p.id === 'p2' ? { ...p, hex: { q: 0, r: 0 } } : p)),
+    }
+    expect(crowded.config.rulings.figuresPerHex).toBe(1)
+    expect(placedPlayers(crowded).filter((p) => p.hex?.q === 0 && p.hex?.r === 0)).toHaveLength(2)
+    const [back, events] = returnKnockedOut(crowded)
+    expect(back.unplaced).toEqual(['p3'])
+    expect(events).toEqual([{ type: 'playerReturned', rule: '4.6', player: 'p3', health: 8 }])
+  })
+
   it('row 55 with no free Base tile hex the player stays knocked out for that round', () => {
     const [out] = knockOut(duo(), 'p1')
     // p2 on the base centre and an enemy on each of the 6 outer Base tile hexes.

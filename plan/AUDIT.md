@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 541, cloud tick)
+
+Pass 540 pinned the 7.12 Barricade-before-Tower order in a siege (1d6ae69), and expand pass 45 ran right after it (f11d9da). No issues wait for triage, critique pass 69 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 0 commits ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. The pass 538 `freeFigurePlaces` clamp is next in line: `freeFigurePlaces` (3.8, 4.6) can drop its `Math.max(0, ...)` with every test green, because no knockout test puts more figures on a Base tile hex than `rulings.figuresPerHex`. A hex over the limit (a 2-figure hex after the designer lowers the limit, or a figure put there under an older save) would then take free places from the other hexes, and a knocked-out player would wait a round with a free hex open. Impact 2, ease 8: 1.6. A new knockout test puts p1 and p2 on the base centre (limit 1) and an enemy on 5 of the 6 outer Base tile hexes, then expects the knocked-out p3 to return to the one free place; the mutation fails it. Next in line: a base knockout leaves `active` set (`damageBase` can drop `active: null`) and a missing Tower in `towerShoots` keeps its queue entry; neither path is reachable in play today (impact 1, ease 8: 0.8).
+
+## Top 5 findings (scored)
+
+### [x] [1.6] tests: `freeFigurePlaces` over-full hex clamp is unpinned
+- category: tests
+- impact: 2
+- ease: 8
+- next: return a knocked-out player while one Base hex holds more figures than the limit; expect the free count to ignore the excess
+- issue: #596
+- fixed: (this commit)
+
 # Site audit — 2026-12-05 (pass 540, cloud tick)
 
 Pass 539 pinned the player health tie-break in enemy targeting (a4d2f6c). No issues wait for triage, critique pass 69 ran 5 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 19 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. A mutation probe of `enemies/structures.ts` (13 mutants) left 4 survivors across the full vitest suite. The worse one: `adjacentStructures` can treat every defense as a Tower with every test green, because the only 7.12 test puts a Barricade next to the base, never next to a Tower. An enemy next to both would then attack whichever has the lower id, so a Tower with a lower id would be hit before the Barricade, against the written 7.12 order. The id tie-break between 2 structures of the same kind is unpinned too. Impact 4, ease 8: 3.2. A new 7.12 test puts a Tower `a1` and a Barricade `b1` next to an enemy and expects `b1` attacked. It then puts 2 Barricades next to the enemy, the higher id listed first, and expects the lower id attacked. Both mutations fail it. Next in line: the pass 538 `freeFigurePlaces` clamp (1.6). After that, a base knockout leaves `active` set (`damageBase` can drop `active: null`) and a missing Tower in `towerShoots` keeps its queue entry; neither path is reachable in play today (impact 1, ease 8: 0.8).
