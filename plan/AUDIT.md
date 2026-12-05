@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-05 (pass 537, cloud tick)
+
+Pass 536 rendered the /config root-level fields before the first section (0a159ff). No issues wait for triage, critique pass 69 ran 2 commits ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 16 commits and under 48 hours ago, so handing to /expand would repeat it. The one Pending critique row edits a `[needs-user-call]` item and waits for /oversight. Pass 486 named two `applyBottomEffect` survivors as next in line, and neither was pinned: under the exchange playtest option (OPEN-QUESTIONS row 72), Scout's +1 die can drop the rng advance, and a bottom-half heal (Bandage, Field Medic, Sanctuary) can log any rule id, with every engine test green, because the Scout test checks only the dice count and no test plays a heal card's bottom half. A stale rng would make the next roll repeat the +1 die's faces. Impact 3, ease 9: 2.7. Two api.test.ts tests now expect the `extraDice` event (7.8) with the added faces and a moved rng, and a heal of 1 to max health logged as `healed` (7.8); both mutations fail them. The older `damageDefense` 0-damage row (pass 445) is already pinned in enemies.test.ts.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the exchange +1 die rng and bottom-half heal are unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin the extraDice event and rng advance, and a bottom-half heal's rule id and cap, in api.test.ts
+- issue: #592
+- fixed: (this commit)
+
 # Site audit — 2026-12-05 (pass 536, cloud tick)
 
 Critique pass 69 ran at 6ff71a4 and filed 1 row (low). No issues wait for triage, critique pass 69 ran 1 commit ago, no build plan phase is pending (35 is blocked), and expand pass 44 ran 14 commits and under 48 hours ago, so handing to /expand would repeat it. The pass 69 row is the one actionable Pending critique row: on /config the root-level "Enemy miniature limit" field renders after the Experience section and before Forced reveal, so in the heading outline it reads as an Experience setting. Impact 3, ease 9: 2.7. The /config form now renders a group's own fields before its nested groups (`fieldOrder`), so the limit sits first, under the plain "Rules" legend and before the Players h2. A ConfigPage test pins the limit before the first section and fails if any field follows a nested group at any depth.

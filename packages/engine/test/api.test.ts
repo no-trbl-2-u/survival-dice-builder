@@ -485,6 +485,29 @@ describe('Combat card effects (7.8 step 5)', () => {
     expect(s.players[0]!.dice).toBe(1)
   })
 
+  it('7.8 step 5 the +1 die is rolled from the run rng, which moves on', () => {
+    const s = atCards(['scout'], ['Sword'])
+    const { state, events } = applyAction(s, { type: 'playCard', card: 'x0' })
+    const added = state.exchange!.dice.slice(1).map((d) => d.face)
+    expect(events).toContainEqual({ type: 'extraDice', rule: '7.8', player: 'p1', faces: added })
+    expect(state.rng).not.toEqual(s.rng)
+  })
+
+  it('7.8 step 5 a heal card heals the player up to max health', () => {
+    const s = atCards(['bandage'], ['Blank'])
+    const p = s.players[0]!
+    const hurt = { ...s, players: [{ ...p, health: p.maxHealth - 1 }] }
+    const { state, events } = applyAction(hurt, { type: 'playCard', card: 'x0' })
+    expect(state.players[0]!.health).toBe(p.maxHealth)
+    expect(events).toContainEqual({
+      type: 'healed',
+      rule: '7.8',
+      player: 'p1',
+      amount: 1,
+      health: p.maxHealth,
+    })
+  })
+
   it('7.8 steps 5, 9-10 a guard card absorbs damage, and guard is removed after the exchange', () => {
     let s = atCards(['starter-build'], ['Blank'])
     s = applyAction(s, { type: 'playCard', card: 'x0' }).state
