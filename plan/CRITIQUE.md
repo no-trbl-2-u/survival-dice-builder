@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 63 cites row 62, which the page does not show, for a claim row 62 itself says no longer holds
-- pass: 70 (commit 1077884)
-- viewport: desktop
-- category: comprehension
-- observation: Reading 63 says "A run where nobody steps off the Base tile never ends (row 62)." Row 62 is superseded, so it is in neither the open list nor "Decided recently", and the visitor cannot follow the reference. Row 62 says phase 21 removed the wave track and every spawn node spawns at every Combat.
-- evidence: `OPEN-QUESTIONS.md:78` "never ends (row 62)"; `OPEN-QUESTIONS.md:77` status "superseded 2026-10-04 (phase 21: there is no wave track; every spawn node spawns at every Combat)"; /decisions open list: 4, 9, 12, 17, 46, 56, 57, 58, 61, 63, 64, 66, 67, 68, 70, 78, 79.
-- suggested fix: Drop "(row 62)" from reading 63 and say the reason in place (spawns happen only on revealed tiles), with a test that every "row N" reference on /decisions points to a row the page lists.
-- source: web-fetch
-
 ### [LOW] /decisions — decided reading 65 still asks its question with pre-Spec-v2 numbers (hand 3, a grunt deals 8 per round)
 - pass: 70 (commit 1077884)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — reading 63 cites row 62, which the page does not show, for a claim row 62 itself says no longer holds
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 63 says "A run where nobody steps off the Base tile never ends (row 62)." Row 62 is superseded, so it is in neither the open list nor "Decided recently", and the visitor cannot follow the reference. Row 62 says phase 21 removed the wave track and every spawn node spawns at every Combat.
+- evidence: `OPEN-QUESTIONS.md:78` "never ends (row 62)"; `OPEN-QUESTIONS.md:77` status "superseded 2026-10-04 (phase 21: there is no wave track; every spawn node spawns at every Combat)"; /decisions open list: 4, 9, 12, 17, 46, 56, 57, 58, 61, 63, 64, 66, 67, 68, 70, 78, 79.
+- suggested fix: Drop "(row 62)" from reading 63 and say the reason in place (spawns happen only on revealed tiles), with a test that every "row N" reference on /decisions points to a row the page lists.
+- source: web-fetch
+- issue: #602
+- fixed: (this commit). Reading 63 drops "(row 62)" and says the reason in place: "So a run where nobody steps off the Base tile meets no enemies and never ends." A DecisionsPage test pins the wording and that row 63 cites no row 62; the hidden-row link example moves to row 56's "row 15". docs/DECISIONS.md regenerated.
 
 ### [x] [MED] /decisions — reading 78 says 2 milestones are out of reach; / and /config say 3
 - pass: 70 (commit 1077884)
