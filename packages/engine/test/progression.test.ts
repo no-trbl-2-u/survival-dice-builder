@@ -94,6 +94,15 @@ describe('experience and levels (8.1-8.5)', () => {
     expect(s.players[0]!.dice).toBe(1)
   })
 
+  it('8.3 the level never goes down when the experience track is below it', () => {
+    // Level 3 with 0 experience: the defeat's 1 experience points at level 1, below the level.
+    const [s, events] = damageEnemy(home({ enemies: [grunt], level: 3 }), 'e1', 2, 'p1')
+    expect(s.experience).toBe(1)
+    expect(s.level).toBe(3)
+    expect(s.players[0]!.dice).toBe(1)
+    expect(events.map((e) => e.type)).not.toContain('levelReached')
+  })
+
   it('Table 5 an elite gives 4 experience and 4 currency', () => {
     const elite = { ...grunt, kind: 'elite', health: 1 }
     const [s] = damageEnemy(home({ enemies: [elite] }), 'e1', 1, 'p1')
