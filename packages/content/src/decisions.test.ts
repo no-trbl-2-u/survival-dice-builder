@@ -413,6 +413,14 @@ describe('decisions', () => {
     expect(row78).toContain('"Fire Arcane Rain"')
   })
 
+  it('row 78 names the third out-of-reach milestone and points to row 4 (critique pass 70)', () => {
+    const open = openQuestions(parseQuestions(questionsMd))
+    const row78 = open.find((r) => r.number === 78)?.question ?? ''
+    const label = milestoneLabel('reveal-tiles', config.milestones, defaultContent)
+    expect(row78).toContain(`The third out-of-reach milestone, "${label}", is row 4.`)
+    expect(open.some((r) => r.number === 4)).toBe(true)
+  })
+
   it('words row 4 as /play and /config word its milestone: out of reach (critique pass 24)', () => {
     const open = openQuestions(parseQuestions(questionsMd))
     const label = milestoneLabel('reveal-tiles', config.milestones, defaultContent)

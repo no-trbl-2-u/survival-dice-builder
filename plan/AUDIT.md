@@ -5,6 +5,44 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 546, cloud tick)
+
+Pass 545 pinned the Sundial lap and Notoriety rung round offsets (1077884). Critique pass 70 then ran (85dfb01) and filed 4 rows. No issues wait for triage, critique pass 70 ran 1 commit ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 7 commits and under 48 hours ago. The top finding is pass 70's MED row: reading 78 on /decisions names 2 out-of-reach milestones while / and /config say 3, and it does not say the third, "Reveal 10 tiles", is reading 4. Impact 5, ease 9: 4.5, times 1.5 for the external-critique MED bias: 6.8. Reading 78 now ends "The third out-of-reach milestone, "Reveal 10 tiles", is row 4.", which links to reading 4 on /decisions. Next in line: pass 70's LOW rows (reading 63's hidden row 62 reference, reading 65's Spec v1 numbers, reading 4's setting note), 2.7 each, then the Respite repair cap (1.8).
+
+## Top 5 findings (scored)
+
+### [x] [6.8] external-critique: reading 78 counts 2 out-of-reach milestones; / and /config count 3
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: name "Reveal 10 tiles" and row 4 in reading 78
+- issue: #601
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: reading 63 cites row 62, which /decisions does not show
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: say the reason in place of "(row 62)"
+
+### [ ] [2.7] external-critique: decided reading 65 asks its question with Spec v1 numbers
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: put the question in the past tense under Spec v1
+
+### [ ] [2.7] external-critique: reading 4's setting note does not say which number is the proposal
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: "The game uses 10. This reading proposes 8."
+
+### [ ] [1.8] tests: the Respite repair cap at the base maximum is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: apply a Respite to a base 1 below its maximum and expect the maximum
+
 # Site audit — 2026-12-06 (pass 545, cloud tick)
 
 Pass 544 pinned the threat dice no-Raid elite gate and 2-Boon Harvest (420234e). No issues wait for triage, critique pass 69 ran 11 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 5 commits ago with no new candidates, so handing to /expand would repeat it. The Pending critique rows edit `[needs-user-call]` items and wait for /oversight. Pass 544's next in line: `sundialDay` and `notorietyRung` can both count from `round` instead of `round - 1` with every test green, because no test checks a round on a lap or rung boundary. A Sundial lap would then add its enemy on the lap's last day (round 8), not the next lap's first day (round 9), and a Notoriety rung, with its Respite and extra enemies, would come on round 3, not 4. Impact 2, ease 9: 1.8. A Sundial test now expects the days at rounds 8, 9, 10, 16, 17 and 18 (grunts and elites 1, 0, 2, 2, 0, 3), and a Notoriety test expects rungs 0, 0, 1, 1, 2 at rounds 1, 3, 4, 6 and 7. Each mutation fails its test. Next in line: the Respite repair can lift the base above its maximum (impact 2, ease 9: 1.8), and the `calendarDay` event's `faces` is unpinned (0.9).

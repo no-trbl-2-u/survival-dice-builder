@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — reading 78 says 2 milestones are out of reach; / and /config say 3
-- pass: 70 (commit 1077884)
-- viewport: desktop
-- category: comprehension
-- observation: Reading 78 names 2 blocked milestones ("Buy 3 base upgrades" and "Fire Arcane Rain"). The home page says "With these rules 3 are out of reach", and /config marks three milestones out of reach (base upgrades, tiles revealed, Arcane Rain). Reading 78 does not say that the third, "Reveal 10 tiles", is reading 4, so the counts look like they contradict each other.
-- evidence: `OPEN-QUESTIONS.md:93` "so 2 milestones are out of reach: \"Buy 3 base upgrades\" (0 of 200 bot runs) and \"Fire Arcane Rain\""; / "With these rules 3 are out of reach".
-- suggested fix: In reading 78, add one sentence: "The third, Reveal 10 tiles, is reading 4." (link row 4).
-- source: web-fetch
-
 ### [LOW] /decisions — reading 63 cites row 62, which the page does not show, for a claim row 62 itself says no longer holds
 - pass: 70 (commit 1077884)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — reading 78 says 2 milestones are out of reach; / and /config say 3
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 78 names 2 blocked milestones ("Buy 3 base upgrades" and "Fire Arcane Rain"). The home page says "With these rules 3 are out of reach", and /config marks three milestones out of reach (base upgrades, tiles revealed, Arcane Rain). Reading 78 does not say that the third, "Reveal 10 tiles", is reading 4, so the counts look like they contradict each other.
+- evidence: `OPEN-QUESTIONS.md:93` "so 2 milestones are out of reach: \"Buy 3 base upgrades\" (0 of 200 bot runs) and \"Fire Arcane Rain\""; / "With these rules 3 are out of reach".
+- suggested fix: In reading 78, add one sentence: "The third, Reveal 10 tiles, is reading 4." (link row 4).
+- source: web-fetch
+- issue: #601
+- fixed: (this commit). Reading 78 adds: The third out-of-reach milestone, "Reveal 10 tiles", is row 4. On /decisions "row 4" links to that reading; a content test pins the sentence and a DecisionsPage test pins the #q-4 link. docs/DECISIONS.md regenerated.
 
 ### [x] [LOW] /config — "Enemy miniature limit" has no heading of its own, so in heading order it falls under Experience
 - pass: 69 (commit 6ff71a4)

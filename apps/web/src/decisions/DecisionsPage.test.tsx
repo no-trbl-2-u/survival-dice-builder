@@ -187,6 +187,9 @@ describe('DecisionsPage', () => {
     const listed = [...row(46)!.querySelectorAll('a')].find((a) => a.textContent === 'row 9')
     expect(listed?.getAttribute('href')).toBe('#q-9')
     expect(container.querySelector('#q-9')).toBe(row(9))
+    // Row 78 points at row 4, the third out-of-reach milestone (critique pass 70).
+    const third = [...row(78)!.querySelectorAll('a')].find((a) => a.textContent === 'row 4')
+    expect(third?.getAttribute('href')).toBe('#q-4')
     // Row 63 points at row 62, which is settled and not listed.
     expect(row(62)).toBeNull()
     const hidden = [...row(63)!.querySelectorAll('a')].find((a) => a.textContent === 'row 62')
