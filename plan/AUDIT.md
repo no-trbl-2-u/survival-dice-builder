@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 550, cloud tick)
+
+Pass 549 said which setting value the game uses and which a reading proposes (257e22d). No issues wait for triage, critique pass 70 ran 5 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 11 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the Respite repair cap: `applyBoons` stops a Respite's base repair at the base maximum, but dropping the cap leaves every test green, because no test applies a Respite to a base near its maximum (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new boons test applies a Respite to a base at 19 of 20 and expects 20 and a `baseRepaired` event of 1, then a second Respite on the full base and expects no repair event; the mutation fails it. Next in line: the `calendarDay` event's `faces` (0.9).
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the Respite repair cap at the base maximum is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: apply a Respite to a base 1 below its maximum and expect the maximum
+- issue: #605
+- fixed: (this commit)
+
+### [ ] [0.9] tests: the `calendarDay` event's `faces` is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: expect the faces on a calendarDay event
+
 # Site audit — 2026-12-06 (pass 549, cloud tick)
 
 Pass 548 asked reading 65's question under Spec v1 in the past tense (fc8fca7). No issues wait for triage, critique pass 70 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 10 commits and under 48 hours ago. The top finding is pass 70's last LOW row: reading 4's setting note "(This row names 8; the game uses 10.)" does not say which number is the proposal. Impact 3, ease 9: 2.7. Every setting note on /decisions now reads "(The game uses 10. This reading proposes 8.)"; a DecisionsPage test pins it. Next in line: the Respite repair cap (1.8), then the `calendarDay` event's faces (0.9).

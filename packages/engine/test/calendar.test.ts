@@ -168,6 +168,19 @@ describe('boons', () => {
     const [after] = applyBoons({ ...s, players: [full, out] }, ['respite'])
     expect(after.players.map((p) => p.health)).toEqual([full.maxHealth, 0])
   })
+
+  it('7.3 Respite: the base repair stops at the base maximum; a full base gets no repair', () => {
+    expect(config.calendar!.respite.repair).toBeGreaterThan(1)
+    const s = board('sundial', { base: { health: 19, maxHealth: 20 } })
+    const [after, events] = applyBoons(s, ['respite'])
+    expect(after.base.health).toBe(20)
+    expect(events.filter((e) => e.type === 'baseRepaired')).toEqual([
+      { type: 'baseRepaired', rule: '7.3', amount: 1, health: 20 },
+    ])
+    const [again, none] = applyBoons(after, ['respite'])
+    expect(again.base.health).toBe(20)
+    expect(none.some((e) => e.type === 'baseRepaired')).toBe(false)
+  })
 })
 
 describe('limits and options with the calendar on', () => {
