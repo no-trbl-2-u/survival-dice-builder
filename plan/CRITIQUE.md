@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — decided reading 65 still asks its question with pre-Spec-v2 numbers (hand 3, a grunt deals 8 per round)
-- pass: 70 (commit 1077884)
-- viewport: desktop
-- category: comprehension
-- observation: The pass 17-era fix put the Spec v2 answer into reading 65, but its question still states the old numbers in the present tense. / says draws of 5 and a grunt deals 1 damage, so a visitor who reads the question first gets the wrong numbers.
-- evidence: `OPEN-QUESTIONS.md:80` "deck 10 with hand 3 gives 4 exchanges per Combat (deck 6 gave 2) ... One adjacent grunt deals 8 per round against 15 health"; /config "draws of 5"; / "a grunt deals 1 damage, an elite 3".
-- suggested fix: Put the question in the past tense and mark it as the old rules ("Under Spec v1, with a hand of 3, ..."), leaving the decided answer unchanged.
-- source: web-fetch
-
 ### [LOW] /decisions — reading 4's setting note "(This row names 8; the game uses 10.)" does not say which is the proposal
 - pass: 70 (commit 1077884)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — decided reading 65 still asks its question with pre-Spec-v2 numbers (hand 3, a grunt deals 8 per round)
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: comprehension
+- observation: The pass 17-era fix put the Spec v2 answer into reading 65, but its question still states the old numbers in the present tense. / says draws of 5 and a grunt deals 1 damage, so a visitor who reads the question first gets the wrong numbers.
+- evidence: `OPEN-QUESTIONS.md:80` "deck 10 with hand 3 gives 4 exchanges per Combat (deck 6 gave 2) ... One adjacent grunt deals 8 per round against 15 health"; /config "draws of 5"; / "a grunt deals 1 damage, an elite 3".
+- suggested fix: Put the question in the past tense and mark it as the old rules ("Under Spec v1, with a hand of 3, ..."), leaving the decided answer unchanged.
+- source: web-fetch
+- issue: #603
+- fixed: (this commit). Reading 65's question now reads "Under Spec v1, exchange count was coupled to deck size ... One adjacent grunt dealt 8 per round ... The Spec v1 question: should each enemy attack only once per Combat?" The decided answer is unchanged. A DecisionsPage test pins the Spec v1 framing and the past tense. docs/DECISIONS.md regenerated.
 
 ### [x] [LOW] /decisions — reading 63 cites row 62, which the page does not show, for a claim row 62 itself says no longer holds
 - pass: 70 (commit 1077884)

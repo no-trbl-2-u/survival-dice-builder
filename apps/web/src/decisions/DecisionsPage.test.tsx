@@ -123,6 +123,11 @@ describe('DecisionsPage', () => {
     expect(row30).toContain('Repair is a card option (the Combat half of a Build card)')
     expect(row30).not.toContain('Repair is its own card')
     expect(row30).not.toContain('base hex')
+    // Row 65 asks its question under Spec v1, in the past tense (critique pass 70).
+    const row65 = container.querySelector('[data-decided="65"]')?.textContent ?? ''
+    expect(row65).toContain('Under Spec v1, exchange count was coupled to deck size')
+    expect(row65).toContain('One adjacent grunt dealt 8 per round')
+    expect(row65).not.toContain('deals 8 per round')
     // Open readings are not listed as decided.
     expect(numbers).not.toContain(63)
     expect(container.querySelector('nav a[href="#recent"]')).not.toBeNull()

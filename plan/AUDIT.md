@@ -5,6 +5,38 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 548, cloud tick)
+
+Pass 547 said in place why reading 63's run never ends (81e034b). No issues wait for triage, critique pass 70 ran 3 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 9 commits and under 48 hours ago. The top finding is pass 70's LOW row: decided reading 65 asks its question with Spec v1 numbers in the present tense (hand 3, a grunt deals 8 per round). Impact 3, ease 9: 2.7. The question now says "Under Spec v1, exchange count was coupled to deck size" in the past tense and ends "The Spec v1 question: should each enemy attack only once per Combat?"; a DecisionsPage test pins it. Next in line: pass 70's last LOW row (reading 4's setting note), 2.7, then the Respite repair cap (1.8).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: decided reading 65 asks its question with Spec v1 numbers
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: put the question in the past tense under Spec v1
+- issue: #603
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: reading 4's setting note does not say which number is the proposal
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: "The game uses 10. This reading proposes 8."
+
+### [ ] [1.8] tests: the Respite repair cap at the base maximum is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: apply a Respite to a base 1 below its maximum and expect the maximum
+
+### [ ] [0.9] tests: the `calendarDay` event's `faces` is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: expect the faces on a calendarDay event
+
 # Site audit — 2026-12-06 (pass 547, cloud tick)
 
 Pass 546 named the third out-of-reach milestone in reading 78 (fa12b32). No issues wait for triage, critique pass 70 ran 2 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 9 commits and under 48 hours ago. The top finding is pass 70's LOW row: reading 63 on /decisions cites row 62, which the page does not list and which is superseded. Impact 3, ease 9: 2.7. Reading 63 now says "So a run where nobody steps off the Base tile meets no enemies and never ends." in place of "(row 62)", and a DecisionsPage test pins it. Next in line: pass 70's other LOW rows (reading 65's Spec v1 numbers, reading 4's setting note), 2.7 each, then the Respite repair cap (1.8).
