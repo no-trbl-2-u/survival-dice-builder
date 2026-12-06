@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 545, cloud tick)
+
+Pass 544 pinned the threat dice no-Raid elite gate and 2-Boon Harvest (420234e). No issues wait for triage, critique pass 69 ran 11 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 5 commits ago with no new candidates, so handing to /expand would repeat it. The Pending critique rows edit `[needs-user-call]` items and wait for /oversight. Pass 544's next in line: `sundialDay` and `notorietyRung` can both count from `round` instead of `round - 1` with every test green, because no test checks a round on a lap or rung boundary. A Sundial lap would then add its enemy on the lap's last day (round 8), not the next lap's first day (round 9), and a Notoriety rung, with its Respite and extra enemies, would come on round 3, not 4. Impact 2, ease 9: 1.8. A Sundial test now expects the days at rounds 8, 9, 10, 16, 17 and 18 (grunts and elites 1, 0, 2, 2, 0, 3), and a Notoriety test expects rungs 0, 0, 1, 1, 2 at rounds 1, 3, 4, 6 and 7. Each mutation fails its test. Next in line: the Respite repair can lift the base above its maximum (impact 2, ease 9: 1.8), and the `calendarDay` event's `faces` is unpinned (0.9).
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the Sundial lap and Notoriety rung round offsets are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: expect the rounds on each side of a Sundial lap and a Notoriety rung boundary (`eraEvery`, `rungEvery`)
+- issue: #600
+- fixed: (this commit)
+
+### [ ] [1.8] tests: the Respite repair cap at the base maximum is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: apply a Respite to a base 1 below its maximum and expect the maximum
+
+### [ ] [0.9] tests: the `calendarDay` event's `faces` is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: expect the threat dice faces on the calendarDay event from spawnAtNodes
+
 # Site audit — 2026-12-05 (pass 544, cloud tick)
 
 Pass 543 pinned the threat dice elite node count and extra elite node (2b8b413). No issues wait for triage, critique pass 69 ran 10 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 4 commits ago, so handing to /expand would repeat it. The Pending critique rows edit `[needs-user-call]` items and wait for /oversight. A mutation probe of `enemies/calendar.ts` (16 mutants) left 7 survivors across the engine, bot and sim suites. The worst: `threatDiceDay` can give each elite spawn node 1 elite on a day with no Raid, and can drop the Harvest from a 2-Boon roll, with every test green, because the no-Raid test map has no elite spawn node and no test rolls 2 Boons. A calm day would then put elites on the board, against the written threat dice rule, and a double Boon would never refresh the gathering nodes. Impact 3, ease 9: 2.7. The no-Raid test now uses Ash Waste (a spawn node and an elite spawn node) and expects no enemy, and a new test rolls Boon and Calm (Respite only), then 2 Boons (Respite and Harvest, spent nodes cleared). Each mutation fails its test. Next in line: the Sundial lap and the Notoriety rung both survive counting from `round` instead of `round - 1` (an era or rung a round early), and the Respite repair can lift the base above its maximum (impact 2, ease 9: 1.8 each). `notorietyDay`'s `Math.max` guards look equivalent (the rung never falls), and the `calendarDay` event's `faces` is unpinned (0.9).

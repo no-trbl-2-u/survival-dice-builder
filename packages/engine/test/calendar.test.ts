@@ -77,6 +77,14 @@ describe('Sundial', () => {
     expect(days[3]!.extraElites).toBe(1)
   })
 
+  it('7.3 Sundial: a lap of eraEvery rounds ends on its last day; the next lap starts 1 enemy up', () => {
+    expect(config.calendar!.sundial.eraEvery).toBe(8)
+    const days = [8, 9, 10, 16, 17, 18].map((round) => sundialDay(board('sundial', { round })))
+    expect(days.map((d) => d.name)).toEqual(['Raid', 'Dawn', 'Raid', 'Raid', 'Dawn', 'Raid'])
+    expect(days.map((d) => d.grunts)).toEqual([1, 0, 2, 2, 0, 3])
+    expect(days.map((d) => d.elites)).toEqual([1, 0, 2, 2, 0, 3])
+  })
+
   it('7.3 Sundial Dawn: no enemy spawns, the player heals and the base is repaired', () => {
     const s = board('sundial', {
       round: 1,
@@ -127,6 +135,13 @@ describe('Notoriety ladder', () => {
   it('7.3 Notoriety climbs 1 rung every 3 rounds and 1 per milestone', () => {
     expect(notorietyRung(board('notoriety', { round: 7 }))).toBe(2)
     expect(notorietyRung(board('notoriety', { round: 7, milestones: ['a', 'b'] }))).toBe(4)
+  })
+
+  it('7.3 Notoriety: rung 1 starts on round 4, not round 3; rung 2 on round 7', () => {
+    expect(config.calendar!.notoriety.rungEvery).toBe(3)
+    expect([1, 3, 4, 6, 7].map((round) => notorietyRung(board('notoriety', { round })))).toEqual([
+      0, 0, 1, 1, 2,
+    ])
   })
 
   it('7.3 Notoriety: a new rung rests; rung 3 brings 1 elite and 1 more enemy a node', () => {
