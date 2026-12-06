@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 551, cloud tick)
+
+Pass 550 pinned the Respite repair cap at the base maximum (106f57c). No issues wait for triage, critique pass 70 ran 6 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 12 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the `calendarDay` event's `faces`: `spawnAtNodes` puts the day's dice faces on the event, but no test reads them off it (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A new calendar test spawns on a threat dice day with a milestone Boon and expects the event's faces to be `['boon']`, then on a Sundial Dawn and expects `[]`; emitting `[]` always, or a non-empty fallback, fails it. Next in line: a fresh audit pass.
+
+## Top 5 findings (scored)
+
+### [x] [0.9] tests: the `calendarDay` event's `faces` is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: expect the faces on a calendarDay event
+- issue: #606
+- fixed: (this commit)
+
 # Site audit — 2026-12-06 (pass 550, cloud tick)
 
 Pass 549 said which setting value the game uses and which a reading proposes (257e22d). No issues wait for triage, critique pass 70 ran 5 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 11 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the Respite repair cap: `applyBoons` stops a Respite's base repair at the base maximum, but dropping the cap leaves every test green, because no test applies a Respite to a base near its maximum (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new boons test applies a Respite to a base at 19 of 20 and expects 20 and a `baseRepaired` event of 1, then a second Respite on the full base and expects no repair event; the mutation fails it. Next in line: the `calendarDay` event's `faces` (0.9).

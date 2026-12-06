@@ -129,6 +129,16 @@ describe('Threat dice', () => {
     expect(threatDiceDay(s)[1]).toBe(s.rng)
     expect(threatDiceDay({ ...s, calendarMark: 1 })[1]).not.toBe(s.rng)
   })
+
+  it('7.3 the calendarDay event carries the rolled faces; a system without dice carries none', () => {
+    const dice = board('threat-dice', { round: 1, milestones: ['survive-5'] })
+    const rolled = spawnAtNodes(dice)[1].find((e) => e.type === 'calendarDay')
+    expect(rolled).toMatchObject({ system: 'threat-dice', faces: ['boon'] })
+    const ring = spawnAtNodes(board('sundial', { round: 1 }))[1].find(
+      (e) => e.type === 'calendarDay',
+    )
+    expect(ring).toMatchObject({ system: 'sundial', day: 'Dawn', faces: [] })
+  })
 })
 
 describe('Notoriety ladder', () => {
