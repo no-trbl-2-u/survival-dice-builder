@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 553, cloud tick)
+
+Pass 552 pinned the defense build cost floor at 0 (803684a). No issues wait for triage, critique pass 70 ran 8 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 14 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the gather, base and dice modules. Gather is tight (7 mutations killed). The top finding is `toggleKeep` (7.8 step 3): no test un-keeps a kept die, and replacing `kept: !d.kept` with `kept: true` leaves all 1193 vitest tests green (impact 3, ease 9: 2.7). A new dice test keeps a die, toggles it again and expects the dice it started with; the mutation fails it. The other survivors are equivalent: `nearestBaseHex`'s centre tie-break never decides (an outer Base hex is always nearer than the centre to a hex off the tile), `canAttackBase`'s same-hex check is covered by the centre's neighbours, and `rerollUnkept` only builds a new die for an unkept one. `rerollOne` keeps a kept die kept, and no test says whether it should; the rule does not say, so it is not a finding. Next in line: a fresh audit pass.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: un-keeping a kept die is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: keep a die, toggle it again, expect it unkept
+- issue: #608
+- fixed: (this commit)
+
 # Site audit — 2026-12-06 (pass 552, cloud tick)
 
 Pass 551 pinned the `calendarDay` event's dice faces (3026bfb). No issues wait for triage, critique pass 70 ran 7 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 13 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the explore, move, defenses and shop modules. The top finding is the defense build cost floor: `buildCost` stops a cost at 0 when a Build card's reduction is above the price, but dropping the `Math.max(0, ...)` leaves every test green (the matching floor in `legalUpgrades` has a test). Today's content never reaches the floor (Barricade 2 less 2), but a negative cost would give the player materials (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new Build test gives a reduction of 3 and 0 materials and expects a Barricade to be offered, built for 0, with a `defenseBuilt` cost of 0; the mutation fails it. Other survivors were not findings: the forced reveal slot tie-break is redundant because `sort` is stable, and `legalBuys`'s pending return, draft and setup guards sit behind earlier returns in `legalActions`. Next in line: a fresh audit pass.

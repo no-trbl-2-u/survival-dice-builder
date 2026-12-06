@@ -26,6 +26,19 @@ describe('dice', () => {
     )
   })
 
+  it('7.8 step 3 keeping a kept die again un-keeps it, so it is rolled again', () => {
+    const dice = [
+      { face: 'Sword' as const, kept: false },
+      { face: 'Bow' as const, kept: false },
+    ]
+    const kept = toggleKeep(dice, 0)
+    expect(kept).toEqual([
+      { face: 'Sword', kept: true },
+      { face: 'Bow', kept: false },
+    ])
+    expect(toggleKeep(kept, 0)).toEqual(dice)
+  })
+
   it('7.8 step 5 a reroll effect changes only the chosen die', () => {
     const dice = [
       { face: 'Blank' as const, kept: false },
