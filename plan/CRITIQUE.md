@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-05 at commit 6ff71a4
-> Pass count: 69
+> Last pass: 2026-12-06 at commit 1077884
+> Pass count: 70
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /decisions — reading 78 says 2 milestones are out of reach; / and /config say 3
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 78 names 2 blocked milestones ("Buy 3 base upgrades" and "Fire Arcane Rain"). The home page says "With these rules 3 are out of reach", and /config marks three milestones out of reach (base upgrades, tiles revealed, Arcane Rain). Reading 78 does not say that the third, "Reveal 10 tiles", is reading 4, so the counts look like they contradict each other.
+- evidence: `OPEN-QUESTIONS.md:93` "so 2 milestones are out of reach: \"Buy 3 base upgrades\" (0 of 200 bot runs) and \"Fire Arcane Rain\""; / "With these rules 3 are out of reach".
+- suggested fix: In reading 78, add one sentence: "The third, Reveal 10 tiles, is reading 4." (link row 4).
+- source: web-fetch
+
+### [LOW] /decisions — reading 63 cites row 62, which the page does not show, for a claim row 62 itself says no longer holds
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 63 says "A run where nobody steps off the Base tile never ends (row 62)." Row 62 is superseded, so it is in neither the open list nor "Decided recently", and the visitor cannot follow the reference. Row 62 says phase 21 removed the wave track and every spawn node spawns at every Combat.
+- evidence: `OPEN-QUESTIONS.md:78` "never ends (row 62)"; `OPEN-QUESTIONS.md:77` status "superseded 2026-10-04 (phase 21: there is no wave track; every spawn node spawns at every Combat)"; /decisions open list: 4, 9, 12, 17, 46, 56, 57, 58, 61, 63, 64, 66, 67, 68, 70, 78, 79.
+- suggested fix: Drop "(row 62)" from reading 63 and say the reason in place (spawns happen only on revealed tiles), with a test that every "row N" reference on /decisions points to a row the page lists.
+- source: web-fetch
+
+### [LOW] /decisions — decided reading 65 still asks its question with pre-Spec-v2 numbers (hand 3, a grunt deals 8 per round)
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: comprehension
+- observation: The pass 17-era fix put the Spec v2 answer into reading 65, but its question still states the old numbers in the present tense. / says draws of 5 and a grunt deals 1 damage, so a visitor who reads the question first gets the wrong numbers.
+- evidence: `OPEN-QUESTIONS.md:80` "deck 10 with hand 3 gives 4 exchanges per Combat (deck 6 gave 2) ... One adjacent grunt deals 8 per round against 15 health"; /config "draws of 5"; / "a grunt deals 1 damage, an elite 3".
+- suggested fix: Put the question in the past tense and mark it as the old rules ("Under Spec v1, with a hand of 3, ..."), leaving the decided answer unchanged.
+- source: web-fetch
+
+### [LOW] /decisions — reading 4's setting note "(This row names 8; the game uses 10.)" does not say which is the proposal
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: voice
+- observation: The setting line gives two numbers in a bracketed aside. A visitor cannot tell that 10 is the current value and 8 the proposal, or what "this row" means on a page that calls its items readings.
+- evidence: /decisions reading 4: "Tiles revealed: 10 (This row names 8; the game uses 10.)"; `OPEN-QUESTIONS.md:19` setting `milestones.tilesRevealed: 8`.
+- suggested fix: Render the note as two sentences: "The game uses 10. This reading proposes 8."
+- source: web-fetch
 
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
