@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 552, cloud tick)
+
+Pass 551 pinned the `calendarDay` event's dice faces (3026bfb). No issues wait for triage, critique pass 70 ran 7 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 13 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the explore, move, defenses and shop modules. The top finding is the defense build cost floor: `buildCost` stops a cost at 0 when a Build card's reduction is above the price, but dropping the `Math.max(0, ...)` leaves every test green (the matching floor in `legalUpgrades` has a test). Today's content never reaches the floor (Barricade 2 less 2), but a negative cost would give the player materials (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new Build test gives a reduction of 3 and 0 materials and expects a Barricade to be offered, built for 0, with a `defenseBuilt` cost of 0; the mutation fails it. Other survivors were not findings: the forced reveal slot tie-break is redundant because `sort` is stable, and `legalBuys`'s pending return, draft and setup guards sit behind earlier returns in `legalActions`. Next in line: a fresh audit pass.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the defense build cost floor at 0 is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: build a Barricade with a cost reduction of 3 and expect a cost of 0
+- issue: #607
+- fixed: (this commit)
+
 # Site audit — 2026-12-06 (pass 551, cloud tick)
 
 Pass 550 pinned the Respite repair cap at the base maximum (106f57c). No issues wait for triage, critique pass 70 ran 6 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 12 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the `calendarDay` event's `faces`: `spawnAtNodes` puts the day's dice faces on the event, but no test reads them off it (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A new calendar test spawns on a threat dice day with a milestone Boon and expects the event's faces to be `['boon']`, then on a Sundial Dawn and expects `[]`; emitting `[]` always, or a non-empty fallback, fails it. Next in line: a fresh audit pass.

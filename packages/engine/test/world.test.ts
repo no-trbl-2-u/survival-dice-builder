@@ -427,6 +427,17 @@ describe('Build (12.1-12.4)', () => {
     expect(state.players[0]!.materials).toBe(0)
   })
 
+  it('12.1, Table 8 a cost reduction above the price builds for 0, never below', () => {
+    const s = withPlayer(
+      world({ active: { kind: 'build', buildsLeft: 1, costReduction: 3, level: 1 } }),
+      { hex: { q: 1, r: 1 }, materials: 0 },
+    )
+    expect(legalActions(s)).toContainEqual({ type: 'build', defense: 'barricade', q: 1, r: 1 })
+    const { state, events } = applyAction(s, { type: 'build', defense: 'barricade', q: 1, r: 1 })
+    expect(state.players[0]!.materials).toBe(0)
+    expect(events[0]).toMatchObject({ type: 'defenseBuilt', cost: 0 })
+  })
+
   it('Table 8 Architect builds twice', () => {
     let s = withPlayer(world(), {
       hex: { q: 1, r: 1 },
