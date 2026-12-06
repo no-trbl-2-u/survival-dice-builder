@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 554, cloud tick)
+
+Pass 553 pinned un-keeping a kept die (eddb94e). No issues wait for triage, critique pass 70 ran 9 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 15 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the deck and experience modules (15 mutations). The top finding is `rotateDeck` (7.1, 10.6): it turns the discard pile together with any cards still in the deck, but dropping the deck cards from the pile leaves every test green, because no test turns a deck that still holds cards (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new deck test turns a deck of 2 and a pile of 3, with and without a shuffle, and expects all 5 cards in the deck; the mutation fails it. The other survivors: the deck order under the turned pile and the hand order after a draw are not set by the rules, so they are not findings; the `maxLevel` fallback is equivalent; `levelForEliteSpawn`'s `row 17` rule tag is unpinned (event label only). Next in line: `raiseLevel` says "never down", and removing its no-change return lets a lower target drop the level with every test green (impact 1, ease 9: 0.9).
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: turning a deck that still holds cards is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: turn a deck of 2 and a pile of 3 and expect 5 cards
+- issue: #609
+- fixed: (this commit)
+
+### [ ] [0.9] tests: `raiseLevel`'s "never down" is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: call raiseLevel with a level below the current one and expect no change
+
 # Site audit — 2026-12-06 (pass 553, cloud tick)
 
 Pass 552 pinned the defense build cost floor at 0 (803684a). No issues wait for triage, critique pass 70 ran 8 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 14 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the gather, base and dice modules. Gather is tight (7 mutations killed). The top finding is `toggleKeep` (7.8 step 3): no test un-keeps a kept die, and replacing `kept: !d.kept` with `kept: true` leaves all 1193 vitest tests green (impact 3, ease 9: 2.7). A new dice test keeps a die, toggles it again and expects the dice it started with; the mutation fails it. The other survivors are equivalent: `nearestBaseHex`'s centre tie-break never decides (an outer Base hex is always nearer than the centre to a hex off the tile), `canAttackBase`'s same-hex check is covered by the centre's neighbours, and `rerollUnkept` only builds a new die for an unkept one. `rerollOne` keeps a kept die kept, and no test says whether it should; the rule does not say, so it is not a finding. Next in line: a fresh audit pass.

@@ -82,6 +82,18 @@ describe('deck', () => {
     expect(after.deck).toHaveLength(6)
   })
 
+  it('7.1, 10.6 turning the pile keeps the cards still in the deck, with or without a shuffle', () => {
+    const p = player(2, 3)
+    const ids = ownedCards(p)
+      .map((c) => c.id)
+      .sort()
+    for (const shuffleFirst of [false, true]) {
+      const [after] = rotateDeck(p, shuffleFirst ? 'bottom' : 'top', 7, shuffleFirst)
+      expect(after.deck.map((c) => c.id).sort()).toEqual(ids)
+      expect(after.discard).toHaveLength(0)
+    }
+  })
+
   it('5.4 owned cards counts every pile', () => {
     const [p] = drawHand(player(4, 2), 3)
     expect(ownedCards(playToTable(p, 'c1'))).toHaveLength(6)
