@@ -77,6 +77,13 @@ describe('DecisionsPage', () => {
     }
   })
 
+  it('says which setting value the game uses and which the reading proposes (critique pass 70)', () => {
+    const { container } = render(<DecisionsPage />)
+    const settings = container.querySelector('[data-question="4"]')?.textContent ?? ''
+    expect(settings).toContain('(The game uses 10. This reading proposes 8.)')
+    expect(container.textContent).not.toContain('This row names')
+  })
+
   it('names pages, not URL paths, on its buttons (audit pass 264)', () => {
     const { container } = render(<DecisionsPage />)
     const buttons = [...container.querySelectorAll('button')]

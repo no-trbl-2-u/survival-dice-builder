@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-06 (pass 549, cloud tick)
+
+Pass 548 asked reading 65's question under Spec v1 in the past tense (fc8fca7). No issues wait for triage, critique pass 70 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 10 commits and under 48 hours ago. The top finding is pass 70's last LOW row: reading 4's setting note "(This row names 8; the game uses 10.)" does not say which number is the proposal. Impact 3, ease 9: 2.7. Every setting note on /decisions now reads "(The game uses 10. This reading proposes 8.)"; a DecisionsPage test pins it. Next in line: the Respite repair cap (1.8), then the `calendarDay` event's faces (0.9).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: reading 4's setting note does not say which number is the proposal
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: "The game uses 10. This reading proposes 8."
+- issue: #604
+- fixed: (this commit)
+
+### [ ] [1.8] tests: the Respite repair cap at the base maximum is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: apply a Respite to a base 1 below its maximum and expect the maximum
+
+### [ ] [0.9] tests: the `calendarDay` event's `faces` is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: expect the faces on a calendarDay event
+
 # Site audit — 2026-12-06 (pass 548, cloud tick)
 
 Pass 547 said in place why reading 63's run never ends (81e034b). No issues wait for triage, critique pass 70 ran 3 commits ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 9 commits and under 48 hours ago. The top finding is pass 70's LOW row: decided reading 65 asks its question with Spec v1 numbers in the present tense (hand 3, a grunt deals 8 per round). Impact 3, ease 9: 2.7. The question now says "Under Spec v1, exchange count was coupled to deck size" in the past tense and ends "The Spec v1 question: should each enemy attack only once per Combat?"; a DecisionsPage test pins it. Next in line: pass 70's last LOW row (reading 4's setting note), 2.7, then the Respite repair cap (1.8).

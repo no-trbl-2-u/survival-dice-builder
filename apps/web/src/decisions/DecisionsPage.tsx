@@ -68,8 +68,8 @@ function Settings({ row }: Readonly<{ row: QuestionRow }>) {
               {s.differs && s.named ? (
                 <strong className={styles.differs}>
                   {' '}
-                  (This row names {settingValueText(s.path, s.named, defaultConfigMeta)}; the game
-                  uses {settingValueText(s.path, s.current ?? '', defaultConfigMeta)}.)
+                  (The game uses {settingValueText(s.path, s.current ?? '', defaultConfigMeta)}.
+                  This reading proposes {settingValueText(s.path, s.named, defaultConfigMeta)}.)
                 </strong>
               ) : null}
             </>

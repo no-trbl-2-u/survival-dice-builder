@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 4's setting note "(This row names 8; the game uses 10.)" does not say which is the proposal
-- pass: 70 (commit 1077884)
-- viewport: desktop
-- category: voice
-- observation: The setting line gives two numbers in a bracketed aside. A visitor cannot tell that 10 is the current value and 8 the proposal, or what "this row" means on a page that calls its items readings.
-- evidence: /decisions reading 4: "Tiles revealed: 10 (This row names 8; the game uses 10.)"; `OPEN-QUESTIONS.md:19` setting `milestones.tilesRevealed: 8`.
-- suggested fix: Render the note as two sentences: "The game uses 10. This reading proposes 8."
-- source: web-fetch
-
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
 - viewport: desktop
@@ -91,6 +82,16 @@
 - source: web-fetch
 
 ## Done
+### [x] [LOW] /decisions — reading 4's setting note "(This row names 8; the game uses 10.)" does not say which is the proposal
+- pass: 70 (commit 1077884)
+- viewport: desktop
+- category: voice
+- observation: The setting line gives two numbers in a bracketed aside. A visitor cannot tell that 10 is the current value and 8 the proposal, or what "this row" means on a page that calls its items readings.
+- evidence: /decisions reading 4: "Tiles revealed: 10 (This row names 8; the game uses 10.)"; `OPEN-QUESTIONS.md:19` setting `milestones.tilesRevealed: 8`.
+- suggested fix: Render the note as two sentences: "The game uses 10. This reading proposes 8."
+- source: web-fetch
+- issue: #604
+- fixed: (this commit) — every setting note on /decisions reads "(The game uses 10. This reading proposes 8.)"
 
 ### [x] [LOW] /decisions — decided reading 65 still asks its question with pre-Spec-v2 numbers (hand 3, a grunt deals 8 per round)
 - pass: 70 (commit 1077884)
