@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-06 at commit 1077884
-> Pass count: 70
+> Last pass: 2026-12-07 at commit 1313132
+> Pass count: 71
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /decisions — decided row 73 calls rule 7.11 the rule where an enemy next to a player does not attack a defense; row 7 cites 7.11 as the siege rule
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: comprehension
+- observation: Row 73 asks about "rule 7.11, where an enemy next to a player does not attack a Barricade, a Tower or the base" and says both rules apply to exchanges only. Row 7 on the same page cites 7.11 as the written end-of-Combat siege rule, which / describes under the default Engagements Combat. One rule number names two opposite rules.
+- evidence: Row 73: "and rule 7.11, where an enemy next to a player does not attack a Barricade, a Tower or the base?" ... "Both rules apply to exchanges only." Row 7: "Now in the written rules: when Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (7.11, Table 5)". /: "When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them ... even when it is next to a player too".
+- suggested fix: Drop "rule 7.11" from row 73's question, or name the older Exchanges rule it means, so 7.11 always names the siege step.
+- source: web-fetch
+
+### [MED] /decisions — readings 64 and 70 count "0 to 13" spawn nodes; / and /tiles split them into 8 spawn nodes and 5 elite spawn nodes
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 64 says spawns per Combat equal revealed spawn nodes, 0 to 13 with 8 tiles. /tiles gives 8 spawn nodes (1 grunt each) and 5 elite spawn nodes (1 elite each); the 13 only works if both kinds count under one name.
+- evidence: Reading 64: "spawns per Combat equal revealed spawn nodes (0 to 13 with 8 tiles)". /tiles: each Countryside tile has "1 spawn node", each of the 5 Core tiles "1 spawn node and 1 elite spawn node". /: "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat."
+- suggested fix: Write "spawns per Combat equal revealed spawn nodes and elite spawn nodes (0 to 13: 8 spawn nodes, 5 elite spawn nodes)".
+- source: web-fetch
+
+### [LOW] /decisions — decided row 75 cites "7.8 step 6" in its heading and "7.8 step 5" in its body for the same rule
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: comprehension
+- observation: The heading and the body of row 75 give different step numbers of rule 7.8 for the same rule.
+- evidence: Heading: "How many times may a Skill fire in one exchange or engagement? (rule 18.1, 7.8 step 6, decided 2026-10-09)". Body: "Now in the written rules: a Skill fires again each time dice fill it again (7.8 step 5)". Source: `OPEN-QUESTIONS.md` row 75 rule column "18.1, 7.8 step 6".
+- suggested fix: Check Spec v2 7.8 and use the one correct step number in both the rule column and the reading.
+- source: web-fetch
+
+### [LOW] /decisions — reading 68 still counts "seats"; /config labels the option "Spawns scale with players"
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: voice
+- observation: Reading 68 uses "seats" and "seat scaling". /config names the same option "Spawns scale with players" and counts players, so a visitor who follows the setting meets a different word.
+- evidence: Reading 68: "regardless of seats, player damage scales with seats" ... "Proposed: seat scaling. Each node spawns 1 enemy per 2 seats, rounded up." /config: "When ticked, each spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4)."
+- suggested fix: Change "seats" to "players" in reading 68, and "seat scaling" to the /config name "Spawns scale with players".
+- source: web-fetch
+
+### [LOW] /decisions — readings 9 and 46 use a Skill name no page introduces, bot jargon, and a verbless answer
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: voice
+- observation: Reading 9 names "Fireball III", which no public page introduces, and gives a bot report in engine terms. Reading 46 gives its whole answer as a fragment with no verb.
+- evidence: Reading 9: "add upgraded Skill tiers (for example Fireball III)" ... "Bot report: caps of 4, 6 and 8 give identical batches; runs are too short for a cap to bind (keep 6, re-run with longer runs)." Reading 46: "Must (11.9) in the current engine."
+- suggested fix: Write "for example a level 3 version of a Skill", "Bot runs give the same results with 4, 6 or 8 slots; runs end before the slots fill", and "The game makes the kept Skill replace one (rule 11.9)."
+- source: web-fetch
+
+### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: navigation
+- observation: Several designer checks name a bot batch report, an art guide and a playtest kit that the page does not link and no public page shows. The checks come from `[needs-user-call]` items in `plan/AUDIT.md`, so /oversight edits them.
+- evidence: "read the bot batch report when convenient." "Record the answers in the art guide." "The kit is ready: a one-page script, a survey and a report template" ... "the script says how to file each run."
+- suggested fix: Link each named document to its GitHub file (marked as GitHub), or drop the reference.
+- source: web-fetch
 
 ### [LOW] /decisions — the "Designer reviews" check names pages by path, points to itself and uses an undefined "glance check" (waits for /oversight)
 - pass: 65 (commit a387a17)
