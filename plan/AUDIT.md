@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 562, cloud tick)
+
+Pass 561 pinned `seedRng` turning any seed into a uint32 state (0ecce89). No issues wait for triage, critique pass 71 ran 9 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 6 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the canFire, draft, spawn and tiles modules (34 mutations). The top finding is `emptySlots` (10.1): it says duplicates are removed, but dropping its `seen` check leaves every test green, because the only test with 2 placed tiles checks for more than 6 slots (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). The forced reveal takes the first nearest slot, so a run is not affected today. A new tiles test places the Base tile and the tile in slot 0 and expects 8 distinct slots; the mutation fails it. The other survivors are equivalent or not set by the rules: `draftDue`'s in-progress guard sits behind callers that check the draft, `stack.slice(fresh.length)` equals slicing by the reveal count, `replaceSkill`'s `lastIndexOf` only differs with 2 copies of a Skill, the oldest-grunt tie-break repeats the enemy list order (grunts stay in id order and `sort` is stable), `latticeIndex`'s negative fix-up is only compared with 0, a placed tile always has 7 hexes, and `adjacent` is never asked about 2 things on 1 hex. The pool-only draft's level label (`openLevel` fallback) and `edgeHexes`' key order are unpinned but only label or order output. Next in line: a fresh audit pass.
+
+## Top 5 findings (scored)
+
+### [x] [0.9] tests: `emptySlots` offering a shared slot once is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: place the Base tile and the tile in slot 0 and expect 8 distinct slots
+- issue: #618
+- fixed: (this commit)
+
 # Site audit — 2026-12-07 (pass 561, cloud tick)
 
 Pass 560 pinned `openLevel` taking the highest tier when the content lists it first (b34615b). No issues wait for triage, critique pass 71 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 5 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the pathing, enemy movement, hex, levels, upgrades, serialize, state helpers and rng modules (36 mutations). The top finding is `seedRng`: it says it turns any integer seed into a uint32 state, but removing its `>>> 0` leaves every test green, because the rng tests only compare two calls with the same seed or check the range of a draw (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A run is not affected today, since the first draw in `createGame` normalises the state anyway. A new rng test expects `seedRng(-1)` to be 4294967295 and `seedRng(2 ** 32 + 5)` to be 5; the mutation fails it. The other survivor is equivalent: `pathNextTo` stopping on a hex 0 away from the goal never happens, because every goal (a player, the base, a defense) is a hex enemies cannot enter. Next in line: a fresh audit pass.

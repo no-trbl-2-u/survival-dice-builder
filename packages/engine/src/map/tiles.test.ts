@@ -30,6 +30,14 @@ describe('map tiles', () => {
     expect(slots.length).toBeGreaterThan(6)
   })
 
+  it('10.1 a slot next to 2 placed tiles is offered once', () => {
+    // Base tile and the tile in slot 0: 5 free slots each, 2 of them shared.
+    const map = placeTile(base(), tile('meadowlands'), TILE_SLOT_OFFSETS[0]!)
+    const slots = emptySlots(map).map(hexKey)
+    expect(new Set(slots).size).toBe(slots.length)
+    expect(slots).toHaveLength(8)
+  })
+
   it('3.4 lake and mountain hexes are impassable; off-map hexes too', () => {
     const map = placeTile(base(), tile('meadowlands'), { q: 2, r: 1 })
     const lake = Object.entries(map.hexes).find(([, h]) => h.terrain === 'lake')![0]
