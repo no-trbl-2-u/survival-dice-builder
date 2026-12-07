@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — decided row 73 calls rule 7.11 the rule where an enemy next to a player does not attack a defense; row 7 cites 7.11 as the siege rule
-- pass: 71 (commit 1313132)
-- viewport: desktop
-- category: comprehension
-- observation: Row 73 asks about "rule 7.11, where an enemy next to a player does not attack a Barricade, a Tower or the base" and says both rules apply to exchanges only. Row 7 on the same page cites 7.11 as the written end-of-Combat siege rule, which / describes under the default Engagements Combat. One rule number names two opposite rules.
-- evidence: Row 73: "and rule 7.11, where an enemy next to a player does not attack a Barricade, a Tower or the base?" ... "Both rules apply to exchanges only." Row 7: "Now in the written rules: when Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (7.11, Table 5)". /: "When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them ... even when it is next to a player too".
-- suggested fix: Drop "rule 7.11" from row 73's question, or name the older Exchanges rule it means, so 7.11 always names the siege step.
-- source: web-fetch
-
 ### [MED] /decisions — readings 64 and 70 count "0 to 13" spawn nodes; / and /tiles split them into 8 spawn nodes and 5 elite spawn nodes
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+### [x] [MED] /decisions — decided row 73 calls rule 7.11 the rule where an enemy next to a player does not attack a defense; row 7 cites 7.11 as the siege rule
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: comprehension
+- observation: Row 73 asks about "rule 7.11, where an enemy next to a player does not attack a Barricade, a Tower or the base" and says both rules apply to exchanges only. Row 7 on the same page cites 7.11 as the written end-of-Combat siege rule, which / describes under the default Engagements Combat. One rule number names two opposite rules.
+- evidence: Row 73: "and rule 7.11, where an enemy next to a player does not attack a Barricade, a Tower or the base?" ... "Both rules apply to exchanges only." Row 7: "Now in the written rules: when Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (7.11, Table 5)". /: "When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them ... even when it is next to a player too".
+- suggested fix: Drop "rule 7.11" from row 73's question, or name the older Exchanges rule it means, so 7.11 always names the siege step.
+- source: web-fetch
+- issue: #611
+- fixed: (this commit) — row 73's question names "the Spec v1 rule (old 7.11)"; its answer cites Spec v2 rule 7.11 for the siege.
+
 ### [x] [LOW] /decisions — reading 4's setting note "(This row names 8; the game uses 10.)" does not say which is the proposal
 - pass: 70 (commit 1077884)
 - viewport: desktop

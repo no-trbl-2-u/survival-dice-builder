@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 556, cloud tick)
+
+Pass 555 pinned `raiseLevel` never taking the level down (1313132). No issues wait for triage, critique pass 71 ran at the last commit, no build plan phase is pending (35 is blocked), and expand pass 45 ran 17 commits and under 48 hours ago. Critique pass 71 filed 2 MED rows that edit `OPEN-QUESTIONS.md` readings, not `[needs-user-call]` items, so they are actionable. The top finding is row 73's "rule 7.11": the question names the Spec v1 rule (an enemy next to a player does not attack a structure) by the number that Spec v2 gives the siege step, which row 7 cites on the same page (impact 6, ease 9: 5.4, x1.5 bias: 8.1). The question now names "the Spec v1 rule (old 7.11)" and the answer cites Spec v2 rule 7.11 for the siege; `docs/DECISIONS.md` is regenerated. Next in line: readings 64 and 70 count "0 to 13" spawn nodes without splitting spawn nodes and elite spawn nodes (MED).
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: row 73 uses rule 7.11 for the old Spec v1 rule
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: name the Spec v1 rule in row 73's question; cite Spec v2 7.11 for the siege
+- issue: #611
+- fixed: (this commit)
+
+### [ ] [7.4] external-critique: readings 64 and 70 count "0 to 13" spawn nodes
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: split the count into 8 spawn nodes and 5 elite spawn nodes
+
 # Site audit — 2026-12-06 (pass 555, cloud tick)
 
 Pass 554 pinned turning a deck that still holds cards (fdc3930). No issues wait for triage, critique pass 70 ran 10 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 45 ran 16 commits and under 48 hours ago. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is pass 554's next in line: `raiseLevel` (8.3) says "never down", but removing its no-change return lets a defeat whose experience points below the current level drop the level, with every test green (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A new progression test defeats a grunt at level 3 with 0 experience and expects the level to stay 3, the dice to stay at 1 and no `levelReached` event; the mutation fails it. Next in line: a fresh audit pass.
