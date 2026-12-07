@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 563, cloud tick)
+
+Pass 562 pinned `emptySlots` offering a slot next to 2 tiles once (8acd729). No issues wait for triage, critique pass 71 ran 10 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 7 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the knockout and structures modules (24 mutations). The top finding is the Tower range boundary (12.3, Table 7): a Tower shoots an enemy within 2 hexes, but changing `towerTargets`' `<= attack.range` to `<` leaves every test green, because the Tower tests put the nearest enemy 1 or 3 hexes away, never exactly 2 (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new enemies test puts 1 grunt exactly 2 hexes from a Tower and expects the Tower to shoot it; the mutation fails it. The other survivors are equivalent today: `knockOut`'s already-knocked-out guard sits behind callers that only knock out a player at 0 health who is still on the map, the builder seat fallback in `towerAttacks` needs a Tower whose builder left the game, and `damageBase` clearing `active` at the run's end runs in the siege, when no player is active. One mutation (a Tower with no target staying in `towerQueue`) loops forever and was stopped; the queue pop it removes is what ends that loop. Next in line: a fresh audit pass.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: a Tower shooting an enemy exactly at its range is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: put 1 grunt exactly 2 hexes from a Tower and expect the Tower to shoot it
+- issue: #619
+- fixed: (this commit)
+
 # Site audit — 2026-12-07 (pass 562, cloud tick)
 
 Pass 561 pinned `seedRng` turning any seed into a uint32 state (0ecce89). No issues wait for triage, critique pass 71 ran 9 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 6 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the canFire, draft, spawn and tiles modules (34 mutations). The top finding is `emptySlots` (10.1): it says duplicates are removed, but dropping its `seen` check leaves every test green, because the only test with 2 placed tiles checks for more than 6 slots (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). The forced reveal takes the first nearest slot, so a run is not affected today. A new tiles test places the Base tile and the tile in slot 0 and expects 8 distinct slots; the mutation fails it. The other survivors are equivalent or not set by the rules: `draftDue`'s in-progress guard sits behind callers that check the draft, `stack.slice(fresh.length)` equals slicing by the reveal count, `replaceSkill`'s `lastIndexOf` only differs with 2 copies of a Skill, the oldest-grunt tie-break repeats the enemy list order (grunts stay in id order and `sort` is stable), `latticeIndex`'s negative fix-up is only compared with 0, a placed tile always has 7 hexes, and `adjacent` is never asked about 2 things on 1 hex. The pool-only draft's level label (`openLevel` fallback) and `edgeHexes`' key order are unpinned but only label or order output. Next in line: a fresh audit pass.

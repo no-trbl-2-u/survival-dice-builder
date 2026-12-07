@@ -330,6 +330,16 @@ describe('Towers and structures (7.6, 7.11-7.12, 12.3, 14.1)', () => {
     expect(towerAttacks(s)[1]).toEqual([])
   })
 
+  it('12.3 a Tower shoots an enemy exactly 2 hexes away', () => {
+    const s = board(corridor(-6, 6), { q: -6, r: 0 }, [grunt('e1', 5, 0)], {
+      defenses: [defense('d1', 'tower', 3, 0, 3)],
+      towerQueue: ['d1'],
+    })
+    const [after, events] = towerAttacks(s)
+    expect(events[0]).toMatchObject({ type: 'towerAttacked', enemy: 'e1', damage: 2 })
+    expect(after.towerQueue).toEqual([])
+  })
+
   it('12.3 row 35 equally near enemies: the Tower waits for its builder to choose', () => {
     const s = board(corridor(-6, 6), { q: -6, r: 0 }, [grunt('e1', 2, 0), grunt('e2', 4, 0)], {
       phase: 'combat',
