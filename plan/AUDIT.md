@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 557, cloud tick)
+
+Expand pass 46 ran at 438c6c7 (279b273). No issues wait for triage, critique pass 71 ran 4 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand's window is shut. Both MED rows from critique pass 71 shipped. The top finding is critique pass 71's row 75 step number: the rule column cites "7.8 step 6" while the reading cites "7.8 step 5"; in Spec v2, 7.8 step 5 is where a Skill fires again (step 6 is card Reroll and Heal), so the column carried a Spec v1 step (impact 3, ease 9: 2.7). The rule column now reads "18.1, 7.8 step 5"; the 2026-10-09 designer change log keeps its dated wording, and `docs/DECISIONS.md` is regenerated. Next in line: reading 68's "seats" against the /config name "Spawns scale with players" (LOW).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: row 75 cites 7.8 step 6 for a Skill firing again
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: cite Spec v2 7.8 step 5 in row 75's rule column
+- issue: #613
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: reading 68 says "seats" where /config says "players"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "players" and the /config name "Spawns scale with players" in reading 68
+
 # Site audit — 2026-12-07 (pass 556, cloud tick)
 
 Pass 555 pinned `raiseLevel` never taking the level down (1313132). No issues wait for triage, critique pass 71 ran at the last commit, no build plan phase is pending (35 is blocked), and expand pass 45 ran 17 commits and under 48 hours ago. Critique pass 71 filed 2 MED rows that edit `OPEN-QUESTIONS.md` readings, not `[needs-user-call]` items, so they are actionable. The top finding is row 73's "rule 7.11": the question names the Spec v1 rule (an enemy next to a player does not attack a structure) by the number that Spec v2 gives the siege step, which row 7 cites on the same page (impact 6, ease 9: 5.4, x1.5 bias: 8.1). The question now names "the Spec v1 rule (old 7.11)" and the answer cites Spec v2 rule 7.11 for the siege; `docs/DECISIONS.md` is regenerated. Next in line: readings 64 and 70 count "0 to 13" spawn nodes without splitting spawn nodes and elite spawn nodes (MED).

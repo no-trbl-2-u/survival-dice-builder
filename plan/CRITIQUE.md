@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — decided row 75 cites "7.8 step 6" in its heading and "7.8 step 5" in its body for the same rule
-- pass: 71 (commit 1313132)
-- viewport: desktop
-- category: comprehension
-- observation: The heading and the body of row 75 give different step numbers of rule 7.8 for the same rule.
-- evidence: Heading: "How many times may a Skill fire in one exchange or engagement? (rule 18.1, 7.8 step 6, decided 2026-10-09)". Body: "Now in the written rules: a Skill fires again each time dice fill it again (7.8 step 5)". Source: `OPEN-QUESTIONS.md` row 75 rule column "18.1, 7.8 step 6".
-- suggested fix: Check Spec v2 7.8 and use the one correct step number in both the rule column and the reading.
-- source: web-fetch
-
 ### [LOW] /decisions — reading 68 still counts "seats"; /config labels the option "Spawns scale with players"
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+### [x] [LOW] /decisions — decided row 75 cites "7.8 step 6" in its heading and "7.8 step 5" in its body for the same rule
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: comprehension
+- observation: The heading and the body of row 75 give different step numbers of rule 7.8 for the same rule.
+- evidence: Heading: "How many times may a Skill fire in one exchange or engagement? (rule 18.1, 7.8 step 6, decided 2026-10-09)". Body: "Now in the written rules: a Skill fires again each time dice fill it again (7.8 step 5)". Source: `OPEN-QUESTIONS.md` row 75 rule column "18.1, 7.8 step 6".
+- suggested fix: Check Spec v2 7.8 and use the one correct step number in both the rule column and the reading.
+- source: web-fetch
+- issue: #613
+- fixed: (this commit) — row 75's rule column now reads "18.1, 7.8 step 5", the Spec v2 step where a Skill fires again; docs/DECISIONS.md regenerated
+
 ### [x] [MED] /decisions — readings 64 and 70 count "0 to 13" spawn nodes; / and /tiles split them into 8 spawn nodes and 5 elite spawn nodes
 - pass: 71 (commit 1313132)
 - viewport: desktop

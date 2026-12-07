@@ -139,7 +139,7 @@ Readings the designer decided on the last 2 decision dates, newest first. The ga
   - Now in the written rules: both options are removed (rows 65 and 69).
 - **72. Combat as engagements instead of exchanges (designer playtest)** (rule 7.7-7.13, Combat v3, 2026-10-09)
   - Now in the written rules: Combat is engagements (7.7-7.13). Each Engage card option starts an engagement from anywhere; every adjacent enemy rolls enemy dice; each fired Skill picks its own target in range; enemy dice (2 Hit, 3 Miss, 1 Special) are never rerolled; a siege step at the end of Combat. Exchanges stay only as a playtest option on the Config page.
-- **75. How many times may a Skill fire in one exchange or engagement?** (rule 18.1, 7.8 step 6, 2026-10-09) **Any number of times** (designer 2026-10-09), as long as the dice fill it again.
+- **75. How many times may a Skill fire in one exchange or engagement?** (rule 18.1, 7.8 step 5, 2026-10-09) **Any number of times** (designer 2026-10-09), as long as the dice fill it again.
   - Now in the written rules: a Skill fires again each time dice fill it again (7.8 step 5); the once-per-exchange option is removed.
 - **76. What does a step onto a hex next to an enemy cost?** (rule 6.9, 2026-10-09) **1, like any step, as in the written rules (6.9).** The older cost of 2 stays an option on the Config page.
 - **77. Where do the Skills a player is offered and does not keep go?** (rule 11.6, 11.7, 2026-10-09) **To that player's own draft pool** (designer 2026-10-09): each later draft offers the new Skills from the open training level plus the whole pool. The bottom of the supply (the older rule) stays an option.
