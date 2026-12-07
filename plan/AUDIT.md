@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 560, cloud tick)
+
+Pass 559 reworded readings 9 and 46 (1e5f5df). No issues wait for triage, critique pass 71 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 4 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the milestones, Skill assignment and supplies modules (17 mutations). The top finding is `openLevel` (11.4, Table 6): it takes the highest bought tier's level, but taking the last matching tier's level instead leaves every test green, because the "in any order" test only reorders the bought list and the content lists tiers lowest first (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A new supplies test lists the tiers highest first in the content, buys Shop I and Shop III, and expects level 3; the mutation fails it. The other survivor: dropping `legalPlacements`' Blank check is equivalent, since no Skill slot has a Blank face. Next in line: a fresh audit pass.
+
+## Top 5 findings (scored)
+
+### [x] [0.9] tests: `openLevel`'s highest-tier max is unpinned against content order
+- category: tests
+- impact: 1
+- ease: 9
+- next: list the tiers highest first in the content and expect the highest bought tier's level
+- issue: #616
+- fixed: (this commit)
+
 # Site audit — 2026-12-07 (pass 559, cloud tick)
 
 Pass 558 said "players" in reading 68 (deff0e3). No issues wait for triage, critique pass 71 ran 6 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 3 commits ago, so its window is shut. The top finding is pass 558's next in line: reading 9 names "Fireball III", which no public page introduces, and gives its bot report in engine terms; reading 46 answers with a fragment, "Must (11.9)" (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 9 now says "for example a level 3 version of a Skill" and "bot runs give the same results with 4, 6 or 8 slots; runs end before the slots fill"; reading 46 opens "The game makes the kept Skill replace one (rule 11.9)." `docs/DECISIONS.md` is regenerated. Next in line: none for /iterate; the 3 Pending critique rows left wait for /oversight.

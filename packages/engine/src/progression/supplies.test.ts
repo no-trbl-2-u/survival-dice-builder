@@ -30,6 +30,14 @@ describe('openLevel (11.4, Table 6)', () => {
     expect(openLevel(bought(['shop-1', 'shop-3']), 'shop')).toBe(3)
   })
 
+  it('11.4 the highest bought tier sets the level when the content lists it first', () => {
+    const s: GameState = {
+      ...bought(['shop-1', 'shop-3']),
+      content: { ...content, upgrades: [...content.upgrades].reverse() },
+    }
+    expect(openLevel(s, 'shop')).toBe(3)
+  })
+
   it('Table 6 the level comes from the content, not the tier id', () => {
     const s: GameState = {
       ...bought(['shop-1']),
