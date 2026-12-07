@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 68 still counts "seats"; /config labels the option "Spawns scale with players"
-- pass: 71 (commit 1313132)
-- viewport: desktop
-- category: voice
-- observation: Reading 68 uses "seats" and "seat scaling". /config names the same option "Spawns scale with players" and counts players, so a visitor who follows the setting meets a different word.
-- evidence: Reading 68: "regardless of seats, player damage scales with seats" ... "Proposed: seat scaling. Each node spawns 1 enemy per 2 seats, rounded up." /config: "When ticked, each spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4)."
-- suggested fix: Change "seats" to "players" in reading 68, and "seat scaling" to the /config name "Spawns scale with players".
-- source: web-fetch
-
 ### [LOW] /decisions — readings 9 and 46 use a Skill name no page introduces, bot jargon, and a verbless answer
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+### [x] [LOW] /decisions — reading 68 still counts "seats"; /config labels the option "Spawns scale with players"
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: voice
+- observation: Reading 68 uses "seats" and "seat scaling". /config names the same option "Spawns scale with players" and counts players, so a visitor who follows the setting meets a different word.
+- evidence: Reading 68: "regardless of seats, player damage scales with seats" ... "Proposed: seat scaling. Each node spawns 1 enemy per 2 seats, rounded up." /config: "When ticked, each spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4)."
+- suggested fix: Change "seats" to "players" in reading 68, and "seat scaling" to the /config name "Spawns scale with players".
+- source: web-fetch
+- issue: #614
+- fixed: (this commit) — reading 68 now says "players" and names the proposal "Spawns scale with players", as /config does; docs/DECISIONS.md regenerated
+
 ### [x] [LOW] /decisions — decided row 75 cites "7.8 step 6" in its heading and "7.8 step 5" in its body for the same rule
 - pass: 71 (commit 1313132)
 - viewport: desktop

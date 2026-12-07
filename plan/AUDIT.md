@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 558, cloud tick)
+
+Pass 557 cited 7.8 step 5 in row 75's rule column (7557f7b). No issues wait for triage, critique pass 71 ran 5 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 1 commit ago, so its window is shut. The top finding is pass 557's next in line: reading 68 says "seats" and "seat scaling" where /config names the option "Spawns scale with players" and counts players (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 68 now says "players" throughout and names the proposal "Spawns scale with players"; the config key `spawn.perSeat` is unchanged, and `docs/DECISIONS.md` is regenerated. Next in line: readings 9 and 46 (a Skill name no page introduces, bot jargon, a verbless answer; LOW).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: reading 68 says "seats" where /config says "players"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "players" and the /config name "Spawns scale with players" in reading 68
+- issue: #614
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: readings 9 and 46 use an unintroduced Skill name, bot jargon and a verbless answer
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: reword readings 9 and 46 as critique pass 71 suggests
+
 # Site audit — 2026-12-07 (pass 557, cloud tick)
 
 Expand pass 46 ran at 438c6c7 (279b273). No issues wait for triage, critique pass 71 ran 4 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand's window is shut. Both MED rows from critique pass 71 shipped. The top finding is critique pass 71's row 75 step number: the rule column cites "7.8 step 6" while the reading cites "7.8 step 5"; in Spec v2, 7.8 step 5 is where a Skill fires again (step 6 is card Reroll and Heal), so the column carried a Spec v1 step (impact 3, ease 9: 2.7). The rule column now reads "18.1, 7.8 step 5"; the 2026-10-09 designer change log keeps its dated wording, and `docs/DECISIONS.md` is regenerated. Next in line: reading 68's "seats" against the /config name "Spawns scale with players" (LOW).

@@ -90,10 +90,10 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Proposed: Gather off a node gives 1**. A Gather on a spent node or off any node gives the materials set in "Gather off a node" on the Config page; nodes stay single-use.
 - Setting: `gather.offNodeAmount` = `0`
 
-### 68. Co-op does not scale pressure: spawns per node are fixed per Combat regardless of seats, player damage scales with seats and materials per player fall with seats (row 67) (rule 16, core loop v2)
+### 68. Co-op does not scale pressure: spawns per node are fixed per Combat regardless of the number of players, player damage scales with players and materials per player fall with players (row 67) (rule 16, core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: **Proposed: seat scaling**. Each node spawns 1 enemy per 2 seats, rounded up.
+- Reading: **Proposed: Spawns scale with players**. Each node spawns 1 enemy per 2 players, rounded up.
 - Setting: `spawn.perSeat` = `false`
 
 ### 70. Up to 13 new enemies each Combat (8 from spawn nodes, 5 from elite spawn nodes); each spills to the nearest empty hex, and the nearest grunt promotes at the miniature limit (20), every round (rule Core loop v2, physical edition)
