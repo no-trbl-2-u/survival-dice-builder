@@ -9,6 +9,12 @@ describe('rng', () => {
     expect(a).toEqual(b)
   })
 
+  it('a seed outside the uint32 range becomes a uint32 state', () => {
+    expect(seedRng(-1)).toBe(4294967295)
+    expect(seedRng(2 ** 32 + 5)).toBe(5)
+    expect(seedRng(42)).toBe(42)
+  })
+
   it('floats are in [0, 1) and ints in [0, n)', () => {
     fc.assert(
       fc.property(fc.integer(), fc.integer({ min: 1, max: 100 }), (seed, n) => {

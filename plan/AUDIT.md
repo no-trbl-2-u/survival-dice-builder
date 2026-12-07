@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 561, cloud tick)
+
+Pass 560 pinned `openLevel` taking the highest tier when the content lists it first (b34615b). No issues wait for triage, critique pass 71 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 5 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the pathing, enemy movement, hex, levels, upgrades, serialize, state helpers and rng modules (36 mutations). The top finding is `seedRng`: it says it turns any integer seed into a uint32 state, but removing its `>>> 0` leaves every test green, because the rng tests only compare two calls with the same seed or check the range of a draw (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A run is not affected today, since the first draw in `createGame` normalises the state anyway. A new rng test expects `seedRng(-1)` to be 4294967295 and `seedRng(2 ** 32 + 5)` to be 5; the mutation fails it. The other survivor is equivalent: `pathNextTo` stopping on a hex 0 away from the goal never happens, because every goal (a player, the base, a defense) is a hex enemies cannot enter. Next in line: a fresh audit pass.
+
+## Top 5 findings (scored)
+
+### [x] [0.9] tests: `seedRng`'s uint32 normalisation is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: expect `seedRng(-1)` to be 4294967295 and `seedRng(2 ** 32 + 5)` to be 5
+- issue: #617
+- fixed: (this commit)
+
 # Site audit — 2026-12-07 (pass 560, cloud tick)
 
 Pass 559 reworded readings 9 and 46 (1e5f5df). No issues wait for triage, critique pass 71 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 4 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the milestones, Skill assignment and supplies modules (17 mutations). The top finding is `openLevel` (11.4, Table 6): it takes the highest bought tier's level, but taking the last matching tier's level instead leaves every test green, because the "in any order" test only reorders the bought list and the content lists tiers lowest first (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A new supplies test lists the tiers highest first in the content, buys Shop I and Shop III, and expects level 3; the mutation fails it. The other survivor: dropping `legalPlacements`' Blank check is equivalent, since no Skill slot has a Blank face. Next in line: a fresh audit pass.
