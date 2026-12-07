@@ -72,7 +72,7 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Proposed: forced reveal**. At round end, if no tile was revealed in the last N rounds and the tile deck is not empty, the top tile is placed next to the map, in the free tile space nearest the base (ties: the space beside the tile placed first, then a fixed order around that tile).
 - Setting: `clock.forcedRevealEvery` = `empty`
 
-### 64. Difficulty is a function of map state, not time: spawns per Combat equal revealed spawn nodes (0 to 13 with 8 tiles), chosen by the players. How does pressure ramp with the round? (rule Core loop v2)
+### 64. Difficulty is a function of map state, not time: spawns per Combat equal revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes), chosen by the players. How does pressure ramp with the round? (rule Core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
 - Reading: **Proposed: spawn ramp**. Each node spawns 1 more enemy per Combat every N rounds, with the usual spill-over and miniature limit.
@@ -96,7 +96,7 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Proposed: seat scaling**. Each node spawns 1 enemy per 2 seats, rounded up.
 - Setting: `spawn.perSeat` = `false`
 
-### 70. Up to 13 new enemies each Combat; each spills to the nearest empty hex, and the nearest grunt promotes at the miniature limit (20), every round (rule Core loop v2, physical edition)
+### 70. Up to 13 new enemies each Combat (8 from spawn nodes, 5 from elite spawn nodes); each spills to the nearest empty hex, and the nearest grunt promotes at the miniature limit (20), every round (rule Core loop v2, physical edition)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
 - Reading: **Proposed: spawn range**. Only nodes within N hexes of a player figure, a Barricade, a Tower or a Base tile hex spawn. Whether fewer enemies to place each round saves time is a question for the physical edition.

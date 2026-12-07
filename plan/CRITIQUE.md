@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — readings 64 and 70 count "0 to 13" spawn nodes; / and /tiles split them into 8 spawn nodes and 5 elite spawn nodes
-- pass: 71 (commit 1313132)
-- viewport: desktop
-- category: comprehension
-- observation: Reading 64 says spawns per Combat equal revealed spawn nodes, 0 to 13 with 8 tiles. /tiles gives 8 spawn nodes (1 grunt each) and 5 elite spawn nodes (1 elite each); the 13 only works if both kinds count under one name.
-- evidence: Reading 64: "spawns per Combat equal revealed spawn nodes (0 to 13 with 8 tiles)". /tiles: each Countryside tile has "1 spawn node", each of the 5 Core tiles "1 spawn node and 1 elite spawn node". /: "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat."
-- suggested fix: Write "spawns per Combat equal revealed spawn nodes and elite spawn nodes (0 to 13: 8 spawn nodes, 5 elite spawn nodes)".
-- source: web-fetch
-
 ### [LOW] /decisions — decided row 75 cites "7.8 step 6" in its heading and "7.8 step 5" in its body for the same rule
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+### [x] [MED] /decisions — readings 64 and 70 count "0 to 13" spawn nodes; / and /tiles split them into 8 spawn nodes and 5 elite spawn nodes
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 64 says spawns per Combat equal revealed spawn nodes, 0 to 13 with 8 tiles. /tiles gives 8 spawn nodes (1 grunt each) and 5 elite spawn nodes (1 elite each); the 13 only works if both kinds count under one name.
+- evidence: Reading 64: "spawns per Combat equal revealed spawn nodes (0 to 13 with 8 tiles)". /tiles: each Countryside tile has "1 spawn node", each of the 5 Core tiles "1 spawn node and 1 elite spawn node". /: "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat."
+- suggested fix: Write "spawns per Combat equal revealed spawn nodes and elite spawn nodes (0 to 13: 8 spawn nodes, 5 elite spawn nodes)".
+- source: web-fetch
+- issue: #612
+- fixed: (this commit) — reading 64 counts "revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes)"; reading 70 splits its 13 the same way.
+
 ### [x] [MED] /decisions — decided row 73 calls rule 7.11 the rule where an enemy next to a player does not attack a defense; row 7 cites 7.11 as the siege rule
 - pass: 71 (commit 1313132)
 - viewport: desktop
