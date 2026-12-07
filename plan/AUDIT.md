@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-07 (pass 559, cloud tick)
+
+Pass 558 said "players" in reading 68 (deff0e3). No issues wait for triage, critique pass 71 ran 6 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 3 commits ago, so its window is shut. The top finding is pass 558's next in line: reading 9 names "Fireball III", which no public page introduces, and gives its bot report in engine terms; reading 46 answers with a fragment, "Must (11.9)" (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 9 now says "for example a level 3 version of a Skill" and "bot runs give the same results with 4, 6 or 8 slots; runs end before the slots fill"; reading 46 opens "The game makes the kept Skill replace one (rule 11.9)." `docs/DECISIONS.md` is regenerated. Next in line: none for /iterate; the 3 Pending critique rows left wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: readings 9 and 46 use an unintroduced Skill name, bot jargon and a verbless answer
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: reword readings 9 and 46 as critique pass 71 suggests
+- issue: #615
+- fixed: (this commit)
+
 # Site audit — 2026-12-07 (pass 558, cloud tick)
 
 Pass 557 cited 7.8 step 5 in row 75's rule column (7557f7b). No issues wait for triage, critique pass 71 ran 5 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 1 commit ago, so its window is shut. The top finding is pass 557's next in line: reading 68 says "seats" and "seat scaling" where /config names the option "Spawns scale with players" and counts players (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 68 now says "players" throughout and names the proposal "Spawns scale with players"; the config key `spawn.perSeat` is unchanged, and `docs/DECISIONS.md` is regenerated. Next in line: readings 9 and 46 (a Skill name no page introduces, bot jargon, a verbless answer; LOW).

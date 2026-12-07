@@ -21,7 +21,7 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 ### 9. Skill capacity (rule 2.1)
 
 - Status: pending-spec 2026-10-04 (Skill design)
-- Reading: The 4 starter Skills are fixed; at most 6 drafted Skills; when full, the kept Skill replaces one (current engine). **Designer 2026-10-04:** experiment with Skill caps, and add upgraded Skill tiers (for example Fireball III) so a late draft is never wasted. The Skills themselves are placeholders still to design. **Bot report:** caps of 4, 6 and 8 give identical batches; runs are too short for a cap to bind (keep 6, re-run with longer runs).
+- Reading: The 4 starter Skills are fixed; at most 6 drafted Skills; when full, the kept Skill replaces one (current engine). **Designer 2026-10-04:** experiment with Skill caps, and add upgraded Skill tiers (for example a level 3 version of a Skill) so a late draft is never wasted. The Skills themselves are placeholders still to design. **Bot report:** bot runs give the same results with 4, 6 or 8 slots; runs end before the slots fill. The game keeps 6 until longer runs are tested.
 - Setting: `player.draftSlots` = `6`; `rulings.fullBoardDraft` = `"swap"`
 
 ### 12. Heal targets in co-op (the Mend, Renewal and Purify Skills and the Rest card) (rule Table 3, 6.7)
@@ -39,7 +39,7 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 ### 46. Must the kept Skill replace a drafted Skill when the draft slots are full, or may the player decline? (rule 11.9, row 9)
 
 - Status: pending-spec 2026-10-04 (Skill design)
-- Reading: **Must** (11.9) in the current engine. **Designer 2026-10-04:** see row 9 (Skill caps experiment and upgraded Skill tiers).
+- Reading: The game makes the kept Skill replace one (rule 11.9). **Designer 2026-10-04:** see row 9 (Skill caps experiment and upgraded Skill tiers).
 - Setting: `rulings.fullBoardDraft` = `"swap"`
 
 ### 56. Enemies prefer a Barricade, a Tower or the base; how much nearer must a player be to draw an enemy instead? (rule Core loop v2)

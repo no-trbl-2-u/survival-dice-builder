@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — readings 9 and 46 use a Skill name no page introduces, bot jargon, and a verbless answer
-- pass: 71 (commit 1313132)
-- viewport: desktop
-- category: voice
-- observation: Reading 9 names "Fireball III", which no public page introduces, and gives a bot report in engine terms. Reading 46 gives its whole answer as a fragment with no verb.
-- evidence: Reading 9: "add upgraded Skill tiers (for example Fireball III)" ... "Bot report: caps of 4, 6 and 8 give identical batches; runs are too short for a cap to bind (keep 6, re-run with longer runs)." Reading 46: "Must (11.9) in the current engine."
-- suggested fix: Write "for example a level 3 version of a Skill", "Bot runs give the same results with 4, 6 or 8 slots; runs end before the slots fill", and "The game makes the kept Skill replace one (rule 11.9)."
-- source: web-fetch
-
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+### [x] [LOW] /decisions — readings 9 and 46 use a Skill name no page introduces, bot jargon, and a verbless answer
+- pass: 71 (commit 1313132)
+- viewport: desktop
+- category: voice
+- observation: Reading 9 names "Fireball III", which no public page introduces, and gives a bot report in engine terms. Reading 46 gives its whole answer as a fragment with no verb.
+- evidence: Reading 9: "add upgraded Skill tiers (for example Fireball III)" ... "Bot report: caps of 4, 6 and 8 give identical batches; runs are too short for a cap to bind (keep 6, re-run with longer runs)." Reading 46: "Must (11.9) in the current engine."
+- suggested fix: Write "for example a level 3 version of a Skill", "Bot runs give the same results with 4, 6 or 8 slots; runs end before the slots fill", and "The game makes the kept Skill replace one (rule 11.9)."
+- source: web-fetch
+- issue: #615
+- fixed: (this commit) — reading 9 says "a level 3 version of a Skill" and gives the bot report in slots; reading 46 opens "The game makes the kept Skill replace one (rule 11.9)."; docs/DECISIONS.md regenerated
+
 ### [x] [LOW] /decisions — reading 68 still counts "seats"; /config labels the option "Spawns scale with players"
 - pass: 71 (commit 1313132)
 - viewport: desktop
