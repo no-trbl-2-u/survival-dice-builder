@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-07 at commit 1313132
-> Pass count: 71
+> Last pass: 2026-12-08 at commit e0f1a8b
+> Pass count: 72
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /decisions — the headings of readings 64, 70 and 73 run to 40-50 words with stacked bracket tags
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: voice
+- observation: Each of these headings holds a full reading plus a stack of bracketed tags; 73 nests brackets inside brackets. The list of readings is hard to scan and breaks the short, plain voice. Reading 68's heading also holds a row link and the tag "core loop", which no page explains.
+- evidence: 73: "a Tower or the base? (rule 7.11, 7.12, engagements (siege), decided 2026-10-11)"; 70: "miniature limit (20), every round. (not in the written rules, physical edition)"; 68: "materials per player fall with players ([row 67](#q-67)). (rule 16, core loop)"
+- suggested fix: Cut each heading to a short question of 20 words or fewer; move the explanation, the row link and the rule/status tags into the reading body.
+- source: web-fetch
+
+### [LOW] /decisions and /config — readings say "the sim", which no page explains
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: voice
+- observation: Readings 64 and 68 explain results with "the sim" and "Defender bot". /config describes both bots but also says "the sim"; /decisions describes neither.
+- evidence: /decisions 68: "More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell."; /config: "the round the sim stopped a run."
+- suggested fix: Say "the bot" instead of "the sim" on both pages, and give /decisions the same one-line bot descriptions /config uses.
+- source: web-fetch
+
+### [LOW] /decisions — reading 9 calls a stronger Skill both a "tier" and a "level 3 version"
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: comprehension
+- observation: Reworded reading 9 uses "tier" and "level" for the same idea in one sentence, and reading 46 points back to "tiers". Elsewhere on the site, levels belong to players and Build cards, not Skills.
+- evidence: 9: "add upgraded Skill tiers (for example a level 3 version of a Skill) so a late draft is never wasted."; 46: "see [row 9](#q-9) (Skill caps experiment and upgraded Skill tiers)."
+- suggested fix: Use one plain phrase, for example "a stronger version of a Skill", in both readings, and drop "level 3".
+- source: web-fetch
+
+### [LOW] /decisions — bot results use "X, now Y" without saying which number is the proposal
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: comprehension
+- observation: In the measured blocks, "now" does not say which number is the standard rules and which is the proposal, and the two lines of one result use two shapes (a clause, then a label and colon).
+- evidence: 68: "Defender bot: the median run reaches round 24, now 23."; 64: "Runs stopped with the base still standing: 26, now 1."
+- suggested fix: Name both numbers, for example "Standard rules: 26. With the proposal: 1.", in one pattern for every result line.
+- source: web-fetch
 
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
