@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 568, cloud tick)
+
+Pass 567 dropped "the sim" and gave /decisions the bot descriptions (c44629f). No issues wait for triage, critique pass 72 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 13 commits and under 48 hours ago, so its window is shut. The top finding is the pass 72 row on long headings: readings 64, 68, 70 and 73 put a whole reading, a row link and stacked tags ("engagements (siege)", "core loop") in the heading (impact 3, ease 7: 2.1, times 1.5 for the external-critique bias: 3.2). In `OPEN-QUESTIONS.md` each of the 4 rows now asks a short question (13 words or fewer) and its reading opens with the context it used to carry; `readingRuleText` in `packages/content/src/decisions.ts` keeps only the written-rules sections when a row has any, so heading tags read "rule 16" and "rule 7.11, 7.12". `docs/DECISIONS.md` is regenerated. Two decisions tests pin the tags and the 20-word cap. Next in line: the Pending critique rows all wait for /oversight (`[needs-user-call]` items), so the next tick likely audits fresh or hands to expand when its window opens.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] external-critique: readings 64, 68, 70 and 73 have 40-50 word headings
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: cut each heading to a short question; move tags into the body
+- issue: #624
+- fixed: (this commit)
+
 # Site audit — 2026-12-08 (pass 567, cloud tick)
 
 Pass 566 named the standard rules and the proposal in every bot result line (39cdb55). No issues wait for triage, critique pass 72 ran 3 commits ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 12 commits and under 48 hours ago, so its window is shut. The top finding is the pass 72 row on "the sim": the stopped-runs note on /config and /decisions blamed "the sim", which no page explains, and /decisions named "Default bot" and "Defender bot" without saying what either plays like (impact 3, ease 8: 2.4, times 1.5 for the external-critique bias: 3.6). `measuredText` in `packages/content/src/proposals.ts` now says "the round a run was stopped", a proposals test bans "the sim", and /decisions shows the same one-line bot descriptions (`BOTS_TEXT`) /config uses, pinned by a DecisionsPage test. Next in line: the long headings of readings 64, 70 and 73.

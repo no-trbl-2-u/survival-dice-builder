@@ -384,12 +384,31 @@ describe('decisions', () => {
     )
   })
 
+  it('keeps design-document names out of a heading tag (critique pass 72)', () => {
+    expect(readingRuleText('16, core loop v2')).toBe('rule 16')
+    expect(readingRuleText('7.11, 7.12, Combat v3 (siege)')).toBe('rule 7.11, 7.12')
+    expect(readingRuleText('7.7-7.13, Combat v3')).toBe('rule 7.7-7.13')
+    for (const { rule } of parseQuestions(questionsMd)) {
+      const tag = readingRuleText(rule)
+      expect(tag, rule).not.toMatch(/core loop|engagements|Combat v3/i)
+    }
+  })
+
+  it('asks readings 64, 68, 70 and 73 in 20 words or fewer, with no row link (critique pass 72)', () => {
+    const rows = parseQuestions(questionsMd)
+    for (const n of [64, 68, 70, 73]) {
+      const { question } = rows.find((r) => r.number === n)!
+      expect(question.split(/\s+/).length, `row ${n}`).toBeLessThanOrEqual(20)
+      expect(question, `row ${n}`).not.toMatch(/\(|row \d/)
+    }
+  })
+
   it('words a rule tag and a content-file setting for a visitor (critique pass 20)', () => {
     expect(readingRuleText('Core loop v2')).toBe('not in the written rules')
     expect(readingRuleText('Core loop v2, physical edition')).toBe(
       'not in the written rules, physical edition',
     )
-    expect(readingRuleText('10.3, core loop v2')).toBe('rule 10.3, core loop')
+    expect(readingRuleText('10.3, core loop v2')).toBe('rule 10.3')
     expect(readingRuleText('Table 3, 6.7')).toBe('rule Table 3, 6.7')
     expect(readingRuleText('6.7, Table 8, row 20')).toBe('rule 6.7, Table 8')
     expect(readingRuleText('11.9, row 9')).toBe('rule 11.9')

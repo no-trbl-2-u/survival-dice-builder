@@ -72,10 +72,10 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Proposed: forced reveal**. At round end, if no tile was revealed in the last N rounds and the tile deck is not empty, the top tile is placed next to the map, in the free tile space nearest the base (ties: the space beside the tile placed first, then a fixed order around that tile).
 - Setting: `clock.forcedRevealEvery` = `empty`
 
-### 64. Difficulty is a function of map state, not time: spawns per Combat equal revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes), chosen by the players. How does pressure ramp with the round? (rule Core loop v2)
+### 64. How does pressure grow as the rounds pass? (rule Core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: **Proposed: spawn ramp**. Each node spawns 1 more enemy per Combat every N rounds, with the usual spill-over and miniature limit.
+- Reading: Difficulty follows the map, not the round: spawns per Combat equal the revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes), and the players choose which tiles to reveal. **Proposed: spawn ramp**. Each node spawns 1 more enemy per Combat every N rounds, with the usual spill-over and miniature limit.
 - Setting: `spawn.rampEvery` = `empty`
 
 ### 66. A tile revealed in Prepare spawns at that same round's Combat. The explorer ends Prepare on that fresh tile and starts Combat next to the new spawns. Is that the intended cost of exploring? (rule Core loop v2)
@@ -90,16 +90,16 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Proposed: Gather off a node gives 1**. A Gather on a spent node or off any node gives the materials set in "Gather off a node" on the Config page; nodes stay single-use.
 - Setting: `gather.offNodeAmount` = `0`
 
-### 68. Co-op does not scale pressure: spawns per node are fixed per Combat regardless of the number of players, player damage scales with players and materials per player fall with players (row 67) (rule 16, core loop v2)
+### 68. Should spawns grow with the number of players? (rule 16, core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: **Proposed: Spawns scale with players**. Each node spawns 1 enemy per 2 players, rounded up.
+- Reading: Co-op does not scale pressure: spawns per node are fixed per Combat whatever the number of players, while player damage grows with players and materials per player fall (row 67). **Proposed: Spawns scale with players**. Each node spawns 1 enemy per 2 players, rounded up.
 - Setting: `spawn.perSeat` = `false`
 
-### 70. Up to 13 new enemies each Combat (8 from spawn nodes, 5 from elite spawn nodes); each spills to the nearest empty hex, and the nearest grunt promotes at the miniature limit (20), every round (rule Core loop v2, physical edition)
+### 70. Is placing up to 13 new enemies each Combat too much work? (rule Core loop v2, physical edition)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: **Proposed: spawn range**. Only nodes within N hexes of a player figure, a Barricade, a Tower or a Base tile hex spawn. Whether fewer enemies to place each round saves time is a question for the physical edition.
+- Reading: Up to 13 enemies arrive each Combat (8 from spawn nodes, 5 from elite spawn nodes); each spills to the nearest empty hex, and the nearest grunt promotes at the miniature limit (20), every round. **Proposed: spawn range**. Only nodes within N hexes of a player figure, a Barricade, a Tower or a Base tile hex spawn. Whether fewer enemies to place each round saves time is a question for the physical edition.
 - Setting: `spawn.nodeRange` = `empty`; `miniatureLimit` = `20`
 
 ### 78. Spec v2 levels the Build card, and every Build card is Build I (Build II and III are not designed yet). Then no card buys Shop II, Shop III, Training II or Training III, so 2 milestones are out of reach: "Buy 3 base upgrades" (0 of 200 bot runs) and "Fire Arcane Rain" (a level 3 Skill needs Training III). The third out-of-reach milestone, "Reveal 10 tiles", is row 4 (rule 11.4, 12.1, 17)
@@ -134,7 +134,7 @@ Readings the designer decided on the last 2 decision dates, newest first. The ga
   - Now in the written rules: the option is removed. Combat is engagements (row 72), and an enemy rolls its enemy dice only in an engagement (9.5).
 - **69. Enemies head for a Barricade, a Tower or the base first, which makes the Base tile a safe firing position: enemies next to the base target the base rather than the player beside them, and a player on the Base tile can never be 2 hexes nearer than the base (row 56). The player hits them every exchange and is never attacked. Turtling plus row 63 is the dominant line. Should every enemy next to a player attack it?** (rule 9.3, core loop v2, 2026-10-11)
   - Now in the written rules: the option is removed. In an engagement every enemy next to the player rolls its enemy dice, whatever its target (7.8 step 2).
-- **73. Under engagements, does siege use the ruling on damage to a Barricade, a Tower or the base (row 7), and the Spec v1 rule (old 7.11) where an enemy next to a player does not attack a Barricade, a Tower or the base?** (rule 7.11, 7.12, Combat v3 (siege), 2026-10-11) **No to both** (as shipped): at the end of Combat every enemy next to a Barricade, a Tower or the base, oldest first, deals its siege damage (a grunt 1, an elite 3) to a Barricade first, then a Tower, then the base, whether or not a player stands next to it (Spec v2 rule 7.11). Both older rules apply to exchanges only.
+- **73. Under engagements, does siege follow the 2 older rules on attacking defenses?** (rule 7.11, 7.12, Combat v3 (siege), 2026-10-11) The older rules are the ruling on damage to a Barricade, a Tower or the base (row 7), and the Spec v1 rule (old 7.11) where an enemy next to a player does not attack a Barricade, a Tower or the base. **No to both** (as shipped): at the end of Combat every enemy next to a Barricade, a Tower or the base, oldest first, deals its siege damage (a grunt 1, an elite 3) to a Barricade first, then a Tower, then the base, whether or not a player stands next to it (Spec v2 rule 7.11). Both older rules apply to exchanges only.
 - **74. Do rows 65 (enemies attack once per Combat) and 69 (every adjacent enemy attacks) apply under engagements?** (rule 7.8 step 8, 9.3, Combat v3, 2026-10-11) **No, exchanges only** (as shipped): in an engagement every adjacent enemy rolls its enemy dice once per engagement whatever its target.
   - Now in the written rules: both options are removed (rows 65 and 69).
 - **72. Combat as engagements instead of exchanges (designer playtest)** (rule 7.7-7.13, Combat v3, 2026-10-09)

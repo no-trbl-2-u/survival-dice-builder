@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — the headings of readings 64, 70 and 73 run to 40-50 words with stacked bracket tags
-- pass: 72 (commit e0f1a8b)
-- viewport: desktop
-- category: voice
-- observation: Each of these headings holds a full reading plus a stack of bracketed tags; 73 nests brackets inside brackets. The list of readings is hard to scan and breaks the short, plain voice. Reading 68's heading also holds a row link and the tag "core loop", which no page explains.
-- evidence: 73: "a Tower or the base? (rule 7.11, 7.12, engagements (siege), decided 2026-10-11)"; 70: "miniature limit (20), every round. (not in the written rules, physical edition)"; 68: "materials per player fall with players ([row 67](#q-67)). (rule 16, core loop)"
-- suggested fix: Cut each heading to a short question of 20 words or fewer; move the explanation, the row link and the rule/status tags into the reading body.
-- source: web-fetch
-
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -100,6 +91,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — the headings of readings 64, 70 and 73 run to 40-50 words with stacked bracket tags
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: voice
+- observation: Each of these headings holds a full reading plus a stack of bracketed tags; 73 nests brackets inside brackets. The list of readings is hard to scan and breaks the short, plain voice. Reading 68's heading also holds a row link and the tag "core loop", which no page explains.
+- evidence: 73: "a Tower or the base? (rule 7.11, 7.12, engagements (siege), decided 2026-10-11)"; 70: "miniature limit (20), every round. (not in the written rules, physical edition)"; 68: "materials per player fall with players ([row 67](#q-67)). (rule 16, core loop)"
+- suggested fix: Cut each heading to a short question of 20 words or fewer; move the explanation, the row link and the rule/status tags into the reading body.
+- source: web-fetch
+- issue: #624
+- fixed: (this commit) — the 4 questions are 13 words or fewer; the context and the row link moved into each reading; heading tags drop "core loop" and "engagements (siege)"
 
 ### [x] [LOW] /decisions and /config — readings say "the sim", which no page explains
 - pass: 72 (commit e0f1a8b)

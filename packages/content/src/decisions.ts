@@ -1,6 +1,5 @@
 import type { GameConfig } from './schemas/config.ts'
 import type { ConfigMeta } from './schemas/configMeta.ts'
-import { ruleCitation } from './ruleText.ts'
 
 /** One row of the `OPEN-QUESTIONS.md` table (cells keep their markdown). */
 export type QuestionRow = Readonly<{
@@ -241,21 +240,28 @@ export function settingValueText(path: string, json: string, meta: ConfigMeta): 
   return 'a list on the Config page'
 }
 
+/** A design-document name in a Rule cell, with its own note ("Combat v3 (siege)"). */
+const READING_DESIGN_TAG = /,?\s*\b(?:Combat v3|core loop v2)\b(?:\s*\([^)]*\))?/gi
+
 /**
- * A reading's rule tag as /decisions shows it: written-rules sections through the play log's
- * citation ("rule 6.7, Table 6, core loop"), without the row of a rules table the page does not
- * show ("Table 8, row 20" is "rule Table 8"); a tag with no section is "not in the written rules",
- * with any note left after the design-document name after a comma ("not in the written rules,
- * physical edition"), so the page's brackets never hold a second pair.
+ * A reading's rule tag as /decisions shows it: the written-rules sections alone ("rule 6.7,
+ * Table 6"), without the design-document names the page does not explain ("core loop",
+ * "engagements (siege)", critique pass 72) and without the row of a rules table the page does
+ * not show ("Table 8, row 20" is "rule Table 8"); a tag with no section is "not in the written
+ * rules", with any note left after the design-document name after a comma ("not in the written
+ * rules, physical edition"), so the page's brackets never hold a second pair.
  *
  * @param rule - the row's Rule column ("Core loop v2", "10.3, core loop v2").
  * @rule 18.1
  */
 export function readingRuleText(rule: string): string {
-  const cited = ruleCitation(rule).replace(/,\s*row \d+/gi, '')
+  const cited = rule
+    .replace(/,\s*row \d+/gi, '')
+    .replace(READING_DESIGN_TAG, '')
+    .trim()
+    .replace(/^,\s*/, '')
   if (/^(?:\d|Table)/.test(cited)) return `rule ${cited}`
-  const note = cited.replace(/^core loop,?\s*/i, '')
-  return `not in the written rules${note ? `, ${note}` : ''}`
+  return `not in the written rules${cited ? `, ${cited}` : ''}`
 }
 
 /** Content files a row's Flag column may name, as the place a visitor knows them by. */
