@@ -5,6 +5,38 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 565, cloud tick)
+
+Pass 564 pinned a Build card's level reaching the build decision (e0f1a8b), and critique pass 72 (0ae7704) filed 4 LOW rows. No issues wait for triage, critique pass 72 ran 0 commits ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 10 commits and under 48 hours ago, so its window is shut. Unlike the older Pending critique rows, the 4 pass 72 rows edit `OPEN-QUESTIONS.md` readings and the bot report copy, not `[needs-user-call]` items, so the loop can ship them. The top finding is reading 9 calling a stronger Skill both a "tier" and a "level 3 version", with reading 46 pointing back to "tiers" (impact 3, ease 10: 3.0). Levels belong to players and Build cards on the site, so readings 9 and 46 (and the still-to-design list) now say "stronger versions of each Skill"; `docs/DECISIONS.md` is regenerated. Spec v2 keeps its own wording. Next in line: the bot results' "X, now Y" shape (reading 64, 68), "the sim" on /decisions and /config, and the long headings of readings 64, 70 and 73.
+
+## Top 5 findings (scored)
+
+### [x] [3.0] external-critique: reading 9 calls a stronger Skill both a tier and a level
+- category: external-critique
+- impact: 3
+- ease: 10
+- next: say "stronger versions of each Skill" in readings 9 and 46
+- issue: #621
+- fixed: (this commit)
+
+### [ ] [2.4] external-critique: bot results use "X, now Y" without naming the proposal
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: name both numbers ("Standard rules: 26. With the proposal: 1.") in `packages/content/src/proposals.ts`
+
+### [ ] [2.4] external-critique: "the sim" on /decisions and /config
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: say "the bot" and give /decisions the one-line bot descriptions
+
+### [ ] [2.1] external-critique: readings 64, 70 and 73 have 40-50 word headings
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: cut each heading to a short question; move tags into the body
+
 # Site audit — 2026-12-08 (pass 564, cloud tick)
 
 Pass 563 pinned a Tower shooting an enemy exactly 2 hexes away (2aaeddd). No issues wait for triage, critique pass 71 ran 11 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 8 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the card effects module (19 mutations, 4 survivors). The top finding is the Build level (Spec v2 11.4): `applyTopEffect` copies a Build card's level into the build decision, but writing level 1 instead leaves all 1200 tests green, because the Build II tests set the decision directly and every content Build card is Build I today (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new progression test plays a Build II top half on the base with Shop I bought and expects the decision to carry level 2 and offer Shop II; the mutation fails it. The other survivors are unpinned but smaller: a numbered reroll on an exchange with no dice keeping its step, a second numbered reroll in one exchange clearing the list of dice the first rerolled, and an extra die joining the pool unkept. Next in line: pin the `rerolled` reset for a second numbered reroll card in one exchange.

@@ -27,15 +27,6 @@
 - suggested fix: Say "the bot" instead of "the sim" on both pages, and give /decisions the same one-line bot descriptions /config uses.
 - source: web-fetch
 
-### [LOW] /decisions — reading 9 calls a stronger Skill both a "tier" and a "level 3 version"
-- pass: 72 (commit e0f1a8b)
-- viewport: desktop
-- category: comprehension
-- observation: Reworded reading 9 uses "tier" and "level" for the same idea in one sentence, and reading 46 points back to "tiers". Elsewhere on the site, levels belong to players and Build cards, not Skills.
-- evidence: 9: "add upgraded Skill tiers (for example a level 3 version of a Skill) so a late draft is never wasted."; 46: "see [row 9](#q-9) (Skill caps experiment and upgraded Skill tiers)."
-- suggested fix: Use one plain phrase, for example "a stronger version of a Skill", in both readings, and drop "level 3".
-- source: web-fetch
-
 ### [LOW] /decisions — bot results use "X, now Y" without saying which number is the proposal
 - pass: 72 (commit e0f1a8b)
 - viewport: desktop
@@ -127,6 +118,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — reading 9 calls a stronger Skill both a "tier" and a "level 3 version"
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: comprehension
+- observation: Reworded reading 9 uses "tier" and "level" for the same idea in one sentence, and reading 46 points back to "tiers". Elsewhere on the site, levels belong to players and Build cards, not Skills.
+- evidence: 9: "add upgraded Skill tiers (for example a level 3 version of a Skill) so a late draft is never wasted."; 46: "see [row 9](#q-9) (Skill caps experiment and upgraded Skill tiers)."
+- suggested fix: Use one plain phrase, for example "a stronger version of a Skill", in both readings, and drop "level 3".
+- source: web-fetch
+- issue: #621
+- fixed: (this commit)
+
 ### [x] [LOW] /decisions — readings 9 and 46 use a Skill name no page introduces, bot jargon, and a verbless answer
 - pass: 71 (commit 1313132)
 - viewport: desktop
