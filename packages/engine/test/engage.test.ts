@@ -238,6 +238,21 @@ describe('Combat v3 engagements', () => {
     expect(legalActions(s)).toContainEqual({ type: 'rerollDie', die: 0 })
   })
 
+  it('"reroll all" leaves a die already on a Skill as it is and rerolls only the others', () => {
+    let s: GameState = { ...inCombat(), enemies: [grunt('g1', 4, 0)] }
+    s = applyAction(s, engage(s)).state
+    s = { ...s, players: [{ ...s.players[0]!, hand: [{ id: 'r1', def: 'starter-rest' }] }] }
+    s = withDice(s, ['Shield', 'Blank', 'Blank'], [])
+    s = put(s, 0, 'guard', 'Shield').state
+    expect(s.exchange?.step).toBe('assign')
+    const placed = s.exchange!.dice[0]
+    // Rest's second combat option rerolls every die not yet used on a Skill (7.8).
+    const { state, events } = applyAction(s, { type: 'playOption', card: 'r1', option: 1 })
+    expect(state.exchange?.dice[0]).toEqual(placed)
+    const rerolled = events.flatMap((e) => (e.type === 'dieRerolled' ? [e.die] : []))
+    expect(rerolled).toEqual([1, 2])
+  })
+
   it('there is no enemy attack phase: discarding a hand next to enemies costs no health', () => {
     let s = inCombat()
     const health = s.players[0]!.health
