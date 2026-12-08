@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 564, cloud tick)
+
+Pass 563 pinned a Tower shooting an enemy exactly 2 hexes away (2aaeddd). No issues wait for triage, critique pass 71 ran 11 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 8 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the card effects module (19 mutations, 4 survivors). The top finding is the Build level (Spec v2 11.4): `applyTopEffect` copies a Build card's level into the build decision, but writing level 1 instead leaves all 1200 tests green, because the Build II tests set the decision directly and every content Build card is Build I today (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new progression test plays a Build II top half on the base with Shop I bought and expects the decision to carry level 2 and offer Shop II; the mutation fails it. The other survivors are unpinned but smaller: a numbered reroll on an exchange with no dice keeping its step, a second numbered reroll in one exchange clearing the list of dice the first rerolled, and an extra die joining the pool unkept. Next in line: pin the `rerolled` reset for a second numbered reroll card in one exchange.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: a Build card's level reaching the build decision is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: play a Build II top half on the base with Shop I bought and expect Shop II offered
+- issue: #620
+- fixed: (this commit)
+
 # Site audit — 2026-12-07 (pass 563, cloud tick)
 
 Pass 562 pinned `emptySlots` offering a slot next to 2 tiles once (8acd729). No issues wait for triage, critique pass 71 ran 10 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 7 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated the knockout and structures modules (24 mutations). The top finding is the Tower range boundary (12.3, Table 7): a Tower shoots an enemy within 2 hexes, but changing `towerTargets`' `<= attack.range` to `<` leaves every test green, because the Tower tests put the nearest enemy 1 or 3 hexes away, never exactly 2 (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new enemies test puts 1 grunt exactly 2 hexes from a Tower and expects the Tower to shoot it; the mutation fails it. The other survivors are equivalent today: `knockOut`'s already-knocked-out guard sits behind callers that only knock out a player at 0 health who is still on the map, the builder seat fallback in `towerAttacks` needs a Tower whose builder left the game, and `damageBase` clearing `active` at the run's end runs in the siege, when no player is active. One mutation (a Tower with no target staying in `towerQueue`) loops forever and was stopped; the queue pop it removes is what ends that loop. Next in line: a fresh audit pass.

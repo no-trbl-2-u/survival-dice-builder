@@ -1,5 +1,6 @@
 import { defaultContent, milestoneIds, type GameConfig } from '@survival/content'
 import { describe, expect, it } from 'vitest'
+import { applyTopEffect } from '../src/combat/cardEffects.ts'
 import { damageEnemy } from '../src/combat/resolve.ts'
 import { baseHexes } from '../src/map/base.ts'
 import {
@@ -174,6 +175,15 @@ describe('base upgrades (11.1-11.4)', () => {
       active: { kind: 'build' as const, buildsLeft: 1, costReduction: 0, level: 2 },
     }
     expect(offered(level2)).toEqual(['shop-2', 'training-1'])
+  })
+
+  it('Spec v2 11.4 playing a Build II top half opens a Build that reaches tier II', () => {
+    const s = { ...withPlayer(home(), { materials: 10 }), upgrades: ['shop-1'] }
+    const top = { kind: 'build' as const, times: 1, costReduction: 0, level: 2 }
+    const [built] = applyTopEffect(s, top)
+    expect(built.active).toEqual({ kind: 'build', buildsLeft: 1, costReduction: 0, level: 2 })
+    const offered = legalActions(built).flatMap((a) => (a.type === 'buyUpgrade' ? [a.upgrade] : []))
+    expect(offered).toEqual(['shop-2', 'training-1'])
   })
 
   it('Spec v2 11.4 upgradesInReach names the next tiers a Build may buy, whatever they cost', () => {
