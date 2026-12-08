@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 569, cloud tick)
+
+Pass 568 pinned a second numbered reroll in one engagement (ebbdbcc). No issues wait for triage, critique pass 72 ran 6 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 15 commits and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The 2 card effects survivors left from pass 564 are equivalent today (an extra die's `kept` flag is never read after the cards step; every player rolls at least 1 die), so this fresh pass mutated the engagement module, which no pass had mutated (25 mutations, 13 survivors). The top finding is the knockout at the end of an engagement (14.2, the default Combat model): `finishEngagement` knocks out a player at 0 health, but changing `<= 0` to `< 0` leaves every test green, because the knockout tests in `test/api.test.ts` run on the exchange model; dropping the 0 floor on health after an enemy die also survives (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Two new engage tests end an engagement with 3 Hits on a player with exactly 3 Hits of health (knocked out, `playerKnockedOut` 14.2) and on a player with 1 health (every damage event reads 0); both mutations fail them. `RULES-COVERAGE.md` cites them. Other survivors: "reroll all" in an engagement rerolling dice already on a Skill (and its events), Repair on a full base or past a defense's maximum, Repair choosing a full defense or a defense on the player's own hex, a Prepare engagement offering card adds, siege on 0 damage, and a card with no combat list offering no Engage. Next in line: pin "reroll all" leaving the dice already on a Skill as they are.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: an engagement knocking a player out at exactly 0 health is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: end an engagement with 3 Hits on a player with exactly 3 Hits of health and expect a knockout
+- issue: #626
+- fixed: (this commit)
+
+### [ ] [2.4] tests: "reroll all" in an engagement rerolling dice already on a Skill is unpinned
+- category: tests
+- impact: 3
+- ease: 8
+- next: put a die on a Skill, play a "reroll all" card, and expect that die unchanged and no event for it
+
 # Site audit — 2026-12-08 (pass 568, cloud tick)
 
 Pass 567 dropped "the sim" and gave /decisions the bot descriptions (c44629f). No issues wait for triage, critique pass 72 ran 4 commits ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 13 commits and under 48 hours ago, so its window is shut. The top finding is the pass 72 row on long headings: readings 64, 68, 70 and 73 put a whole reading, a row link and stacked tags ("engagements (siege)", "core loop") in the heading (impact 3, ease 7: 2.1, times 1.5 for the external-critique bias: 3.2). In `OPEN-QUESTIONS.md` each of the 4 rows now asks a short question (13 words or fewer) and its reading opens with the context it used to carry; `readingRuleText` in `packages/content/src/decisions.ts` keeps only the written-rules sections when a row has any, so heading tags read "rule 16" and "rule 7.11, 7.12". `docs/DECISIONS.md` is regenerated. Two decisions tests pin the tags and the 20-word cap. Next in line: the Pending critique rows all wait for /oversight (`[needs-user-call]` items), so the next tick likely audits fresh or hands to expand when its window opens.

@@ -350,6 +350,23 @@ describe("Combat v3 defeated enemies' dice (designer 2026-10-09)", () => {
     expect(health(after)).toBe(health(s))
   })
 
+  it('14.2 enemy dice that take the player to exactly 0 health knock them out at the engagement end', () => {
+    const s = ending('hit')
+    const exact = { ...s, players: [{ ...s.players[0]!, health: 3 * hitDamage, guard: 0 }] }
+    const [after, events] = finishEngagement(exact)
+    expect(after.players[0]).toMatchObject({ health: 0, knockedOut: true })
+    expect(events.at(-1)).toMatchObject({ type: 'playerKnockedOut', rule: '14.2', player: 'p1' })
+  })
+
+  it('14.2 enemy dice that deal more than the health left stop the health at 0, not below', () => {
+    const s = ending('hit')
+    const low = { ...s, players: [{ ...s.players[0]!, health: 1, guard: 0 }] }
+    const [after, events] = finishEngagement(low)
+    const damaged = events.filter((e) => e.type === 'playerDamaged').map((e) => e.health)
+    expect(damaged).toEqual([0, 0, 0])
+    expect(after.players[0]).toMatchObject({ health: 0, knockedOut: true })
+  })
+
   it('Combat v3 cancelledEnemyDice is empty outside an engagement', () => {
     expect(cancelledEnemyDice(inCombat())).toEqual([])
   })
