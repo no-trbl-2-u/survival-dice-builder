@@ -17,6 +17,20 @@ Pass 567 dropped "the sim" and gave /decisions the bot descriptions (c44629f). N
 - ease: 7
 - next: cut each heading to a short question; move tags into the body
 - issue: #624
+- fixed: 536537f
+
+# Site audit — 2026-12-08 (pass 568, cloud tick)
+
+Pass 567 asked readings 64, 68, 70 and 73 as short questions (536537f). No issues wait for triage, critique pass 72 ran 5 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 14 commits and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass picks up a survivor from pass 564's mutation of the card effects module. The top finding is the numbered reroll (7.8 step 5, OPEN-QUESTIONS row 23): `applyBottomEffect` clears `rerolled` when a "reroll N" card opens the reroll step, so each card picks its own different dice, but dropping that reset leaves every test green, because no test plays 2 reroll cards in one engagement (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). A new engage test plays 2 Haul "reroll 2" options with 1 die; after the first rerolls die 0, the second must offer die 0 again; the mutation fails it. Next in line: pin a numbered reroll with no dice keeping its step, or an extra die joining the pool unkept.
+
+## Top 5 findings (scored)
+
+### [x] [0.9] tests: a second numbered reroll in one engagement is unpinned
+- category: tests
+- impact: 1
+- ease: 9
+- next: play 2 "reroll 2" cards with 1 die and expect the second to offer the die the first rerolled
+- issue: #625
 - fixed: (this commit)
 
 # Site audit — 2026-12-08 (pass 567, cloud tick)

@@ -219,6 +219,25 @@ describe('Combat v3 engagements', () => {
     expect(s.exchange?.rerollsLeft).toBe(0)
   })
 
+  it('a second reroll card in one engagement may reroll a die the first one rerolled', () => {
+    let s: GameState = { ...inCombat(), enemies: [grunt('g1', 4, 0)] }
+    s = applyAction(s, engage(s)).state
+    const hand = [
+      { id: 'h1', def: 'haul' },
+      { id: 'h2', def: 'haul' },
+    ]
+    s = { ...s, players: [{ ...s.players[0]!, hand }] }
+    s = withDice(s, ['Blank'], [])
+    // Each numbered reroll picks its own different dice (OPEN-QUESTIONS row 23).
+    s = applyAction(s, { type: 'playOption', card: 'h1', option: 1 }).state
+    s = applyAction(s, { type: 'rerollDie', die: 0 }).state
+    expect(s.exchange?.step).toBe('assign')
+    s = applyAction(s, { type: 'playOption', card: 'h2', option: 1 }).state
+    expect(s.exchange?.step).toBe('reroll')
+    expect(s.exchange?.rerolled).toEqual([])
+    expect(legalActions(s)).toContainEqual({ type: 'rerollDie', die: 0 })
+  })
+
   it('there is no enemy attack phase: discarding a hand next to enemies costs no health', () => {
     let s = inCombat()
     const health = s.players[0]!.health
