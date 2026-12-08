@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 571, cloud tick)
+
+Pass 570 pinned "reroll all" leaving a die already on a Skill as it is (b9b9865). No issues wait for triage, critique pass 72 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 17 commits and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 569's mutation of the engagement module: Repair (12.5, 7.7) must never go past a maximum, but dropping the full-base guard in `repair`, the `Math.min` on a defense, or the damaged-defense filter leaves every test green (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). A new spec-v2 test repairs a full base with no defenses (no change, no event), a barricade one under its maximum next to a full one (only the damaged one gains, by 1, with one `repaired` event) and a full barricade alone (no change, no event); all 3 mutations fail it. `RULES-COVERAGE.md` cites it. Next in line: Repair choosing a defense on the player's own hex, a Prepare engagement offering card adds, siege on 0 damage.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] tests: Repair on a full base or past a defense's maximum is unpinned
+- category: tests
+- impact: 3
+- ease: 7
+- next: repair a full base and a defense at its maximum and expect no gain past it
+- issue: #628
+- fixed: (this commit)
+
+### [ ] [1.8] tests: a Prepare engagement offering card adds and siege on 0 damage are unpinned
+- category: tests
+- impact: 3
+- ease: 6
+- next: pin each against a mutation of the engagement module
+
 # Site audit — 2026-12-08 (pass 570, cloud tick)
 
 Pass 569 pinned an engagement knocking a player out at exactly 0 health (02acb37). No issues wait for triage, critique pass 72 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 16 commits and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 569's mutation of the engagement module: "reroll all" (`rerollFree`, 7.8) must leave a die already on a Skill as it is, but marking every die unkept, or emitting a reroll event for a used die, leaves every test green (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). A new engage test puts a Shield die on Guard, plays Rest's "reroll all" option with 2 more dice, and expects the placed die unchanged and `dieRerolled` events for dice 1 and 2 only; both mutations fail it. `RULES-COVERAGE.md` cites it. Next in line: Repair on a full base or past a defense's maximum, a Prepare engagement offering card adds, siege on 0 damage.

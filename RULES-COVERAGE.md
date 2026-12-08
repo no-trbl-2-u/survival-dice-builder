@@ -102,4 +102,4 @@ The 10 changes Spec v2 made to the engine (`docs/spec-v2-draft/RULINGS.md`).
 | 11.6-11.8 (rulings 26, 28) | `progression/draft.ts` `startDraft`; `progression/supplies.ts` `drawLevel` | `test/spec-v2.test.ts` "change 8: ..." (2 tests) |
 | 14.2 (ruling 30) | `combat/knockout.ts` `knockOut`; `knockout.loseCurrency` | `test/spec-v2.test.ts` "change 9: ..." (2 tests); `test/knockout.test.ts` "Spec v2 14.2 a knocked-out player loses all guard, materials and currency..." |
 | 7.8 step 5, 18.1 (ruling 31) | `skills/assign.ts` `openUses` | `test/spec-v2.test.ts` "change 10: ..." |
-| 7.9, 12.5 | `combat/engage.ts` `startEngagement`, `repair` | `test/spec-v2.test.ts` "7.9 a top-half Engage with no adjacent enemy rolls no enemy dice...", "12.5 Repair on the base heals the base up to its maximum..." |
+| 7.9, 12.5 | `combat/engage.ts` `startEngagement`, `repair` | `test/spec-v2.test.ts` "7.9 a top-half Engage with no adjacent enemy rolls no enemy dice...", "12.5 Repair on the base heals the base up to its maximum...", "12.5 Repair never goes past a maximum..." |

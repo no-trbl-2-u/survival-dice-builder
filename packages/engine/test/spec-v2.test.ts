@@ -209,6 +209,42 @@ describe('7.9 and 12.5 (Spec v2)', () => {
     const [after] = repair(away, 2)
     expect(after.defenses.map((d) => d.health)).toEqual([3, 3])
   })
+
+  it('12.5 Repair never goes past a maximum: a full base gets nothing, a defense stops at its health', () => {
+    const s = prepare()
+    expect(s.base.health).toBe(s.base.maxHealth)
+    expect(s.defenses).toEqual([])
+    const [full, none] = repair(s, 3)
+    expect(full.base.health).toBe(s.base.maxHealth)
+    expect(none).toEqual([])
+
+    const max = s.content.defenses.find((d) => d.id === 'barricade')!.health
+    const near: GameState = {
+      ...s,
+      players: [{ ...s.players[0]!, hex: { q: 2, r: 0 } }],
+      defenses: [
+        { id: 'd1', kind: 'barricade', hex: { q: 3, r: 0 }, health: max, builder: 'p1' },
+        { id: 'd2', kind: 'barricade', hex: { q: 2, r: 1 }, health: max - 1, builder: 'p1' },
+      ],
+    }
+    const [after, events] = repair(near, 3)
+    expect(after.defenses.map((d) => d.health)).toEqual([max, max])
+    expect(events).toEqual([
+      {
+        type: 'repaired',
+        rule: '7.7, 12.5',
+        player: 'p1',
+        structure: 'd2',
+        amount: 1,
+        health: max,
+      },
+    ])
+
+    const allFull: GameState = { ...near, defenses: [near.defenses[0]!] }
+    const [same, nothing] = repair(allFull, 3)
+    expect(same.defenses[0]!.health).toBe(max)
+    expect(nothing).toEqual([])
+  })
 })
 
 describe('change 7: levelled Build (Spec v2 11.4, 12.1; ruling 25)', () => {
