@@ -1,4 +1,10 @@
-import { defaultProposals, metaFor, openQuestions, parseQuestions } from '@survival/content'
+import {
+  BOTS_TEXT,
+  defaultProposals,
+  metaFor,
+  openQuestions,
+  parseQuestions,
+} from '@survival/content'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import questionsMd from '../../../../OPEN-QUESTIONS.md?raw'
@@ -45,6 +51,12 @@ describe('DecisionsPage', () => {
     expect(container.querySelector('p')?.textContent).toContain(
       'The same list is in docs/DECISIONS.md (both on GitHub).',
     )
+  })
+
+  it('describes the two bots its measured lines name, as /config does (critique pass 72)', () => {
+    const { container } = render(<DecisionsPage />)
+    expect(container.textContent).toContain(BOTS_TEXT)
+    expect(container.textContent).not.toMatch(/the sim\b/)
   })
 
   it('says the default Combat model; no open reading is for one model only (Spec v2)', () => {

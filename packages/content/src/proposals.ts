@@ -154,7 +154,7 @@ const change = (before: number, after: number) =>
 
 /**
  * One bot's two batches in short sentences, every result line in one "label: standard rules N,
- * with the proposal M" shape; a stalled run is one the sim stopped mid-run. When more than half
+ * with the proposal M" shape; a stalled run is one stopped at the round cap. When more than half
  * of a batch's runs were stopped, its median is a stop round, not the round the base fell, so the
  * line says "round reached" and names that.
  */
@@ -164,7 +164,7 @@ const batchText = (bot: string, runs: number, a: Batch, b: Batch) => {
   const median = `${bot}, ${label}: ${change(a.median, b.median)}.`
   const stopped = `Runs stopped with the base still standing: ${change(a.stalled, b.stalled)}.`
   const note = mostStopped
-    ? ' More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell.'
+    ? ' More than half the runs were stopped, so that median is the round a run was stopped, not the round the base fell.'
     : ''
   return `${median} ${stopped}${note}`
 }

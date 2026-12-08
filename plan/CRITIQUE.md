@@ -18,15 +18,6 @@
 - suggested fix: Cut each heading to a short question of 20 words or fewer; move the explanation, the row link and the rule/status tags into the reading body.
 - source: web-fetch
 
-### [LOW] /decisions and /config — readings say "the sim", which no page explains
-- pass: 72 (commit e0f1a8b)
-- viewport: desktop
-- category: voice
-- observation: Readings 64 and 68 explain results with "the sim" and "Defender bot". /config describes both bots but also says "the sim"; /decisions describes neither.
-- evidence: /decisions 68: "More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell."; /config: "the round the sim stopped a run."
-- suggested fix: Say "the bot" instead of "the sim" on both pages, and give /decisions the same one-line bot descriptions /config uses.
-- source: web-fetch
-
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions and /config — readings say "the sim", which no page explains
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: voice
+- observation: Readings 64 and 68 explain results with "the sim" and "Defender bot". /config describes both bots but also says "the sim"; /decisions describes neither.
+- evidence: /decisions 68: "More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell."; /config: "the round the sim stopped a run."
+- suggested fix: Say "the bot" instead of "the sim" on both pages, and give /decisions the same one-line bot descriptions /config uses.
+- source: web-fetch
+- issue: #623
+- fixed: (this commit) — the note says "the round a run was stopped"; /decisions shows the bot descriptions
 
 ### [x] [LOW] /decisions — bot results use "X, now Y" without saying which number is the proposal
 - pass: 72 (commit e0f1a8b)

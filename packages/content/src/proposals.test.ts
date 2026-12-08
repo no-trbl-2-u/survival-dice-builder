@@ -117,7 +117,7 @@ describe('proposals (rule 18.1)', () => {
       'Default bot, median end round: standard rules 6, with the proposal 8.',
     )
     expect(gather).toContain(
-      'Defender bot, median round reached: standard rules 10, with the proposal 23. Runs stopped with the base still standing: standard rules 26, with the proposal 157. More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell.',
+      'Defender bot, median round reached: standard rules 10, with the proposal 23. Runs stopped with the base still standing: standard rules 26, with the proposal 157. More than half the runs were stopped, so that median is the round a run was stopped, not the round the base fell.',
     )
     for (const p of defaultProposals) {
       const m = p.measured
@@ -128,7 +128,7 @@ describe('proposals (rule 18.1)', () => {
       expect(measuredText(p).includes('Defender bot, median end round:'), p.id).toBe(!most)
     }
     for (const p of defaultProposals)
-      expect(measuredText(p), p.id).not.toMatch(/middle half|sim cap|;|, now /)
+      expect(measuredText(p), p.id).not.toMatch(/middle half|sim cap|the sim|;|, now /)
     expect(measuredText(byId('seat-scaling'))).toContain('4 players')
     expect(BOTS_TEXT).toContain('The default bot gathers')
     expect(BOTS_TEXT).toContain('The defender bot stays near the base')

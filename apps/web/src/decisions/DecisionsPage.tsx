@@ -1,4 +1,5 @@
 import {
+  BOTS_TEXT,
   combatModelLine,
   combatModelTag,
   decidedDate,
@@ -102,6 +103,7 @@ export function DecisionsPage() {
         <RepoFile path="docs/DECISIONS.md" /> (both on GitHub).
       </p>
       <p>{combatModelLine(defaultContent.config)}</p>
+      <p>{BOTS_TEXT}</p>
       <nav aria-label="On this page">
         <a href="#readings">Rule readings</a> · <a href="#recent">Decided recently</a> ·{' '}
         <a href="#checks">Checks</a>

@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 567, cloud tick)
+
+Pass 566 named the standard rules and the proposal in every bot result line (39cdb55). No issues wait for triage, critique pass 72 ran 3 commits ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 12 commits and under 48 hours ago, so its window is shut. The top finding is the pass 72 row on "the sim": the stopped-runs note on /config and /decisions blamed "the sim", which no page explains, and /decisions named "Default bot" and "Defender bot" without saying what either plays like (impact 3, ease 8: 2.4, times 1.5 for the external-critique bias: 3.6). `measuredText` in `packages/content/src/proposals.ts` now says "the round a run was stopped", a proposals test bans "the sim", and /decisions shows the same one-line bot descriptions (`BOTS_TEXT`) /config uses, pinned by a DecisionsPage test. Next in line: the long headings of readings 64, 70 and 73.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: "the sim" on /decisions and /config
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: say what stopped the run without "the sim"; give /decisions the one-line bot descriptions
+- issue: #623
+- fixed: (this commit)
+
+### [ ] [3.2] external-critique: readings 64, 70 and 73 have 40-50 word headings
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: cut each heading to a short question; move tags into the body
+
 # Site audit — 2026-12-08 (pass 566, cloud tick)
 
 Pass 565 said "stronger versions of each Skill" in readings 9 and 46 (742e8b0). No issues wait for triage, critique pass 72 ran 1 commit ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 11 commits and under 48 hours ago, so its window is shut. The top finding is the pass 72 row on bot results: "26, now 1" never says which number is the standard rules and which the proposal, and the median and stopped-runs lines use two shapes (impact 3, ease 8: 2.4, times 1.5 for the external-critique bias: 3.6). `measuredText` in `packages/content/src/proposals.ts` now writes every result line as "label: standard rules N, with the proposal M" ("10 with or without the proposal" when unchanged), on /config and /decisions alike; a proposals test bans ", now ". Next in line: "the sim" on /decisions and /config, and the long headings of readings 64, 70 and 73.
