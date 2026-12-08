@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 572, cloud tick)
+
+Pass 571 pinned Repair never going past a base or defense maximum (08d43c5). No issues wait for triage, critique pass 72 ran 9 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 18 commits and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 569's mutation of the engagement module: Repair (12.5, 7.7) picks the most damaged defense on or next to the player's hex, ties by id, but dropping the own-hex check, dropping the id tie-break, or letting Repair reach any hex leaves every test green (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). A new spec-v2 test repairs a damaged barricade on the player's own hex, a tie between 2 adjacent barricades listed d2 first (d1 gains), and a more damaged barricade 2 hexes away (no change, no event); all 3 mutations fail it. `RULES-COVERAGE.md` cites it. Next in line: a Prepare engagement offering card adds, siege on 0 damage.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] tests: Repair's own-hex reach, id tie-break and range are unpinned
+- category: tests
+- impact: 3
+- ease: 8
+- next: repair a defense on the player's own hex, a tie of 2 adjacent defenses, and skip one 2 hexes away
+- issue: #629
+- fixed: (this commit)
+
+### [ ] [1.8] tests: a Prepare engagement offering card adds and siege on 0 damage are unpinned
+- category: tests
+- impact: 3
+- ease: 6
+- next: pin each against a mutation of the engagement module
+
 # Site audit — 2026-12-08 (pass 571, cloud tick)
 
 Pass 570 pinned "reroll all" leaving a die already on a Skill as it is (b9b9865). No issues wait for triage, critique pass 72 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 17 commits and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 569's mutation of the engagement module: Repair (12.5, 7.7) must never go past a maximum, but dropping the full-base guard in `repair`, the `Math.min` on a defense, or the damaged-defense filter leaves every test green (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). A new spec-v2 test repairs a full base with no defenses (no change, no event), a barricade one under its maximum next to a full one (only the damaged one gains, by 1, with one `repaired` event) and a full barricade alone (no change, no event); all 3 mutations fail it. `RULES-COVERAGE.md` cites it. Next in line: Repair choosing a defense on the player's own hex, a Prepare engagement offering card adds, siege on 0 damage.

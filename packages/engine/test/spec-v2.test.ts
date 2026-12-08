@@ -245,6 +245,36 @@ describe('7.9 and 12.5 (Spec v2)', () => {
     expect(same.defenses[0]!.health).toBe(max)
     expect(nothing).toEqual([])
   })
+
+  it('12.5 Repair reaches a defense on the player own hex, breaks a tie by id, and skips one 2 hexes away', () => {
+    const s = prepare()
+    const max = s.content.defenses.find((d) => d.id === 'barricade')!.health
+    const at = (defenses: GameState['defenses']): GameState => ({
+      ...s,
+      players: [{ ...s.players[0]!, hex: { q: 2, r: 0 } }],
+      defenses,
+    })
+    const own = at([
+      { id: 'd1', kind: 'barricade', hex: { q: 2, r: 0 }, health: max - 1, builder: 'p1' },
+      { id: 'd2', kind: 'barricade', hex: { q: 3, r: 0 }, health: max, builder: 'p1' },
+    ])
+    const [ownAfter, ownEvents] = repair(own, 1)
+    expect(ownAfter.defenses.map((d) => d.health)).toEqual([max, max])
+    expect(ownEvents.map((e) => (e as { structure?: string }).structure)).toEqual(['d1'])
+
+    const tie = at([
+      { id: 'd2', kind: 'barricade', hex: { q: 3, r: 0 }, health: max - 2, builder: 'p1' },
+      { id: 'd1', kind: 'barricade', hex: { q: 2, r: 1 }, health: max - 2, builder: 'p1' },
+      { id: 'd3', kind: 'barricade', hex: { q: 4, r: 0 }, health: max - 3, builder: 'p1' },
+    ])
+    const [tieAfter] = repair(tie, 1)
+    expect(tieAfter.defenses.map((d) => d.health)).toEqual([max - 2, max - 1, max - 3])
+
+    const far = at([
+      { id: 'd3', kind: 'barricade', hex: { q: 4, r: 0 }, health: max - 3, builder: 'p1' },
+    ])
+    expect(repair(far, 1)).toEqual([far, []])
+  })
 })
 
 describe('change 7: levelled Build (Spec v2 11.4, 12.1; ruling 25)', () => {
