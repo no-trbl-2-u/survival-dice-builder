@@ -143,25 +143,30 @@ export function adviceText(proposal: Proposal): string {
 export const BOTS_TEXT =
   'The default bot gathers, explores and builds across the map. The defender bot stays near the base, builds its defenses next to it and fights the enemies that come for it.'
 
-/** A count before and after: "10 (no change)" or "26, now 1". */
+/**
+ * A count under the standard rules and under the proposal, each named:
+ * "standard rules 26, with the proposal 1", or "10 with or without the proposal".
+ */
 const change = (before: number, after: number) =>
-  before === after ? `${before} (no change)` : `${before}, now ${after}`
+  before === after
+    ? `${before} with or without the proposal`
+    : `standard rules ${before}, with the proposal ${after}`
 
 /**
- * One bot's two batches in short sentences; a stalled run is one the sim stopped mid-run. When
- * more than half of a batch's runs were stopped, its median is a stop round, not the round the
- * base fell, so the line says "reaches" and names that.
+ * One bot's two batches in short sentences, every result line in one "label: standard rules N,
+ * with the proposal M" shape; a stalled run is one the sim stopped mid-run. When more than half
+ * of a batch's runs were stopped, its median is a stop round, not the round the base fell, so the
+ * line says "round reached" and names that.
  */
 const batchText = (bot: string, runs: number, a: Batch, b: Batch) => {
   const mostStopped = [a, b].some((batch) => batch.stalled * 2 > runs)
-  const median = mostStopped
-    ? `the median run reaches round ${change(a.median, b.median)}`
-    : `the median run ends in round ${change(a.median, b.median)}`
+  const label = mostStopped ? 'median round reached' : 'median end round'
+  const median = `${bot}, ${label}: ${change(a.median, b.median)}.`
   const stopped = `Runs stopped with the base still standing: ${change(a.stalled, b.stalled)}.`
   const note = mostStopped
     ? ' More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell.'
     : ''
-  return `${bot}: ${median}. ${stopped}${note}`
+  return `${median} ${stopped}${note}`
 }
 
 /** The measured effect in plain words, or the reason there is none. */

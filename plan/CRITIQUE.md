@@ -27,15 +27,6 @@
 - suggested fix: Say "the bot" instead of "the sim" on both pages, and give /decisions the same one-line bot descriptions /config uses.
 - source: web-fetch
 
-### [LOW] /decisions — bot results use "X, now Y" without saying which number is the proposal
-- pass: 72 (commit e0f1a8b)
-- viewport: desktop
-- category: comprehension
-- observation: In the measured blocks, "now" does not say which number is the standard rules and which is the proposal, and the two lines of one result use two shapes (a clause, then a label and colon).
-- evidence: 68: "Defender bot: the median run reaches round 24, now 23."; 64: "Runs stopped with the base still standing: 26, now 1."
-- suggested fix: Name both numbers, for example "Standard rules: 26. With the proposal: 1.", in one pattern for every result line.
-- source: web-fetch
-
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -118,6 +109,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — bot results use "X, now Y" without saying which number is the proposal
+- pass: 72 (commit e0f1a8b)
+- viewport: desktop
+- category: comprehension
+- observation: In the measured blocks, "now" does not say which number is the standard rules and which is the proposal, and the two lines of one result use two shapes (a clause, then a label and colon).
+- evidence: 68: "Defender bot: the median run reaches round 24, now 23."; 64: "Runs stopped with the base still standing: 26, now 1."
+- suggested fix: Name both numbers, for example "Standard rules: 26. With the proposal: 1.", in one pattern for every result line.
+- source: web-fetch
+- issue: #622
+- fixed: (this commit)
+- resolution: Every result line now names both numbers in one shape: "Default bot, median end round: standard rules 6, with the proposal 8." and "Runs stopped with the base still standing: standard rules 26, with the proposal 1." An unchanged number reads "10 with or without the proposal". A proposals test bans ", now " in every measured line.
 
 ### [x] [LOW] /decisions — reading 9 calls a stronger Skill both a "tier" and a "level 3 version"
 - pass: 72 (commit e0f1a8b)

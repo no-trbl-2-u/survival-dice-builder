@@ -107,13 +107,17 @@ describe('proposals (rule 18.1)', () => {
   it('rule 18.1: the measured and advice lines are plain words', () => {
     const reveal = measuredText(byId('forced-reveal'))
     expect(reveal).toContain('Measured with Engagements Combat, 200 bot runs each, solo.')
-    expect(reveal).toContain('Defender bot: the median run ends in round 10 (no change).')
-    expect(reveal).toContain('Runs stopped with the base still standing: 26, now 1.')
-    expect(reveal).not.toContain('reaches round')
+    expect(reveal).toContain('Defender bot, median end round: 10 with or without the proposal.')
+    expect(reveal).toContain(
+      'Runs stopped with the base still standing: standard rules 26, with the proposal 1.',
+    )
+    expect(reveal).not.toContain('round reached')
     const gather = measuredText(byId('gather-off-node'))
-    expect(gather).toContain('Default bot: the median run ends in round 6, now 8.')
     expect(gather).toContain(
-      'Defender bot: the median run reaches round 10, now 23. Runs stopped with the base still standing: 26, now 157. More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell.',
+      'Default bot, median end round: standard rules 6, with the proposal 8.',
+    )
+    expect(gather).toContain(
+      'Defender bot, median round reached: standard rules 10, with the proposal 23. Runs stopped with the base still standing: standard rules 26, with the proposal 157. More than half the runs were stopped, so that median is the round the sim stopped a run, not the round the base fell.',
     )
     for (const p of defaultProposals) {
       const m = p.measured
@@ -121,10 +125,10 @@ describe('proposals (rule 18.1)', () => {
       const most = [m.bots.defender.standard, m.bots.defender.proposal].some(
         (b) => b.stalled * 2 > m.runs,
       )
-      expect(measuredText(p).includes('Defender bot: the median run ends'), p.id).toBe(!most)
+      expect(measuredText(p).includes('Defender bot, median end round:'), p.id).toBe(!most)
     }
     for (const p of defaultProposals)
-      expect(measuredText(p), p.id).not.toMatch(/middle half|sim cap|;/)
+      expect(measuredText(p), p.id).not.toMatch(/middle half|sim cap|;|, now /)
     expect(measuredText(byId('seat-scaling'))).toContain('4 players')
     expect(BOTS_TEXT).toContain('The default bot gathers')
     expect(BOTS_TEXT).toContain('The defender bot stays near the base')

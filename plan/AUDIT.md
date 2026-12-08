@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-08 (pass 566, cloud tick)
+
+Pass 565 said "stronger versions of each Skill" in readings 9 and 46 (742e8b0). No issues wait for triage, critique pass 72 ran 1 commit ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 11 commits and under 48 hours ago, so its window is shut. The top finding is the pass 72 row on bot results: "26, now 1" never says which number is the standard rules and which the proposal, and the median and stopped-runs lines use two shapes (impact 3, ease 8: 2.4, times 1.5 for the external-critique bias: 3.6). `measuredText` in `packages/content/src/proposals.ts` now writes every result line as "label: standard rules N, with the proposal M" ("10 with or without the proposal" when unchanged), on /config and /decisions alike; a proposals test bans ", now ". Next in line: "the sim" on /decisions and /config, and the long headings of readings 64, 70 and 73.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: bot results use "X, now Y" without naming the proposal
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: name both numbers in one pattern in `packages/content/src/proposals.ts`
+- issue: #622
+- fixed: (this commit)
+
+### [ ] [3.6] external-critique: "the sim" on /decisions and /config
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: say "the bot" and give /decisions the one-line bot descriptions
+
+### [ ] [3.2] external-critique: readings 64, 70 and 73 have 40-50 word headings
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: cut each heading to a short question; move tags into the body
+
 # Site audit — 2026-12-08 (pass 565, cloud tick)
 
 Pass 564 pinned a Build card's level reaching the build decision (e0f1a8b), and critique pass 72 (0ae7704) filed 4 LOW rows. No issues wait for triage, critique pass 72 ran 0 commits ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 10 commits and under 48 hours ago, so its window is shut. Unlike the older Pending critique rows, the 4 pass 72 rows edit `OPEN-QUESTIONS.md` readings and the bot report copy, not `[needs-user-call]` items, so the loop can ship them. The top finding is reading 9 calling a stronger Skill both a "tier" and a "level 3 version", with reading 46 pointing back to "tiers" (impact 3, ease 10: 3.0). Levels belong to players and Build cards on the site, so readings 9 and 46 (and the still-to-design list) now say "stronger versions of each Skill"; `docs/DECISIONS.md` is regenerated. Spec v2 keeps its own wording. Next in line: the bot results' "X, now Y" shape (reading 64, 68), "the sim" on /decisions and /config, and the long headings of readings 64, 70 and 73.
