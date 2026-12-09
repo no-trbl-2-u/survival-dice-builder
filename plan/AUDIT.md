@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 579, cloud tick)
+
+Pass 578 pinned each Dodge skipping 1 exchange attack, oldest attacker first (4f3b3d8). No issues wait for triage, critique pass 73 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 6 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 577's mutation of `combat/resolve.ts`: the end of an exchange stopping health at 0 and knocking out at exactly 0. Removing the `Math.max(0, ...)` floor in `enemyAttacks` (the `playerDamaged` event reports a negative health; `knockOut` then hides it in the state), or knocking out at 1 health instead of 0, leaves every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new block in `test/experiments.test.ts` puts 1 grunt next to the player, reads the damage its seeded roll deals, then ends the exchange with the player at exactly that health (0, knocked out), 1 below it (0, not -1, knocked out) and 1 above it (1 health, still in). Each mutation fails it. `RULES-COVERAGE.md` cites it on the 9.5 exchange-model row. Next in line: `damageEnemy` skipping 0 damage, then `pendingTargets` for a non-damage Skill.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: `finishExchange`'s 0-health floor and exactly-0 knockout are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: end an exchange with the player at exactly, below, and 1 above the incoming damage
+- issue: #636
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `damageEnemy` skipping 0 damage is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: deal 0 damage to an enemy and check no event is emitted
+
 # Site audit — 2026-12-09 (pass 578, cloud tick)
 
 Pass 577 pinned an attack on each enemy skipping an enemy past its range (94e12b1). No issues wait for triage, critique pass 73 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 5 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 577's mutation of `combat/resolve.ts`: the Dodge count in the exchange model. Making Dodge set `ignoreHits` instead of adding to it, making 1 Dodge skip every attack (no decrement), or making it skip only when 2 are banked each leaves every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new block in `test/experiments.test.ts` puts 2 grunts next to the player, both targeting it, and resolves 0, 1 or 2 queued Dodges before the exchange ends: no Dodge, both attack (oldest first); 1 Dodge skips e1 only; 2 Dodges add up to 2 and skip both, with no damage. All 3 mutations fail it. `RULES-COVERAGE.md` cites it on the 9.5 exchange-model row. The no-Dodge case lists e2 first, so it also pins the oldest-first attack order. Next in line: the 0-health floor and the exactly-0 knockout in `finishExchange`, then `damageEnemy` skipping 0 damage and `pendingTargets` for a non-damage Skill.

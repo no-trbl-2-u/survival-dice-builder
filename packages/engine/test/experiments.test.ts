@@ -330,6 +330,50 @@ describe('Spec v2 9.5 exchange enemies (rows 65 and 69 closed, ruling 18)', () =
     })
   })
 
+  describe('14.2 the exchange end stops health at 0 and knocks out at exactly 0', () => {
+    // e1 on (3,0) is next to the player on (4,0) and targets it; the seed fixes its roll.
+    const facing = (health: number): GameState => {
+      const s = board(corridor(-6, 8), { q: 4, r: 0 }, [grunt('e1', 3, 0)])
+      return {
+        ...s,
+        phase: 'combat' as const,
+        exchange: ended,
+        players: [{ ...s.players[0]!, health, guard: 0 }],
+      }
+    }
+    const damaged = (events: readonly GameEvent[]) =>
+      events.flatMap((e) => (e.type === 'playerDamaged' ? [e.health] : []))
+    /** The damage e1's attack deals with no guard. */
+    const hit = (() => {
+      const [, events] = finishExchange(facing(99))
+      return 99 - damaged(events)[0]!
+    })()
+
+    it('the attack deals at least 2 damage, so a lower health exists below it', () => {
+      expect(hit).toBeGreaterThanOrEqual(2)
+    })
+
+    it('damage equal to the health left takes it to exactly 0 and knocks the player out', () => {
+      const [after, events] = finishExchange(facing(hit))
+      expect(damaged(events)).toEqual([0])
+      expect(after.players[0]).toMatchObject({ health: 0, knockedOut: true })
+      expect(events.at(-1)).toMatchObject({ type: 'playerKnockedOut', rule: '14.2', player: 'p1' })
+    })
+
+    it('damage above the health left stops it at 0, not below, and knocks the player out', () => {
+      const [after, events] = finishExchange(facing(hit - 1))
+      expect(damaged(events)).toEqual([0])
+      expect(after.players[0]).toMatchObject({ health: 0, knockedOut: true })
+    })
+
+    it('1 health left after the attack: the player stays in', () => {
+      const [after, events] = finishExchange(facing(hit + 1))
+      expect(damaged(events)).toEqual([1])
+      expect(after.players[0]).toMatchObject({ health: 1, knockedOut: false })
+      expect(events.some((e) => e.type === 'playerKnockedOut')).toBe(false)
+    })
+  })
+
   it('an enemy next to the player that targets the base does not attack the player', () => {
     // e1 on (1,0) is next to the base and to the player on (2,0): its target is the base.
     const s = board(corridor(-6, 6), { q: 2, r: 0 }, [grunt('e1', 1, 0)])
