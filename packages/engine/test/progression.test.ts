@@ -54,6 +54,21 @@ describe('experience and levels (8.1-8.5)', () => {
     ])
   })
 
+  it('9.1 0 damage, or damage to a missing enemy, leaves the state as it is with no event', () => {
+    const s = home({ enemies: [grunt] })
+    const [zero, zeroEvents] = damageEnemy(s, 'e1', 0, 'p1')
+    expect(zero).toBe(s)
+    expect(zeroEvents).toEqual([])
+    const [missing, missingEvents] = damageEnemy(s, 'e9', 2, 'p1')
+    expect(missing).toBe(s)
+    expect(missingEvents).toEqual([])
+    const [hit, hitEvents] = damageEnemy(s, 'e1', 1, 'p1')
+    expect(hit.enemies[0]!.health).toBe(1)
+    expect(hitEvents).toEqual([
+      { type: 'enemyDamaged', rule: '7.8', enemy: 'e1', amount: 1, health: 1 },
+    ])
+  })
+
   it('8.2 rows 40, 53 a Tower defeat gives experience, and the currency goes to its builder', () => {
     const tower = { id: 'd1', kind: 'tower', hex: { q: 2, r: 0 }, health: 3, builder: 'p1' }
     const [s, events] = damageEnemy(home({ enemies: [grunt], defenses: [tower] }), 'e1', 2, 'd1')
