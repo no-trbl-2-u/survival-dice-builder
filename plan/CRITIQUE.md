@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-08 at commit e0f1a8b
-> Pass count: 72
+> Last pass: 2026-12-09 at commit ef967e7
+> Pass count: 73
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -88,6 +88,33 @@
 - observation: The check says rows 7, 55, 30 and 49 are still to be designed, but the same page lists row 7 under "Decided recently" and / gives the elite's siege damage. Their row links go to GitHub because the rows are no longer open.
 - evidence: `plan/AUDIT.md` "[needs-user-call] **Spec v2 design work (2026-10-04).**" item (rendered via `apps/web/src/decisions/DecisionsPage.tsx:93`); `OPEN-QUESTIONS.md` rows 7, 30, 49, 55 "decided 2026-10-11"
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
+- source: web-fetch
+
+### [LOW] /decisions — "Decided recently" headings still ask the open question; the ruling is only in the text below
+- pass: 73 (commit ef967e7)
+- viewport: desktop
+- category: comprehension
+- observation: Most items under "Decided recently" keep the question as their heading. A reader scanning the headings cannot see what was decided without reading each body. Rows 30, 55, 73, 74, 75, 76 and 77 read this way.
+- evidence: "76. What does a step onto a hex next to an enemy cost? (rule 6.9, decided 2026-10-09)" then "1, like any step, as in the written rules (6.9)."; "75. How many times may a Skill fire in one exchange or engagement? ..." then "Any number of times".
+- suggested fix: Lead each Decided recently item with a one-line ruling (for example "76. A step next to an enemy costs 1, like any step") and put the original question in the text below it.
+- source: web-fetch
+
+### [LOW] /decisions — "Decided recently" sorts by decision date, but no date heading shows it, so row 72 comes after row 74
+- pass: 73 (commit ef967e7)
+- viewport: desktop
+- category: navigation
+- observation: The list runs 7, 30, 49 ... 73, 74, then 72, 75, 76, 77. The break is the change from rows decided 2026-10-11 to rows decided 2026-10-09, but the date shows only at the end of each long heading. A reader looking for a row by number sees an unexplained jump.
+- evidence: Item order: "73. Under engagements, does siege follow ..." -> "74. Do rows 65 ... and 69 ... apply under engagements? ..." -> "72. Combat as engagements instead of exchanges (designer playtest). (rule 7.7-7.13, decided 2026-10-09)" -> "75. ...".
+- suggested fix: Group the items under one subheading per decision date (newest first), with rows in number order inside each group.
+- source: web-fetch
+
+### [LOW] / — the lede repeats the tagline's "defend the base" and does not say what a player does
+- pass: 73 (commit ef967e7)
+- viewport: desktop
+- category: voice
+- observation: The tagline and the lede under it both say to defend the base. Neither says what a player does on a turn (move, gather and build on a hex map, then fight enemies with dice and cards). The first sentence that says so is in "What you have".
+- evidence: "Defend the base together, build your dice, survive one more round." followed by "A co-op survival dice-builder for 1 to 4 players on one screen: all players defend one base."
+- suggested fix: Replace the lede's second clause with the core actions, for example "move, gather and build on a hex map, then fight the enemies with your cards and dice", built from ruleText if it names rule terms.
 - source: web-fetch
 
 ## Done
