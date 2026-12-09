@@ -1,6 +1,13 @@
 import { defaultContent, type CardDef, type GameConfig } from '@survival/content'
 import { describe, expect, it } from 'vitest'
-import { enemyDiceCount, repair, rollEnemyDice, siege, siegeDamage } from '../src/combat/engage.ts'
+import {
+  engagementMoves,
+  enemyDiceCount,
+  repair,
+  rollEnemyDice,
+  siege,
+  siegeDamage,
+} from '../src/combat/engage.ts'
 import { knockOut } from '../src/combat/knockout.ts'
 import {
   applyAction,
@@ -96,6 +103,19 @@ describe('change 2: no skirmish; Engage on a top half (Spec v2 6.7, 6.9, 6.10; r
     expect(s.phase).toBe('prepare')
     expect(s.players[0]!.discard.map((c) => c.id)).toContain('x1')
   })
+
+  it('a Prepare engagement with a reroll card in hand and no Skill to fill has no moves left', () => {
+    const opened = applyAction(withDayfighter(), { type: 'playCard', card: 'x1' }).state
+    const p = opened.players[0]!
+    // Rest's "reroll all" would count in Combat; no Skill takes any die.
+    const s: GameState = {
+      ...opened,
+      players: [{ ...p, skills: [], hand: [{ id: 'r1', def: 'starter-rest' }] }],
+    }
+    expect(s.phase).toBe('prepare')
+    expect(engagementMoves(s)).toBe(false)
+    expect(engagementMoves({ ...s, phase: 'combat' })).toBe(true)
+  })
 })
 
 describe('change 3: Gather amounts (Spec v2 Table 8; ruling 13)', () => {
@@ -137,6 +157,24 @@ describe('change 4: enemy dice and siege from each record (Spec v2 9.6, Table 5,
     expect(rollEnemyDice(many, many.rng, [grunt])[0]).toHaveLength(3)
     const [after] = siege({ ...many, enemies: [grunt] })
     expect(after.base.health).toBe(many.base.health - 5)
+  })
+
+  it('7.11 an enemy whose record sieges 0 does not attack: no event, the base keeps its health', () => {
+    const none = {
+      ...s,
+      content: {
+        ...s.content,
+        enemies: {
+          enemies: s.content.enemies.enemies.map((e) =>
+            e.id === 'grunt' ? { ...e, siege: 0 } : e,
+          ),
+        },
+      },
+      enemies: [enemy('g', 'grunt', 1, 0)],
+    }
+    const [after, events] = siege(none)
+    expect(events).toEqual([])
+    expect(after.base.health).toBe(none.base.health)
   })
 })
 

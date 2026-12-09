@@ -93,7 +93,7 @@ The 10 changes Spec v2 made to the engine (`docs/spec-v2-draft/RULINGS.md`).
 | Rule | Function(s) | Test(s) |
 |---|---|---|
 | 4.8, 6.1, 18.1 (ruling 7) | `config.default.json` `deck.presets` (`deck-10-hand-5` only); `configVersions.ts` version 5 | `test/spec-v2.test.ts` "change 1: ..." (2 tests); `configVersions.test.ts` "a versioned save keeps exactly the fields it lists as changed" |
-| 6.7 (Engage), 6.9, 6.10 (ruling 12) | `movement/move.ts` `legalMoves`; `api/applyAction.ts` `act` (`playCard`); `combat/engage.ts` `startEngagement`, `engagementMoves`; `api/legalActions.ts` `coreActions` | `test/spec-v2.test.ts` "change 2: ..." (3 tests) |
+| 6.7 (Engage), 6.9, 6.10 (ruling 12) | `movement/move.ts` `legalMoves`; `api/applyAction.ts` `act` (`playCard`); `combat/engage.ts` `startEngagement`, `engagementMoves`; `api/legalActions.ts` `coreActions` | `test/spec-v2.test.ts` "change 2: ..." (4 tests, including "a Prepare engagement with a reroll card in hand and no Skill to fill has no moves left") |
 | Table 8 (ruling 13) | `data/cards.json` `gather.amount` | `test/spec-v2.test.ts` "change 3: ..." |
 | 7.8 step 2, 7.11, 9.6, Table 5 (rulings 15, 17) | `combat/engage.ts` `enemyDiceCount`, `siegeDamage`, `rollEnemyDice`, `siege`; `data/enemies.json` | `test/spec-v2.test.ts` "change 4: ..." (2 tests) |
 | 9.5, 7.10-7.11 (ruling 18) | `combat/resolve.ts` `enemyAttacks`, `exchangeAttackers`; `phases/advance.ts` `combatStep` (siege under exchanges) | `test/spec-v2.test.ts` "change 5: ..." (2 tests) |
