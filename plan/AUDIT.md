@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 582, cloud tick)
+
+Pass 581 pinned the target choices following the Skill at the head of the queue (4ca6a7b). No issues wait for triage. Critique pass 73 ran 10 commits ago and less than 24 hours ago. No build plan phase is pending (35 is blocked), and expand pass 47 ran 9 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Every pass 577 survivor was pinned, so this fresh pass mutated `dice/dice.ts`, which no pass had mutated (12 mutations, 1 survivor). The top finding: `rerollOne` rebuilding the rerolled die as `{ face, kept: false }` drops a kept die's kept flag, and every test stays green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The dice tray and the "Roll again" button read that flag. A new test in `dice/dice.test.ts` rerolls a kept die: its face comes from the roll, it stays kept, the other die is untouched and the rng moves on. The mutation fails it. `RULES-COVERAGE.md` cites it on the 7.8 step 5 row. The other 11 mutations (face order, no Blank, roll count, rng steps, keep toggling) each fail a test already. The next pass picks a fresh module to mutate.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: `rerollOne` keeping a kept die's kept flag is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: reroll a kept die and check it stays kept, with its face from the roll
+- issue: #639
+- fixed: (this commit)
+
 # Site audit — 2026-12-09 (pass 581, cloud tick)
 
 Pass 580 pinned `damageEnemy` leaving the state as it is on 0 damage (9549968). No issues wait for triage. Critique pass 73 ran 9 commits ago and less than 24 hours ago. No build plan phase is pending (35 is blocked), and expand pass 47 ran 8 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the last survivor from pass 577's mutation of `combat/resolve.ts`: `pendingTargets` for a non-damage Skill. Two mutations leave every test green (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut): a guard, heal or Dodge at the head of the queue offers every enemy as a target, or the target choices follow the last queued Skill instead of the head. A new block in `test/experiments.test.ts` puts 2 grunts next to the player and 1 grunt 4 hexes away. Strike queued ahead of Guard offers the 2 grunts in range. Guard, Mend or Dodge queued ahead of Strike offers no target, and an empty queue offers none. Both mutations fail it. `RULES-COVERAGE.md` cites it on the 7.8 step 7 (range) row. Every pass 577 survivor is now pinned or equivalent; the next pass picks a fresh module to mutate.
