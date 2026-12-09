@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 581, cloud tick)
+
+Pass 580 pinned `damageEnemy` leaving the state as it is on 0 damage (9549968). No issues wait for triage. Critique pass 73 ran 9 commits ago and less than 24 hours ago. No build plan phase is pending (35 is blocked), and expand pass 47 ran 8 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the last survivor from pass 577's mutation of `combat/resolve.ts`: `pendingTargets` for a non-damage Skill. Two mutations leave every test green (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut): a guard, heal or Dodge at the head of the queue offers every enemy as a target, or the target choices follow the last queued Skill instead of the head. A new block in `test/experiments.test.ts` puts 2 grunts next to the player and 1 grunt 4 hexes away. Strike queued ahead of Guard offers the 2 grunts in range. Guard, Mend or Dodge queued ahead of Strike offers no target, and an empty queue offers none. Both mutations fail it. `RULES-COVERAGE.md` cites it on the 7.8 step 7 (range) row. Every pass 577 survivor is now pinned or equivalent; the next pass picks a fresh module to mutate.
+
+## Top 5 findings (scored)
+
+### [x] [1.6] tests: `pendingTargets` for a non-damage Skill is unpinned
+- category: tests
+- impact: 2
+- ease: 8
+- next: queue a non-damage Skill at the head and check it offers no targets
+- issue: #638
+- fixed: (this commit)
+
 # Site audit — 2026-12-09 (pass 580, cloud tick)
 
 Pass 579 pinned the exchange end stopping health at 0 and knocking out at exactly 0 (baf5e10). No issues wait for triage, critique pass 73 ran 8 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 7 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 577's mutation of `combat/resolve.ts`: `damageEnemy` skipping 0 damage. Changing its guard from `amount <= 0` to `amount < 0` (a 0-damage hit emits an `enemyDamaged` event for 0) leaves every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `test/progression.test.ts` deals 0 damage to a grunt and 2 damage to a missing enemy (both return the same state with no event), then 1 damage (1 `enemyDamaged` event, health 1). The mutation fails it. `RULES-COVERAGE.md` cites it on the 9.1 row. Next in line: `pendingTargets` for a non-damage Skill.

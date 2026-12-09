@@ -4,6 +4,7 @@ import {
   damageEnemy,
   exchangeAttackers,
   finishExchange,
+  pendingTargets,
   resolveQueued,
 } from '../src/combat/resolve.ts'
 import {
@@ -479,5 +480,37 @@ describe('run counters and version 4', () => {
     expect(s.version).toBe(4)
     expect(s.progress).toMatchObject({ lastRevealRound: 0, capReachedRound: null })
     expect(deserialize(serialize(s))).toEqual(s)
+  })
+})
+
+describe('7.8 step 7 the target choices follow the Skill at the head of the queue', () => {
+  // The player on (4,0); e1 on (3,0) and e2 on (5,0) are next to it, e3 on (8,0) is 4 away.
+  const queued = (...skills: string[]): GameState => ({
+    ...board(corridor(-6, 10), { q: 4, r: 0 }, [
+      grunt('e1', 3, 0),
+      grunt('e2', 5, 0),
+      grunt('e3', 8, 0),
+    ]),
+    phase: 'combat' as const,
+    exchange: {
+      ...ended,
+      step: 'resolve',
+      queue: skills.map((skill) => ({ skill, use: 1, bonusDamage: 0 })),
+    },
+  })
+  const targets = (s: GameState) => pendingTargets(s).map((e) => e.id)
+
+  it('a damage Skill at the head offers the enemies in its range', () => {
+    expect(targets(queued('strike', 'guard'))).toEqual(['e1', 'e2'])
+  })
+
+  it('a guard, heal or Dodge at the head offers no target, even with an attack behind it', () => {
+    expect(targets(queued('guard', 'strike'))).toEqual([])
+    expect(targets(queued('mend', 'strike'))).toEqual([])
+    expect(targets(queued('dodge', 'strike'))).toEqual([])
+  })
+
+  it('an empty queue offers no target', () => {
+    expect(targets(queued())).toEqual([])
   })
 })
