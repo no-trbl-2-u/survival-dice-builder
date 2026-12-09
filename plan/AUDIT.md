@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 578, cloud tick)
+
+Pass 577 pinned an attack on each enemy skipping an enemy past its range (94e12b1). No issues wait for triage, critique pass 73 ran 7 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 5 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the next survivor from pass 577's mutation of `combat/resolve.ts`: the Dodge count in the exchange model. Making Dodge set `ignoreHits` instead of adding to it, making 1 Dodge skip every attack (no decrement), or making it skip only when 2 are banked each leaves every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new block in `test/experiments.test.ts` puts 2 grunts next to the player, both targeting it, and resolves 0, 1 or 2 queued Dodges before the exchange ends: no Dodge, both attack (oldest first); 1 Dodge skips e1 only; 2 Dodges add up to 2 and skip both, with no damage. All 3 mutations fail it. `RULES-COVERAGE.md` cites it on the 9.5 exchange-model row. The no-Dodge case lists e2 first, so it also pins the oldest-first attack order. Next in line: the 0-health floor and the exactly-0 knockout in `finishExchange`, then `damageEnemy` skipping 0 damage and `pendingTargets` for a non-damage Skill.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the Dodge count in the exchange model is unpinned (2 Dodges skip 2 attacks; 1 Dodge skips only the first)
+- category: tests
+- impact: 2
+- ease: 9
+- next: an exchange with 2 adjacent attackers and 1 or 2 Dodges
+- issue: #635
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `finishExchange`'s 0-health floor and exactly-0 knockout are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: end an exchange with the player at exactly, and below, the incoming damage
+
 # Site audit — 2026-12-09 (pass 577, cloud tick)
 
 Pass 576 led each "Decided recently" item on /decisions with its ruling (c63d607). No issues wait for triage, critique pass 73 ran 6 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 4 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `combat/resolve.ts`, which no pass had mutated (29 mutations, 11 survivors). The top finding: an attack on each enemy (Spark Burst, Volley) is unpinned. Making it hit every enemy on the map instead of those within its range, or making `resolveChoices` offer one target choice per enemy for it (so it waits for a pick it does not need), leaves every test green (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). A new engagement test fires Spark Burst at grunts 1, 2 and 3 hexes away: it resolves the moment its last die goes on, with no target to pick, and hits the 2 in range but not the third; each mutation fails it. `RULES-COVERAGE.md` cites it for 7.8 step 7 (range). Other survivors: `damageEnemy` skipping 0 damage, and the Dodge count (`ignoreHits` adding up, each Dodge skipping 1 attack) in the exchange model; the 0-health floor, the exactly-0 knockout and the oldest-first attack order in `finishExchange`; `pendingTargets` for a non-damage Skill. The bonus-damage guard and the 1-choice check in `fireIfFull` are equivalent (non-damage effects ignore the bonus; a single queued Skill only gives several choices when each names an enemy). Next in line: the Dodge count, then the rest, checked one at a time.

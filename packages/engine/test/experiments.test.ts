@@ -1,6 +1,11 @@
 import { defaultContent, type GameConfig } from '@survival/content'
 import { describe, expect, it } from 'vitest'
-import { damageEnemy, exchangeAttackers, finishExchange } from '../src/combat/resolve.ts'
+import {
+  damageEnemy,
+  exchangeAttackers,
+  finishExchange,
+  resolveQueued,
+} from '../src/combat/resolve.ts'
 import {
   activeSpawnNodes,
   nodeInRange,
@@ -15,6 +20,7 @@ import { createGame, deserialize, legalActions, serialize, type GameState } from
 import { scriptedChoice, walk } from './helpers/policy.ts'
 import { spawnEnemy } from '../src/map/spawn.ts'
 import { BASE_HEX, EMPTY_MAP, emptySlots, placeTile } from '../src/map/tiles.ts'
+import type { GameEvent } from '../src/events/events.ts'
 import type { Enemy, Exchange, GameMap } from '../src/state/types.ts'
 
 /**
@@ -276,6 +282,52 @@ describe('Spec v2 9.5 exchange enemies (rows 65 and 69 closed, ruling 18)', () =
     const [after] = finishExchange(exchange())
     expect(attacks(exchange())).toHaveLength(1)
     expect(attacks({ ...after, exchange: ended })).toHaveLength(1)
+  })
+
+  describe('Dodge ("ignore 1 hit") counts whole attacks, oldest attacker first', () => {
+    // The player on (4,0); e2 on (5,0) and e1 on (3,0) are both next to the player and nearer
+    // to it than to the base, so both attack, e1 (the older) first.
+    const pair = (): GameState => ({
+      ...board(corridor(-6, 8), { q: 4, r: 0 }, [grunt('e2', 5, 0), grunt('e1', 3, 0)]),
+      phase: 'combat' as const,
+      exchange: {
+        ...ended,
+        queue: [
+          { skill: 'dodge', use: 1, bonusDamage: 0 },
+          { skill: 'dodge', use: 2, bonusDamage: 0 },
+        ],
+      },
+    })
+    /** Resolves `n` of the queued Dodges, then ends the exchange. */
+    const dodged = (n: number) => {
+      let s = pair()
+      for (let use = 1; use <= n; use++) s = resolveQueued(s, 'dodge', use, null)[0]
+      return { before: s, events: finishExchange(s)[1] }
+    }
+    const ids = (events: readonly GameEvent[], type: GameEvent['type']) =>
+      events.filter((e) => e.type === type).map((e) => (e as { enemy: string }).enemy)
+
+    it('both enemies attack with no Dodge', () => {
+      expect(exchangeAttackers(pair()).map((e) => e.id)).toEqual(['e1', 'e2'])
+      const { events } = dodged(0)
+      expect(ids(events, 'hitIgnored')).toEqual([])
+      expect(ids(events, 'enemyAttacked')).toEqual(['e1', 'e2'])
+    })
+
+    it('1 Dodge skips only the oldest attacker; the other still attacks', () => {
+      const { before, events } = dodged(1)
+      expect(before.exchange!.ignoreHits).toBe(1)
+      expect(ids(events, 'hitIgnored')).toEqual(['e1'])
+      expect(ids(events, 'enemyAttacked')).toEqual(['e2'])
+    })
+
+    it('2 Dodges add up and skip both attacks: no damage', () => {
+      const { before, events } = dodged(2)
+      expect(before.exchange!.ignoreHits).toBe(2)
+      expect(ids(events, 'hitIgnored')).toEqual(['e1', 'e2'])
+      expect(ids(events, 'enemyAttacked')).toEqual([])
+      expect(events.some((e) => e.type === 'playerDamaged')).toBe(false)
+    })
   })
 
   it('an enemy next to the player that targets the base does not attack the player', () => {
