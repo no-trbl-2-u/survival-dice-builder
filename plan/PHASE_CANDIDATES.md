@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-07 at commit 438c6c7
-> Pass count: 46
+> Last pass: 2026-12-09 at commit 362cb93
+> Pass count: 47
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -47,7 +47,8 @@
 - re-evidence (expand pass 44): the eight `[needs-user-call]` /decisions rows from critique passes 20 to 65 are still Pending; audit passes 511-523 each skip them for /oversight. Score held at 3.5.
 - re-evidence (expand pass 45): critique passes 68 (e322090) and 69 (01f9dc8) filed no new /decisions check row; the eight `[needs-user-call]` rows from critique passes 20 to 65 are still the whole Pending queue, and audit passes 537-540 each skip them for /oversight. Score held at 3.5.
 - re-evidence (expand pass 46): critique pass 71 (f752e7f) filed one more `[needs-user-call]` row of this class: the designer checks send the reader to documents the page does not link. The `[needs-user-call]` /decisions rows waiting for /oversight are now nine, the oldest from pass 20. The readings rows of passes 70 (85dfb01) and 71 were fixed by hand in `OPEN-QUESTIONS.md` (fa12b32, 81e034b, fc8fca7, 257e22d, ffc907b, 438c6c7); 3 LOW readings rows from pass 71 are still Pending. Score held at 3.5.
-- last re-evidenced: 2026-12-07
+- re-evidence (expand pass 47): critique passes 72 (0ae7704) and 73 (362cb93) filed no new `[needs-user-call]` check row; the nine /decisions check rows from passes 20 to 71 are still Pending, and audit passes 557-572 each skip them for /oversight. The readings rows of passes 72 and 73 are a different source (`OPEN-QUESTIONS.md`), filed this pass as "/decisions readings in one checked shape". Score held at 3.5.
+- last re-evidenced: 2026-12-09
 
 ### [ ] [score 1.0] Milestones a default run can reach: every milestone reachable, or marked out of reach with its reason
 - proposed: 2026-10-17, expand pass 13
@@ -470,7 +471,22 @@
 - conflicts: rule 3 (the gate must not grow; this stays off it). Adds a devDependency (license check). A new `.github/workflows/` file may be outside the cloud token's scope ([needs-user-call] for the schedule half only). Not the Considered "A test for every module" row: that class was untested modules and has closed; this one is tested modules whose tests miss a broken rule.
 - re-evidence (expand pass 45): 4 of the 20 commits since pass 44 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 537-540: 8d20e4c (the exchange +1 die rng advance and a bottom-half heal in `api.ts`, 7.8), 08ed72c (`knockOut` could drop the in-play pile, 14.2), a4d2f6c (`allTargets` player health tie-break, 9.3 row 15) and 1d6ae69 (`adjacentStructures` Barricade-before-Tower order, 7.12, scored 3.2). Each probe again leaves its equivalent and unreachable survivors in AUDIT prose only (pass 540: 4 survivors of 13 in `structures.ts`; the `freeFigurePlaces` clamp at 1.6, `damageBase` and `towerShoots` paths at 0.8 carried as "next in line"). Still no mutation script in the repo. Score held at 4.5.
 - re-evidence (expand pass 46): 11 of the 20 commits since pass 45 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 541-555: 3acd03a (`freeFigurePlaces` clamp), 94d5041 (row 70 spawn range anchor), 2b8b413 and 420234e (threat dice elite gates), 1077884 (Sundial and Notoriety offsets), 106f57c (Respite repair cap), 3026bfb (`calendarDay` faces), 803684a (build cost floor), eddb94e (un-keeping a kept die), fdc3930 (turning a deck that still holds cards) and 1313132 (`raiseLevel` never down). Most scored below 3.0 and shipped only because expand's window was shut. Equivalent survivors are still argued in AUDIT prose only (pass 553: `nearestBaseHex` tie-break, `canAttackBase` same-hex check, `rerollUnkept`; pass 554: `maxLevel` fallback). Still no mutation script in the repo. Score held at 4.5.
-- last re-evidenced: 2026-12-07
+- re-evidence (expand pass 47): 11 of the 21 commits since pass 46 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 557-572: b34615b (`openLevel` tier order), 0ecce89 (`seedRng` uint32), 8acd729 (`emptySlots` once per slot), 2aaeddd (Tower range boundary, 12.3), e0f1a8b (Build card level, 11.4), ebbdbcc (second numbered reroll), 02acb37 (knockout at exactly 0 health, 14.2), b9b9865 (reroll all leaves placed dice, 7.8), 08d43c5 and f7188f4 (Repair caps, reach and tie-break, 12.5), ef967e7 (Prepare takes no card adds, siege on 0 damage). Each scored below 3.0 and shipped only because expand's window was shut. Equivalent survivors are still argued in AUDIT prose only (pass 562: `knockOut` guard, `towerAttacks` builder seat fallback, `damageBase` clearing `active`, one non-terminating mutant stopped by hand; pass 568: 2 card effects survivors equivalent today). Third pass in a row with the same signal; still no mutation script in the repo. Score held at 4.5.
+- last re-evidenced: 2026-12-09
+
+### [ ] [score 4.0] /decisions readings in one checked shape: a short question, a one-line ruling for decided rows, grouped by date
+- proposed: 2026-12-09, expand pass 47
+- source signals:
+  - Commit pattern: 13 of the 41 commits since expand pass 45 hand-edit `OPEN-QUESTIONS.md` readings or the bot result lines /decisions shows, one critique row at a time: pass 46's window fa12b32, 81e034b, fc8fca7, 257e22d, ffc907b, 438c6c7; this window 7557f7b (cite 7.8 step 5 in row 75), deff0e3 (players, not seats, in row 68), 1e5f5df and 742e8b0 (rows 9 and 46 wording, twice), 39cdb55 and c44629f (bot result lines), 536537f (rows 64, 68, 70, 73 as short questions). Only 536537f added a shape check (a 20-word cap on open questions in `packages/content/src/decisions.test.ts`); the rest fixed text a later pass can break again.
+  - Critique pass 73 (362cb93) files 2 LOW rows on the same section that are shape, not wording: "Decided recently" headings still ask the open question with the ruling only in the body (rows 30, 55, 73-77), and the list sorts by decision date with no date heading, so row 72 follows row 74. `packages/content/src/decisions.ts:444` builds each heading from `q.question`, and `RECENT_DATES` groups dates without a subheading.
+  - Critique passes 70-72 filed the readings rows those 13 commits fixed (long headings, stacked tags, mixed terms for stronger Skills).
+- rationale: every critique pass on /decisions finds a few more readings that read badly, and each fix is a hand edit with no rule behind it, so the drip does not end. One shape for a reading row (short question, a ruling line for decided rows drawn from the reading's first sentence or a new Ruling cell, rule tags from the written-rules sections only, decided rows grouped under a date heading in number order), held by a content test over every row, turns the drip into a test failure at commit time.
+- proposed scope: 1 phase.
+  - A ruling line for each decided row (a parsed first sentence, or a short Ruling cell added to `OPEN-QUESTIONS.md` decided rows; wording only, the decision itself does not change), used as the "Decided recently" heading with the question below it.
+  - "Decided recently" grouped under one subheading per decision date, rows in number order; `docs/DECISIONS.md` regenerated.
+  - A content test over every row: question length cap (exists), ruling line present and capped for decided rows, rule tags only from written-rules sections, one term per game concept from the existing term lists.
+- estimated phases: 1
+- conflicts: none with spec (readings change wording, never a ruling; `spec/` untouched). Overlaps "/decisions checks that stay true" (that one covers `[needs-user-call]` checks from `plan/AUDIT.md`, this one the `OPEN-QUESTIONS.md` readings) and "One word per game term across pages" (the term half could reuse that table if promoted first).
 
 ## Considered (below threshold)
 
