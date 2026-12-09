@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 576, cloud tick)
+
+Pass 575 grouped "Decided recently" on /decisions by decision date (3d29692). No issues wait for triage, critique pass 73 ran 5 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 3 commits ago, so its window is shut. The older Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The last pass 73 row ships (impact 3, ease 5: 1.5; below 3.0, but expand's window is shut): every "Decided recently" item now leads with a one-line ruling ("76. A step next to an enemy costs 1, like any step"), and the question it answered moves to a "Question:" line below. The 15 rulings live in `packages/content/data/rulings.json` (Zod: one per row, no final full stop), each written from the row's Reading cell; `decidedTitle` falls back to the question for a decided row with no ruling, so a new decision never breaks the page. `docs/DECISIONS.md` is regenerated. A content test pins the fallback, the digest line, the schema and that every ruling names a decided row; the page test pins row 76's heading and question line and that no decided heading asks a question. Pass 73's rows are all shipped; the remaining Pending critique rows wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [1.5] external-critique: /decisions "Decided recently" headings ask the question; the ruling is only in the body
+- category: external-critique
+- impact: 3
+- ease: 5
+- next: write a one-line ruling per decided row (content pass) and lead each item with it
+- issue: #633
+- fixed: (this commit)
+
 # Site audit — 2026-12-09 (pass 575, cloud tick)
 
 Pass 574 rewrote the / pitch to say what a player does each round (5bf1a31). No issues wait for triage, critique pass 73 ran 4 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 2 commits ago, so its window is shut. The older Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Two pass 73 rows remain. Ruling-first headings need a one-line ruling written for each of the 15 decided rows, a content pass that must match each decision exactly (ease re-scored 5: 1.5). Grouping by date is mechanical (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut), so it ships: "Decided recently" on /decisions now has one subheading per decision date, newest first ("Decided on 2026-10-11", then "Decided on 2026-10-09"), rows in number order inside each, and the item headings drop the repeated date. `recentDecisionGroups` in `packages/content/src/decisions.ts` builds the groups for the page and for `docs/DECISIONS.md` (regenerated). A content test pins the groups and the digest subheadings; the page test pins the 2 subheadings, number order inside each, and 72, 75, 76, 77 under 2026-10-09. Next in line: the ruling-first headings row, which needs a content pass.

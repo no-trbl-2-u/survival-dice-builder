@@ -3,6 +3,7 @@ import {
   combatModelLine,
   combatModelTag,
   decidedHeading,
+  decidedTitle,
   defaultConfigMeta,
   defaultContent,
   flagSettings,
@@ -10,6 +11,7 @@ import {
   parseQuestions,
   parseUserCalls,
   proposalForRow,
+  QUESTION_LINE,
   readingRuleText,
   RECENT_DATES,
   RECENT_NOTE,
@@ -157,20 +159,29 @@ export function DecisionsPage() {
         <section key={g.date} aria-labelledby={`decided-${g.date}`}>
           <h3 id={`decided-${g.date}`}>{decidedHeading(g.date)}</h3>
           <ol className={styles.list} data-testid="recent" data-date={g.date}>
-            {g.rows.map((q) => (
-              <li
-                key={q.number}
-                id={rowId(q.number)}
-                className={styles.item}
-                data-decided={q.number}
-              >
-                <h4 className={styles.question}>
-                  {q.number}. <Inline text={q.question} rows={shown} />{' '}
-                  <span className={styles.muted}>({readingRuleText(q.rule)})</span>
-                </h4>
-                <Reading text={q.reading} rows={shown} />
-              </li>
-            ))}
+            {g.rows.map((q) => {
+              // The ruling leads; the question it answered goes below (critique pass 73).
+              const title = decidedTitle(q)
+              return (
+                <li
+                  key={q.number}
+                  id={rowId(q.number)}
+                  className={styles.item}
+                  data-decided={q.number}
+                >
+                  <h4 className={styles.question}>
+                    {q.number}. <Inline text={title.text} rows={shown} />{' '}
+                    <span className={styles.muted}>({readingRuleText(q.rule)})</span>
+                  </h4>
+                  {title.ruled ? (
+                    <p className={styles.muted} data-testid="asked">
+                      {QUESTION_LINE}: <Inline text={q.question} rows={shown} />
+                    </p>
+                  ) : null}
+                  <Reading text={q.reading} rows={shown} />
+                </li>
+              )
+            })}
           </ol>
         </section>
       ))}

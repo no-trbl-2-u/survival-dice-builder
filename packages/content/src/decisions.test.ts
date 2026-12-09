@@ -7,6 +7,7 @@ import {
   combatModelLine,
   combatModelNote,
   decidedDate,
+  decidedTitle,
   decisionsMarkdown,
   flagSettings,
   openQuestions,
@@ -21,6 +22,8 @@ import {
   statusLabel,
   unlistedSettingText,
 } from './decisions.ts'
+import { decidedRulings } from './rulings.ts'
+import { RulingsFileSchema } from './schemas/rulings.ts'
 import { milestoneIds, milestoneLabel, milestoneOutOfReach } from './ruleText.ts'
 
 const root = new URL('../../../', import.meta.url)
@@ -306,7 +309,7 @@ describe('decisions', () => {
     expect(recentDecisions(rows, 1).map((r) => r.number)).toEqual([4, 7])
     expect(recentDecisions(rows, 3).map((r) => r.number)).toEqual([4, 7, 2, 1])
     expect(recentDecisions([])).toEqual([])
-    const md = decisionsMarkdown(rows, [], config, defaultConfigMeta)
+    const md = decisionsMarkdown(rows, [], config, defaultConfigMeta, new Map())
     expect(md).toContain('## Decided recently')
     expect(md).toContain(
       '### Decided on 2026-10-09\n\n- **4. Q4** (rule 1) R4\n- **7. Q7** (rule 1) R7',
@@ -323,6 +326,45 @@ describe('decisions', () => {
     expect(md.indexOf('## Decided recently')).toBeLessThan(md.indexOf('## Checks'))
   })
 
+  it('leads a decided item with its one-line ruling and puts the question below (critique pass 73)', () => {
+    const rows = parseQuestions(
+      [
+        '| 1 | 6.9 | What does it cost? | **1.** As written. | `x: 1` | decided 2026-10-09 |',
+        '| 2 | 6.9 | Topic with no ruling. | **Yes.** | `x: 1` | decided 2026-10-09 |',
+      ].join('\n'),
+    )
+    const rulings = new Map([[1, 'It costs 1']])
+    expect(decidedTitle(rows[0]!, rulings)).toEqual({ text: 'It costs 1', ruled: true })
+    // A row with no ruling keeps its question, without the final full stop.
+    expect(decidedTitle(rows[1]!, rulings)).toEqual({ text: 'Topic with no ruling', ruled: false })
+    const md = decisionsMarkdown(rows, [], config, defaultConfigMeta, rulings)
+    expect(md).toContain(
+      '- **1. It costs 1** (rule 6.9) **1.** As written.\n  - Question: What does it cost?\n- **2. Topic with no ruling** (rule 6.9) **Yes.**\n',
+    )
+  })
+
+  it('has a ruling for each row decided recently, and only for decided rows', () => {
+    const rows = parseQuestions(questionsMd)
+    const open = new Set(openQuestions(rows).map((r) => r.number))
+    for (const n of decidedRulings.keys()) {
+      const row = rows.find((r) => r.number === n)
+      expect(row?.status, `row ${n}`).toMatch(/^decided/)
+      expect(open.has(n), `row ${n}`).toBe(false)
+    }
+    for (const n of [7, 30, 49, 50, 55, 59, 60, 65, 69, 72, 73, 74, 75, 76, 77])
+      expect(decidedRulings.has(n), `row ${n}`).toBe(true)
+    expect(decidedRulings.get(76)).toBe('A step next to an enemy costs 1, like any step')
+    expect(RulingsFileSchema.safeParse([{ row: 1, ruling: 'Ends with a stop.' }]).success).toBe(
+      false,
+    )
+    expect(
+      RulingsFileSchema.safeParse([
+        { row: 1, ruling: 'A' },
+        { row: 1, ruling: 'B' },
+      ]).success,
+    ).toBe(false)
+  })
+
   it('splits off the note on what Spec v2 changed and prints it on its own line', () => {
     expect(splitReading('**Yes.** Old text. **Spec v2:** new text (7.8).')).toEqual({
       reading: '**Yes.** Old text.',
@@ -335,7 +377,7 @@ describe('decisions', () => {
     const rows = parseQuestions(
       '| 1 | 7.11 | Q1 | Old reading. **Spec v2:** new reading. | (removed in Spec v2) | decided 2026-10-11 |',
     )
-    const md = decisionsMarkdown(rows, [], config, defaultConfigMeta)
+    const md = decisionsMarkdown(rows, [], config, defaultConfigMeta, new Map())
     expect(md).toContain(
       '- **1. Q1** (rule 7.11) Old reading.\n  - Now in the written rules: new reading.',
     )
@@ -343,7 +385,7 @@ describe('decisions', () => {
     const onlyV2 = parseQuestions(
       '| 2 | 7.11 | Q2 | **Spec v2:** new reading. | (removed in Spec v2) | decided 2026-10-11 |',
     )
-    expect(decisionsMarkdown(onlyV2, [], config, defaultConfigMeta)).toContain(
+    expect(decisionsMarkdown(onlyV2, [], config, defaultConfigMeta, new Map())).toContain(
       '- **2. Q2** (rule 7.11)\n  - Now in the written rules: new reading.',
     )
   })

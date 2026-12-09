@@ -147,6 +147,18 @@ describe('DecisionsPage', () => {
     ).toEqual(['72', '75', '76', '77'])
     // The date is in the subheading, not repeated in every item heading.
     expect(container.querySelector('[data-decided="76"] h4')?.textContent).not.toContain('decided')
+    // Each item leads with its ruling; the question it answered is below (critique pass 73).
+    expect(container.querySelector('[data-decided="76"] h4')?.textContent).toBe(
+      '76. A step next to an enemy costs 1, like any step (rule 6.9)',
+    )
+    expect(container.querySelector('[data-decided="76"] [data-testid="asked"]')?.textContent).toBe(
+      'Question: What does a step onto a hex next to an enemy cost?',
+    )
+    for (const li of recent) {
+      const n = li.getAttribute('data-decided')
+      expect(li.querySelector('h4')?.textContent, `row ${n}`).not.toMatch(/\?/)
+      expect(li.querySelector('[data-testid="asked"]'), `row ${n}`).not.toBeNull()
+    }
     // Rule 6.9 writes no surcharge, so the cost of 2 is the older rule (critique pass 68).
     const row76 = container.querySelector('[data-decided="76"]')?.textContent ?? ''
     expect(row76).toContain('1, like any step, as in the written rules (6.9).')

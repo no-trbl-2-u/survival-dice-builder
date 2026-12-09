@@ -1,5 +1,6 @@
 import type { GameConfig } from './schemas/config.ts'
 import type { ConfigMeta } from './schemas/configMeta.ts'
+import { decidedRulings } from './rulings.ts'
 
 /** One row of the `OPEN-QUESTIONS.md` table (cells keep their markdown). */
 export type QuestionRow = Readonly<{
@@ -99,6 +100,27 @@ export const SPEC_V2_LINE = 'Now in the written rules'
 
 /** What "Decided recently" says about the game: a reading Spec v2 changed carries its note. */
 export const RECENT_NOTE = `The game plays each reading now, except where a "${SPEC_V2_LINE}" line says what replaced it.`
+
+/** The label of the line under a decided item's ruling that gives the question it answered. */
+export const QUESTION_LINE = 'Question'
+
+/**
+ * What a decided item leads with: its one-line ruling when it has one, else its question (no
+ * final full stop), so a reader scanning "Decided recently" sees what was decided.
+ *
+ * @param row - the decided row.
+ * @param rulings - the one-line rulings by row number.
+ * @returns the heading text and whether it is a ruling (the question then goes below).
+ */
+export function decidedTitle(
+  row: QuestionRow,
+  rulings: ReadonlyMap<number, string> = decidedRulings,
+): Readonly<{ text: string; ruled: boolean }> {
+  const ruling = rulings.get(row.number)
+  return ruling
+    ? { text: ruling, ruled: true }
+    : { text: row.question.replace(/\.$/, ''), ruled: false }
+}
 
 /** The subheading of one decision date under "Decided recently". */
 export const decidedHeading = (date: string): string => `Decided on ${date}`
@@ -416,12 +438,14 @@ function settingsLine(settings: readonly FlagSetting[], flag: string): string {
  * @param calls - the needs-user-call checks.
  * @param config - the config whose values are shown (normally the default config).
  * @param meta - the config metadata (marks the readings that apply under one Combat model).
+ * @param rulings - the one-line rulings that lead the decided items, by row number.
  */
 export function decisionsMarkdown(
   questions: readonly QuestionRow[],
   calls: readonly UserCall[],
   config: GameConfig,
   meta: ConfigMeta,
+  rulings: ReadonlyMap<number, string> = decidedRulings,
 ): string {
   const open = openQuestions(questions)
   const lines = [
@@ -465,8 +489,10 @@ export function decisionsMarkdown(
     lines.push(`### ${decidedHeading(group.date)}`, '')
     for (const q of group.rows) {
       const { reading, specV2 } = splitReading(q.reading)
+      const title = decidedTitle(q, rulings)
       lines.push(
-        `- **${q.number}. ${q.question.replace(/\.$/, '')}** (rule ${q.rule})${reading ? ` ${reading}` : ''}`,
+        `- **${q.number}. ${title.text}** (rule ${q.rule})${reading ? ` ${reading}` : ''}`,
+        ...(title.ruled ? [`  - ${QUESTION_LINE}: ${q.question}`] : []),
         ...(specV2 ? [`  - ${SPEC_V2_LINE}: ${specV2}`] : []),
       )
     }

@@ -90,7 +90,9 @@
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
 - source: web-fetch
 
-### [LOW] /decisions — "Decided recently" headings still ask the open question; the ruling is only in the text below
+## Done
+
+### [x] [LOW] /decisions — "Decided recently" headings still ask the open question; the ruling is only in the text below
 - pass: 73 (commit ef967e7)
 - viewport: desktop
 - category: comprehension
@@ -98,8 +100,8 @@
 - evidence: "76. What does a step onto a hex next to an enemy cost? (rule 6.9, decided 2026-10-09)" then "1, like any step, as in the written rules (6.9)."; "75. How many times may a Skill fire in one exchange or engagement? ..." then "Any number of times".
 - suggested fix: Lead each Decided recently item with a one-line ruling (for example "76. A step next to an enemy costs 1, like any step") and put the original question in the text below it.
 - source: web-fetch
-
-## Done
+- issue: #633
+- fixed: (this commit) — each "Decided recently" item leads with a one-line ruling from `packages/content/data/rulings.json` (for example "76. A step next to an enemy costs 1, like any step"); the question it answered is on a "Question:" line below; a decided row with no ruling keeps its question as the heading
 
 ### [x] [LOW] /decisions — "Decided recently" sorts by decision date, but no date heading shows it, so row 72 comes after row 74
 - pass: 73 (commit ef967e7)

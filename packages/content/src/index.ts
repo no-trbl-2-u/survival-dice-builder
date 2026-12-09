@@ -45,11 +45,13 @@ export {
   combatModelTag,
   decidedDate,
   decidedHeading,
+  decidedTitle,
   decisionsMarkdown,
   flagSettings,
   openQuestions,
   parseQuestions,
   parseUserCalls,
+  QUESTION_LINE,
   RECENT_DATES,
   readingRuleText,
   RECENT_NOTE,
@@ -65,6 +67,8 @@ export {
   type QuestionRow,
   type UserCall,
 } from './decisions.ts'
+export { decidedRulings } from './rulings.ts'
+export { RulingSchema, RulingsFileSchema, type Ruling } from './schemas/rulings.ts'
 export {
   configMetaPaths,
   configMetaProblems,
