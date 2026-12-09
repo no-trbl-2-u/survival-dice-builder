@@ -2,7 +2,7 @@ import {
   BOTS_TEXT,
   combatModelLine,
   combatModelTag,
-  decidedDate,
+  decidedHeading,
   defaultConfigMeta,
   defaultContent,
   flagSettings,
@@ -13,7 +13,7 @@ import {
   readingRuleText,
   RECENT_DATES,
   RECENT_NOTE,
-  recentDecisions,
+  recentDecisionGroups,
   settingsCombatModel,
   settingValueText,
   SPEC_V2_LINE,
@@ -90,7 +90,8 @@ function Settings({ row }: Readonly<{ row: QuestionRow }>) {
 export function DecisionsPage() {
   const questions = parseQuestions(questionsMd)
   const open = openQuestions(questions)
-  const recent = recentDecisions(questions)
+  const groups = recentDecisionGroups(questions)
+  const recent = groups.flatMap((g) => g.rows)
   const calls = parseUserCalls(auditMd)
   // Open and recently decided readings both have an id here, so a row reference links in-page.
   const shown = new Set([...open, ...recent].map((q) => q.number))
@@ -152,19 +153,27 @@ export function DecisionsPage() {
         Readings the designer decided on the last {RECENT_DATES} decision dates, newest first.{' '}
         {RECENT_NOTE}
       </p>
-      <ol className={styles.list} data-testid="recent">
-        {recent.map((q) => (
-          <li key={q.number} id={rowId(q.number)} className={styles.item} data-decided={q.number}>
-            <h3 className={styles.question}>
-              {q.number}. <Inline text={q.question} rows={shown} />{' '}
-              <span className={styles.muted}>
-                ({readingRuleText(q.rule)}, decided {decidedDate(q.status)})
-              </span>
-            </h3>
-            <Reading text={q.reading} rows={shown} />
-          </li>
-        ))}
-      </ol>
+      {groups.map((g) => (
+        <section key={g.date} aria-labelledby={`decided-${g.date}`}>
+          <h3 id={`decided-${g.date}`}>{decidedHeading(g.date)}</h3>
+          <ol className={styles.list} data-testid="recent" data-date={g.date}>
+            {g.rows.map((q) => (
+              <li
+                key={q.number}
+                id={rowId(q.number)}
+                className={styles.item}
+                data-decided={q.number}
+              >
+                <h4 className={styles.question}>
+                  {q.number}. <Inline text={q.question} rows={shown} />{' '}
+                  <span className={styles.muted}>({readingRuleText(q.rule)})</span>
+                </h4>
+                <Reading text={q.reading} rows={shown} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
 
       <h2 id="checks">Checks</h2>
       <ul className={styles.list} data-testid="checks">

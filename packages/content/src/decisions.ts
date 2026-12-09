@@ -100,6 +100,9 @@ export const SPEC_V2_LINE = 'Now in the written rules'
 /** What "Decided recently" says about the game: a reading Spec v2 changed carries its note. */
 export const RECENT_NOTE = `The game plays each reading now, except where a "${SPEC_V2_LINE}" line says what replaced it.`
 
+/** The subheading of one decision date under "Decided recently". */
+export const decidedHeading = (date: string): string => `Decided on ${date}`
+
 /**
  * The date a `decided` status carries (`decided 2026-10-09 (default)` gives `2026-10-09`), or
  * null for any other status and for a decided status with no date (`decided (brief)`).
@@ -129,6 +132,27 @@ export function recentDecisions(rows: readonly QuestionRow[], dates = RECENT_DAT
     .filter((d) => newest.includes(d.date))
     .sort((a, b) => b.date.localeCompare(a.date) || a.row.number - b.row.number)
     .map((d) => d.row)
+}
+
+/**
+ * The rows decided recently, one group per decision date, newest date first, rows in number
+ * order inside each group. A reader looking for a row by number sees why the numbers restart.
+ *
+ * @param rows - every question row.
+ * @param dates - how many decision dates to cover.
+ */
+export function recentDecisionGroups(
+  rows: readonly QuestionRow[],
+  dates = RECENT_DATES,
+): Readonly<{ date: string; rows: QuestionRow[] }>[] {
+  const groups: { date: string; rows: QuestionRow[] }[] = []
+  for (const row of recentDecisions(rows, dates)) {
+    const date = decidedDate(row.status) ?? ''
+    const last = groups.at(-1)
+    if (last?.date === date) last.rows.push(row)
+    else groups.push({ date, rows: [row] })
+  }
+  return groups
 }
 
 /**
@@ -431,21 +455,23 @@ export function decisionsMarkdown(
       '',
     )
   }
-  const recent = recentDecisions(questions)
   lines.push(
     '## Decided recently',
     '',
     `Readings the designer decided on the last ${RECENT_DATES} decision dates, newest first. ${RECENT_NOTE}`,
     '',
   )
-  for (const q of recent) {
-    const { reading, specV2 } = splitReading(q.reading)
-    lines.push(
-      `- **${q.number}. ${q.question.replace(/\.$/, '')}** (rule ${q.rule}, ${decidedDate(q.status)})${reading ? ` ${reading}` : ''}`,
-      ...(specV2 ? [`  - ${SPEC_V2_LINE}: ${specV2}`] : []),
-    )
+  for (const group of recentDecisionGroups(questions)) {
+    lines.push(`### ${decidedHeading(group.date)}`, '')
+    for (const q of group.rows) {
+      const { reading, specV2 } = splitReading(q.reading)
+      lines.push(
+        `- **${q.number}. ${q.question.replace(/\.$/, '')}** (rule ${q.rule})${reading ? ` ${reading}` : ''}`,
+        ...(specV2 ? [`  - ${SPEC_V2_LINE}: ${specV2}`] : []),
+      )
+    }
+    lines.push('')
   }
-  lines.push('')
   lines.push('## Checks', '')
   for (const c of calls) lines.push(c.title ? `- **${c.title}** ${c.body}` : `- ${c.body}`)
   return `${lines.join('\n')}\n`

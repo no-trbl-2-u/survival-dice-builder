@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 575, cloud tick)
+
+Pass 574 rewrote the / pitch to say what a player does each round (5bf1a31). No issues wait for triage, critique pass 73 ran 4 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 2 commits ago, so its window is shut. The older Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Two pass 73 rows remain. Ruling-first headings need a one-line ruling written for each of the 15 decided rows, a content pass that must match each decision exactly (ease re-scored 5: 1.5). Grouping by date is mechanical (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut), so it ships: "Decided recently" on /decisions now has one subheading per decision date, newest first ("Decided on 2026-10-11", then "Decided on 2026-10-09"), rows in number order inside each, and the item headings drop the repeated date. `recentDecisionGroups` in `packages/content/src/decisions.ts` builds the groups for the page and for `docs/DECISIONS.md` (regenerated). A content test pins the groups and the digest subheadings; the page test pins the 2 subheadings, number order inside each, and 72, 75, 76, 77 under 2026-10-09. Next in line: the ruling-first headings row, which needs a content pass.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] external-critique: /decisions "Decided recently" sorts by date with no date heading
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: group decided items under one subheading per decision date
+- issue: #632
+- fixed: (this commit)
+
+### [ ] [1.5] external-critique: /decisions "Decided recently" headings ask the question; the ruling is only in the body
+- category: external-critique
+- impact: 3
+- ease: 5
+- next: write a one-line ruling per decided row (content pass) and lead each item with it
+
 # Site audit — 2026-12-09 (pass 574, cloud tick)
 
 Pass 573 pinned a Prepare engagement taking no card adds and siege on 0 damage (ef967e7); critique pass 73 (362cb93) filed 3 LOW rows and expand pass 47 (d48c223) filed 1 candidate. No issues wait for triage, critique pass 73 ran 3 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 just ran, so its window is shut. The older Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Of pass 73's 3 rows, the / lede row is the cheapest and reaches every visitor (impact 4, ease 8: 3.2): the pitch under the tagline said "all players defend one base", repeating the tagline, and never said what a player does. It now reads "each round you move, gather materials and build on a hex map, then fight the enemies with your cards and dice", in the words the Prepare and Combat steps below already use. A unit test pins the new pitch and that "defend" appears once in it. Next in line: the 2 /decisions "Decided recently" rows from pass 73 (ruling-first headings, grouping by decision date).

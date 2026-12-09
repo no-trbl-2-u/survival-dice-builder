@@ -128,9 +128,25 @@ describe('DecisionsPage', () => {
     const v2 = [7, 30, 49, 50, 55, 59, 60, 65, 69, 73, 74]
     expect(numbers.slice(0, v2.length).sort((a, b) => a - b)).toEqual(v2)
     expect(numbers.slice(v2.length).sort((a, b) => a - b)).toEqual([72, 75, 76, 77])
-    expect(container.querySelector('[data-decided="76"]')?.textContent).toContain(
-      'decided 2026-10-09',
-    )
+    // One subheading per decision date, newest first, rows in number order inside each
+    // (critique pass 73): row 72 no longer follows row 74 with no visible break.
+    const groups = [...container.querySelectorAll('[data-testid="recent"]')]
+    expect(groups.map((g) => g.getAttribute('data-date'))).toEqual(['2026-10-11', '2026-10-09'])
+    expect(groups.map((g) => g.previousElementSibling?.textContent)).toEqual([
+      'Decided on 2026-10-11',
+      'Decided on 2026-10-09',
+    ])
+    for (const g of groups) {
+      const inGroup = [...g.querySelectorAll(':scope > li')].map((li) =>
+        Number(li.getAttribute('data-decided')),
+      )
+      expect(inGroup).toEqual([...inGroup].sort((a, b) => a - b))
+    }
+    expect(
+      [...groups[1]!.querySelectorAll(':scope > li')].map((li) => li.getAttribute('data-decided')),
+    ).toEqual(['72', '75', '76', '77'])
+    // The date is in the subheading, not repeated in every item heading.
+    expect(container.querySelector('[data-decided="76"] h4')?.textContent).not.toContain('decided')
     // Rule 6.9 writes no surcharge, so the cost of 2 is the older rule (critique pass 68).
     const row76 = container.querySelector('[data-decided="76"]')?.textContent ?? ''
     expect(row76).toContain('1, like any step, as in the written rules (6.9).')

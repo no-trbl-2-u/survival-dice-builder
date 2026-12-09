@@ -99,7 +99,9 @@
 - suggested fix: Lead each Decided recently item with a one-line ruling (for example "76. A step next to an enemy costs 1, like any step") and put the original question in the text below it.
 - source: web-fetch
 
-### [LOW] /decisions — "Decided recently" sorts by decision date, but no date heading shows it, so row 72 comes after row 74
+## Done
+
+### [x] [LOW] /decisions — "Decided recently" sorts by decision date, but no date heading shows it, so row 72 comes after row 74
 - pass: 73 (commit ef967e7)
 - viewport: desktop
 - category: navigation
@@ -107,8 +109,8 @@
 - evidence: Item order: "73. Under engagements, does siege follow ..." -> "74. Do rows 65 ... and 69 ... apply under engagements? ..." -> "72. Combat as engagements instead of exchanges (designer playtest). (rule 7.7-7.13, decided 2026-10-09)" -> "75. ...".
 - suggested fix: Group the items under one subheading per decision date (newest first), with rows in number order inside each group.
 - source: web-fetch
-
-## Done
+- issue: #632
+- fixed: (this commit) — "Decided recently" has one subheading per decision date, newest first ("Decided on 2026-10-11", "Decided on 2026-10-09"), rows in number order inside each; item headings no longer repeat the date
 
 ### [x] [LOW] / — the lede repeats the tagline's "defend the base" and does not say what a player does
 - pass: 73 (commit ef967e7)

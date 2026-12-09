@@ -13,6 +13,7 @@ import {
   parseQuestions,
   parseUserCalls,
   readingRuleText,
+  recentDecisionGroups,
   recentDecisions,
   settingsCombatModel,
   settingValueText,
@@ -307,7 +308,18 @@ describe('decisions', () => {
     expect(recentDecisions([])).toEqual([])
     const md = decisionsMarkdown(rows, [], config, defaultConfigMeta)
     expect(md).toContain('## Decided recently')
-    expect(md).toContain('- **4. Q4** (rule 1, 2026-10-09) R4')
+    expect(md).toContain(
+      '### Decided on 2026-10-09\n\n- **4. Q4** (rule 1) R4\n- **7. Q7** (rule 1) R7',
+    )
+    expect(md.indexOf('### Decided on 2026-10-09')).toBeLessThan(
+      md.indexOf('### Decided on 2026-10-04'),
+    )
+    expect(recentDecisionGroups(rows, 3)).toEqual([
+      { date: '2026-10-09', rows: [rows[3], rows[6]] },
+      { date: '2026-10-04', rows: [rows[1]] },
+      { date: '2026-09-01', rows: [rows[0]] },
+    ])
+    expect(recentDecisionGroups([])).toEqual([])
     expect(md.indexOf('## Decided recently')).toBeLessThan(md.indexOf('## Checks'))
   })
 
@@ -325,14 +337,14 @@ describe('decisions', () => {
     )
     const md = decisionsMarkdown(rows, [], config, defaultConfigMeta)
     expect(md).toContain(
-      '- **1. Q1** (rule 7.11, 2026-10-11) Old reading.\n  - Now in the written rules: new reading.',
+      '- **1. Q1** (rule 7.11) Old reading.\n  - Now in the written rules: new reading.',
     )
     // A cell with only the Spec v2 note prints no empty reading (critique pass 17).
     const onlyV2 = parseQuestions(
       '| 2 | 7.11 | Q2 | **Spec v2:** new reading. | (removed in Spec v2) | decided 2026-10-11 |',
     )
     expect(decisionsMarkdown(onlyV2, [], config, defaultConfigMeta)).toContain(
-      '- **2. Q2** (rule 7.11, 2026-10-11)\n  - Now in the written rules: new reading.',
+      '- **2. Q2** (rule 7.11)\n  - Now in the written rules: new reading.',
     )
   })
 
