@@ -39,8 +39,9 @@ export function HomePage() {
     <div className={styles.home}>
       <div className={styles.text}>
         <p className={styles.pitch}>
-          {TAGLINE}. A co-op survival dice-builder for {playersText(config)} on one screen: all
-          players defend one base.
+          {TAGLINE}. A co-op survival dice-builder for {playersText(config)} on one screen: each
+          round you move, gather materials and build on a hex map, then fight the enemies with your
+          cards and dice.
         </p>
         <a className={styles.start} href="/play">
           Start a run

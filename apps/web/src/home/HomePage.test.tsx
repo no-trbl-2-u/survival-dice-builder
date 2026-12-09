@@ -153,13 +153,13 @@ describe('HomePage', () => {
     expect(screen.getAllByText(/for 1 to 4 players/)[0]).toBeTruthy()
   })
 
-  it('says the game is co-op: every player defends one base', () => {
+  it('says the game is co-op and what a player does each round, without repeating the tagline', () => {
     render(<HomePage />)
-    expect(
-      screen.getAllByText(
-        /A co-op survival dice-builder for 1 to 4 players on one screen: all players defend one base\./,
-      )[0],
-    ).toBeTruthy()
+    const pitch = screen.getAllByText(
+      /A co-op survival dice-builder for 1 to 4 players on one screen: each round you move, gather materials and build on a hex map, then fight the enemies with your cards and dice\./,
+    )[0]
+    expect(pitch).toBeTruthy()
+    expect(pitch?.textContent?.match(/defend/gi)?.length).toBe(1)
   })
 
   it('says how levels, the Shop and the Skill draft work, with numbers from config', () => {

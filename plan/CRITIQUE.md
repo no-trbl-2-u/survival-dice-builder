@@ -108,7 +108,9 @@
 - suggested fix: Group the items under one subheading per decision date (newest first), with rows in number order inside each group.
 - source: web-fetch
 
-### [LOW] / — the lede repeats the tagline's "defend the base" and does not say what a player does
+## Done
+
+### [x] [LOW] / — the lede repeats the tagline's "defend the base" and does not say what a player does
 - pass: 73 (commit ef967e7)
 - viewport: desktop
 - category: voice
@@ -116,8 +118,8 @@
 - evidence: "Defend the base together, build your dice, survive one more round." followed by "A co-op survival dice-builder for 1 to 4 players on one screen: all players defend one base."
 - suggested fix: Replace the lede's second clause with the core actions, for example "move, gather and build on a hex map, then fight the enemies with your cards and dice", built from ruleText if it names rule terms.
 - source: web-fetch
-
-## Done
+- issue: #631
+- fixed: (this commit) — the / pitch now reads "A co-op survival dice-builder for 1 to 4 players on one screen: each round you move, gather materials and build on a hex map, then fight the enemies with your cards and dice."; a unit test pins it and checks "defend" appears once
 
 ### [x] [LOW] /decisions — the headings of readings 64, 70 and 73 run to 40-50 words with stacked bracket tags
 - pass: 72 (commit e0f1a8b)

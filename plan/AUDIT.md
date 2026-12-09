@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 574, cloud tick)
+
+Pass 573 pinned a Prepare engagement taking no card adds and siege on 0 damage (ef967e7); critique pass 73 (362cb93) filed 3 LOW rows and expand pass 47 (d48c223) filed 1 candidate. No issues wait for triage, critique pass 73 ran 3 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 just ran, so its window is shut. The older Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Of pass 73's 3 rows, the / lede row is the cheapest and reaches every visitor (impact 4, ease 8: 3.2): the pitch under the tagline said "all players defend one base", repeating the tagline, and never said what a player does. It now reads "each round you move, gather materials and build on a hex map, then fight the enemies with your cards and dice", in the words the Prepare and Combat steps below already use. A unit test pins the new pitch and that "defend" appears once in it. Next in line: the 2 /decisions "Decided recently" rows from pass 73 (ruling-first headings, grouping by decision date).
+
+## Top 5 findings (scored)
+
+### [x] [3.2] external-critique: the / lede repeats the tagline and does not say what a player does
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: replace "all players defend one base" with the core actions
+- issue: #631
+- fixed: (this commit)
+
+### [ ] [2.4] external-critique: /decisions "Decided recently" headings ask the question; the ruling is only in the body
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: lead each decided item with its ruling
+
+### [ ] [2.1] external-critique: /decisions "Decided recently" sorts by date with no date heading
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: group decided items under one subheading per decision date
+
 # Site audit — 2026-12-09 (pass 573, cloud tick)
 
 Pass 572 pinned which defense Repair reaches and how it breaks a tie (f7188f4). No issues wait for triage, critique pass 72 ran 10 commits and just under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 46 ran 19 commits and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The top finding is the last 2 survivors from pass 569's mutation of the engagement module: a Prepare engagement takes no card adds (phase 41 decision), but dropping the Prepare guard in `engagementMoves` leaves every test green, because the Prepare test's hand holds no reroll card and its Skills take a die; and `siege` skips an enemy whose record sieges 0, but dropping that skip (a `structureAttacked` event for 0 damage) also survives (impact 3, ease 6: 1.8; below 3.0, but expand's window is shut). Two new spec-v2 tests open a Prepare engagement with only Rest in hand and no Skills (`engagementMoves` false in Prepare, true in Combat for the same state) and siege the base with a grunt whose record sieges 0 (no event, base health unchanged); each mutation fails its test. `RULES-COVERAGE.md` cites them. Pass 569's survivor list is now empty; the next pass mutates a module no pass has mutated.
