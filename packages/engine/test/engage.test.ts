@@ -164,6 +164,33 @@ describe('Combat v3 engagements', () => {
     expect(s.enemies).toEqual([{ ...grunt('f1', 5, 0), health: 1 }])
   })
 
+  it('an attack on each enemy resolves at once and skips an enemy past its range', () => {
+    // Spark Burst: 1 damage to each enemy within 2 hexes. Grunts 1, 2 and 3 hexes away.
+    let s: GameState = {
+      ...inCombat(),
+      enemies: [grunt('d1', 4, 0), grunt('d2', 5, 0), grunt('d3', 6, 0)],
+    }
+    s = { ...s, players: [{ ...s.players[0]!, skills: [...s.players[0]!.skills, 'spark-burst'] }] }
+    s = withDice(applyAction(s, engage(s)).state, ['Wand', 'Bow', 'Shield'], [])
+    s = put(s, 0, 'spark-burst', 'Wand').state
+    s = applyAction(s, {
+      type: 'assignDie',
+      die: 1,
+      skill: 'spark-burst',
+      use: 0,
+      slot: 1,
+      asFace: 'Bow',
+    }).state
+    // No target to pick: it hit every enemy in range the moment its last die went on.
+    expect(s.exchange?.step).toBe('assign')
+    expect(legalActions(s).some((a) => a.type === 'resolveSkill')).toBe(false)
+    expect(s.enemies).toEqual([
+      { ...grunt('d1', 4, 0), health: 1 },
+      { ...grunt('d2', 5, 0), health: 1 },
+      grunt('d3', 6, 0),
+    ])
+  })
+
   it('Wand before Sword is allowed: the heal resolves the moment its die is placed', () => {
     let s: GameState = { ...inCombat(), enemies: [grunt('g1', 4, 0)] }
     s = withDice(applyAction(s, engage(s)).state, ['Sword', 'Wand'], [])

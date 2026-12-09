@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-09 (pass 577, cloud tick)
+
+Pass 576 led each "Decided recently" item on /decisions with its ruling (c63d607). No issues wait for triage, critique pass 73 ran 6 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 4 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `combat/resolve.ts`, which no pass had mutated (29 mutations, 11 survivors). The top finding: an attack on each enemy (Spark Burst, Volley) is unpinned. Making it hit every enemy on the map instead of those within its range, or making `resolveChoices` offer one target choice per enemy for it (so it waits for a pick it does not need), leaves every test green (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). A new engagement test fires Spark Burst at grunts 1, 2 and 3 hexes away: it resolves the moment its last die goes on, with no target to pick, and hits the 2 in range but not the third; each mutation fails it. `RULES-COVERAGE.md` cites it for 7.8 step 7 (range). Other survivors: `damageEnemy` skipping 0 damage, and the Dodge count (`ignoreHits` adding up, each Dodge skipping 1 attack) in the exchange model; the 0-health floor, the exactly-0 knockout and the oldest-first attack order in `finishExchange`; `pendingTargets` for a non-damage Skill. The bonus-damage guard and the 1-choice check in `fireIfFull` are equivalent (non-damage effects ignore the bonus; a single queued Skill only gives several choices when each names an enemy). Next in line: the Dodge count, then the rest, checked one at a time.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] tests: an attack on each enemy past its range, and its target choices, are unpinned
+- category: tests
+- impact: 3
+- ease: 7
+- next: fire Spark Burst at grunts 1, 2 and 3 hexes away in an engagement
+- issue: #634
+- fixed: (this commit)
+
+### [ ] [1.8] tests: the Dodge count in the exchange model is unpinned (2 Dodges skip 2 attacks; 1 Dodge skips only the first)
+- category: tests
+- impact: 2
+- ease: 9
+- next: an exchange with 2 adjacent attackers and 1 or 2 Dodges
+
 # Site audit — 2026-12-09 (pass 576, cloud tick)
 
 Pass 575 grouped "Decided recently" on /decisions by decision date (3d29692). No issues wait for triage, critique pass 73 ran 5 commits and under 24 hours ago, no build plan phase is pending (35 is blocked), and expand pass 47 ran 3 commits ago, so its window is shut. The older Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The last pass 73 row ships (impact 3, ease 5: 1.5; below 3.0, but expand's window is shut): every "Decided recently" item now leads with a one-line ruling ("76. A step next to an enemy costs 1, like any step"), and the question it answered moves to a "Question:" line below. The 15 rulings live in `packages/content/data/rulings.json` (Zod: one per row, no final full stop), each written from the row's Reading cell; `decidedTitle` falls back to the question for a decided row with no ruling, so a new decision never breaks the page. `docs/DECISIONS.md` is regenerated. A content test pins the fallback, the digest line, the schema and that every ruling names a decided row; the page test pins row 76's heading and question line and that no decided heading asks a question. Pass 73's rows are all shipped; the remaining Pending critique rows wait for /oversight.
