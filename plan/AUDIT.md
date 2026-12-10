@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-10 (pass 588, cloud tick)
+
+Pass 587 said on / what building your dice means, under How you grow (c59c03e). No issues wait for triage. Critique pass 74 ran 5 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 16 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `map/spawn.ts`, which no pass had mutated (29 mutations, 2 survivors). Dropping the "node is free" shortcut in `spawnHex` is equivalent: the sort puts the node itself first, at distance 0. The top finding: when no hex on the map is free, `spawnEnemy` may change the state (for example use up an enemy id) and every test stays green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). No test spawned onto a map with no free hex. A new test in `test/enemies.test.ts` fills a 5-hex corridor (the base, the figure, 3 grunts) under the miniature limit: a new grunt or elite is not placed, no event fires and the same state comes back. The mutation fails it. `RULES-COVERAGE.md` cites it on the 9.8 [006] row. The other 27 mutations (each `enemyCanEnter` check, the spill-over sort keys, the grunt-to-elite pick and its hex, health, ids, `capReachedRound`, the level raise, the limit comparison, event rules, `nodeKind`) each fail a test already. The next pass picks a fresh module to mutate.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: a spawn with no free hex on the map is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: fill a small map and spawn a grunt and an elite onto it
+- issue: #645
+- fixed: (this commit)
+
 # Site audit — 2026-12-10 (pass 587, cloud tick)
 
 Pass 586 labelled the /config play button "Start a run", the same as / (8aad07c). No issues wait for triage. Critique pass 74 ran 4 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 15 commits ago and less than 48 hours ago, so its window is shut. The MED /decisions rows wait for /oversight. The top finding is the pass 74 LOW tagline row: the tagline says "build your dice", but / says the die faces are fixed and never says what building them means (impact 3, ease 7: 2.1). The tagline stays, since it is the project line in `plan/bearings.md` and on the og-card; / now opens "How you grow" with one line that says building your dice means more action dice as you level, more cards from the Shop and more Skills from Training, and that the faces stay the same. A HomePage test pins the line and its place. Next in line: the remaining Pending critique rows are /decisions items that wait for /oversight.

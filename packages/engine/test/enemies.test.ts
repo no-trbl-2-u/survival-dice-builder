@@ -292,6 +292,21 @@ describe('spawning (core loop v2, 7.3, 9.8, 10.5)', () => {
     expect(events[0]).toMatchObject({ type: 'eliteReplaced', grunt: 'e1' })
   })
 
+  it('9.8 with no free hex on the map a new enemy is not placed and nothing changes', () => {
+    // (0,0) is the base, (-1,0) the figure, the other 3 hexes hold grunts: no hex is free.
+    const s = board(corridor(-2, 2), { q: -1, r: 0 }, [
+      grunt('e1', -2, 0),
+      grunt('e2', 1, 0),
+      grunt('e3', 2, 0),
+    ])
+    expect(miniatureCount(s)).toBeLessThan(s.config.miniatureLimit)
+    for (const kind of ['grunt', 'elite']) {
+      const [after, events] = spawnEnemy(s, kind, { q: 2, r: 0 })
+      expect(after).toBe(s)
+      expect(events).toEqual([])
+    }
+  })
+
   it('core loop v2 at Combat start the enemies move first, then every node spawns', () => {
     const s0 = createGame(config, 1)
     let s: GameState = applyAction(s0, { type: 'placeFigure', q: -1, r: 0 }).state
