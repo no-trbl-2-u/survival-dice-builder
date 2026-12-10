@@ -311,6 +311,30 @@ describe('Combat v3 engagements', () => {
     expect(rerolled).toEqual([1, 2])
   })
 
+  it('a heal card added inside an engagement goes on the table and heals at once, tagged 7.8', () => {
+    let s: GameState = { ...inCombat(), enemies: [grunt('g1', 4, 0)] }
+    s = applyAction(s, engage(s)).state
+    const hand = [
+      { id: 'b1', def: 'bandage' },
+      { id: 'h1', def: 'haul' },
+    ]
+    s = { ...s, players: [{ ...s.players[0]!, hand, health: 10 }] }
+    s = withDice(s, ['Blank'], [])
+    // Bandage's first combat option heals 2, inside the engagement as well as between them.
+    const { state, events } = applyAction(s, { type: 'playOption', card: 'b1', option: 0 })
+    expect(events.slice(0, 2)).toEqual([
+      { type: 'cardPlayed', rule: '7.8', player: 'p1', card: 'b1', half: 'bottom' },
+      { type: 'healed', rule: '7.8', player: 'p1', amount: 2, health: 12 },
+    ])
+    expect(state.players[0]).toMatchObject({
+      health: 12,
+      hand: [{ id: 'h1', def: 'haul' }],
+      inPlay: [...s.players[0]!.inPlay, { id: 'b1', def: 'bandage' }],
+      discard: s.players[0]!.discard,
+    })
+    expect(state.exchange).not.toBeNull()
+  })
+
   it('there is no enemy attack phase: discarding a hand next to enemies costs no health', () => {
     let s = inCombat()
     const health = s.players[0]!.health
