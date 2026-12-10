@@ -116,6 +116,37 @@ describe('Combat v3 engagements', () => {
     expect(rerolls).toEqual([])
   })
 
+  it('between engagements each card offers Move, Heal, Repair or Engage, and a discard; inside one, its heal and reroll', () => {
+    const base = inCombat()
+    const hand = [
+      { id: 's1', def: 'sprint' },
+      { id: 'b1', def: 'bandage' },
+      { id: 'f1', def: 'forage' },
+      { id: 'm1', def: 'mason' },
+    ]
+    const s: GameState = { ...base, players: [{ ...base.players[0]!, hand }] }
+    const between = legalActions(s).filter((a) => a.type !== 'buyCard')
+    expect(between).toEqual([
+      { type: 'playOption', card: 's1', option: 0 },
+      { type: 'engage', card: 's1', option: 1 },
+      { type: 'playOption', card: 'b1', option: 0 },
+      { type: 'engage', card: 'f1', option: 0 },
+      { type: 'playOption', card: 'f1', option: 1 },
+      { type: 'playOption', card: 'm1', option: 0 },
+      { type: 'discardCard', card: 's1' },
+      { type: 'discardCard', card: 'b1' },
+      { type: 'discardCard', card: 'f1' },
+      { type: 'discardCard', card: 'm1' },
+    ])
+    // Engaged with the Sprint: the cards left add their heal and reroll options, never a Repair.
+    const engaged = withDice(applyAction(s, engage(s)).state, ['Blank'], [])
+    expect(legalActions(engaged).filter((a) => a.type === 'playOption')).toEqual([
+      { type: 'playOption', card: 'b1', option: 0 },
+      { type: 'playOption', card: 'b1', option: 1 },
+      { type: 'playOption', card: 'f1', option: 1 },
+    ])
+  })
+
   it('only enemies next to the player roll enemy dice; they never reroll', () => {
     const s = { ...inCombat(), enemies: [grunt('g1', 4, 0), grunt('f1', 5, 0)] }
     const engaged = applyAction(s, engage(s)).state
