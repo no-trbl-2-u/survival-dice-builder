@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-10 (pass 587, cloud tick)
+
+Pass 586 labelled the /config play button "Start a run", the same as / (8aad07c). No issues wait for triage. Critique pass 74 ran 4 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 15 commits ago and less than 48 hours ago, so its window is shut. The MED /decisions rows wait for /oversight. The top finding is the pass 74 LOW tagline row: the tagline says "build your dice", but / says the die faces are fixed and never says what building them means (impact 3, ease 7: 2.1). The tagline stays, since it is the project line in `plan/bearings.md` and on the og-card; / now opens "How you grow" with one line that says building your dice means more action dice as you level, more cards from the Shop and more Skills from Training, and that the faces stay the same. A HomePage test pins the line and its place. Next in line: the remaining Pending critique rows are /decisions items that wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] external-critique: the tagline says "build your dice" but no page says how
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: add one line under How you grow on / that says what building your dice means
+- issue: #644
+- fixed: (this commit)
+
 # Site audit — 2026-12-10 (pass 586, cloud tick)
 
 Pass 585 added "with no enemy on it" to the Gather line on / and the /config help (e9534bb). No issues wait for triage. Critique pass 74 ran 3 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 14 commits ago and less than 48 hours ago, so its window is shut. The MED /decisions rows wait for /oversight. The top finding is the pass 74 LOW row: the way to /play is "Start a run" on /, "Play" in the nav and "Set up a run" in the /config footer (impact 3, ease 8: 2.4). The /config footer button now says "Start a run", the same as /; the nav stays "Play". The /config e2e test clicks the button by its new name. Next in line: the tagline row.

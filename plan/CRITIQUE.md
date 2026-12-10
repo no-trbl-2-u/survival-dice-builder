@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the tagline says "build your dice", but no page says how to build a die
-- pass: 74 (commit 81ddd5b)
-- viewport: desktop
-- category: comprehension
-- observation: The tagline promises building dice. The home page says every action die has the same 6 fixed faces and the only die growth is 1 more die at each level. What the player builds is the deck (Shop cards) and the Skills (Training drafts).
-- evidence: "Defend the base together, build your dice, survive one more round." vs "An action die has 6 faces: Sword, Wand, Bow, Shield, Star (fits any Skill slot) and Blank (no effect)." and "At each new level, every player gets 1 more action die."
-- suggested fix: Change the tagline to name what grows (for example "gain dice, cards and Skills"), or add one line on / that says what building your dice means.
-- source: web-fetch
-
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -100,6 +91,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the tagline says "build your dice", but no page says how to build a die
+- pass: 74 (commit 81ddd5b)
+- viewport: desktop
+- category: comprehension
+- observation: The tagline promises building dice. The home page says every action die has the same 6 fixed faces and the only die growth is 1 more die at each level. What the player builds is the deck (Shop cards) and the Skills (Training drafts).
+- evidence: "Defend the base together, build your dice, survive one more round." vs "An action die has 6 faces: Sword, Wand, Bow, Shield, Star (fits any Skill slot) and Blank (no effect)." and "At each new level, every player gets 1 more action die."
+- suggested fix: Change the tagline to name what grows (for example "gain dice, cards and Skills"), or add one line on / that says what building your dice means.
+- source: web-fetch
+- issue: #644
+- fixed: (this commit)
+- resolution: the tagline stays (it is the project line in plan/bearings.md and on the og-card); / now opens "How you grow" with "Building your dice means growing what you roll and what you roll for: more action dice as you level, more cards from the Shop and more Skills from Training. The faces on each die stay the same." A HomePage test pins the line and its place.
 
 ### [x] [LOW] / and /config — the link to /play has three different labels
 - pass: 74 (commit 81ddd5b)

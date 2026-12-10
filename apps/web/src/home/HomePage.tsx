@@ -94,6 +94,11 @@ export function HomePage() {
           {goalText()} {milestoneText(config, defaultContent)} {knockoutText(config)}
         </p>
         <h2 className={styles.heading}>How you grow</h2>
+        <p>
+          Building your dice means growing what you roll and what you roll for: more action dice as
+          you level, more cards from the Shop and more Skills from Training. The faces on each die
+          stay the same.
+        </p>
         <ul className={styles.steps}>
           <li>
             <strong>Levels:</strong> {levelText(config, defaultContent)}

@@ -182,6 +182,17 @@ describe('HomePage', () => {
     expect(screen.queryByText(/Level up, buy cards in the Shop, and draft Skills/)).toBeNull()
   })
 
+  it('says what building your dice means under How you grow, as the tagline promises (critique pass 74)', () => {
+    const { container } = render(<HomePage />)
+    const grow = [...container.querySelectorAll('p')].find((p) =>
+      p.textContent?.startsWith('Building your dice means'),
+    )
+    expect(grow?.textContent).toBe(
+      'Building your dice means growing what you roll and what you roll for: more action dice as you level, more cards from the Shop and more Skills from Training. The faces on each die stay the same.',
+    )
+    expect(grow?.previousElementSibling?.textContent).toBe('How you grow')
+  })
+
   it('links the Decisions page from the Also line', () => {
     render(<HomePage />)
     const link = screen.getAllByRole('link', { name: 'the Decisions page' })[0]
