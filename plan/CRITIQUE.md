@@ -18,15 +18,6 @@
 - suggested fix: Change the tagline to name what grows (for example "gain dice, cards and Skills"), or add one line on / that says what building your dice means.
 - source: web-fetch
 
-### [LOW] / and /config — the link to /play has three different labels
-- pass: 74 (commit 81ddd5b)
-- viewport: desktop
-- category: voice
-- observation: The one action of going to /play to start a run is "Start a run" on the home page, "Play" in the nav and "Set up a run" in the /config footer.
-- evidence: /: "Start a run"; nav: "Play"; /config footer: "Save config", "Reset to the standard rules", "Set up a run"
-- suggested fix: Use one call-to-action label on / and /config (for example "Start a run" on both); the nav can stay "Play".
-- source: web-fetch
-
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / and /config — the link to /play has three different labels
+- pass: 74 (commit 81ddd5b)
+- viewport: desktop
+- category: voice
+- observation: The one action of going to /play to start a run is "Start a run" on the home page, "Play" in the nav and "Set up a run" in the /config footer.
+- evidence: /: "Start a run"; nav: "Play"; /config footer: "Save config", "Reset to the standard rules", "Set up a run"
+- suggested fix: Use one call-to-action label on / and /config (for example "Start a run" on both); the nav can stay "Play".
+- source: web-fetch
+- issue: #643
+- fixed: (this commit)
 
 ### [x] [LOW] / and /config — the Gather condition leaves out "no enemy on the node"
 - pass: 74 (commit 81ddd5b)

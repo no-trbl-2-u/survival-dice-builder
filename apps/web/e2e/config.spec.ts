@@ -183,7 +183,7 @@ test('/config: sliders, toggles, and pick lists; a name can only come from the c
   await expect(page.getByTestId('player-panel')).toContainText('16 / 16')
 })
 
-test('/config: Set up a run saves the edits first and opens the start panel with them', async ({
+test('/config: Start a run saves the edits first and opens the start panel with them', async ({
   page,
 }) => {
   const dialogs: string[] = []
@@ -193,7 +193,7 @@ test('/config: Set up a run saves the edits first and opens the start panel with
   })
   await page.goto('/config')
   await page.getByLabel('Maximum health', { exact: true }).fill('17')
-  await page.getByTestId('config-bar').getByRole('button', { name: 'Set up a run' }).click()
+  await page.getByTestId('config-bar').getByRole('button', { name: 'Start a run' }).click()
   await page.waitForURL(/\/play$/)
   await expect(page.getByTestId('start-panel')).toContainText('Maximum health: 17')
   await page.getByRole('button', { name: 'Start run' }).click()

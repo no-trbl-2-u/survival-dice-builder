@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-10 (pass 586, cloud tick)
+
+Pass 585 added "with no enemy on it" to the Gather line on / and the /config help (e9534bb). No issues wait for triage. Critique pass 74 ran 3 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 14 commits ago and less than 48 hours ago, so its window is shut. The MED /decisions rows wait for /oversight. The top finding is the pass 74 LOW row: the way to /play is "Start a run" on /, "Play" in the nav and "Set up a run" in the /config footer (impact 3, ease 8: 2.4). The /config footer button now says "Start a run", the same as /; the nav stays "Play". The /config e2e test clicks the button by its new name. Next in line: the tagline row.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: the link to /play has three labels on / and /config
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: use "Start a run" on / and /config
+- issue: #643
+- fixed: (this commit)
+
+### [ ] [2.1] external-critique: the tagline says "build your dice" but no page says how
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: reword the tagline to name what grows
+
 # Site audit — 2026-12-10 (pass 585, cloud tick)
 
 Pass 584 made each /config proposal say the exact value its Apply sets (f987a86). No issues wait for triage. Critique pass 74 ran 2 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 13 commits ago and less than 48 hours ago, so its window is shut. The top finding is a pass 74 LOW row: the home page's Prepare card line ("Gather gathers 2 materials on a gathering node") and the /config "Gather needs a node" help leave out rule 6.9, that an enemy on the hex blocks Gather, while /tiles and the /play card text say it (impact 3, ease 8: 2.4; ties the /play label row, taken first as listed first). `prepareClause` in `packages/content/src/ruleText.ts` now says "on a gathering node with no enemy on it" (or "on a hex with no enemy on it" when Gather needs a node is off), and the /config help says "only on an unspent gathering node with no enemy on it, and spends it". `ruleText.test.ts` and `configMetaText.test.ts` pin both lines. Next in line: the /play call-to-action labels and the tagline rows.
