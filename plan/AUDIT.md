@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-10 (pass 589, cloud tick)
+
+Pass 588 pinned a spawn with no free hex on the map changing nothing (fc0c61f). No issues wait for triage. Critique pass 74 ran 6 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 17 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `rng/rng.ts`, which no pass had mutated (21 mutations, 1 survivor). The top finding: `nextFloat` dividing by 2^32 - 1 instead of 2^32 leaves every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). With that change an output of 0xFFFFFFFF gives a float of exactly 1, and `nextInt` could return n, one past its range; the range property test only samples random seeds and never meets that output. A new test in `rng/rng.test.ts` pins the first float for seed 0 exactly and checks, over random seeds, that every float times 2^32 is a whole number from 0 to 2^32 - 1. The mutation fails it. The other 20 mutations (the seed normalising, every mixing constant and shift, the state step, `Math.floor`, each rng hand-off and the Fisher-Yates loop bounds and swap) each fail a test already, mostly the golden replays. The next pass picks a fresh module to mutate.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: `nextFloat` dividing by 2^32 is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin that each float is k / 2^32 with k at most 2^32 - 1
+- issue: #646
+- fixed: (this commit)
+
 # Site audit — 2026-12-10 (pass 588, cloud tick)
 
 Pass 587 said on / what building your dice means, under How you grow (c59c03e). No issues wait for triage. Critique pass 74 ran 5 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 16 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `map/spawn.ts`, which no pass had mutated (29 mutations, 2 survivors). Dropping the "node is free" shortcut in `spawnHex` is equivalent: the sort puts the node itself first, at distance 0. The top finding: when no hex on the map is free, `spawnEnemy` may change the state (for example use up an enemy id) and every test stays green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). No test spawned onto a map with no free hex. A new test in `test/enemies.test.ts` fills a 5-hex corridor (the base, the figure, 3 grunts) under the miniature limit: a new grunt or elite is not placed, no event fires and the same state comes back. The mutation fails it. `RULES-COVERAGE.md` cites it on the 9.8 [006] row. The other 27 mutations (each `enemyCanEnter` check, the spill-over sort keys, the grunt-to-elite pick and its hex, health, ids, `capReachedRound`, the level raise, the limit comparison, event rules, `nodeKind`) each fail a test already. The next pass picks a fresh module to mutate.

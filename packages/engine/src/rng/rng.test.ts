@@ -25,6 +25,17 @@ describe('rng', () => {
     )
   })
 
+  it('a float is a 32-bit output over 2^32, so it never reaches 1', () => {
+    expect(nextFloat(seedRng(0))).toEqual([1144304738 / 4294967296, 1831565813])
+    fc.assert(
+      fc.property(fc.integer(), (seed) => {
+        const [f] = nextFloat(seedRng(seed))
+        const k = f * 4294967296
+        return Number.isInteger(k) && k >= 0 && k <= 4294967295
+      }),
+    )
+  })
+
   it('shuffle keeps every item and does not change its input', () => {
     fc.assert(
       fc.property(fc.integer(), fc.array(fc.integer(), { maxLength: 30 }), (seed, items) => {
