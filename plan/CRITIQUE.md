@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-09 at commit ef967e7
-> Pass count: 73
+> Last pass: 2026-12-10 at commit 81ddd5b
+> Pass count: 74
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the proposals never say what value Apply sets
+- pass: 74 (commit 81ddd5b)
+- viewport: desktop
+- category: comprehension
+- observation: None of the 6 proposals on /config gives the value its Apply button sets. The text uses vague amounts ("for a while", "more enemies", "near"). /decisions gives the value for only some readings (reading 67 gives 1; reading 70 still says "N hexes"), so a playtester cannot tell what the measured bot results were run with.
+- evidence: "When no tile was revealed for a while, the top tile is placed next to the map"; "Each spawn node spawns more enemies as the run goes on."; "Only nodes near a player figure, a Barricade, a Tower or any hex of the Base tile spawn"; /decisions reading 70: "Only nodes within N hexes of a player figure..."
+- suggested fix: Put the exact value from each proposal's config change into its line (for example "within 2 hexes", "every 3 rounds"), generated from the proposal data, not hand-typed.
+- source: web-fetch
+
+### [LOW] / — the tagline says "build your dice", but no page says how to build a die
+- pass: 74 (commit 81ddd5b)
+- viewport: desktop
+- category: comprehension
+- observation: The tagline promises building dice. The home page says every action die has the same 6 fixed faces and the only die growth is 1 more die at each level. What the player builds is the deck (Shop cards) and the Skills (Training drafts).
+- evidence: "Defend the base together, build your dice, survive one more round." vs "An action die has 6 faces: Sword, Wand, Bow, Shield, Star (fits any Skill slot) and Blank (no effect)." and "At each new level, every player gets 1 more action die."
+- suggested fix: Change the tagline to name what grows (for example "gain dice, cards and Skills"), or add one line on / that says what building your dice means.
+- source: web-fetch
+
+### [LOW] / and /config — the Gather condition leaves out "no enemy on the node"
+- pass: 74 (commit 81ddd5b)
+- viewport: desktop
+- category: comprehension
+- observation: The /tiles legend and the /play log say Gather needs a node with no enemy on it. The home page's Prepare card line and the /config "Gather needs a node" help give the node condition but not the enemy condition.
+- evidence: /tiles: "Play a card's Gather option on a gathering node with no enemy on it to get its materials"; /: "In Prepare, Move gives 2 movement (1 per step), Gather gathers 2 materials on a gathering node"; /config: "When ticked (default), Gather gives the card's materials only on an unspent gathering node, and spends it."
+- suggested fix: Add "with no enemy on it" to the Gather sentence on / and to the "Gather needs a node" help on /config.
+- source: web-fetch
+
+### [LOW] / and /config — the link to /play has three different labels
+- pass: 74 (commit 81ddd5b)
+- viewport: desktop
+- category: voice
+- observation: The one action of going to /play to start a run is "Start a run" on the home page, "Play" in the nav and "Set up a run" in the /config footer.
+- evidence: /: "Start a run"; nav: "Play"; /config footer: "Save config", "Reset to the standard rules", "Set up a run"
+- suggested fix: Use one call-to-action label on / and /config (for example "Start a run" on both); the nav can stay "Play".
+- source: web-fetch
 
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
