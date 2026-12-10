@@ -1052,9 +1052,10 @@ const skillLine = (s: Content['skills'][number], model: GameConfig['combat']['mo
 /**
  * What one card's top half does in Prepare, in a short clause for the starter deck line:
  * "Move gives 2 movement (1 per step)", "Rest heals you 2 health". A Gather card says "on a
- * gathering node" while `rulings.gatherNeedsNode` is on.
+ * gathering node with no enemy on it" while `rulings.gatherNeedsNode` is on, and "on a hex with
+ * no enemy on it" while it is off (6.9).
  *
- * @rule 6.2, 6.7, 11.2, 11.4, 12.1, OPEN-QUESTIONS row 67
+ * @rule 6.2, 6.7, 6.9, 11.2, 11.4, 12.1, OPEN-QUESTIONS row 67
  */
 const prepareClause = (
   name: string,
@@ -1065,7 +1066,9 @@ const prepareClause = (
     case 'move':
       return `${name} gives ${top.hexes} movement (1 per step)`
     case 'gather': {
-      const where = config.rulings.gatherNeedsNode ? ' on a gathering node' : ''
+      const where = config.rulings.gatherNeedsNode
+        ? ' on a gathering node with no enemy on it'
+        : ' on a hex with no enemy on it'
       return `${name} gathers ${plural(top.amount, 'material', 'materials')}${where}`
     }
     case 'build': {

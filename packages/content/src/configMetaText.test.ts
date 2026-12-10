@@ -156,7 +156,7 @@ describe('config.meta.json marks the Spec v2 rule as the written one', () => {
   it('6.7: the Gather needs a node help says what Gather off a node above 0 adds while ticked (critique pass 68)', () => {
     const needsNode = defaultConfigMeta['rulings.gatherNeedsNode']?.help ?? ''
     expect(needsNode).toContain(
-      "Gather gives the card's materials only on an unspent gathering node",
+      "Gather gives the card's materials only on an unspent gathering node with no enemy on it, and spends it.",
     )
     expect(needsNode).toContain(
       'If Gather off a node is above 0, Gather also gives that many materials on a spent node or off a node.',
