@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the proposals never say what value Apply sets
-- pass: 74 (commit 81ddd5b)
-- viewport: desktop
-- category: comprehension
-- observation: None of the 6 proposals on /config gives the value its Apply button sets. The text uses vague amounts ("for a while", "more enemies", "near"). /decisions gives the value for only some readings (reading 67 gives 1; reading 70 still says "N hexes"), so a playtester cannot tell what the measured bot results were run with.
-- evidence: "When no tile was revealed for a while, the top tile is placed next to the map"; "Each spawn node spawns more enemies as the run goes on."; "Only nodes near a player figure, a Barricade, a Tower or any hex of the Base tile spawn"; /decisions reading 70: "Only nodes within N hexes of a player figure..."
-- suggested fix: Put the exact value from each proposal's config change into its line (for example "within 2 hexes", "every 3 rounds"), generated from the proposal data, not hand-typed.
-- source: web-fetch
-
 ### [LOW] / — the tagline says "build your dice", but no page says how to build a die
 - pass: 74 (commit 81ddd5b)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the proposals never say what value Apply sets
+- pass: 74 (commit 81ddd5b)
+- viewport: desktop
+- category: comprehension
+- observation: None of the 6 proposals on /config gives the value its Apply button sets. The text uses vague amounts ("for a while", "more enemies", "near"). /decisions gives the value for only some readings (reading 67 gives 1; reading 70 still says "N hexes"), so a playtester cannot tell what the measured bot results were run with.
+- evidence: "When no tile was revealed for a while, the top tile is placed next to the map"; "Each spawn node spawns more enemies as the run goes on."; "Only nodes near a player figure, a Barricade, a Tower or any hex of the Base tile spawn"; /decisions reading 70: "Only nodes within N hexes of a player figure..."
+- suggested fix: Put the exact value from each proposal's config change into its line (for example "within 2 hexes", "every 3 rounds"), generated from the proposal data, not hand-typed.
+- source: web-fetch
+- issue: #641
+- fixed: (this commit) - each proposal on /config now says "Apply sets <label> to <value>. With it: <rule line>", generated from the proposal options by `proposalSetsText`
 
 ### [x] [LOW] /decisions — "Decided recently" headings still ask the open question; the ruling is only in the text below
 - pass: 73 (commit ef967e7)

@@ -1,6 +1,10 @@
 import raw from '../data/proposals.json' with { type: 'json' }
+import { defaultConfigMeta } from './configMeta.ts'
 import { defaultContent } from './content.ts'
+import { settingValueText } from './decisions.ts'
+import { ruleLineFor } from './ruleText.ts'
 import { GameConfigSchema, type GameConfig } from './schemas/config.ts'
+import type { ConfigMeta } from './schemas/configMeta.ts'
 import {
   ProposalsFileSchema,
   type Batch,
@@ -120,6 +124,36 @@ export function proposalsIn(
   proposals: readonly Proposal[] = defaultProposals,
 ): Proposal[] {
   return proposals.filter((p) => p.options.every((o) => same(valueAt(config, o.path), o.value)))
+}
+
+/**
+ * What Apply sets, in plain words generated from the proposal's options: each option's /config
+ * label and value, then the rule as the game plays it with them ("Apply sets Spawn range to 4.
+ * With it: ... within 4 hexes ..."), so the exact values the bot runs used are on the page.
+ *
+ * @rule 18.1
+ * @param proposal - the proposal.
+ * @param config - the config it is applied to (normally the default config).
+ * @param meta - the config metadata (labels and value phrases).
+ */
+export function proposalSetsText(
+  proposal: Proposal,
+  config: GameConfig = defaultContent.config,
+  meta: ConfigMeta = defaultConfigMeta,
+): string {
+  const sets = proposal.options
+    .map(
+      (o) =>
+        `${meta[o.path]?.label ?? o.path} to ${settingValueText(o.path, JSON.stringify(o.value), meta)}`,
+    )
+    .join(' and ')
+  const applied = withProposal(config, proposal)
+  const lines = [
+    ...new Set(proposal.options.flatMap((o) => ruleLineFor(o.path, applied, defaultContent) ?? [])),
+  ]
+  return lines.length > 0
+    ? `Apply sets ${sets}. With it: ${lines.join(' ')}`
+    : `Apply sets ${sets}.`
 }
 
 const ADVICE: Readonly<Record<Proposal['advice'], string>> = {

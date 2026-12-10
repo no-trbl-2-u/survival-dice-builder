@@ -2,6 +2,7 @@ import {
   BOTS_TEXT,
   defaultProposals,
   measuredText,
+  proposalSetsText,
   proposalsIn,
   type Proposal,
 } from '@survival/content'
@@ -41,6 +42,7 @@ export function ProposalList({ draft, onApply }: Props) {
               <a href={`/decisions#${rowId(p.row)}`}>{p.label}</a>
             </strong>
             : {p.about}
+            <p data-testid="proposal-sets">{proposalSetsText(p)}</p>
             <p id={measuredId(p)} className={styles.proposalMeasured}>
               {measuredText(p)}
             </p>

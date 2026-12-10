@@ -1,4 +1,4 @@
-import { BOTS_TEXT, defaultProposals, measuredText } from '@survival/content'
+import { BOTS_TEXT, defaultProposals, measuredText, proposalSetsText } from '@survival/content'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { ProposalList } from './ProposalList.tsx'
@@ -23,5 +23,14 @@ describe('ProposalList', () => {
   it('says what the default and defender bots play like, as each measured line names them', () => {
     render(<ProposalList draft={{}} onApply={() => undefined} />)
     expect(screen.getByText(BOTS_TEXT)).toBeTruthy()
+  })
+
+  it('says the exact value each Apply sets, generated from the proposal (critique pass 74)', () => {
+    render(<ProposalList draft={{}} onApply={() => undefined} />)
+    const shown = defaultProposals.filter((p) => p.measured)
+    const lines = screen.getAllByTestId('proposal-sets').map((el) => el.textContent)
+    expect(lines).toEqual(shown.map((p) => proposalSetsText(p)))
+    const range = shown.find((p) => p.id === 'spawn-range')
+    expect(range && proposalSetsText(range)).toContain('within 4 hexes')
   })
 })

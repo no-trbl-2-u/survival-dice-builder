@@ -166,6 +166,7 @@ export {
 } from './configVersions.ts'
 export {
   adviceText,
+  proposalSetsText,
   BOTS_TEXT,
   applyProposal,
   defaultProposals,

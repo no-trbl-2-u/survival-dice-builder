@@ -5,6 +5,38 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-10 (pass 584, cloud tick)
+
+Pass 583 pinned a milestone one short of its target not being reached (81ddd5b). No issues wait for triage. Critique pass 74 ran at bab793b, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 12 commits ago and less than 48 hours ago, so its window is shut. Critique pass 74 filed 4 rows that do not wait for /oversight. The top finding is its MED row: none of the 6 proposals on /config says what value its Apply button sets ("for a while", "more enemies", "near"), so a playtester cannot tell what the bot results were run with (impact 6, ease 7: 4.2, times 1.5 for the external-critique MED bias: 6.3). A new `proposalSetsText` in `packages/content/src/proposals.ts` builds the line from the proposal's options: each option's /config label and value ("Apply sets Spawn range to 4."), then the rule line `ruleLineFor` gives with the proposal applied ("... within 4 hexes ..."). /config shows it under each proposal's description. Tests in `proposals.test.ts` and `ProposalList.test.tsx` pin the exact line and that every option value appears. Next in line: the 3 LOW pass 74 rows (tagline, the Gather enemy condition, the /play call-to-action labels).
+
+## Top 5 findings (scored)
+
+### [x] [6.3] external-critique: /config proposals never say what value Apply sets
+- category: external-critique
+- impact: 6
+- ease: 7
+- next: generate "Apply sets <label> to <value>" plus the applied rule line from the proposal data
+- issue: #641
+- fixed: (this commit)
+
+### [ ] [2.4] external-critique: the Gather condition on / and /config leaves out "no enemy on the node"
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: add "with no enemy on it" to the / Gather sentence and the /config "Gather needs a node" help
+
+### [ ] [2.4] external-critique: the link to /play has three labels on / and /config
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: use "Start a run" on / and /config
+
+### [ ] [2.1] external-critique: the tagline says "build your dice" but no page says how
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: reword the tagline to name what grows
+
 # Site audit — 2026-12-10 (pass 583, cloud tick)
 
 Pass 582 pinned `rerollOne` leaving a kept die kept with its new face (a65e1ac). No issues wait for triage. Critique pass 73 ran 11 commits ago and less than 24 hours ago. No build plan phase is pending (35 is blocked), and expand pass 47 ran 10 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `progression/milestones.ts`, which no pass had mutated (16 mutations, 4 survivors). The top finding: the level, upgrades-bought and tiles-revealed milestones counting at 1 below their target, and `checkMilestones` returning a new state when nothing new is reached, each leave every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The existing tests only set each value at or above its target. A new test in `test/progression.test.ts` builds a state 1 short of every target: no milestone, and the same state comes back. It then meets each target in turn and checks that only that milestone is reached. All 4 mutations fail it. `RULES-COVERAGE.md` cites it on the 17 row. The other 12 mutations (strict comparisons, the elite count, the Skill check, deduping, event fields) each fail a test already. The next pass picks a fresh module to mutate.

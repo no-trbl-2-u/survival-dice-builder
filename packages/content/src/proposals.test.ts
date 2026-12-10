@@ -12,6 +12,7 @@ import {
   measuredText,
   proposalForRow,
   proposalProblems,
+  proposalSetsText,
   proposalsIn,
   withProposal,
 } from './proposals.ts'
@@ -102,6 +103,21 @@ describe('proposals (rule 18.1)', () => {
     const half = withProposal(config, byId('forced-reveal'))
     expect(proposalsIn(half, [both])).toEqual([])
     expect(proposalsIn(withProposal(half, both), [both])).toEqual([both])
+  })
+
+  it('rule 18.1: proposalSetsText names each value Apply sets and the rule it plays', () => {
+    expect(proposalSetsText(byId('spawn-range'))).toBe(
+      'Apply sets Spawn range to 4. With it: A spawn node gets 1 grunt at each Combat, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 4 hexes; an elite spawn node gets 1 elite at each Combat, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 4 hexes.',
+    )
+    expect(proposalSetsText(byId('seat-scaling'))).toMatch(
+      /^Apply sets Spawns scale with players to on\. With it: .*for each 2 players, rounded up/,
+    )
+    expect(proposalSetsText(byId('forced-reveal'))).toContain('in the last 3 rounds')
+    for (const p of defaultProposals)
+      for (const o of p.options) {
+        const value = typeof o.value === 'boolean' ? (o.value ? 'on' : 'off') : String(o.value)
+        expect(proposalSetsText(p), p.id).toContain(` to ${value}`)
+      }
   })
 
   it('rule 18.1: the measured and advice lines are plain words', () => {
