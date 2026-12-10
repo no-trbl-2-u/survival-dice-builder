@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-10 (pass 583, cloud tick)
+
+Pass 582 pinned `rerollOne` leaving a kept die kept with its new face (a65e1ac). No issues wait for triage. Critique pass 73 ran 11 commits ago and less than 24 hours ago. No build plan phase is pending (35 is blocked), and expand pass 47 ran 10 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `progression/milestones.ts`, which no pass had mutated (16 mutations, 4 survivors). The top finding: the level, upgrades-bought and tiles-revealed milestones counting at 1 below their target, and `checkMilestones` returning a new state when nothing new is reached, each leave every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The existing tests only set each value at or above its target. A new test in `test/progression.test.ts` builds a state 1 short of every target: no milestone, and the same state comes back. It then meets each target in turn and checks that only that milestone is reached. All 4 mutations fail it. `RULES-COVERAGE.md` cites it on the 17 row. The other 12 mutations (strict comparisons, the elite count, the Skill check, deduping, event fields) each fail a test already. The next pass picks a fresh module to mutate.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: milestones one short of their target are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: build a state 1 short of every target and meet each in turn
+- issue: #640
+- fixed: (this commit)
+
 # Site audit — 2026-12-09 (pass 582, cloud tick)
 
 Pass 581 pinned the target choices following the Skill at the head of the queue (4ca6a7b). No issues wait for triage. Critique pass 73 ran 10 commits ago and less than 24 hours ago. No build plan phase is pending (35 is blocked), and expand pass 47 ran 9 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Every pass 577 survivor was pinned, so this fresh pass mutated `dice/dice.ts`, which no pass had mutated (12 mutations, 1 survivor). The top finding: `rerollOne` rebuilding the rerolled die as `{ face, kept: false }` drops a kept die's kept flag, and every test stays green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The dice tray and the "Roll again" button read that flag. A new test in `dice/dice.test.ts` rerolls a kept die: its face comes from the roll, it stays kept, the other die is untouched and the rng moves on. The mutation fails it. `RULES-COVERAGE.md` cites it on the 7.8 step 5 row. The other 11 mutations (face order, no Blank, roll count, rng steps, keep toggling) each fail a test already. The next pass picks a fresh module to mutate.

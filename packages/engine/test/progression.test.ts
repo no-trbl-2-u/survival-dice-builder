@@ -611,6 +611,45 @@ describe('milestones and the end of the run (14, 17)', () => {
     expect(checkMilestones(after, '10.10')[1]).toEqual([])
   })
 
+  it('17 a milestone one short of its target is not reached; meeting the target reaches it', () => {
+    const m = config.milestones
+    const progress = {
+      elitesDefeated: 0,
+      firedSkills: ['strike'],
+      tilesRevealed: m.tilesRevealed - 1,
+      cardsBought: 0,
+      lastRevealRound: 1,
+      capReachedRound: null,
+    }
+    const short = home({
+      round: m.surviveRounds[0]! - 1,
+      level: m.level - 1,
+      upgrades: defaultContent.upgrades.slice(0, m.upgradesBought - 1).map((u) => u.id),
+      progress,
+    })
+    const [same, none] = checkMilestones(short, '10.10')
+    expect(same).toBe(short)
+    expect(none).toEqual([])
+    const reached = (patch: Partial<GameState>) =>
+      checkMilestones({ ...short, ...patch }, '10.10')[1].map((e) =>
+        e.type === 'milestoneReached' ? e.milestone : e.type,
+      )
+    expect(reached({ round: m.surviveRounds[0]! })).toEqual([`survive-round-${m.surviveRounds[0]}`])
+    expect(reached({ level: m.level })).toEqual(['reach-level'])
+    expect(
+      reached({
+        upgrades: defaultContent.upgrades.slice(0, m.upgradesBought).map((u) => u.id),
+      }),
+    ).toEqual(['buy-upgrades'])
+    expect(reached({ progress: { ...progress, tilesRevealed: m.tilesRevealed } })).toEqual([
+      'reveal-tiles',
+    ])
+    expect(reached({ progress: { ...progress, elitesDefeated: 1 } })).toEqual(['defeat-elite'])
+    expect(reached({ progress: { ...progress, firedSkills: ['strike', m.skillFired] } })).toEqual([
+      `fire-${m.skillFired}`,
+    ])
+  })
+
   it('17 the milestones a run can record are the ones /play, /config and the sim list', () => {
     const met = (cfg: GameConfig) =>
       home(
