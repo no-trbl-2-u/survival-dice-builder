@@ -64,6 +64,13 @@ describe('co-op setup (16.1, 4.6)', () => {
     expect(() => createGame(config, 1, defaultContent, { players: 5 })).toThrow(/outside 1-4/)
   })
 
+  it('rejects a player count that is not a whole number, even inside config.players', () => {
+    expect(() => createGame(config, 1, defaultContent, { players: 1.5 })).toThrow(/outside 1-4/)
+    expect(() => createGame(config, 1, defaultContent, { players: Number.NaN })).toThrow(
+      /outside 1-4/,
+    )
+  })
+
   it('a solo run is the same as before co-op (setup defaults to 1 player)', () => {
     expect(createGame(config, 7)).toEqual(createGame(config, 7, defaultContent, { players: 1 }))
   })

@@ -83,6 +83,16 @@ describe('createGame (section 4)', () => {
     expect(p.orientation).toBe('top')
   })
 
+  it('4.1, 4.8 refuses an unknown deck preset and content with no Base tile', () => {
+    const badPreset = { ...config, deck: { ...config.deck, preset: 'no-such-preset' } }
+    expect(() => createGame(badPreset, 1)).toThrow('Unknown deck preset "no-such-preset"')
+    const noBase = {
+      ...defaultContent,
+      tiles: defaultContent.tiles.filter((t) => t.kind !== 'base'),
+    }
+    expect(() => createGame(config, 1, noBase)).toThrow('Content has no base tile')
+  })
+
   it('core loop v2 the run starts with no enemies on the map', () => {
     const s = started(1)
     expect(s.map.tiles).toHaveLength(1)

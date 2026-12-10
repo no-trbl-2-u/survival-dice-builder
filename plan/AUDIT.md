@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-10 (pass 590, cloud tick)
+
+Pass 589 pinned each rng float being a 32-bit output over 2^32 (b2ada76). No issues wait for triage. Critique pass 74 ran 7 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 18 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `map/base.ts`, `map/tiles.ts`, `api/serialize.ts` and `api/createGame.ts`, which no pass had mutated (40 mutations, 10 survivors). 7 survivors are equivalent because every tile has 7 hexes (schema rule 3.1). In `nearestBaseHex`, dropping or flipping the "centre first" tie-break changes nothing: the centre is never nearest unless the hex is the centre itself. In `canAttackBase`, dropping the "on a Base tile hex" check changes nothing, because every outer Base tile hex is next to the centre. In `placeTile`, the default round is unused: both callers pass a round. Dropping the `pos` guard and the negative wrap in the lattice index also change nothing, and the `slotCovering` throw cannot be reached. The top finding: `createGame` refuses a player count that is not a whole number, an unknown deck preset and content with no Base tile. Dropping any of these 3 refusals leaves every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `test/coop.test.ts` pins players 1.5 and NaN. A new test in `test/api.test.ts` pins the unknown preset and the content without a Base tile. All 3 mutations fail them, and `RULES-COVERAGE.md` cites both tests. The other 30 mutations each fail a test already. The next pass picks a fresh module to mutate (`phases/advance.ts`, `combat/engage.ts`, `api/applyAction.ts` and `api/legalActions.ts` are left).
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: `createGame`'s 3 setup refusals are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin players 1.5 and NaN, an unknown deck preset, and content without a Base tile
+- issue: #647
+- fixed: (this commit)
+
 # Site audit — 2026-12-10 (pass 589, cloud tick)
 
 Pass 588 pinned a spawn with no free hex on the map changing nothing (fc0c61f). No issues wait for triage. Critique pass 74 ran 6 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 47 ran 17 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `rng/rng.ts`, which no pass had mutated (21 mutations, 1 survivor). The top finding: `nextFloat` dividing by 2^32 - 1 instead of 2^32 leaves every test green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). With that change an output of 0xFFFFFFFF gives a float of exactly 1, and `nextInt` could return n, one past its range; the range property test only samples random seeds and never meets that output. A new test in `rng/rng.test.ts` pins the first float for seed 0 exactly and checks, over random seeds, that every float times 2^32 is a whole number from 0 to 2^32 - 1. The mutation fails it. The other 20 mutations (the seed normalising, every mixing constant and shift, the state step, `Math.floor`, each rng hand-off and the Fisher-Yates loop bounds and swap) each fail a test already, mostly the golden replays. The next pass picks a fresh module to mutate.
