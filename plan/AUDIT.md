@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 603, cloud tick)
+
+Pass 602 pinned the face a placed die counts as (9f7a9c8). No issues wait for triage. Critique pass 75 ran 11 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 13 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the last 2 survivors pass 598 left in `api/applyAction.ts`. Both are in `moveTo`. The top finding: the `moved` event can report a cost of 1 for any step, and the `revealStepBlocked` event can report the hexes left before the step was paid, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The row 61 lake test in `test/world.test.ts` now pins the full `revealStepBlocked` event (1 hex left). A new test takes a step off the edge that costs 2 out of a Move of 3 and pins the full `moved` event (cost 2, 1 hex left) and the input state unchanged. Each of the 2 mutations fails only these tests, and `RULES-COVERAGE.md` cites them on the 6.7/6.9 and row 61 rows. With this, every pass 598 survivor in `api/applyAction.ts` is either pinned or known to be equivalent. The next pass takes a fresh module (`phases/advance.ts`).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the cost and hexes left a moveTo event reports are unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin the full `revealStepBlocked` event, and the full `moved` event for a step that costs 2
+- issue: #660
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 602, cloud tick)
 
 Pass 601 pinned taking a die back removing only that die and reporting it (d86846f). No issues wait for triage. Critique pass 75 ran 10 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 12 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `asFace` survivor pass 598 left in `api/applyAction.ts`. The top finding: `assignDie` can store the die's own face (a Star) or any fixed face as the face the die counts as, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The play screen reads the stored face to label a placed die and to decide whether a Skill can still fire. A new test in `test/api.test.ts` places a Star die on Strike as a Sword and pins the offer, the stored assignment, the full `dieAssigned` event, the die still showing a Star, and the input state unchanged. 3 mutations fail it (the die's raw face stored, a fixed face stored, a Star reported in the event), and `RULES-COVERAGE.md` cites it on the 7.8 steps 6-7 row. Survivors left for later passes: the `revealStepBlocked` hexes left and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.

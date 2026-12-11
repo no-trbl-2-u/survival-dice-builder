@@ -273,7 +273,35 @@ describe('exploring off the map edge (10.1, core loop v2)', () => {
     expect(state.map.hexes['2,-1']?.terrain).toBe('lake')
     expect(state.players[0]!.hex).toEqual({ q: 1, r: 0 })
     expect(state.active).toMatchObject({ hexesLeft: 1 })
-    expect(events.at(-1)).toMatchObject({ type: 'revealStepBlocked', rule: '3.4' })
+    expect(events.at(-1)).toEqual({
+      type: 'revealStepBlocked',
+      rule: '3.4',
+      player: state.players[0]!.id,
+      hex: { q: 2, r: -1 },
+      hexesLeft: 1,
+    })
+  })
+
+  it('6.7 6.9 a step off the edge reports the cost paid and the hexes left after it', () => {
+    const base = atEdge(['stony-fields'], 3)
+    const s = {
+      ...base,
+      config: { ...base.config, tiles: { ...base.config.tiles, revealMoveCost: 2 } },
+    }
+    const before = structuredClone(s)
+    const { state, events } = applyAction(s, { type: 'moveTo', q: 2, r: 0 })
+    expect(state.players[0]!.hex).toEqual({ q: 2, r: 0 })
+    expect(state.active).toMatchObject({ kind: 'move', hexesLeft: 1 })
+    expect(events.at(-1)).toEqual({
+      type: 'moved',
+      rule: '6.7',
+      player: state.players[0]!.id,
+      from: { q: 1, r: 0 },
+      to: { q: 2, r: 0 },
+      cost: 2,
+      hexesLeft: 1,
+    })
+    expect(s).toEqual(before)
   })
 
   it('core loop v2 with an empty tile deck there is no step off the edge', () => {
