@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 597, cloud tick)
+
+Pass 596 pinned the enemy dice rolling oldest first in an engagement (04cfbe4). No issues wait for triage. Critique pass 75 ran 5 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 7 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the default Engage survivor pass 592 left in `combat/engage.ts`. The top finding: `combatOptions` gives a card with no Combat list of its own one Engage option, but every card in the default content has its own list, so changing the fallback to an empty list leaves every test green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/engage.test.ts` drops the Sprint's Combat list from the content: between engagements the card offers Engage (option 0) and a discard, nothing else, and playing that Engage starts an engagement with the card out of the hand. The mutation fails it, and `RULES-COVERAGE.md` cites it on the Combat v3 engagement steps row. Survivors left for later passes: the unknown-defense max of 0 and the `ignoreHits` fallback. The next pass takes one of these or a fresh module (`phases/advance.ts`, `api/applyAction.ts`).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the default Engage option for a card with no Combat list is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: drop a card's Combat list from the content and pin its Engage and discard choices
+- issue: #654
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 596, cloud tick)
 
 Pass 595 pinned the health a base Repair reports giving back (25b7244). No issues wait for triage. Critique pass 75 ran 4 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 6 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the enemy dice order survivor pass 592 left in `combat/engage.ts`. The top finding: `startEngagement` rolls the enemy dice of the enemies next to the player oldest first, and dropping that sort (state order) leaves every test green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The order decides which enemy each rng draw goes to, so replays depend on it. A new test in `test/engage.test.ts` lists an elite e12 and grunts e3 and e2 out of age order: the dice come as e2, e3, e12, e12 (number order, not text order, and an elite rolls 2), and reversing the state list gives the same roll. The mutation fails it, and `RULES-COVERAGE.md` cites it on the Combat v3 engagement steps row. Survivors left for later passes: the unknown-defense max of 0, the `ignoreHits` fallback, and the default Engage option for a card with no combat list. The next pass takes one of these or a fresh module (`phases/advance.ts`, `api/applyAction.ts`).

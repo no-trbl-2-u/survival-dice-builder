@@ -148,6 +148,28 @@ describe('Combat v3 engagements', () => {
     ])
   })
 
+  it('a card with no Combat list of its own offers Engage and a discard, and engages with it', () => {
+    const base = inCombat()
+    const bare = { ...base.content.cards.find((c) => c.id === 'sprint')! }
+    delete bare.combat
+    const content = {
+      ...base.content,
+      cards: base.content.cards.map((c) => (c.id === 'sprint' ? bare : c)),
+    }
+    const s: GameState = {
+      ...base,
+      content,
+      players: [{ ...base.players[0]!, hand: [{ id: 's1', def: 'sprint' }] }],
+    }
+    expect(legalActions(s).filter((a) => a.type !== 'buyCard')).toEqual([
+      { type: 'engage', card: 's1', option: 0 },
+      { type: 'discardCard', card: 's1' },
+    ])
+    const engaged = applyAction(s, { type: 'engage', card: 's1', option: 0 }).state
+    expect(engaged.exchange?.engage).toBeDefined()
+    expect(engaged.players[0]!.hand).toEqual([])
+  })
+
   it('only enemies next to the player roll enemy dice; they never reroll', () => {
     const s = { ...inCombat(), enemies: [grunt('g1', 4, 0), grunt('f1', 5, 0)] }
     const engaged = applyAction(s, engage(s)).state
