@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 601, cloud tick)
+
+Pass 600 pinned the kept flag a dieKept event reports (4677787). No issues wait for triage. Critique pass 75 ran 9 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 11 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `unassignDie` survivor pass 598 left in `api/applyAction.ts`. The top finding: taking a die back can leave every assignment in place, or report die 0 in its `dieUnassigned` event, and all 1244 tests stay green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). No test read the assignments or the event after an `unassignDie`. A new test in `test/api.test.ts` puts a Shield on Guard and a Sword on Strike, takes the Sword back, and pins the Guard assignment left, the full event, the Sword offered on Strike again, and the input state unchanged. 4 mutations fail it (no filter, inverted filter, die 0 in the event, no event), and `RULES-COVERAGE.md` cites it on the 7.8 steps 6-7 row. Survivors left for later passes: `asFace` on an assignment, the `revealStepBlocked` hexes left, and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: taking a die back is unpinned (assignments and event)
+- category: tests
+- impact: 3
+- ease: 9
+- next: assign 2 dice, take one back, pin the assignment left and the full `dieUnassigned` event
+- issue: #658
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 600, cloud tick)
 
 Pass 599 pinned the face a single reroll reports (70d873e). No issues wait for triage. Critique pass 75 ran 8 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 10 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `dieKept` survivor pass 598 left in `api/applyAction.ts`. The top finding: a `toggleKeep` can report the kept flag the die had before the toggle instead of after it, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). No test read the `dieKept` event. A new test in `test/api.test.ts` keeps die 0 and then keeps it again: the flag goes true then false, each event is pinned in full, and the input state is unchanged. The mutation fails it and nothing else, and `RULES-COVERAGE.md` cites it on the 7.7, 7.8 steps 1-4 row. Survivors left for later passes: `asFace` on an assignment, the `unassignDie` filter and its event, the `revealStepBlocked` hexes left, and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.

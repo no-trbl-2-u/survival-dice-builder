@@ -229,6 +229,53 @@ describe('Combat exchange (7.8)', () => {
     expect(state.enemies).toHaveLength(0)
   })
 
+  it('7.8 step 6 taking a die back removes only that die from its Skill and reports it', () => {
+    let s = inCombat()
+    const id = s.players[0]!.id
+    s = {
+      ...s,
+      exchange: {
+        ...s.exchange!,
+        step: 'assign',
+        dice: [
+          { face: 'Shield', kept: false },
+          { face: 'Shield', kept: false },
+          { face: 'Sword', kept: false },
+        ],
+      },
+    }
+    s = applyAction(s, {
+      type: 'assignDie',
+      die: 0,
+      skill: 'guard',
+      use: 0,
+      slot: 0,
+      asFace: 'Shield',
+    }).state
+    s = applyAction(s, {
+      type: 'assignDie',
+      die: 2,
+      skill: 'strike',
+      use: 0,
+      slot: 0,
+      asFace: 'Sword',
+    }).state
+    const { state, events } = applyAction(s, { type: 'unassignDie', die: 2 })
+    expect(state.exchange!.assignments).toEqual([
+      { die: 0, skill: 'guard', use: 0, slot: 0, asFace: 'Shield' },
+    ])
+    expect(events).toEqual([{ type: 'dieUnassigned', rule: '7.8', player: id, die: 2 }])
+    expect(legalActions(state)).toContainEqual({
+      type: 'assignDie',
+      die: 2,
+      skill: 'strike',
+      use: 0,
+      slot: 0,
+      asFace: 'Sword',
+    })
+    expect(s.exchange!.assignments.map((a) => a.die)).toEqual([0, 2])
+  })
+
   it('7.8 step 5 a +damage card adds to the first damage Skill that fires', () => {
     let s = inCombat()
     s = {
