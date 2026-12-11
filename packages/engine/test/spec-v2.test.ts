@@ -248,6 +248,29 @@ describe('7.9 and 12.5 (Spec v2)', () => {
     expect(after.defenses.map((d) => d.health)).toEqual([3, 3])
   })
 
+  it('12.5 Repair on the base reports the health it gave back and the new health, capped at the maximum', () => {
+    const s = prepare()
+    const max = s.base.maxHealth
+    const event = (amount: number, health: number) => ({
+      type: 'repaired',
+      rule: '7.7, 12.5',
+      player: 'p1',
+      structure: 'base',
+      amount,
+      health,
+    })
+    const capped: GameState = { ...s, base: { ...s.base, health: max - 1 } }
+    const [cappedAfter, cappedEvents] = repair(capped, 5)
+    expect(cappedAfter.base.health).toBe(max)
+    expect(cappedEvents).toEqual([event(1, max)])
+
+    const low: GameState = { ...s, base: { ...s.base, health: max - 3 } }
+    const [lowAfter, lowEvents] = repair(low, 2)
+    expect(lowAfter.base.health).toBe(max - 1)
+    expect(lowEvents).toEqual([event(2, max - 1)])
+    expect(low.base.health).toBe(max - 3)
+  })
+
   it('12.5 Repair never goes past a maximum: a full base gets nothing, a defense stops at its health', () => {
     const s = prepare()
     expect(s.base.health).toBe(s.base.maxHealth)

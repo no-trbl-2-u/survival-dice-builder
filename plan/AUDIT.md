@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 595, cloud tick)
+
+Pass 594 pinned the run rng and kept flags after a "reroll all" in an engagement (5d50462). No issues wait for triage. Critique pass 75 ran 3 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 6 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the base repair survivor pass 592 left in `combat/engage.ts`. The top finding: the `repaired` event of a Repair on the base can report the card's Repair value instead of the health given back, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The base tests checked only `base.health`. A new test in `test/spec-v2.test.ts` pins the full event for a Repair 5 at 1 below the maximum (amount 1, health at the maximum) and a Repair 2 at 3 below (amount 2), and that the input state is unchanged. The mutation fails it, and `RULES-COVERAGE.md` cites it on the 7.9, 12.5 row. Survivors left for later passes: the enemy dice not being in age order, the unknown-defense max of 0, the `ignoreHits` fallback, and the default Engage option for a card with no combat list. The next pass takes one of these or a fresh module (`phases/advance.ts`, `api/applyAction.ts`).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the base Repair event amount is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin the full `repaired` event for a capped and an uncapped base repair
+- issue: #652
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 594, cloud tick)
 
 Pass 593 reworded the /config intro to say most rule values can be changed (8306350). No issues wait for triage. Critique pass 75 ran 2 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 5 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `rerollFree` survivor pass 592 left in `combat/engage.ts`. The top finding: after a "reroll all" inside an engagement, keeping the run rng unchanged or dropping each die's kept flag leaves every test green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/engage.test.ts` plays Rest's "reroll all" with 1 die on a Skill, 1 kept die and 1 unkept die. The run rng moves on past exactly 2 rolls, the die on the Skill stays as it is, and the 2 rerolled dice keep their kept flags (true, false). All 3 mutations fail it (rng unchanged, kept flags all false, kept flags taken from the reroll), and `RULES-COVERAGE.md` cites it on the Combat v3 engagement steps row. Survivors left for later passes: the enemy dice not being in age order, the base repair `amount` in the event, the unknown-defense max of 0, the `ignoreHits` fallback, and the default Engage option for a card with no combat list. The next pass takes one of these or a fresh module (`phases/advance.ts`, `api/applyAction.ts`).
