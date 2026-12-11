@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 600, cloud tick)
+
+Pass 599 pinned the face a single reroll reports (70d873e). No issues wait for triage. Critique pass 75 ran 8 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 10 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `dieKept` survivor pass 598 left in `api/applyAction.ts`. The top finding: a `toggleKeep` can report the kept flag the die had before the toggle instead of after it, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). No test read the `dieKept` event. A new test in `test/api.test.ts` keeps die 0 and then keeps it again: the flag goes true then false, each event is pinned in full, and the input state is unchanged. The mutation fails it and nothing else, and `RULES-COVERAGE.md` cites it on the 7.7, 7.8 steps 1-4 row. Survivors left for later passes: `asFace` on an assignment, the `unassignDie` filter and its event, the `revealStepBlocked` hexes left, and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the kept flag a dieKept event reports is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: keep a die twice and pin the flag and the full `dieKept` event each time
+- issue: #657
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 599, cloud tick)
 
 Pass 598 pinned a returning figure in seat 2 handing the round back to seat 1 (fe5c837). No issues wait for triage. Critique pass 75 ran 7 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 9 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `dieRerolled` survivor pass 598 left in `api/applyAction.ts`. The top finding: a single `rerollDie` can report the face the die had before the reroll instead of the face it now shows, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The existing tests count `dieRerolled` events or read their die index, never their face. A new test in `test/engage.test.ts` plays Haul's reroll inside an engagement, sets the die to a face other than the one the next roll gives, and pins the new die face, the run rng moved on by one roll, and the full event. The mutation fails it, and `RULES-COVERAGE.md` cites it on the Combat v3 engagement steps row. Survivors left for later passes: the `dieKept` flag read from the new state, `asFace` on an assignment, the `unassignDie` filter and its event, the `revealStepBlocked` hexes left, and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.

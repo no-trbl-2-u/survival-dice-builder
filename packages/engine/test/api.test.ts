@@ -181,6 +181,20 @@ describe('Combat exchange (7.8)', () => {
     expect(s.exchange!.dice[0]!.face).toBe(face)
   })
 
+  it('7.8 step 3 keeping a die reports it kept, and keeping it again reports it rolled again', () => {
+    const s = inCombat()
+    const id = s.players[0]!.id
+    const kept = applyAction(s, { type: 'toggleKeep', die: 0 })
+    expect(kept.state.exchange!.dice[0]!.kept).toBe(true)
+    expect(kept.events).toEqual([{ type: 'dieKept', rule: '7.8', player: id, die: 0, kept: true }])
+    const again = applyAction(kept.state, { type: 'toggleKeep', die: 0 })
+    expect(again.state.exchange!.dice[0]!.kept).toBe(false)
+    expect(again.events).toEqual([
+      { type: 'dieKept', rule: '7.8', player: id, die: 0, kept: false },
+    ])
+    expect(s.exchange!.dice[0]!.kept).toBe(false)
+  })
+
   it('9.5 a grunt next to the player deals 2 damage, guard first (7.8 step 9)', () => {
     let s = exposed(inCombat())
     s = { ...s, players: [{ ...s.players[0]!, guard: 1 }] }
