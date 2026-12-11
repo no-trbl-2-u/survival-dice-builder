@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 602, cloud tick)
+
+Pass 601 pinned taking a die back removing only that die and reporting it (d86846f). No issues wait for triage. Critique pass 75 ran 10 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 12 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `asFace` survivor pass 598 left in `api/applyAction.ts`. The top finding: `assignDie` can store the die's own face (a Star) or any fixed face as the face the die counts as, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The play screen reads the stored face to label a placed die and to decide whether a Skill can still fire. A new test in `test/api.test.ts` places a Star die on Strike as a Sword and pins the offer, the stored assignment, the full `dieAssigned` event, the die still showing a Star, and the input state unchanged. 3 mutations fail it (the die's raw face stored, a fixed face stored, a Star reported in the event), and `RULES-COVERAGE.md` cites it on the 7.8 steps 6-7 row. Survivors left for later passes: the `revealStepBlocked` hexes left and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the face a placed die counts as is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: place a Star on Strike as a Sword, pin the stored assignment and the full `dieAssigned` event
+- issue: #659
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 601, cloud tick)
 
 Pass 600 pinned the kept flag a dieKept event reports (4677787). No issues wait for triage. Critique pass 75 ran 9 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 11 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `unassignDie` survivor pass 598 left in `api/applyAction.ts`. The top finding: taking a die back can leave every assignment in place, or report die 0 in its `dieUnassigned` event, and all 1244 tests stay green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). No test read the assignments or the event after an `unassignDie`. A new test in `test/api.test.ts` puts a Shield on Guard and a Sword on Strike, takes the Sword back, and pins the Guard assignment left, the full event, the Sword offered on Strike again, and the input state unchanged. 4 mutations fail it (no filter, inverted filter, die 0 in the event, no event), and `RULES-COVERAGE.md` cites it on the 7.8 steps 6-7 row. Survivors left for later passes: `asFace` on an assignment, the `revealStepBlocked` hexes left, and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.

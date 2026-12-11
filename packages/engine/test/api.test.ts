@@ -276,6 +276,33 @@ describe('Combat exchange (7.8)', () => {
     expect(s.exchange!.assignments.map((a) => a.die)).toEqual([0, 2])
   })
 
+  it('7.8 step 6 a Star placed on a Skill is stored and reported as the face it counts as', () => {
+    let s = inCombat()
+    const id = s.players[0]!.id
+    s = {
+      ...s,
+      exchange: { ...s.exchange!, step: 'assign', dice: [{ face: 'Star', kept: false }] },
+    }
+    const offer = {
+      type: 'assignDie',
+      die: 0,
+      skill: 'strike',
+      use: 0,
+      slot: 0,
+      asFace: 'Sword',
+    } as const
+    expect(legalActions(s)).toContainEqual(offer)
+    const { state, events } = applyAction(s, offer)
+    expect(state.exchange!.assignments).toEqual([
+      { die: 0, skill: 'strike', use: 0, slot: 0, asFace: 'Sword' },
+    ])
+    expect(events).toEqual([
+      { type: 'dieAssigned', rule: '7.8', player: id, die: 0, skill: 'strike', asFace: 'Sword' },
+    ])
+    expect(state.exchange!.dice[0]!.face).toBe('Star')
+    expect(s.exchange!.assignments).toEqual([])
+  })
+
   it('7.8 step 5 a +damage card adds to the first damage Skill that fires', () => {
     let s = inCombat()
     s = {
