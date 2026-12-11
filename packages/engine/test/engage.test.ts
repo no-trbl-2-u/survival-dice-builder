@@ -6,7 +6,7 @@ import {
   finishEngagement,
   siege,
 } from '../src/combat/engage.ts'
-import { rerollUnkept } from '../src/dice/dice.ts'
+import { rerollUnkept, rollDie } from '../src/dice/dice.ts'
 import {
   applyAction,
   createGame,
@@ -312,6 +312,24 @@ describe('Combat v3 engagements', () => {
     s = applyAction(s, { type: 'rerollDie', die: 0 }).state
     expect(s.exchange?.step).toBe('assign')
     expect(s.exchange?.rerollsLeft).toBe(0)
+  })
+
+  it('a single reroll reports the face the die now shows, not the face it had', () => {
+    let s: GameState = { ...inCombat(), enemies: [grunt('g1', 4, 0)] }
+    s = applyAction(s, engage(s)).state
+    s = { ...s, players: [{ ...s.players[0]!, hand: [{ id: 'h1', def: 'haul' }] }] }
+    s = withDice(s, ['Blank'], [])
+    s = applyAction(s, { type: 'playOption', card: 'h1', option: 1 }).state
+    const [face, rng] = rollDie(s.rng)
+    // The die starts on a face other than the one the reroll will roll, so the two differ.
+    const old: Face = face === 'Sword' ? 'Shield' : 'Sword'
+    s = { ...s, exchange: { ...s.exchange!, dice: [{ face: old, kept: false }] } }
+    const { state, events } = applyAction(s, { type: 'rerollDie', die: 0 })
+    expect(state.exchange?.dice[0]?.face).toBe(face)
+    expect(state.rng).toBe(rng)
+    expect(events).toEqual([
+      { type: 'dieRerolled', rule: '7.8', player: s.players[0]!.id, die: 0, face },
+    ])
   })
 
   it('a second reroll card in one engagement may reroll a die the first one rerolled', () => {
