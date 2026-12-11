@@ -158,6 +158,20 @@ describe('Combat v3 engagements', () => {
     expect(rolled.exchange?.engage?.enemyDice).toEqual(dice)
   })
 
+  it('the enemies next to the player roll their enemy dice oldest first, not in state order', () => {
+    const elite: Enemy = { id: 'e12', kind: 'elite', health: 5, hex: { q: 4, r: 0 } }
+    const s = { ...inCombat(), enemies: [elite, grunt('e3', 3, 1), grunt('e2', 2, 1)] }
+    const engaged = applyAction(s, engage(s)).state
+    const dice = engaged.exchange?.engage?.enemyDice ?? []
+    // e12 is newer than e3 (by number, not by text), and an elite rolls 2 dice.
+    expect(dice.map((d) => d.enemy)).toEqual(['e2', 'e3', 'e12', 'e12'])
+    // The same roll whatever order the state lists them in.
+    const reordered = { ...s, enemies: [...s.enemies].reverse() }
+    expect(applyAction(reordered, engage(reordered)).state.exchange?.engage?.enemyDice).toEqual(
+      dice,
+    )
+  })
+
   it('a gamble from afar: no enemy next to the player, so no enemy die rolls', () => {
     const s = { ...inCombat(), enemies: [grunt('f1', 5, 0)] }
     const engaged = applyAction(s, engage(s)).state
