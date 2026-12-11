@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 598, cloud tick)
+
+Pass 597 pinned the default Engage option for a card with no Combat list (909d8c4). No issues wait for triage. Critique pass 75 ran 6 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 8 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The last 2 `combat/engage.ts` survivors are equivalent: an engagement always has an exchange, so the `ignoreHits ?? 0` fallback is never used, and a defense kind missing from the content (the max of 0) cannot pass the content schema. This fresh pass mutated `api/applyAction.ts`, which no pass had mutated (29 mutations, 10 survivors across every vitest suite). The top finding: when a knocked-out player in seat 2 places the figure last at the round start, the handover to seat 1 (`current: 0`) can be dropped and every test stays green. The returning player would then take the first Prepare turn (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The other parts of that handover are equivalent: the round start already sets `turnFresh`, and in setup the advance to Prepare sets seat 1 anyway. A new test in `test/knockout.test.ts` knocks out p2 of 2 at a round start and turns p2's discard pile into the deck. p2 waits to place the figure. Once p2 places it, seat 1 is current and draws, p2 has no hand, and every event after `figurePlaced` is p1's. The mutation fails it, and `RULES-COVERAGE.md` cites it on the knockout row. Survivors left for later passes: the `dieRerolled` face read from the new dice, the `dieKept` flag read from the new state, `asFace` on an assignment, the `unassignDie` filter and its event, the `revealStepBlocked` hexes left, and the `moved` cost. The next pass takes one of these or `phases/advance.ts`.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: a returning figure in seat 2 handing the round to seat 1 is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: knock out seat 2 at a round start, place the figure, pin seat 1 drawing first
+- issue: #655
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 597, cloud tick)
 
 Pass 596 pinned the enemy dice rolling oldest first in an engagement (04cfbe4). No issues wait for triage. Critique pass 75 ran 5 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 7 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the default Engage survivor pass 592 left in `combat/engage.ts`. The top finding: `combatOptions` gives a card with no Combat list of its own one Engage option, but every card in the default content has its own list, so changing the fallback to an empty list leaves every test green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/engage.test.ts` drops the Sprint's Combat list from the content: between engagements the card offers Engage (option 0) and a discard, nothing else, and playing that Engage starts an engagement with the card out of the hand. The mutation fails it, and `RULES-COVERAGE.md` cites it on the Combat v3 engagement steps row. Survivors left for later passes: the unknown-defense max of 0 and the `ignoreHits` fallback. The next pass takes one of these or a fresh module (`phases/advance.ts`, `api/applyAction.ts`).

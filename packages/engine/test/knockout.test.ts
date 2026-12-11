@@ -193,3 +193,42 @@ describe('knockout (core loop v2, row 55)', () => {
     expect(events).toEqual([{ type: 'returnDelayed', rule: '4.6', player: 'p1' }])
   })
 })
+
+describe('knockout return order (core loop v2)', () => {
+  it('4.6 a returning figure placed last by seat 2 hands the round back to seat 1, who draws first', () => {
+    const s = duo()
+    // A round start: no hands drawn yet, p2 knocked out and back, waiting to place the figure.
+    const fresh: GameState = {
+      ...s,
+      current: 0,
+      turnFresh: true,
+      players: s.players.map((p) => ({ ...p, hand: [], deck: [...p.hand, ...p.deck] })),
+    }
+    const [out] = knockOut(fresh, 'p2')
+    // The round end turned p2's discard pile into the deck (10.6), so both players have cards.
+    const turned: GameState = {
+      ...out,
+      players: out.players.map((p) =>
+        p.id === 'p2' ? { ...p, deck: [...p.discard], discard: [] } : p,
+      ),
+    }
+    const [back] = returnKnockedOut(turned)
+    expect(back.players[1]!.deck.length).toBeGreaterThan(0)
+    expect(back.unplaced).toEqual(['p2'])
+    const [waiting] = advance(back)
+    expect(waiting.current).toBe(1)
+    expect(legalActions(waiting).every((a) => a.type === 'placeFigure')).toBe(true)
+    const { state: placed, events } = applyAction(waiting, { type: 'placeFigure', q: 0, r: 1 })
+    expect(placed.unplaced).toEqual([])
+    expect(placed.current).toBe(0)
+    expect(placed.players[0]!.hand.length).toBeGreaterThan(0)
+    expect(placed.players[1]!.hand).toEqual([])
+    expect(events[0]).toEqual({
+      type: 'figurePlaced',
+      rule: '4.6',
+      player: 'p2',
+      hex: { q: 0, r: 1 },
+    })
+    expect(events.slice(1).every((e) => !('player' in e) || e.player === 'p1')).toBe(true)
+  })
+})
