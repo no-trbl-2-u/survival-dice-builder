@@ -17,13 +17,17 @@ test('/config: each field has a label, help with its rules section, and plain op
   await expect(page.getByRole('group', { name: 'Milestones' })).toHaveAccessibleDescription(
     'Defeat an elite is always a milestone and has no setting.',
   )
+  // Defense and Shop prices live in the content, not the config (critique pass 75).
+  await expect(page.getByRole('group', { name: 'Base', exact: true })).toHaveAccessibleDescription(
+    'Barricade and Tower costs, health and damage, Shop prices and the currency each enemy gives are fixed in this build and have no field here.',
+  )
 })
 
 test('/config: the written rules link says it opens GitHub, as on the home page (critique pass 33)', async ({
   page,
 }) => {
   await page.goto('/config')
-  const intro = page.getByText(/^Change any rule value or option for playtests\./)
+  const intro = page.getByText(/^Change most rule values and options for playtests\./)
   await expect(intro).toContainText(
     'Each field names its section of the written rules (on GitHub).',
   )

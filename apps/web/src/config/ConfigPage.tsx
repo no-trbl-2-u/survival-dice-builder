@@ -876,7 +876,7 @@ function ConfigForm({ store }: Readonly<{ store: KeyValue | undefined }>) {
   return (
     <div className={styles.page}>
       <p>
-        Change any rule value or option for playtests. Each field names its section of the{' '}
+        Change most rule values and options for playtests. Each field names its section of the{' '}
         <a href={rulesUrl}>written rules</a> (on GitHub). The config is saved in this browser only.
         A run keeps the config it started with.
       </p>

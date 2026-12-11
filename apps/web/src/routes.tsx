@@ -59,7 +59,7 @@ export const routes: readonly Route[] = [
     path: '/config',
     title: 'Config',
     description:
-      'Change any rule value or option for a playtest. Saved in this browser only; new runs use it.',
+      'Change most rule values and options for a playtest. Saved in this browser only; new runs use it.',
     served: 'page',
     load: config.load,
     render: () => <config.Page />,

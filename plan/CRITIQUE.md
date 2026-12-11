@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the intro says any rule value can be changed, but defense and Shop prices have no field
-- pass: 75 (commit 1f9cf15)
-- viewport: desktop
-- category: comprehension
-- observation: The intro says every rule value can be changed. The Barricade cost and health, the Tower cost, health, damage and range, the Shop card price and the currency per enemy have no field on the page; they live in `packages/content/data/defenses.json`, not in the config. No note says these values are fixed. A playtester who wants to tune defenses cannot tell whether the page supports it.
-- evidence: /config "Change any rule value or option for playtests." (`apps/web/src/config/ConfigPage.tsx:879`; route description `apps/web/src/routes.tsx:62` "Change any rule value or option for a playtest."); / "A Barricade costs 2 materials and has 4 health."; `packages/content/data/config.meta.json` has no Barricade, Tower or card-price key.
-- suggested fix: Say "Change most rule values and options for playtests." in both places, and add a Base section note: "Barricade, Tower and Shop prices are fixed in this build."
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -109,6 +100,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the intro says any rule value can be changed, but defense and Shop prices have no field
+- pass: 75 (commit 1f9cf15)
+- viewport: desktop
+- category: comprehension
+- observation: The intro says every rule value can be changed. The Barricade cost and health, the Tower cost, health, damage and range, the Shop card price and the currency per enemy have no field on the page; they live in `packages/content/data/defenses.json`, not in the config. No note says these values are fixed. A playtester who wants to tune defenses cannot tell whether the page supports it.
+- evidence: /config "Change any rule value or option for playtests." (`apps/web/src/config/ConfigPage.tsx:879`; route description `apps/web/src/routes.tsx:62` "Change any rule value or option for a playtest."); / "A Barricade costs 2 materials and has 4 health."; `packages/content/data/config.meta.json` has no Barricade, Tower or card-price key.
+- suggested fix: Say "Change most rule values and options for playtests." in both places, and add a Base section note: "Barricade, Tower and Shop prices are fixed in this build."
+- source: web-fetch
+- issue: #650
+- fixed: (this commit)
+- resolution: the /config intro and the route description now say "Change most rule values and options"; the Base group carries the note "Barricade and Tower costs, health and damage, Shop prices and the currency each enemy gives are fixed in this build and have no field here." The config e2e pins the intro and the Base group description.
 
 ### [x] [LOW] / — the tagline says "build your dice", but no page says how to build a die
 - pass: 74 (commit 81ddd5b)

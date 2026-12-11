@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 593, cloud tick)
+
+Pass 592 pinned a heal card played inside an engagement (1f9cf15). Critique pass 75 ran at that commit (313fca2) and filed 2 rows. No issues wait for triage. Critique pass 75 ran 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 4 commits ago and less than 48 hours ago, so its window is shut. The top finding is the pass 75 MED critique row: the /config intro and the route description say any rule value can be changed, but defense stats, Shop prices and the currency per enemy live in the content and have no field (impact 5, ease 9: 4.5, x1.5 for the MED critique bias: 6.75). The intro and the route description now say "Change most rule values and options", and the Base group says which values are fixed in this build. The config e2e pins both. The other Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The next pass returns to the mutation survivors (`rerollFree` rng, `phases/advance.ts`, `api/applyAction.ts`).
+
+## Top 5 findings (scored)
+
+### [x] [6.8] external-critique: /config says any rule value can be changed; defense and Shop prices have no field
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: reword the intro and route description, add a Base group note
+- issue: #650
+- fixed: (this commit)
+
 # Site audit — 2026-12-10 (pass 592, cloud tick)
 
 Pass 591 pinned the Combat v3 card choices between and inside engagements (aac4609). No issues wait for triage. Critique pass 74 ran 10 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 1 commit ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `combat/engage.ts`, which no pass had mutated (75 mutations, 18 survivors across the engine, bot, content and tools tests). The top finding: inside an engagement, a heal card can heal nothing, lose its `cardPlayed` event, or be tagged 7.7 instead of 7.8, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Pass 591 pinned that Bandage offers its heal inside an engagement, but not what playing it does. A new test in `test/engage.test.ts` plays Bandage's heal inside an engagement at 10 health: the card goes from the hand to the table (not the discard pile), the player is at 12 at once, the events open with `cardPlayed` and `healed` tagged 7.8, and the engagement goes on. All 4 mutations fail it, and `RULES-COVERAGE.md` cites it on the Combat v3 engagement steps row. Survivors left for later passes: `rerollFree` keeping the run rng unchanged or dropping the kept flags, the enemy dice not being in age order, the base repair `amount` in the event, the unknown-defense max of 0, the `ignoreHits` fallback, and the default Engage option for a card with no combat list. Likely equivalent: the `endCards` step (never reached under engage), the `finishEngagement` throw, the `rerollFree` and siege missing-state guards, and `playOption` on an Engage or reroll outside an engagement (never offered). The next pass takes the `rerollFree` rng survivor or a fresh module (`phases/advance.ts`, `api/applyAction.ts`).
