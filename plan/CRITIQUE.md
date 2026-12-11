@@ -1,13 +1,31 @@
 # Critique log
 
-> Last pass: 2026-12-10 at commit 81ddd5b
-> Pass count: 74
+> Last pass: 2026-12-11 at commit 1f9cf15
+> Pass count: 75
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the intro says any rule value can be changed, but defense and Shop prices have no field
+- pass: 75 (commit 1f9cf15)
+- viewport: desktop
+- category: comprehension
+- observation: The intro says every rule value can be changed. The Barricade cost and health, the Tower cost, health, damage and range, the Shop card price and the currency per enemy have no field on the page; they live in `packages/content/data/defenses.json`, not in the config. No note says these values are fixed. A playtester who wants to tune defenses cannot tell whether the page supports it.
+- evidence: /config "Change any rule value or option for playtests." (`apps/web/src/config/ConfigPage.tsx:879`; route description `apps/web/src/routes.tsx:62` "Change any rule value or option for a playtest."); / "A Barricade costs 2 materials and has 4 health."; `packages/content/data/config.meta.json` has no Barricade, Tower or card-price key.
+- suggested fix: Say "Change most rule values and options for playtests." in both places, and add a Base section note: "Barricade, Tower and Shop prices are fixed in this build."
+- source: web-fetch
+
+### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
+- pass: 75 (commit 1f9cf15)
+- viewport: desktop
+- category: navigation
+- observation: The check prints the site's own full URL as plain text, with a bare date in the sentence. Other pages call it "the Tile sheet" and link it. Different from the pass 71 "Designer reviews" row. It is a `[needs-user-call]` item, so only /oversight edits it.
+- evidence: /decisions "Review the 9 tiles at https://survival-dice-builder.pages.dev/tiles (2026-10-03)." (`plan/AUDIT.md:14108`); / "Also: the Tile sheet (every map tile, hex by hex)".
+- suggested fix: Reword to "Review the 9 tiles on the Tile sheet (2026-10-03)." with "Tile sheet" linked to /tiles.
+- source: web-fetch
 
 ### [LOW] /decisions — designer checks send the reader to documents the page does not link (waits for /oversight)
 - pass: 71 (commit 1313132)
