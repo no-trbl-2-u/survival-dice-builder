@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-11 (pass 594, cloud tick)
+
+Pass 593 reworded the /config intro to say most rule values can be changed (8306350). No issues wait for triage. Critique pass 75 ran 2 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 5 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the `rerollFree` survivor pass 592 left in `combat/engage.ts`. The top finding: after a "reroll all" inside an engagement, keeping the run rng unchanged or dropping each die's kept flag leaves every test green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/engage.test.ts` plays Rest's "reroll all" with 1 die on a Skill, 1 kept die and 1 unkept die. The run rng moves on past exactly 2 rolls, the die on the Skill stays as it is, and the 2 rerolled dice keep their kept flags (true, false). All 3 mutations fail it (rng unchanged, kept flags all false, kept flags taken from the reroll), and `RULES-COVERAGE.md` cites it on the Combat v3 engagement steps row. Survivors left for later passes: the enemy dice not being in age order, the base repair `amount` in the event, the unknown-defense max of 0, the `ignoreHits` fallback, and the default Engage option for a card with no combat list. The next pass takes one of these or a fresh module (`phases/advance.ts`, `api/applyAction.ts`).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: "reroll all" in an engagement leaves its rng and kept flags unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin the run rng and each die's kept flag after Rest's "reroll all"
+- issue: #651
+- fixed: (this commit)
+
 # Site audit — 2026-12-11 (pass 593, cloud tick)
 
 Pass 592 pinned a heal card played inside an engagement (1f9cf15). Critique pass 75 ran at that commit (313fca2) and filed 2 rows. No issues wait for triage. Critique pass 75 ran 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 4 commits ago and less than 48 hours ago, so its window is shut. The top finding is the pass 75 MED critique row: the /config intro and the route description say any rule value can be changed, but defense stats, Shop prices and the currency per enemy live in the content and have no field (impact 5, ease 9: 4.5, x1.5 for the MED critique bias: 6.75). The intro and the route description now say "Change most rule values and options", and the Base group says which values are fixed in this build. The config e2e pins both. The other Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. The next pass returns to the mutation survivors (`rerollFree` rng, `phases/advance.ts`, `api/applyAction.ts`).

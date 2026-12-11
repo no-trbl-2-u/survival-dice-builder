@@ -6,6 +6,7 @@ import {
   finishEngagement,
   siege,
 } from '../src/combat/engage.ts'
+import { rerollUnkept } from '../src/dice/dice.ts'
 import {
   applyAction,
   createGame,
@@ -309,6 +310,31 @@ describe('Combat v3 engagements', () => {
     expect(state.exchange?.dice[0]).toEqual(placed)
     const rerolled = events.flatMap((e) => (e.type === 'dieRerolled' ? [e.die] : []))
     expect(rerolled).toEqual([1, 2])
+  })
+
+  it('"reroll all" moves the run rng on by one roll per rerolled die and keeps each kept flag', () => {
+    let s: GameState = { ...inCombat(), enemies: [grunt('g1', 4, 0)] }
+    s = applyAction(s, engage(s)).state
+    s = { ...s, players: [{ ...s.players[0]!, hand: [{ id: 'r1', def: 'starter-rest' }] }] }
+    s = withDice(s, ['Shield', 'Blank', 'Blank'], [])
+    // Die 1 was kept in the keep step; die 2 was not. Neither is on a Skill yet.
+    const dice = s.exchange!.dice.map((d, i) => ({ ...d, kept: i === 1 }))
+    s = { ...s, exchange: { ...s.exchange!, dice } }
+    s = put(s, 0, 'guard', 'Shield').state
+    const before = s.exchange!.dice
+    const { state } = applyAction(s, { type: 'playOption', card: 'r1', option: 1 })
+    // The 2 dice not on a Skill roll from the run rng, in order; the rng moves on past them.
+    const [rolled, rng] = rerollUnkept(s.rng, [
+      { face: 'Blank', kept: false },
+      { face: 'Blank', kept: false },
+    ])
+    expect(state.rng).toBe(rng)
+    expect(state.rng).not.toBe(s.rng)
+    expect(state.exchange?.dice).toEqual([
+      before[0],
+      { face: rolled[0]!.face, kept: true },
+      { face: rolled[1]!.face, kept: false },
+    ])
   })
 
   it('a heal card added inside an engagement goes on the table and heals at once, tagged 7.8', () => {
