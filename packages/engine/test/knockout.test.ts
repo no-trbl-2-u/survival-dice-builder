@@ -192,6 +192,43 @@ describe('knockout (core loop v2, row 55)', () => {
     expect(still.unplaced).toEqual([])
     expect(events).toEqual([{ type: 'returnDelayed', rule: '4.6', player: 'p1' }])
   })
+
+  it('row 55 a player whose return waits holds a full deck but draws no hand in Prepare or Combat', () => {
+    const [out] = knockOut(duo(), 'p1')
+    const outer = [
+      [1, 0],
+      [1, -1],
+      [0, -1],
+      [-1, 0],
+      [-1, 1],
+      [0, 1],
+    ] as const
+    // The round end turned p1's discard pile into the deck (10.6), then the return waited:
+    // p2 on the base centre and an enemy on each of the 6 outer Base tile hexes.
+    const full: GameState = {
+      ...out,
+      enemies: outer.map(([q, r], i) => grunt(`e${i + 1}`, q, r)),
+      players: out.players.map((p) =>
+        p.id === 'p1'
+          ? { ...p, deck: [...p.discard], discard: [] }
+          : { ...p, hex: { q: 0, r: 0 }, hand: [], deck: [...p.hand, ...p.deck] },
+      ),
+    }
+    const [still] = returnKnockedOut(full)
+    expect(still.players[0]!.knockedOut).toBe(true)
+    expect(still.players[0]!.deck).toHaveLength(10)
+    for (const phase of ['prepare', 'combat'] as const) {
+      const start: GameState = { ...still, phase, current: 0, turnFresh: true }
+      const [next, events] = advance(start)
+      expect(next.current).toBe(1)
+      expect(next.players[0]!.hand).toEqual([])
+      expect(next.players[0]!.deck).toEqual(still.players[0]!.deck)
+      expect(next.players[1]!.hand.length).toBeGreaterThan(0)
+      expect(
+        events.filter((e) => e.type === 'cardsDrawn').map((e) => 'player' in e && e.player),
+      ).toEqual(['p2'])
+    }
+  })
 })
 
 describe('knockout return order (core loop v2)', () => {

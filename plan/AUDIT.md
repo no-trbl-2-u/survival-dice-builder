@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 609, cloud tick)
+
+Pass 608 pinned seat 1 starting the round after a co-op Skill draft (5dc651f). Expand pass 49 ran at that commit (b1df753) and filed no new candidates. No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 7 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 0 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass rechecks the last pass 606 survivors in `phases/advance.ts`. The Tower filter on the tower queue is equivalent: a Barricade has no attack, so `towerTargets` returns none and the queue drops it. `rerollsLeft: 0` after the last reroll is equivalent: the count starts at 0 or more and only goes down by 1 while it is above 0. The knocked-out check on a Combat v3 hand is equivalent: a knockout empties the hand and the deck, and a knocked-out player never draws. The top finding: the knocked-out check in `hasTurns` can go and all 412 engine tests stay green, yet it is reachable. When no Base tile hex is free at the round start, the return waits (4.6), and the round end has already turned the discard pile into a full deck, so without the check the player would draw hands while off the map (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/knockout.test.ts` delays p1's return with a full deck and pins, in Prepare and in Combat, the turn passing to seat 2, p1's deck untouched and only p2 drawing. The mutation fails only this test, and `RULES-COVERAGE.md` cites it on the knockout row. With this, every pass 606 survivor in `phases/advance.ts` is either pinned or known to be equivalent.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: a knocked-out player whose return waits taking no turns is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: delay p1's return with a full deck, pin Prepare and Combat passing to seat 2 with only p2 drawing
+- issue: #666
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 608, cloud tick)
 
 Pass 607 pinned the rule a Prepare draw reports, 6.1 or 6.5 (8a21d0e). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 5 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 19 commits ago and about 45 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass rechecks the pass 606 survivors in `phases/advance.ts`. The `buildsLeft` check in a Combat v3 Build is equivalent: no Combat option can start a Build (the content schema allows only engage, move, reroll, heal and repair), so that branch cannot be reached. `current: 0` at the start of Combat is equivalent too: `towerAttacks` always sets the seat afterwards (seat 1 when the queue is empty). `current: 0` at the siege (both models) is covered by the round end, which sets seat 1 again. The top finding: the round end can drop its own `current: 0` and all 1250 tests stay green. A Skill draft moves the seat to each drafter, so in co-op the next Prepare would start at the last drafter, seat 2 (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/coop.test.ts` opens the Training Ground in a 2-player run at round 2. Both players draft, p2 last, and the test pins the round 3 Prepare draw order p1, p2, p1, p2. The mutation fails only this test, and `RULES-COVERAGE.md` cites it on the 16.8 row. Survivors left for later passes: the Tower filter on the tower queue, the knocked-out check on a Combat v3 hand and in `hasTurns`, and `rerollsLeft: 0` after the last reroll.
