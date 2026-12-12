@@ -1,13 +1,31 @@
 # Critique log
 
-> Last pass: 2026-12-11 at commit 1f9cf15
-> Pass count: 75
+> Last pass: 2026-12-12 at commit d0f63ae
+> Pass count: 76
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /config — the Base note on fixed values leaves out the upgrade prices and the Tower range, and "Shop prices" is ambiguous
+- pass: 76 (commit d0f63ae)
+- viewport: desktop
+- category: comprehension
+- observation: The Base note says which values have no field, but it does not name the base upgrade prices (Shop I 4, Training I 3 materials) or the Tower range (2), which also have no field. "Shop prices" can mean the Shop I price in materials or the Shop card price in currency. The note sits in the Base section, away from the Shop section that states the card price.
+- evidence: `packages/content/data/config.meta.json:66` "Barricade and Tower costs, health and damage, Shop prices and the currency each enemy gives are fixed in this build and have no field here."; upgrade costs only in `packages/content/data/upgrades.json:8,32`; Tower range only in `packages/content/data/defenses.json:21`.
+- suggested fix: Reword to "Barricade and Tower costs, health, damage and range, the base upgrade prices, the Shop card price and the currency each enemy gives are fixed in this build and have no field here."
+- source: web-fetch
+
+### [LOW] /decisions — the meta description leaves out the "Decided recently" section
+- pass: 76 (commit d0f63ae)
+- viewport: desktop
+- category: seo
+- observation: The search and share description names the open readings, their settings and the open checks, but not the recent rulings. The page shows a "Decided recently" section, and the home page link text for /decisions already names "recent rulings".
+- evidence: `apps/web/src/routes.tsx:80` "The rule readings the game plays with while they wait on the designer, the setting each one uses and the open checks."; `apps/web/src/decisions/DecisionsPage.tsx:153` "Decided recently"; `apps/web/src/home/HomePage.tsx:116-117` "(open rule readings, open checks and recent rulings)".
+- suggested fix: Change the description to "Open rule readings, the setting each one uses, open checks and recent rulings."
+- source: web-fetch
 
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
