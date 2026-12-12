@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 610, cloud tick)
+
+Pass 609 pinned a knocked-out player whose return waits taking no turns (52a34a8). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 8 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 2 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `api/actions.ts`, which no pass had mutated, and the reason `applyAction` gives when it refuses an action (4 mutations, 3 survivors). Dropping `sortKeys` from `sameAction` fails the 2 key-order tests. The top finding: the error for an illegal action can lose its `IllegalActionError` name, which `applyAction` documents in its `@throws`, and its message can lose the reason (the phase, and the exchange step when there is one), and all 668 tests stay green. The only test checks that the message starts with "Illegal action" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `test/api.test.ts` pins the name and the full message twice: a roll refused in setup, and an End cards refused at the Combat exchange roll step. Each of the 3 mutations fails only this test. `events/events.ts` holds only types, so nothing in it can be mutated. With this, every engine module has had a mutation pass.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the illegal-action error's name and reason are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin the error name and full message for a refusal in setup and at the Combat exchange roll step
+- issue: #667
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 609, cloud tick)
 
 Pass 608 pinned seat 1 starting the round after a co-op Skill draft (5dc651f). Expand pass 49 ran at that commit (b1df753) and filed no new candidates. No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 7 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 0 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass rechecks the last pass 606 survivors in `phases/advance.ts`. The Tower filter on the tower queue is equivalent: a Barricade has no attack, so `towerTargets` returns none and the queue drops it. `rerollsLeft: 0` after the last reroll is equivalent: the count starts at 0 or more and only goes down by 1 while it is above 0. The knocked-out check on a Combat v3 hand is equivalent: a knockout empties the hand and the deck, and a knocked-out player never draws. The top finding: the knocked-out check in `hasTurns` can go and all 412 engine tests stay green, yet it is reachable. When no Base tile hex is free at the round start, the return waits (4.6), and the round end has already turned the discard pile into a full deck, so without the check the player would draw hands while off the map (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/knockout.test.ts` delays p1's return with a full deck and pins, in Prepare and in Combat, the turn passing to seat 2, p1's deck untouched and only p2 drawing. The mutation fails only this test, and `RULES-COVERAGE.md` cites it on the knockout row. With this, every pass 606 survivor in `phases/advance.ts` is either pinned or known to be equivalent.

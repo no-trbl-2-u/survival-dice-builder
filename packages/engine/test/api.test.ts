@@ -455,6 +455,24 @@ describe('applyAction contract', () => {
     expect(() => applyAction(createGame(config, 1), { type: 'roll' })).toThrow(/Illegal action/)
   })
 
+  it('names the error IllegalActionError and says the phase and exchange step it was refused in', () => {
+    const thrown = (state: GameState, action: Action): Error => {
+      try {
+        applyAction(state, action)
+      } catch (error) {
+        return error as Error
+      }
+      throw new Error('applyAction accepted an illegal action')
+    }
+    const setup = thrown(createGame(config, 1), { type: 'roll' })
+    expect(setup.name).toBe('IllegalActionError')
+    expect(setup.message).toBe('Illegal action {"type":"roll"}: not legal in setup')
+    const rolling = until(withGrunt(5), (x) => x.exchange?.step === 'roll')
+    const exchange = thrown(rolling, { type: 'endCards' })
+    expect(exchange.name).toBe('IllegalActionError')
+    expect(exchange.message).toBe('Illegal action {"type":"endCards"}: not legal in combat/roll')
+  })
+
   it('does not change its input state', () => {
     const s = createGame(config, 1)
     const before = serialize(s)
