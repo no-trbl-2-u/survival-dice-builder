@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 611, cloud tick)
+
+Pass 610 pinned the illegal-action error's name and reason (c103f14). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 9 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 3 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Every engine module has had a mutation pass, so this fresh pass mutated `packages/content/src/configVersions.ts`, which moves a saved config forward when a default changes (15 mutations, 7 survivors, against the content, /config and /play suites). 6 survivors are equivalent with the current content. Each history path is its own /config field, so dropping either `kept.has` check changes nothing. No path is in two steps, so the step order in `defaultsAt` and the de-duplication of `updated` change nothing. Every config leaf has its own meta entry, so `changedFields` without the meta lookup (and without its de-duplication) gives the same list. A filled save always has the parent groups, so the `isGroup` guard in `setAt` changes nothing. The top finding: `migrateConfig` can list every field whose default changed as updated, even one the save already holds at the new default, and all tests stay green. Its TSDoc says `updated` is the fields that took a new default, and /config and the /play start panel show that list (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `configVersions.test.ts` moves a version 4 save that already holds the new experience defaults, with no changed fields, and pins `updated` to `deck.presets` only. The mutation fails only this test.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: a saved config field already at its new default can be listed as updated
+- category: tests
+- impact: 2
+- ease: 9
+- next: move a version 4 save already at the new experience defaults with no changed fields, pin `updated`
+- issue: #668
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 610, cloud tick)
 
 Pass 609 pinned a knocked-out player whose return waits taking no turns (52a34a8). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 8 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 2 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `api/actions.ts`, which no pass had mutated, and the reason `applyAction` gives when it refuses an action (4 mutations, 3 survivors). Dropping `sortKeys` from `sameAction` fails the 2 key-order tests. The top finding: the error for an illegal action can lose its `IllegalActionError` name, which `applyAction` documents in its `@throws`, and its message can lose the reason (the phase, and the exchange step when there is one), and all 668 tests stay green. The only test checks that the message starts with "Illegal action" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `test/api.test.ts` pins the name and the full message twice: a roll refused in setup, and an End cards refused at the Combat exchange roll step. Each of the 3 mutations fails only this test. `events/events.ts` holds only types, so nothing in it can be mutated. With this, every engine module has had a mutation pass.

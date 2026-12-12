@@ -94,6 +94,16 @@ describe('migrateConfig', () => {
     expect(moved.values.deck.presets.map((p) => p.id)).toEqual(['deck-10-hand-5'])
   })
 
+  it('a field already at its new default is not listed as updated', () => {
+    const saved = {
+      ...defaultsAt(4, current),
+      experience: { ...current.experience },
+    }
+    const { values, updated } = migrateConfig<GameConfig>(saved, 4, [], current)
+    expect(values).toEqual(current)
+    expect(updated).toEqual(['deck.presets'])
+  })
+
   it('a save missing new keys still parses after the defaults fill them', () => {
     const old: Partial<GameConfig> = { ...current }
     delete old.draft
