@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 608, cloud tick)
+
+Pass 607 pinned the rule a Prepare draw reports, 6.1 or 6.5 (8a21d0e). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 5 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 19 commits ago and about 45 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass rechecks the pass 606 survivors in `phases/advance.ts`. The `buildsLeft` check in a Combat v3 Build is equivalent: no Combat option can start a Build (the content schema allows only engage, move, reroll, heal and repair), so that branch cannot be reached. `current: 0` at the start of Combat is equivalent too: `towerAttacks` always sets the seat afterwards (seat 1 when the queue is empty). `current: 0` at the siege (both models) is covered by the round end, which sets seat 1 again. The top finding: the round end can drop its own `current: 0` and all 1250 tests stay green. A Skill draft moves the seat to each drafter, so in co-op the next Prepare would start at the last drafter, seat 2 (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/coop.test.ts` opens the Training Ground in a 2-player run at round 2. Both players draft, p2 last, and the test pins the round 3 Prepare draw order p1, p2, p1, p2. The mutation fails only this test, and `RULES-COVERAGE.md` cites it on the 16.8 row. Survivors left for later passes: the Tower filter on the tower queue, the knocked-out check on a Combat v3 hand and in `hasTurns`, and `rerollsLeft: 0` after the last reroll.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the seat a round starts at after a co-op Skill draft is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: open the Training Ground in a 2-player run at round 2, pin the round 3 Prepare draw order after both drafts
+- issue: #665
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 607, cloud tick)
 
 Pass 606 pinned the Combat v3 hand order in co-op (811849f). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 4 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 18 commits ago and about 44 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass rechecks the pass 606 survivors in `phases/advance.ts`. Setting `turnFresh: false` when setup ends now fails the 16.8 Prepare order test, so that survivor is killed (dropping the key is equivalent: `createGame` already sets it). The top finding: a Prepare draw can report rule 6.1 for every hand, even a short deck that draws all of its cards under 6.5, and all 410 tests stay green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/api.test.ts` empties a hand over a deck of exactly 5 (one 6.1 draw of those 5 cards) and over a deck of 2 (one 6.5 draw of both). It fails both the always-6.1 mutation and the `<=` boundary mutation, and `RULES-COVERAGE.md` cites it on the 6.1-6.6 row. Survivors left for later passes: the `buildsLeft` check in a Combat v3 Build, `current: 0` at the start of Combat, at the siege (both models) and at the end of the round, the Tower filter on the tower queue, the knocked-out check on a Combat v3 hand and in `hasTurns`, and `rerollsLeft: 0` after the last reroll.

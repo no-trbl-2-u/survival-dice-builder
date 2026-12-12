@@ -108,6 +108,23 @@ describe('turn order (16.4, 16.8)', () => {
     expect(drawOrder(combat, ['7.7'])).toEqual(['p1', 'p2', 'p1', 'p2'])
   })
 
+  it('16.8, 10.8 after a Skill draft that ends on seat 2, the next Prepare starts again at seat 1', () => {
+    // Round 2 with the Training Ground open: each player drafts at the end of the round, p2 last.
+    const start = { ...coop(2, defaultContent.config), round: 2, upgrades: ['training-1'] }
+    const { events } = playUntil(start, (s) => s.round === 4)
+    const drafts = events.flatMap((e) => (e.type === 'draftStarted' ? [e.player] : []))
+    expect(drafts).toEqual(['p1', 'p2'])
+    const round3 = events.slice(
+      events.findIndex((e) => e.type === 'roundAdvanced' && e.round === 3),
+    )
+    expect(drawOrder(before(round3, combatStarts), ['6.1', '6.5'])).toEqual([
+      'p1',
+      'p2',
+      'p1',
+      'p2',
+    ])
+  })
+
   it('16.5 in an exchange only enemies next to that player attack that player', () => {
     const { events } = playUntil(coop(2), (s) => s.round === 3)
     for (const e of events) {
