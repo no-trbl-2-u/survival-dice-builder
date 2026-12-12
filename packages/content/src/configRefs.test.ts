@@ -57,4 +57,14 @@ describe('config references (rules 1.5, 4.10, 11.9, 18.1)', () => {
       'draft.keep: keeps 3 of only 2 revealed Skills',
     ])
   })
+
+  it('takes a smallest value equal to its largest', () => {
+    expect(
+      check({
+        ...base,
+        players: { min: 2, max: 2 },
+        draft: { ...base.draft, reveal: 3, keep: 3 },
+      }),
+    ).toEqual([])
+  })
 })

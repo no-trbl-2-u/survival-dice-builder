@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 612, cloud tick)
+
+Pass 611 pinned a saved config field already at its new default not being listed as updated (7675b26). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 10 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 4 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `packages/content/src/configRefs.ts`, the check that a config's cards, Skills, presets and tile counts exist and that each smallest value is at most its largest (6 mutations against the content, /config and /play suites, 3 survivors). Dropping the `tiles.json` tag on a tile-count problem survives; the load path that uses it is a later finding. The top finding: changing `players.min > players.max` or `draft.keep > draft.reveal` to `>=` keeps every test green, though it would make /config reject a 2-2 player range or a draft that keeps every revealed Skill (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `configRefs.test.ts` sets players 2-2 and draft reveal 3 keep 3 and pins no problems. Each `>=` mutation fails only this test.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: a smallest config value equal to its largest is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: check players 2-2 and draft reveal 3 keep 3, pin no problems
+- issue: #669
+- fixed: (this commit)
+
+### [ ] [1.6] tests: a tile-count problem's tiles.json tag is unpinned
+- category: tests
+- impact: 2
+- ease: 8
+- next: load content whose tile set lacks a core tile, pin the error naming tiles.json
+
 # Site audit — 2026-12-12 (pass 611, cloud tick)
 
 Pass 610 pinned the illegal-action error's name and reason (c103f14). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 9 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 3 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Every engine module has had a mutation pass, so this fresh pass mutated `packages/content/src/configVersions.ts`, which moves a saved config forward when a default changes (15 mutations, 7 survivors, against the content, /config and /play suites). 6 survivors are equivalent with the current content. Each history path is its own /config field, so dropping either `kept.has` check changes nothing. No path is in two steps, so the step order in `defaultsAt` and the de-duplication of `updated` change nothing. Every config leaf has its own meta entry, so `changedFields` without the meta lookup (and without its de-duplication) gives the same list. A filled save always has the parent groups, so the `isGroup` guard in `setAt` changes nothing. The top finding: `migrateConfig` can list every field whose default changed as updated, even one the save already holds at the new default, and all tests stay green. Its TSDoc says `updated` is the fields that took a new default, and /config and the /play start panel show that list (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `configVersions.test.ts` moves a version 4 save that already holds the new experience defaults, with no changed fields, and pins `updated` to `deck.presets` only. The mutation fails only this test.
