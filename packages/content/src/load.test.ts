@@ -100,6 +100,18 @@ describe('default content', () => {
     )
   })
 
+  it('2.2: a tile set short of a core tile is an error in tiles.json, not the config', () => {
+    const raw = rawCopy()
+    const file = raw['tiles.json'] as { tiles: { kind: string }[] }
+    file.tiles.splice(
+      file.tiles.findIndex((t) => t.kind === 'core'),
+      1,
+    )
+    expect(errorsOf(raw)).toEqual([
+      'tiles.json: tiles: config needs 5 core tiles; the tile set has 4',
+    ])
+  })
+
   it('reports every error, not just the first', () => {
     const raw = rawCopy()
     ;(raw['skills.json'] as { skills: { faces: string[] }[] }).skills[1]!.faces = []

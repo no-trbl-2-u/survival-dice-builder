@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 613, cloud tick)
+
+Pass 612 pinned a smallest config value equal to its largest being accepted (ad96ff0). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 11 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 5 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the pass 612 survivor in `packages/content/src/configRefs.ts`: a tile-count problem's `file: 'tiles.json'` tag. /config ignores the tag, but `loadContent` uses it to report the error against `tiles.json` with the path `tiles`, not against `config.default.json` at `tiles.core`. Dropping it keeps every test green (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). A new test in `load.test.ts` removes one core tile from the default tile set and pins the only error: `tiles.json: tiles: config needs 5 core tiles; the tile set has 4`. The mutation fails only this test. With this, every pass 612 survivor in `configRefs.ts` is pinned.
+
+## Top 5 findings (scored)
+
+### [x] [1.6] tests: a tile-count problem's tiles.json tag is unpinned
+- category: tests
+- impact: 2
+- ease: 8
+- next: load content whose tile set lacks a core tile, pin the error naming tiles.json
+- issue: #670
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 612, cloud tick)
 
 Pass 611 pinned a saved config field already at its new default not being listed as updated (7675b26). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 10 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 4 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `packages/content/src/configRefs.ts`, the check that a config's cards, Skills, presets and tile counts exist and that each smallest value is at most its largest (6 mutations against the content, /config and /play suites, 3 survivors). Dropping the `tiles.json` tag on a tile-count problem survives; the load path that uses it is a later finding. The top finding: changing `players.min > players.max` or `draft.keep > draft.reveal` to `>=` keeps every test green, though it would make /config reject a 2-2 player range or a draft that keeps every revealed Skill (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `configRefs.test.ts` sets players 2-2 and draft reveal 3 keep 3 and pins no problems. Each `>=` mutation fails only this test.
@@ -19,7 +33,7 @@ Pass 611 pinned a saved config field already at its new default not being listed
 - issue: #669
 - fixed: (this commit)
 
-### [ ] [1.6] tests: a tile-count problem's tiles.json tag is unpinned
+### [x] [1.6] tests: a tile-count problem's tiles.json tag is unpinned
 - category: tests
 - impact: 2
 - ease: 8
