@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-10 at commit aac4609
-> Pass count: 48
+> Last pass: 2026-12-12 at commit 5dc651f
+> Pass count: 49
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -48,7 +48,8 @@
 - re-evidence (expand pass 45): critique passes 68 (e322090) and 69 (01f9dc8) filed no new /decisions check row; the eight `[needs-user-call]` rows from critique passes 20 to 65 are still the whole Pending queue, and audit passes 537-540 each skip them for /oversight. Score held at 3.5.
 - re-evidence (expand pass 46): critique pass 71 (f752e7f) filed one more `[needs-user-call]` row of this class: the designer checks send the reader to documents the page does not link. The `[needs-user-call]` /decisions rows waiting for /oversight are now nine, the oldest from pass 20. The readings rows of passes 70 (85dfb01) and 71 were fixed by hand in `OPEN-QUESTIONS.md` (fa12b32, 81e034b, fc8fca7, 257e22d, ffc907b, 438c6c7); 3 LOW readings rows from pass 71 are still Pending. Score held at 3.5.
 - re-evidence (expand pass 47): critique passes 72 (0ae7704) and 73 (362cb93) filed no new `[needs-user-call]` check row; the nine /decisions check rows from passes 20 to 71 are still Pending, and audit passes 557-572 each skip them for /oversight. The readings rows of passes 72 and 73 are a different source (`OPEN-QUESTIONS.md`), filed this pass as "/decisions readings in one checked shape". Score held at 3.5.
-- last re-evidenced: 2026-12-09
+- re-evidence (expand pass 49): critique pass 75 (313fca2) filed one more `[needs-user-call]` row of this class: the tile review check prints the site's full URL and a bare date instead of linking the Tile sheet. Nine /decisions check rows (three MED, six LOW) now wait for /oversight, the oldest from pass 20; audit passes 592-608 each skip them. Score held at 3.5: the fix is an /oversight session, not a phase.
+- last re-evidenced: 2026-12-12
 
 ### [ ] [score 1.0] Milestones a default run can reach: every milestone reachable, or marked out of reach with its reason
 - proposed: 2026-10-17, expand pass 13
@@ -214,7 +215,7 @@
 - last re-evidenced: 2026-11-10
 - ruling audit: no rule rows; bearings URL contract checked (locked, out of date on 3 points). Loop scope: outside (navigation); needs the designer's yes.
 
-### [ ] [score 4.5] Co-op at 2, 3 and 4 seats, proven: engine, bot batch and browser
+### [ ] [score 5.0] Co-op at 2, 3 and 4 seats, proven: engine, bot batch and browser
 - proposed: 2026-10-10, discovery pass 1
 - source signals:
   - `packages/engine/test/coop.test.ts`: 2 and 3 seats, one 3-seat full run (:121), no 4-seat test; every property test is solo (`properties.test.ts:18`).
@@ -232,7 +233,8 @@
 - re-evidence (expand pass 20): 5 of the 17 `fix:` commits since pass 19 named the seat on one /play surface at a time (616b528 Hand, 659ad23 Skills and Dice headings, c326fd1 engagement window, 7d951e7 engagement result, 9e64aa5 all-placed note), each with its own "You" or "Player N" logic. Critique pass 31 filed the next one: `apps/web/src/play/DiceTray.tsx:191-192` still says "next to you" and "they hit you" under "Player 2's dice". The seat-name helper in this candidate's scope is what would stop the drip.
 - re-evidence (expand pass 21): 7 of the 18 `fix:` commits since pass 20 named the seat on one more /play surface each (c98bce0 enemy-dice subheading, d0fc360 Base panel purse, 39716c8 Skill dice hint, 2814744 draft and return dialog, 8809bb7 Shop hint, a97bccc card chips' back button, 855d09c map figure's accessible name). Audit pass 202 read every "you" string in `apps/web/src/play` and found no more co-op gaps, so the wording drip looks drained. The seat logic it left is now in 12 files and 25 sites (`players.length === 1` or `solo(names)`), up from 6 sites at discovery. Score held at 4.5: the visible harm is fixed, but the 4-seat engine, bot and browser proof in scope is still missing.
 - re-evidence (expand pass 22): critique pass 33 [MED] found that the /config bar's Start run always started a solo run, and the engine refused it when the saved Fewest players was 2 or more (216c617 now opens the start panel). No browser test had started a co-op run from a saved config. That is the browser half of this scope. Score held at 4.5.
-- last re-evidenced: 2026-10-31
+- re-evidence (expand pass 49): three mutation probes since pass 48 found co-op seat order unpinned under the default rules: fe5c837 (a returning figure in seat 2 hands the round back to seat 1), 811849f (audit pass 606: under Combat v3, the default model, the only 16.4 test pinned the exchange model, so a player could draw the whole deck before the next seat with every test green) and 5dc651f (audit pass 608: the round end could drop its seat reset after a co-op Skill draft and all 1250 tests stayed green). Each was a 2-seat test written by hand; 3 and 4 seats and a co-op property test are still missing. Score 4.5 to 5.0.
+- last re-evidenced: 2026-12-12
 - ruling audit: rows 6, 52-54 (decided), 55, 68 (proposed) checked; tests pin today's readings and mark row 68 unsettled. No conflict. Loop scope: in for engine and bot tests; e2e and the helper are web (minor).
 
 ### [ ] [score 4.0] Keyboard and screen-reader proof: a full run by keyboard and an automated audit on every route
@@ -456,7 +458,7 @@
 - re-evidence (expand pass 44): 4 of the 14 commits since pass 43 were hand fixes of this class on / and the playtest teach, each with its own phrase test: the Prepare card line said Gather works only on a gathering node (de9b3ad), the multiplayer line said what one Combat turn is (9598c01), the reveal line said an empty tile deck stops steps off the edge (7a0c263), and the playtest teach said how the Training Ground opens (77d0dbe). Score held at 4.0.
 - last re-evidenced: 2026-12-03
 
-### [ ] [score 5.0] Mutation probes as a repo tool: a scripted engine mutation run, a ledger of equivalent survivors, off the per-commit gate
+### [ ] [score 5.5] Mutation probes as a repo tool: a scripted engine mutation run, a ledger of equivalent survivors, off the per-commit gate
 - proposed: 2026-11-27, expand pass 40
 - source signals:
   - Commit pattern: 8 of the 20 commits since pass 39 are `test: pin` commits from hand-run mutation probes (cd96b8a, dfaa275, ae79ca3, d98eb71, eb706b1, b7a669b, 0fc97b5, 968ac44); 17 commits since 2026-11-21 cite a mutation (first eb1b3b9). Each kills one real survivor in an engine module that already had tests.
@@ -474,7 +476,8 @@
 - re-evidence (expand pass 46): 11 of the 20 commits since pass 45 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 541-555: 3acd03a (`freeFigurePlaces` clamp), 94d5041 (row 70 spawn range anchor), 2b8b413 and 420234e (threat dice elite gates), 1077884 (Sundial and Notoriety offsets), 106f57c (Respite repair cap), 3026bfb (`calendarDay` faces), 803684a (build cost floor), eddb94e (un-keeping a kept die), fdc3930 (turning a deck that still holds cards) and 1313132 (`raiseLevel` never down). Most scored below 3.0 and shipped only because expand's window was shut. Equivalent survivors are still argued in AUDIT prose only (pass 553: `nearestBaseHex` tie-break, `canAttackBase` same-hex check, `rerollUnkept`; pass 554: `maxLevel` fallback). Still no mutation script in the repo. Score held at 4.5.
 - re-evidence (expand pass 47): 11 of the 21 commits since pass 46 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 557-572: b34615b (`openLevel` tier order), 0ecce89 (`seedRng` uint32), 8acd729 (`emptySlots` once per slot), 2aaeddd (Tower range boundary, 12.3), e0f1a8b (Build card level, 11.4), ebbdbcc (second numbered reroll), 02acb37 (knockout at exactly 0 health, 14.2), b9b9865 (reroll all leaves placed dice, 7.8), 08d43c5 and f7188f4 (Repair caps, reach and tie-break, 12.5), ef967e7 (Prepare takes no card adds, siege on 0 damage). Each scored below 3.0 and shipped only because expand's window was shut. Equivalent survivors are still argued in AUDIT prose only (pass 562: `knockOut` guard, `towerAttacks` builder seat fallback, `damageBase` clearing `active`, one non-terminating mutant stopped by hand; pass 568: 2 card effects survivors equivalent today). Third pass in a row with the same signal; still no mutation script in the repo. Score held at 4.5.
 - re-evidence (expand pass 48): 12 of the 20 commits since pass 47 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 577-591: 94e12b1 (attack on each enemy past its range, 7.8 step 7), 4f3b3d8 (Dodge order), baf5e10 (exchange end at exactly 0 health), 9549968 (`damageEnemy` on 0 damage), 4ca6a7b (target choices for the head Skill), a65e1ac (`rerollOne` keeps a kept die), 81ddd5b (4 milestone survivors one short of target), fc0c61f (spawn with no free hex), b2ada76 (`nextFloat` over 2^32), dd6c913 (3 `createGame` refusals), aac4609 (`legalActions` card choices, 32 mutations, 13 survivors). Each scored 1.5 to 2.7 and shipped only because expand's window was shut. The equivalent survivors are still argued in AUDIT prose only and re-derived per pass (pass 589: 7 survivors equivalent because every tile has 7 hexes; pass 591: 3 equivalent because the engage model never enters the `cards` step, and 8 carried forward as "later passes"). AUDIT pass 589 lists the modules left unmutated by hand (`phases/advance.ts`, `combat/engage.ts`, `api/applyAction.ts`), so the hand sweep is near its end and a tool would make it rerunnable. This is the fifth pass in a row where this class is the largest share of commits. Score raised from 4.5 to 5.0.
-- last re-evidenced: 2026-12-10
+- re-evidence (expand pass 49): 14 of the 19 commits since pass 48 are `test: pin` commits from hand-run mutation probes of tested engine modules, audit passes 592-608: 1f9cf15 (heal card inside an engagement), 5d50462 (rng and kept flags after reroll all), 25b7244 (Repair health reported), 04cfbe4 (enemy dice oldest first), 909d8c4 (a card with no Combat list), fe5c837 (seat 2 return hands the round to seat 1), 70d873e (single reroll face), 4677787 (dieKept flag), d86846f (taking a die back), 9f7a9c8 (placed die face), d0f63ae (moveTo cost and hexes left), 811849f (Combat v3 hand order in co-op), 8a21d0e (6.1 or 6.5 on a Prepare draw), 5dc651f (round start seat after a co-op draft). Pass 606 mutated `phases/advance.ts` (32 mutations, 12 survivors) and passes 607-608 spent their prose re-arguing which survivors are equivalent (`buildsLeft` in a Combat v3 Build, `current: 0` at Combat start and the siege); that reasoning still lives only in AUDIT. Every finding scored 2.7, below the iterate threshold. Score 5.0 to 5.5.
+- last re-evidenced: 2026-12-12
 
 ### [ ] [score 2.5] /decisions readings in one checked shape: a short question, a one-line ruling for decided rows, grouped by date
 - proposed: 2026-12-09, expand pass 47
