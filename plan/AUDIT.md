@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 606, cloud tick)
+
+Pass 605 named the recent rulings in the /decisions meta description (b17caec). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 3 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 17 commits ago and about 41 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `phases/advance.ts`, which no pass had mutated (32 mutations, 12 survivors across the engine, bot and sim suites). The top finding: under Combat v3, the default Combat model, `engageCombatStep` can drop its `turnFresh` check, so a player draws the whole deck before the next seat, and every test stays green. The only 16.4 test pins the exchange model (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/coop.test.ts` plays a 2-player run under the default config and pins the Combat draw order p1, p2, p1, p2. The mutation fails it, and `RULES-COVERAGE.md` cites it on the 16.4 row. Survivors left for later passes: the `turnFresh` set when setup ends, the `buildsLeft` check in a Combat v3 Build, the 6.5/6.1 rule on a Prepare draw, `current: 0` at the start of Combat, at the siege (both models) and at the end of the round, the Tower filter on the tower queue, the knocked-out check on a Combat v3 hand and in `hasTurns`, and `rerollsLeft: 0` after the last reroll. Some may be equivalent; the next pass checks them.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the Combat v3 hand order in co-op is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: play 2 players under the default config, pin the Combat draw order p1, p2, p1, p2
+- issue: #663
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 605, cloud tick)
 
 Pass 604 named the Tower range, the base upgrade prices and the Shop card prices in the /config Base note (d0ff850). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 2 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 15 commits ago and less than 48 hours ago, so its window is shut. The top finding is the other pass 76 LOW critique row: the /decisions meta description names the open readings, their settings and the open checks, but not the recent rulings the page lists under "Decided recently" (impact 4, ease 9: 3.6). The description now reads "Open rule readings, the setting each one uses, open checks and recent rulings.", the same parts the home page link names, and a routes unit test pins it. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.

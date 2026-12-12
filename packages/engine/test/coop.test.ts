@@ -101,6 +101,13 @@ describe('turn order (16.4, 16.8)', () => {
     expect(drawOrder(combat, ['7.8'])).toEqual(['p1', 'p2', 'p1', 'p2'])
   })
 
+  it('16.4 Combat v3: each player plays 1 hand a turn, then the next seat draws', () => {
+    // The default config plays Combat as engagements; 10 cards make 2 hands of 5 each.
+    const { events } = playUntil(coop(2, defaultContent.config), (s) => s.round === 2)
+    const combat = events.slice(events.findIndex(combatStarts))
+    expect(drawOrder(combat, ['7.7'])).toEqual(['p1', 'p2', 'p1', 'p2'])
+  })
+
   it('16.5 in an exchange only enemies next to that player attack that player', () => {
     const { events } = playUntil(coop(2), (s) => s.round === 3)
     for (const e of events) {
