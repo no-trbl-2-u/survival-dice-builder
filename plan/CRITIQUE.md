@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — the meta description leaves out the "Decided recently" section
-- pass: 76 (commit d0f63ae)
-- viewport: desktop
-- category: seo
-- observation: The search and share description names the open readings, their settings and the open checks, but not the recent rulings. The page shows a "Decided recently" section, and the home page link text for /decisions already names "recent rulings".
-- evidence: `apps/web/src/routes.tsx:80` "The rule readings the game plays with while they wait on the designer, the setting each one uses and the open checks."; `apps/web/src/decisions/DecisionsPage.tsx:153` "Decided recently"; `apps/web/src/home/HomePage.tsx:116-117` "(open rule readings, open checks and recent rulings)".
-- suggested fix: Change the description to "Open rule readings, the setting each one uses, open checks and recent rulings."
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -109,6 +100,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — the meta description leaves out the "Decided recently" section
+- pass: 76 (commit d0f63ae)
+- viewport: desktop
+- category: seo
+- observation: The search and share description names the open readings, their settings and the open checks, but not the recent rulings. The page shows a "Decided recently" section, and the home page link text for /decisions already names "recent rulings".
+- evidence: `apps/web/src/routes.tsx:80` "The rule readings the game plays with while they wait on the designer, the setting each one uses and the open checks."; `apps/web/src/decisions/DecisionsPage.tsx:153` "Decided recently"; `apps/web/src/home/HomePage.tsx:116-117` "(open rule readings, open checks and recent rulings)".
+- suggested fix: Change the description to "Open rule readings, the setting each one uses, open checks and recent rulings."
+- source: web-fetch
+- issue: #662
+- fixed: (this commit)
+- resolution: the /decisions description now reads "Open rule readings, the setting each one uses, open checks and recent rulings.", the same parts the home page link names. A routes unit test pins it.
 
 ### [x] [LOW] /config — the Base note on fixed values leaves out the upgrade prices and the Tower range, and "Shop prices" is ambiguous
 - pass: 76 (commit d0f63ae)

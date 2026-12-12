@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 605, cloud tick)
+
+Pass 604 named the Tower range, the base upgrade prices and the Shop card prices in the /config Base note (d0ff850). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 2 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 15 commits ago and less than 48 hours ago, so its window is shut. The top finding is the other pass 76 LOW critique row: the /decisions meta description names the open readings, their settings and the open checks, but not the recent rulings the page lists under "Decided recently" (impact 4, ease 9: 3.6). The description now reads "Open rule readings, the setting each one uses, open checks and recent rulings.", the same parts the home page link names, and a routes unit test pins it. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: the /decisions meta description leaves out the "Decided recently" section
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: change the route description to name the recent rulings
+- issue: #662
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 604, cloud tick)
 
 Pass 603 pinned the cost and hexes left a moveTo event reports (d0f63ae). Critique pass 76 ran at that commit (e51d1ae) and filed 2 LOW rows. No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 0 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 15 commits ago and less than 48 hours ago, so its window is shut. The top finding is the pass 76 LOW critique row: the /config Base note leaves out the Tower range and the base upgrade prices, and "Shop prices" can be read as the Shop I upgrade price (impact 4, ease 9: 3.6). The note now names the range, the base upgrade prices and the Shop card prices; the config e2e pins it. The other pass 76 row (the /decisions meta description) is next. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.

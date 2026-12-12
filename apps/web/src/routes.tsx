@@ -76,8 +76,7 @@ export const routes: readonly Route[] = [
   {
     path: '/decisions',
     title: 'Decisions',
-    description:
-      'The rule readings the game plays with while they wait on the designer, the setting each one uses and the open checks.',
+    description: 'Open rule readings, the setting each one uses, open checks and recent rulings.',
     served: 'page',
     load: decisions.load,
     render: () => <decisions.Page />,

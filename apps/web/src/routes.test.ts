@@ -26,6 +26,12 @@ describe('routes', () => {
     expect(play).not.toMatch(/together|at one screen/)
   })
 
+  it('describes /decisions with the open readings, checks and recent rulings the home page names', () => {
+    expect(routeFor('/decisions').description).toBe(
+      'Open rule readings, the setting each one uses, open checks and recent rulings.',
+    )
+  })
+
   it('finds a route by path and the not-found page for any other path', () => {
     expect(routeFor('/tiles/').path).toBe('/tiles')
     expect(routeFor('/tile')).toBe(notFound)
