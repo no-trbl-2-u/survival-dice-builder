@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 604, cloud tick)
+
+Pass 603 pinned the cost and hexes left a moveTo event reports (d0f63ae). Critique pass 76 ran at that commit (e51d1ae) and filed 2 LOW rows. No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 0 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 15 commits ago and less than 48 hours ago, so its window is shut. The top finding is the pass 76 LOW critique row: the /config Base note leaves out the Tower range and the base upgrade prices, and "Shop prices" can be read as the Shop I upgrade price (impact 4, ease 9: 3.6). The note now names the range, the base upgrade prices and the Shop card prices; the config e2e pins it. The other pass 76 row (the /decisions meta description) is next. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: the /config Base note leaves out the Tower range and upgrade prices; "Shop prices" is ambiguous
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: reword the Base group note in `config.meta.json` and its e2e pin
+- issue: #661
+- fixed: (this commit)
+
+### [ ] [3.6] external-critique: the /decisions meta description leaves out the "Decided recently" section
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: change the route description to name the recent rulings
+
 # Site audit — 2026-12-11 (pass 603, cloud tick)
 
 Pass 602 pinned the face a placed die counts as (9f7a9c8). No issues wait for triage. Critique pass 75 ran 11 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 13 commits ago and less than 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the last 2 survivors pass 598 left in `api/applyAction.ts`. Both are in `moveTo`. The top finding: the `moved` event can report a cost of 1 for any step, and the `revealStepBlocked` event can report the hexes left before the step was paid, and every test stays green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The row 61 lake test in `test/world.test.ts` now pins the full `revealStepBlocked` event (1 hex left). A new test takes a step off the edge that costs 2 out of a Move of 3 and pins the full `moved` event (cost 2, 1 hex left) and the input state unchanged. Each of the 2 mutations fails only these tests, and `RULES-COVERAGE.md` cites them on the 6.7/6.9 and row 61 rows. With this, every pass 598 survivor in `api/applyAction.ts` is either pinned or known to be equivalent. The next pass takes a fresh module (`phases/advance.ts`).

@@ -17,9 +17,9 @@ test('/config: each field has a label, help with its rules section, and plain op
   await expect(page.getByRole('group', { name: 'Milestones' })).toHaveAccessibleDescription(
     'Defeat an elite is always a milestone and has no setting.',
   )
-  // Defense and Shop prices live in the content, not the config (critique pass 75).
+  // Defense stats, upgrade and Shop card prices live in the content, not the config (critique passes 75, 76).
   await expect(page.getByRole('group', { name: 'Base', exact: true })).toHaveAccessibleDescription(
-    'Barricade and Tower costs, health and damage, Shop prices and the currency each enemy gives are fixed in this build and have no field here.',
+    'Barricade and Tower costs, health, damage and range, the base upgrade prices, the Shop card prices and the currency each enemy gives are fixed in this build and have no field here.',
   )
 })
 

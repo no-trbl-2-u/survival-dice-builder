@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Base note on fixed values leaves out the upgrade prices and the Tower range, and "Shop prices" is ambiguous
-- pass: 76 (commit d0f63ae)
-- viewport: desktop
-- category: comprehension
-- observation: The Base note says which values have no field, but it does not name the base upgrade prices (Shop I 4, Training I 3 materials) or the Tower range (2), which also have no field. "Shop prices" can mean the Shop I price in materials or the Shop card price in currency. The note sits in the Base section, away from the Shop section that states the card price.
-- evidence: `packages/content/data/config.meta.json:66` "Barricade and Tower costs, health and damage, Shop prices and the currency each enemy gives are fixed in this build and have no field here."; upgrade costs only in `packages/content/data/upgrades.json:8,32`; Tower range only in `packages/content/data/defenses.json:21`.
-- suggested fix: Reword to "Barricade and Tower costs, health, damage and range, the base upgrade prices, the Shop card price and the currency each enemy gives are fixed in this build and have no field here."
-- source: web-fetch
-
 ### [LOW] /decisions — the meta description leaves out the "Decided recently" section
 - pass: 76 (commit d0f63ae)
 - viewport: desktop
@@ -118,6 +109,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Base note on fixed values leaves out the upgrade prices and the Tower range, and "Shop prices" is ambiguous
+- pass: 76 (commit d0f63ae)
+- viewport: desktop
+- category: comprehension
+- observation: The Base note says which values have no field, but it does not name the base upgrade prices (Shop I 4, Training I 3 materials) or the Tower range (2), which also have no field. "Shop prices" can mean the Shop I price in materials or the Shop card price in currency. The note sits in the Base section, away from the Shop section that states the card price.
+- evidence: `packages/content/data/config.meta.json:66` "Barricade and Tower costs, health and damage, Shop prices and the currency each enemy gives are fixed in this build and have no field here."; upgrade costs only in `packages/content/data/upgrades.json:8,32`; Tower range only in `packages/content/data/defenses.json:21`.
+- suggested fix: Reword to "Barricade and Tower costs, health, damage and range, the base upgrade prices, the Shop card price and the currency each enemy gives are fixed in this build and have no field here."
+- source: web-fetch
+- issue: #661
+- fixed: (this commit)
+- resolution: the Base group note now reads "Barricade and Tower costs, health, damage and range, the base upgrade prices, the Shop card prices and the currency each enemy gives are fixed in this build and have no field here." Shop card prices is plural because cards cost 3, 5 or 8. The config e2e pins the new note.
 
 ### [x] [MED] /config — the intro says any rule value can be changed, but defense and Shop prices have no field
 - pass: 75 (commit 1f9cf15)

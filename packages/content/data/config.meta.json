@@ -63,7 +63,7 @@
   },
   "base": {
     "label": "Base",
-    "help": "Barricade and Tower costs, health and damage, Shop prices and the currency each enemy gives are fixed in this build and have no field here."
+    "help": "Barricade and Tower costs, health, damage and range, the base upgrade prices, the Shop card prices and the currency each enemy gives are fixed in this build and have no field here."
   },
   "base.startingHealth": {
     "label": "Starting base health",
