@@ -111,6 +111,29 @@ describe('Prepare (section 6)', () => {
     expect(s.players[0]!.deck).toHaveLength(0)
   })
 
+  it('6.1, 6.5 a deck of 5 draws a hand under 6.1; a deck of fewer than 5 draws all of it under 6.5', () => {
+    /** The cardsDrawn events of emptying the hand of `s`, one discard at a time. */
+    const drawsAfterHand = (s: GameState) => {
+      const drawn: unknown[] = []
+      for (let i = 0; i < 5; i++) {
+        const r = applyAction(s, { type: 'discardCard', card: s.players[0]!.hand[0]!.id })
+        s = r.state
+        drawn.push(...r.events.filter((e) => e.type === 'cardsDrawn'))
+      }
+      return drawn
+    }
+    const s = started(3)
+    const deck = s.players[0]!.deck
+    expect(deck).toHaveLength(5)
+    expect(drawsAfterHand(s)).toEqual([
+      { type: 'cardsDrawn', rule: '6.1', player: 'p1', cards: deck.map((c) => c.id) },
+    ])
+    const short = { ...s, players: [{ ...s.players[0]!, deck: deck.slice(0, 2) }] }
+    expect(drawsAfterHand(short)).toEqual([
+      { type: 'cardsDrawn', rule: '6.5', player: 'p1', cards: deck.slice(0, 2).map((c) => c.id) },
+    ])
+  })
+
   it('6.6, 7.1-7.2 an empty deck and hand end Prepare; Combat shuffles and turns the deck', () => {
     const s = until(withGrunt(3), (x) => x.phase === 'combat')
     expect(s.players[0]!.orientation).toBe('bottom')

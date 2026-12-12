@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-12 (pass 607, cloud tick)
+
+Pass 606 pinned the Combat v3 hand order in co-op (811849f). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 4 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 18 commits ago and about 44 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass rechecks the pass 606 survivors in `phases/advance.ts`. Setting `turnFresh: false` when setup ends now fails the 16.8 Prepare order test, so that survivor is killed (dropping the key is equivalent: `createGame` already sets it). The top finding: a Prepare draw can report rule 6.1 for every hand, even a short deck that draws all of its cards under 6.5, and all 410 tests stay green (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/api.test.ts` empties a hand over a deck of exactly 5 (one 6.1 draw of those 5 cards) and over a deck of 2 (one 6.5 draw of both). It fails both the always-6.1 mutation and the `<=` boundary mutation, and `RULES-COVERAGE.md` cites it on the 6.1-6.6 row. Survivors left for later passes: the `buildsLeft` check in a Combat v3 Build, `current: 0` at the start of Combat, at the siege (both models) and at the end of the round, the Tower filter on the tower queue, the knocked-out check on a Combat v3 hand and in `hasTurns`, and `rerollsLeft: 0` after the last reroll.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the rule a Prepare draw reports (6.1 or 6.5) is unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: empty a hand over a deck of 5 and a deck of 2, pin the full cardsDrawn events
+- issue: #664
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 606, cloud tick)
 
 Pass 605 named the recent rulings in the /decisions meta description (b17caec). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 3 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 48 ran 17 commits ago and about 41 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `phases/advance.ts`, which no pass had mutated (32 mutations, 12 survivors across the engine, bot and sim suites). The top finding: under Combat v3, the default Combat model, `engageCombatStep` can drop its `turnFresh` check, so a player draws the whole deck before the next seat, and every test stays green. The only 16.4 test pins the exchange model (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new test in `test/coop.test.ts` plays a 2-player run under the default config and pins the Combat draw order p1, p2, p1, p2. The mutation fails it, and `RULES-COVERAGE.md` cites it on the 16.4 row. Survivors left for later passes: the `turnFresh` set when setup ends, the `buildsLeft` check in a Combat v3 Build, the 6.5/6.1 rule on a Prepare draw, `current: 0` at the start of Combat, at the siege (both models) and at the end of the round, the Tower filter on the tower queue, the knocked-out check on a Combat v3 hand and in `hasTurns`, and `rerollsLeft: 0` after the last reroll. Some may be equivalent; the next pass checks them.
