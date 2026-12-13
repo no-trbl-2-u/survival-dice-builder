@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — no page says the player picks the base hex where their figure starts or comes back
-- pass: 77 (commit cdf3e8d)
-- viewport: desktop
-- category: comprehension
-- observation: /play opens with "Click a highlighted base hex to place your figure" and asks the same after a knockout. The "What you have" block on / gives health, dice, Skills and deck but no start position, and the knockout line says the player "comes back ... on a free base hex", which reads as automatic.
-- evidence: `apps/web/src/play/nextStep.ts:44-47`; `packages/content/src/ruleText.ts:39` "A player at 0 health is knocked out and comes back at the start of the next round on a free base hex, with ..."
-- suggested fix: Add "Each player places their figure on a free base hex." to "What you have", and make the knockout line read "on a free base hex of their choice".
-- source: web-fetch
-
 ### [LOW] /config — the "Rungs per extra enemy" help leaves out the extra elite
 - pass: 77 (commit cdf3e8d)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — no page says the player picks the base hex where their figure starts or comes back
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: comprehension
+- observation: /play opens with "Click a highlighted base hex to place your figure" and asks the same after a knockout. The "What you have" block on / gives health, dice, Skills and deck but no start position, and the knockout line says the player "comes back ... on a free base hex", which reads as automatic.
+- evidence: `apps/web/src/play/nextStep.ts:44-47`; `packages/content/src/ruleText.ts:39` "A player at 0 health is knocked out and comes back at the start of the next round on a free base hex, with ..."
+- suggested fix: Add "Each player places their figure on a free base hex." to "What you have", and make the knockout line read "on a free base hex of their choice".
+- source: web-fetch
+- issue: #674
+- fixed: (this commit)
 
 ### [x] [LOW] /play — the next-step banner calls the Skill draft, the Skill swap and the starter return a "Reward" phase
 - pass: 77 (commit cdf3e8d)

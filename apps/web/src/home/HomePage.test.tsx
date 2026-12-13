@@ -83,7 +83,9 @@ describe('HomePage', () => {
   it('says what a player starts with and how a round turns over, before how a run goes', () => {
     render(<HomePage />)
     expect(screen.getAllByRole('heading', { name: 'What you have' })[0]).toBeTruthy()
-    const start = screen.getAllByText(/^You start with 15 health, 1 action die/)[0]
+    const start = screen.getAllByText(
+      /^You start on a free base hex of your choice, with 15 health, 1 action die/,
+    )[0]
     expect(start?.textContent).toMatch(
       /Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest\./,
     )
@@ -147,7 +149,7 @@ describe('HomePage', () => {
     render(<HomePage />)
     expect(
       screen.getAllByText(
-        /knocked out and comes back at the start of the next round on a free base hex, with half/,
+        /knocked out and comes back at the start of the next round on a free base hex of their choice, with half/,
       )[0],
     ).toBeTruthy()
     expect(screen.getAllByText(/for 1 to 4 players/)[0]).toBeTruthy()

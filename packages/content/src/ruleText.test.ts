@@ -203,14 +203,14 @@ describe('rule text from config', () => {
 
   it('knockout: the return share and the losses follow config (Spec v2 14.2, 14.4)', () => {
     expect(knockoutText(base)).toBe(
-      'A player at 0 health is knocked out and comes back at the start of the next round on a free base hex, with half of their maximum health, rounded up. If no base hex is free, they stay out 1 more round. They lose all their materials and currency.',
+      'A player at 0 health is knocked out and comes back at the start of the next round on a free base hex of their choice, with half of their maximum health, rounded up. If no base hex is free, they stay out 1 more round. They lose all their materials and currency.',
     )
     const kept = With((c) => ({
       ...c,
       knockout: { returnHealthDivisor: 3, loseMaterials: false, loseCurrency: false },
     }))
     expect(knockoutText(kept)).toBe(
-      'A player at 0 health is knocked out and comes back at the start of the next round on a free base hex, with 1/3 of their maximum health, rounded up. If no base hex is free, they stay out 1 more round.',
+      'A player at 0 health is knocked out and comes back at the start of the next round on a free base hex of their choice, with 1/3 of their maximum health, rounded up. If no base hex is free, they stay out 1 more round.',
     )
   })
 
@@ -257,7 +257,7 @@ describe('rule text from config', () => {
 
   it('start: health, dice, starter Skills, deck and hand size follow config (4.7-4.10, 6.1)', () => {
     expect(startText(base, defaultContent)).toBe(
-      'You start with 15 health, 1 action die and 4 Skills your dice can fire: ' +
+      'You start on a free base hex of your choice, with 15 health, 1 action die and 4 Skills your dice can fire: ' +
         'Strike (Sword: 2 damage to 1 enemy within 1 hex), Shot (Bow: 1 damage to 1 enemy within 2 hexes), Mend (Wand: heal 1 health) and Guard (Shield: gain 2 guard). ' +
         'An action die has 6 faces: Sword, Wand, Bow, Shield, Star (fits any Skill slot) and Blank (no effect). ' +
         'The Guard Skill gives you guard: points that take enemy damage before your health and are lost when the engagement ends. ' +

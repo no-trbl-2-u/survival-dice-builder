@@ -26,8 +26,8 @@ export function goalText(): string {
 
 /**
  * What happens to a player at 0 health: when and where they come back, with what health, and
- * what they lose. A player who finds no free base hex stays out 1 more round, as
- * `returnKnockedOut` plays it.
+ * what they lose. The player picks the free base hex, as in the setup placement. A player who
+ * finds no free base hex stays out 1 more round, as `returnKnockedOut` plays it.
  *
  * @rule 14.2, 14.4, core loop v2 (knockout), OPEN-QUESTIONS row 55
  */
@@ -36,7 +36,7 @@ export function knockoutText(config: GameConfig): string {
   const health = `${share(k.returnHealthDivisor)} of their maximum health, rounded up`
   const items = [k.loseMaterials && 'materials', k.loseCurrency && 'currency'].filter(Boolean)
   const lost = items.length > 0 ? ` They lose all their ${items.join(' and ')}.` : ''
-  return `A player at 0 health is knocked out and comes back at the start of the next round on a free base hex, with ${health}. If no base hex is free, they stay out 1 more round.${lost}`
+  return `A player at 0 health is knocked out and comes back at the start of the next round on a free base hex of their choice, with ${health}. If no base hex is free, they stay out 1 more round.${lost}`
 }
 
 /**
@@ -1109,9 +1109,9 @@ const combatOptionClause = (o: CombatOption): string => {
 }
 
 /**
- * What each player starts a run with: health, action dice, starter Skills, and the starter
- * deck with its hand size, what each card half is for and what each starter card does in
- * Prepare and, under the engage model, in Combat.
+ * What each player starts a run with: a free base hex of their choice for their figure, health,
+ * action dice, starter Skills, and the starter deck with its hand size, what each card half is
+ * for and what each starter card does in Prepare and, under the engage model, in Combat.
  *
  * @rule 4.7-4.10, 6.1, 6.2, 7.7, Table 2, Table 3
  */
@@ -1174,7 +1174,7 @@ export function startText(config: GameConfig, content: Pick<Content, 'cards' | '
   }
   const faces = FaceSchema.options.map((f) => note[f] ?? f)
   return (
-    `You start with ${maxHealth} health, ${plural(startingDice, 'action die', 'action dice')} and ${plural(skills.length, 'Skill', 'Skills')} your dice can fire: ${andList(skills)}. ` +
+    `You start on a free base hex of your choice, with ${maxHealth} health, ${plural(startingDice, 'action die', 'action dice')} and ${plural(skills.length, 'Skill', 'Skills')} your dice can fire: ${andList(skills)}. ` +
     `An action die has ${faces.length} faces: ${andList(faces)}.${guard} ` +
     `Your deck holds ${plural(total, 'card', 'cards')}: ${cards}.${hand} ` +
     'Each card has two halves: the top half is for Prepare, the bottom half for Combat.' +
