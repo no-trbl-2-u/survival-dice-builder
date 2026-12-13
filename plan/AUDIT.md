@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 618, cloud tick)
+
+Pass 617 said the player picks the free base hex they start on and come back to (8774666). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 5 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 11 commits ago and under 48 hours ago, so its window is shut. The top finding is critique pass 77's last LOW row: the /config "Rungs per extra enemy" help says each spawn node spawns 1 more enemy, but `notorietyDay` also gives each elite spawn node 1 more elite for the same rungs (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The help now reads "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs." `configMetaText.test.ts` pins it. The remaining Pending critique rows all wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the /config "Rungs per extra enemy" help leaves out the extra elite
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: name the extra elite in the `calendar.notoriety.rungsPerGrunt` help in `config.meta.json`
+- issue: #675
+- fixed: (this commit)
+
 # Site audit — 2026-12-13 (pass 617, cloud tick)
 
 Pass 616 relabelled the Skill draft and the starter return in the /play banner (a6edd58). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 4 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 10 commits ago and under 48 hours ago, so its window is shut. The top finding is critique pass 77's LOW row: no page says the player picks the base hex where their figure starts or comes back, though /play asks for it (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `startText` now opens "You start on a free base hex of your choice, with ..." and `knockoutText` says the player comes back "on a free base hex of their choice". `ruleText.test.ts` and `HomePage.test.tsx` pin both.

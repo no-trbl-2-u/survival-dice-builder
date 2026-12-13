@@ -366,6 +366,13 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(help).not.toContain('another enemy')
   })
 
+  it('the rungs per extra enemy help names the extra elite too (critique pass 77)', () => {
+    const help = defaultConfigMeta['calendar.notoriety.rungsPerGrunt']?.help ?? ''
+    expect(help).toContain('Each spawn node spawns 1 more grunt')
+    expect(help).toContain('each elite spawn node 1 more elite')
+    expect(help).toContain('for every this many rungs')
+  })
+
   it('the Build levels help names the Build numeral, not the card level (critique pass 46)', () => {
     const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
     expect(help).toContain(

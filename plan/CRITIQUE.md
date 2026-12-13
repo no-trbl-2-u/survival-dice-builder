@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the "Rungs per extra enemy" help leaves out the extra elite
-- pass: 77 (commit cdf3e8d)
-- viewport: desktop
-- category: comprehension
-- observation: The field help says each spawn node spawns 1 more enemy for every so many rungs. The engine also gives each elite spawn node 1 more elite for the same rungs. The Notoriety rule line covers both; the field help does not.
-- evidence: `packages/content/data/config.meta.json:289-292` "Each spawn node spawns 1 more enemy for every this many rungs."; `packages/engine/src/enemies/calendar.ts:137-138` `grunts: 1 + extra, elites: 1 + extra`.
-- suggested fix: Help: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs."
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the "Rungs per extra enemy" help leaves out the extra elite
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: comprehension
+- observation: The field help says each spawn node spawns 1 more enemy for every so many rungs. The engine also gives each elite spawn node 1 more elite for the same rungs. The Notoriety rule line covers both; the field help does not.
+- evidence: `packages/content/data/config.meta.json:289-292` "Each spawn node spawns 1 more enemy for every this many rungs."; `packages/engine/src/enemies/calendar.ts:137-138` `grunts: 1 + extra, elites: 1 + extra`.
+- suggested fix: Help: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs."
+- source: web-fetch
+- issue: #675
+- fixed: (this commit)
 
 ### [x] [LOW] / — no page says the player picks the base hex where their figure starts or comes back
 - pass: 77 (commit cdf3e8d)

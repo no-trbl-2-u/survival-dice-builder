@@ -288,7 +288,7 @@
   },
   "calendar.notoriety.rungsPerGrunt": {
     "label": "Rungs per extra enemy",
-    "help": "Each spawn node spawns 1 more enemy for every this many rungs.",
+    "help": "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs.",
     "rule": "7.3 (Event Calendar experiment)",
     "range": [1, 10]
   },
