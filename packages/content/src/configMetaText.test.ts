@@ -332,6 +332,17 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(help).not.toMatch(/\b(raids|calm days|boons|calm dawn|harvest and feast)\b/)
   })
 
+  it('the Event Calendar help says a Sundial lap leaves 0-enemy counts at 0, as the lap help does (critique pass 77)', () => {
+    const help = defaultConfigMeta['calendar.system']?.help ?? ''
+    expect(help).toContain(
+      'each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty.',
+    )
+    expect(help).not.toContain('each lap makes every day harder')
+    expect(defaultConfigMeta['calendar.sundial.eraEvery']?.help).toContain(
+      'rises by 1, unless it is 0.',
+    )
+  })
+
   it('the Event Calendar help names Notoriety ladder and the fields that set each step (critique passes 47, 55)', () => {
     const help = defaultConfigMeta['calendar.system']?.help ?? ''
     expect(help).toContain('Notoriety ladder: the threat climbs 1 rung every so many rounds')

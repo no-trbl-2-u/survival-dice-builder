@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the Event Calendar help says each Sundial lap makes every day harder; the Sundial lap help and the engine leave 0-enemy days at 0
-- pass: 77 (commit cdf3e8d)
-- viewport: desktop
-- category: voice
-- observation: The Event Calendar help says each lap of the Sundial makes every day harder. The Sundial lap help on the same page says a grunt or elite count rises only "unless it is 0", and the engine agrees, so Dawn (0 grunts, 0 elites) never gets harder. Two help texts on one page disagree.
-- evidence: `packages/content/data/config.meta.json:222` "Sundial: a ring of 8 days, among them Dawn (no enemies), Harvest, Feast and Blood Moon; each lap makes every day harder."; `config.meta.json:251` "After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0."; `packages/engine/src/enemies/calendar.ts:64` `const up = (n) => (n > 0 ? n + era : 0)`.
-- suggested fix: Change "each lap makes every day harder" to "each lap adds 1 grunt or elite to every day that spawns them".
-- source: web-fetch
-
 ### [LOW] /config — the target order line says the tie goes to a player first, but a player at equal distance never wins
 - pass: 77 (commit cdf3e8d)
 - viewport: desktop
@@ -145,6 +136,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the Event Calendar help says each Sundial lap makes every day harder; the Sundial lap help and the engine leave 0-enemy days at 0
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: voice
+- observation: The Event Calendar help says each lap of the Sundial makes every day harder. The Sundial lap help on the same page says a grunt or elite count rises only "unless it is 0", and the engine agrees, so Dawn (0 grunts, 0 elites) never gets harder. Two help texts on one page disagree.
+- evidence: `packages/content/data/config.meta.json:222` "Sundial: a ring of 8 days, among them Dawn (no enemies), Harvest, Feast and Blood Moon; each lap makes every day harder."; `config.meta.json:251` "After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0."; `packages/engine/src/enemies/calendar.ts:64` `const up = (n) => (n > 0 ? n + era : 0)`.
+- suggested fix: Change "each lap makes every day harder" to "each lap adds 1 grunt or elite to every day that spawns them".
+- source: web-fetch
+- issue: #671
+- fixed: (this commit)
+- resolution: the Event Calendar help now reads "each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty.", which agrees with the Sundial lap help and the engine. A content unit test pins both help texts.
 
 ### [x] [LOW] /decisions — the meta description leaves out the "Decided recently" section
 - pass: 76 (commit d0f63ae)

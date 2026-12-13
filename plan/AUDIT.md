@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 614, cloud tick)
+
+Pass 613 pinned a tile-count problem being reported against tiles.json (cdf3e8d). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran under 48 hours and fewer than 20 commits ago, so its window is shut. The top finding is critique pass 77's MED row: the /config Event Calendar help said each Sundial lap makes every day harder, but the Sundial lap help and the engine (`calendar.ts` `up`) leave a 0 count at 0, so Dawn never gets harder (impact 5, ease 9: 4.5, x1.5 MED critique bias: 6.75). The help now reads "each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty." A test in `configMetaText.test.ts` pins the new wording and the lap help it agrees with.
+
+## Top 5 findings (scored)
+
+### [x] [6.8] external-critique: the Event Calendar help says each Sundial lap makes every day harder
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: reword the Sundial clause in `calendar.system` help to match the lap help
+- issue: #671
+- fixed: (this commit)
+
 # Site audit — 2026-12-12 (pass 613, cloud tick)
 
 Pass 612 pinned a smallest config value equal to its largest being accepted (ad96ff0). No issues wait for triage and no issue carries loop:do. Critique pass 76 ran 11 commits ago and less than 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 5 commits ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This pass takes the pass 612 survivor in `packages/content/src/configRefs.ts`: a tile-count problem's `file: 'tiles.json'` tag. /config ignores the tag, but `loadContent` uses it to report the error against `tiles.json` with the path `tiles`, not against `config.default.json` at `tiles.core`. Dropping it keeps every test green (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). A new test in `load.test.ts` removes one core tile from the default tile set and pins the only error: `tiles.json: tiles: config needs 5 core tiles; the tile set has 4`. The mutation fails only this test. With this, every pass 612 survivor in `configRefs.ts` is pinned.
