@@ -124,6 +124,12 @@ describe('experience and levels (8.1-8.5)', () => {
     const [s] = damageEnemy(home({ enemies: [elite] }), 'e1', 1, 'p1')
     expect([s.experience, s.players[0]!.currency, s.progress.elitesDefeated]).toEqual([4, 4, 1])
   })
+
+  it('Table 5 a grunt defeat does not count as an elite defeated', () => {
+    const [s] = damageEnemy(home({ enemies: [grunt] }), 'e1', 2, 'p1')
+    expect(s.enemies).toEqual([])
+    expect(s.progress.elitesDefeated).toBe(0)
+  })
 })
 
 describe('supplies (4.12)', () => {

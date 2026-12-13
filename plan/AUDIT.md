@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 621, cloud tick)
+
+Pass 620 pinned a saved group where the default is null being kept for the schema (a1f26db). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 8 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 14 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 620 left no open runner-up, so this fresh pass mutated five files no earlier pass had mutated: `gather/gather.ts` (7 mutations), `progression/levels.ts` and `progression/supplies.ts` (11), `enemies/pathing.ts` (4) and `progression/experience.ts` (9). Every mutation failed a test; dropping the visited check in `pathNextTo` makes the search run without end, so it hangs rather than passing. One kill is weak: counting every defeat, grunts too, in `progress.elitesDefeated` failed only the p6, p7, p8 and p23 golden replay hashes, which do not say why, and a grunt defeat would then meet the "Defeat an elite" milestone (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `progression.test.ts` defeats a grunt and pins that `elitesDefeated` stays 0. The mutation fails this test.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: a grunt defeat not counting as an elite defeated is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: defeat a grunt in `progression.test.ts` and pin `progress.elitesDefeated` at 0
+- issue: #678
+- fixed: (this commit)
+
 # Site audit — 2026-12-13 (pass 620, cloud tick)
 
 Pass 619 pinned filling a key missing inside a saved config group (3a2580e). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 7 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 13 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. So this pass takes pass 619's open runner-up: `withConfigDefaults` keeps a saved group where the default config has `null` (such as `clock.forcedRevealEvery`) and returns it for the schema to reject, but no test pins it; dropping the `!isGroup(defaults)` guard makes it throw instead and every test stayed green (impact 1, ease 8: 0.8; below 3.0, but expand's window is shut). A new test in `configDefaults.test.ts` saves `{ every: 3 }` at `clock.forcedRevealEvery` and pins that it comes back unchanged and the schema rejects it. The mutation fails only this test.
