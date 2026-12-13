@@ -1,13 +1,58 @@
 # Critique log
 
-> Last pass: 2026-12-12 at commit d0f63ae
-> Pass count: 76
+> Last pass: 2026-12-13 at commit cdf3e8d
+> Pass count: 77
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the Event Calendar help says each Sundial lap makes every day harder; the Sundial lap help and the engine leave 0-enemy days at 0
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: voice
+- observation: The Event Calendar help says each lap of the Sundial makes every day harder. The Sundial lap help on the same page says a grunt or elite count rises only "unless it is 0", and the engine agrees, so Dawn (0 grunts, 0 elites) never gets harder. Two help texts on one page disagree.
+- evidence: `packages/content/data/config.meta.json:222` "Sundial: a ring of 8 days, among them Dawn (no enemies), Harvest, Feast and Blood Moon; each lap makes every day harder."; `config.meta.json:251` "After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0."; `packages/engine/src/enemies/calendar.ts:64` `const up = (n) => (n > 0 ? n + era : 0)`.
+- suggested fix: Change "each lap makes every day harder" to "each lap adds 1 grunt or elite to every day that spawns them".
+- source: web-fetch
+
+### [LOW] /config — the target order line says the tie goes to a player first, but a player at equal distance never wins
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: comprehension
+- observation: The Enemy target order line first says an enemy turns to a player only when the player is at least 2 hexes nearer, then says that between equally near targets an enemy picks a player first. Read literally, the two sentences conflict. The engine adds the 2-hex pull to the player's distance before the tie-break, and the line does not say so.
+- evidence: `packages/content/src/ruleText.ts:619-624` "Enemies head for the nearest Barricade, Tower or base hex and turn to a player only when the player is at least 2 hexes nearer. Between equally near targets they pick a player, then a Tower, then a Barricade, then the base."; `packages/engine/src/enemies/targets.ts:51-53` (`rankDistance` adds `playerPullDistance` for a player).
+- suggested fix: Say "A player exactly 2 hexes nearer ties with the structure and wins the tie. Other ties go to a Tower, then a Barricade, then the base."
+- source: web-fetch
+
+### [LOW] /play — the next-step banner calls the Skill draft, the Skill swap and the starter return a "Reward" phase
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: voice
+- observation: The banner labels three steps "Reward". No other page uses that word: / and the draft dialog say "Skill draft", and the phase bar shows only Prepare and Combat. Returning a starter card after a Shop buy is a cost, not a reward.
+- evidence: `apps/web/src/play/nextStep.ts:41-43` `step('Reward', 'Choose a Skill to keep')`, `step('Reward', 'Choose a Skill to replace')`, `step('Reward', 'Choose a starter card to return')`; draft dialog title "Skill draft: keep a Skill" (`packages/content/src/ruleText.ts`).
+- suggested fix: Label the draft and swap steps "Skill draft" and the starter-return step "Shop".
+- source: web-fetch
+
+### [LOW] / — no page says the player picks the base hex where their figure starts or comes back
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: comprehension
+- observation: /play opens with "Click a highlighted base hex to place your figure" and asks the same after a knockout. The "What you have" block on / gives health, dice, Skills and deck but no start position, and the knockout line says the player "comes back ... on a free base hex", which reads as automatic.
+- evidence: `apps/web/src/play/nextStep.ts:44-47`; `packages/content/src/ruleText.ts:39` "A player at 0 health is knocked out and comes back at the start of the next round on a free base hex, with ..."
+- suggested fix: Add "Each player places their figure on a free base hex." to "What you have", and make the knockout line read "on a free base hex of their choice".
+- source: web-fetch
+
+### [LOW] /config — the "Rungs per extra enemy" help leaves out the extra elite
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: comprehension
+- observation: The field help says each spawn node spawns 1 more enemy for every so many rungs. The engine also gives each elite spawn node 1 more elite for the same rungs. The Notoriety rule line covers both; the field help does not.
+- evidence: `packages/content/data/config.meta.json:289-292` "Each spawn node spawns 1 more enemy for every this many rungs."; `packages/engine/src/enemies/calendar.ts:137-138` `grunts: 1 + extra, elites: 1 + extra`.
+- suggested fix: Help: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs."
+- source: web-fetch
 
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
