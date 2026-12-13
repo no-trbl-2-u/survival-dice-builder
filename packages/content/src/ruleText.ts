@@ -673,13 +673,17 @@ export function enemyMoveText(config: GameConfig): string {
 
 /**
  * Which target an enemy heads for: the nearest structure, a player only when much nearer, and
- * the tie-break order only between equally near targets.
+ * the tie-break order only between tied targets. With a pull, a player counts as that many hexes
+ * farther (`rankDistance`), so a player exactly that many hexes nearer ties with a structure and
+ * the tie-break decides.
  *
  * @rule 9.3, OPEN-QUESTIONS rows 15, 56
  */
 export function targetOrderText(config: GameConfig): string {
   const order = config.rulings.targetTieBreak.map((t) => TARGET_NAME[t]).join(', then ')
-  return `${targetText(config)} Between equally near targets they pick ${order}.`
+  const pull = config.rulings.playerPullDistance
+  if (pull === 0) return `${targetText(config)} Between equally near targets they pick ${order}.`
+  return `${targetText(config)} A player exactly ${plural(pull, 'hex', 'hexes')} nearer ties with a structure. Between tied targets they pick ${order}.`
 }
 
 /**

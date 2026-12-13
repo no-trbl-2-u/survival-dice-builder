@@ -711,7 +711,7 @@ describe('rule text from config', () => {
 
   it('target order: nearest structure first, pull distance, tie-break only for ties (9.3)', () => {
     expect(targetOrderText(base)).toBe(
-      'Enemies head for the nearest Barricade, Tower or base hex and turn to a player only when the player is at least 2 hexes nearer. Between equally near targets they pick a player, then a Tower, then a Barricade, then the base.',
+      'Enemies head for the nearest Barricade, Tower or base hex and turn to a player only when the player is at least 2 hexes nearer. A player exactly 2 hexes nearer ties with a structure. Between tied targets they pick a player, then a Tower, then a Barricade, then the base.',
     )
     const plain = With((c) => ({
       ...c,
@@ -724,6 +724,8 @@ describe('rule text from config', () => {
     expect(targetOrderText(plain)).toBe(
       'Enemies head for the nearest Barricade, Tower, base hex or player. Between equally near targets they pick the base, then a Tower, then a Barricade, then a player.',
     )
+    const one = With((c) => ({ ...c, rulings: { ...c.rulings, playerPullDistance: 1 } }))
+    expect(targetOrderText(one)).toMatch(/A player exactly 1 hex nearer ties with a structure\./)
   })
 
   it('enemy move: the hexes each enemy moves follow config, and the field shows the target order (7.5)', () => {

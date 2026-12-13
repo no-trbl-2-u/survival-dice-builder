@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 615, cloud tick)
+
+Pass 614 reworded the Sundial clause in the Event Calendar help (4fecd18). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 2 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 9 commits ago and under 48 hours ago, so its window is shut. The top finding is critique pass 77's LOW row on the /config target order line: it says an enemy turns to a player only when the player is at least 2 hexes nearer, then that equally near targets go to a player first, without saying that `rankDistance` adds the 2-hex pull before the tie-break (impact 4, ease 9: 3.6). With a pull above 0, `targetOrderText` now adds "A player exactly 2 hexes nearer ties with a structure." and says "Between tied targets"; with no pull the line is unchanged. `ruleText.test.ts` pins the default line and a 1-hex pull.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: the /config target order line does not say a player exactly 2 hexes nearer ties
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: name the tie in `targetOrderText` when the pull is above 0
+- issue: #672
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: the /play next-step banner calls the Skill draft, swap and starter return "Reward"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: relabel the steps in `apps/web/src/play/nextStep.ts`
+
 # Site audit — 2026-12-13 (pass 614, cloud tick)
 
 Pass 613 pinned a tile-count problem being reported against tiles.json (cdf3e8d). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran under 48 hours and fewer than 20 commits ago, so its window is shut. The top finding is critique pass 77's MED row: the /config Event Calendar help said each Sundial lap makes every day harder, but the Sundial lap help and the engine (`calendar.ts` `up`) leave a 0 count at 0, so Dawn never gets harder (impact 5, ease 9: 4.5, x1.5 MED critique bias: 6.75). The help now reads "each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty." A test in `configMetaText.test.ts` pins the new wording and the lap help it agrees with.

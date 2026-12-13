@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the target order line says the tie goes to a player first, but a player at equal distance never wins
-- pass: 77 (commit cdf3e8d)
-- viewport: desktop
-- category: comprehension
-- observation: The Enemy target order line first says an enemy turns to a player only when the player is at least 2 hexes nearer, then says that between equally near targets an enemy picks a player first. Read literally, the two sentences conflict. The engine adds the 2-hex pull to the player's distance before the tie-break, and the line does not say so.
-- evidence: `packages/content/src/ruleText.ts:619-624` "Enemies head for the nearest Barricade, Tower or base hex and turn to a player only when the player is at least 2 hexes nearer. Between equally near targets they pick a player, then a Tower, then a Barricade, then the base."; `packages/engine/src/enemies/targets.ts:51-53` (`rankDistance` adds `playerPullDistance` for a player).
-- suggested fix: Say "A player exactly 2 hexes nearer ties with the structure and wins the tie. Other ties go to a Tower, then a Barricade, then the base."
-- source: web-fetch
-
 ### [LOW] /play — the next-step banner calls the Skill draft, the Skill swap and the starter return a "Reward" phase
 - pass: 77 (commit cdf3e8d)
 - viewport: desktop
@@ -136,6 +127,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the target order line says the tie goes to a player first, but a player at equal distance never wins
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: comprehension
+- observation: The Enemy target order line first says an enemy turns to a player only when the player is at least 2 hexes nearer, then says that between equally near targets an enemy picks a player first. Read literally, the two sentences conflict. The engine adds the 2-hex pull to the player's distance before the tie-break, and the line does not say so.
+- evidence: `packages/content/src/ruleText.ts:619-624` "Enemies head for the nearest Barricade, Tower or base hex and turn to a player only when the player is at least 2 hexes nearer. Between equally near targets they pick a player, then a Tower, then a Barricade, then the base."; `packages/engine/src/enemies/targets.ts:51-53` (`rankDistance` adds `playerPullDistance` for a player).
+- suggested fix: Say "A player exactly 2 hexes nearer ties with the structure and wins the tie. Other ties go to a Tower, then a Barricade, then the base."
+- source: web-fetch
+- issue: #672
+- fixed: (this commit)
+- resolution: with a pull above 0 the line now adds "A player exactly 2 hexes nearer ties with a structure." and the tie-break sentence reads "Between tied targets they pick ...". With no pull the old sentence stays. A content unit test pins the default line and a 1-hex pull.
 
 ### [x] [MED] /config — the Event Calendar help says each Sundial lap makes every day harder; the Sundial lap help and the engine leave 0-enemy days at 0
 - pass: 77 (commit cdf3e8d)
