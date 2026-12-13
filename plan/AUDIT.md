@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 622, cloud tick)
+
+Pass 621 pinned a grunt defeat not counting as an elite defeated (d6db170). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 9 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 15 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 621 left no open runner-up, so this fresh pass mutated `apps/web/src/map/geometry.ts`, which places every hex on the /play, /debug and Tile sheet maps and which no pass had mutated (8 mutations, 6 survivors against the whole web unit suite). Its tests pinned only the origin hex and the corner count: changing the 1.5 column step or the root-3 row step, turning the hexes pointy-top, rounding corners to whole pixels, swapping cos for sin, or drawing corners from the center's x all stayed green, and no e2e test measures hex positions (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `geometry.test.ts` pin the east and south neighbour centers, that all 6 neighbour centers sit root 3 sizes away so tiles meet edge to edge, and the exact corner string around an off-origin center. All 8 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: hex pixel layout and corner points are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin neighbour pixel centers, the edge-to-edge spacing and the exact corner string in `geometry.test.ts`
+- issue: #679
+- fixed: (this commit)
+
 # Site audit — 2026-12-13 (pass 621, cloud tick)
 
 Pass 620 pinned a saved group where the default is null being kept for the schema (a1f26db). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 8 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 14 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 620 left no open runner-up, so this fresh pass mutated five files no earlier pass had mutated: `gather/gather.ts` (7 mutations), `progression/levels.ts` and `progression/supplies.ts` (11), `enemies/pathing.ts` (4) and `progression/experience.ts` (9). Every mutation failed a test; dropping the visited check in `pathNextTo` makes the search run without end, so it hangs rather than passing. One kill is weak: counting every defeat, grunts too, in `progress.elitesDefeated` failed only the p6, p7, p8 and p23 golden replay hashes, which do not say why, and a grunt defeat would then meet the "Defeat an elite" milestone (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new test in `progression.test.ts` defeats a grunt and pins that `elitesDefeated` stays 0. The mutation fails this test.
