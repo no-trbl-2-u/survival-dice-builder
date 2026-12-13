@@ -48,6 +48,15 @@ describe('withConfigDefaults', () => {
     expect(GameConfigSchema.parse(withConfigDefaults(raw)).combat.model).toBe('exchange')
   })
 
+  it('keeps a saved group where the default is null, for the schema to reject', () => {
+    const raw = JSON.parse(JSON.stringify(defaultContent.config))
+    raw.clock.forcedRevealEvery = { every: 3 }
+    expect(defaultContent.config.clock.forcedRevealEvery).toBeNull()
+    const filled = withConfigDefaults(raw) as typeof raw
+    expect(filled.clock.forcedRevealEvery).toEqual({ every: 3 })
+    expect(GameConfigSchema.safeParse(filled).success).toBe(false)
+  })
+
   it('keeps lists and wrong values as they are', () => {
     const raw = { player: { starterSkills: ['strike'] }, miniatureLimit: 'x' }
     const filled = withConfigDefaults(raw) as typeof raw

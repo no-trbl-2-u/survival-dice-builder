@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 620, cloud tick)
+
+Pass 619 pinned filling a key missing inside a saved config group (3a2580e). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 7 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 13 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. So this pass takes pass 619's open runner-up: `withConfigDefaults` keeps a saved group where the default config has `null` (such as `clock.forcedRevealEvery`) and returns it for the schema to reject, but no test pins it; dropping the `!isGroup(defaults)` guard makes it throw instead and every test stayed green (impact 1, ease 8: 0.8; below 3.0, but expand's window is shut). A new test in `configDefaults.test.ts` saves `{ every: 3 }` at `clock.forcedRevealEvery` and pins that it comes back unchanged and the schema rejects it. The mutation fails only this test.
+
+## Top 5 findings (scored)
+
+### [x] [0.8] tests: a saved group where the default is null is unpinned
+- category: tests
+- impact: 1
+- ease: 8
+- next: pass an object at `clock.forcedRevealEvery` and pin that it is returned for the schema to reject, not thrown on
+- issue: #677
+- fixed: (this commit)
+
 # Site audit — 2026-12-13 (pass 619, cloud tick)
 
 Pass 618 named the extra elite in the /config Rungs per extra enemy help (05e87e6). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 6 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 12 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `packages/content/src/configDefaults.ts`, which fills the keys a saved config lacks from the default config (6 mutations against the content, /config and /play suites, 3 survivors). Two survivors are equivalent or nearly so: dropping the `!isGroup(defaults)` guard only differs when a saved group sits where the default is `null` (it then throws instead of leaving the value for the schema to reject), and starting `out` empty instead of from `raw` only drops keys the default config does not have, which the schema strips anyway. The top finding: filling only top-level keys, keeping a saved group as it is, keeps every test green, because the tests only delete nested keys that the schema already defaults (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A config saved before a release that adds a nested option with no schema default would then fail to load and fall back to the standard rules. A new test in `configDefaults.test.ts` deletes `combat.maxRolls` and `combat.engage.hitDamage`, changes `combat.exchangeRange`, and pins that the two are filled from the defaults while the changed value is kept. The mutation fails only this test.
@@ -19,11 +33,12 @@ Pass 618 named the extra elite in the /config Rungs per extra enemy help (05e87e
 - issue: #676
 - fixed: (this commit)
 
-### [ ] [0.8] tests: a saved group where the default is null is unpinned
+### [x] [0.8] tests: a saved group where the default is null is unpinned
 - category: tests
 - impact: 1
 - ease: 8
 - next: pass an object at `clock.forcedRevealEvery` and pin that it is returned for the schema to reject, not thrown on
+- fixed: pass 620
 
 # Site audit — 2026-12-13 (pass 618, cloud tick)
 
