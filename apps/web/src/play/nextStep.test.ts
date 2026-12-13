@@ -50,6 +50,23 @@ describe('nextStep', () => {
     expect(nextStep(must, []).step).not.toMatch(/discard/)
   })
 
+  it('names the Skill draft and the starter return after a Shop buy by their own steps', () => {
+    const start = createGame(config, 1)
+    const placed = applyAction(start, { type: 'placeFigure', q: 0, r: 0 }).state
+    expect(nextStep(placed, [{ type: 'draftSkill', skill: 's' }])).toEqual({
+      phase: 'Skill draft',
+      step: 'Choose a Skill to keep',
+    })
+    expect(nextStep(placed, [{ type: 'replaceSkill', skill: 's' }])).toEqual({
+      phase: 'Skill draft',
+      step: 'Choose a Skill to replace',
+    })
+    expect(nextStep(placed, [{ type: 'returnStarter', card: 'c' }])).toEqual({
+      phase: 'Shop',
+      step: 'Choose a starter card to return',
+    })
+  })
+
   it('names the setup step, then Prepare once the figure is placed', () => {
     const s = createGame(config, 3)
     expect(nextStep(s, legalActions(s))).toEqual({

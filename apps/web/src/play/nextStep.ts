@@ -38,9 +38,9 @@ export function nextStep(state: GameState, legal: readonly Action[]): NextStep {
   const has = (type: Action['type']) => legal.some((a) => a.type === type)
 
   if (state.phase === 'ended') return { phase: 'Run over', step: 'The base fell' }
-  if (has('draftSkill')) return step('Reward', 'Choose a Skill to keep')
-  if (has('replaceSkill')) return step('Reward', 'Choose a Skill to replace')
-  if (has('returnStarter')) return step('Reward', 'Choose a starter card to return')
+  if (has('draftSkill')) return step('Skill draft', 'Choose a Skill to keep')
+  if (has('replaceSkill')) return step('Skill draft', 'Choose a Skill to replace')
+  if (has('returnStarter')) return step('Shop', 'Choose a starter card to return')
   if (state.unplaced.length > 0)
     return step(
       state.phase === 'setup' ? 'Setup' : 'Knocked out',

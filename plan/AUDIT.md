@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 616, cloud tick)
+
+Pass 615 named the 2-hex tie in the /config target order line (bae93dd). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 3 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 9 commits ago and under 48 hours ago, so its window is shut. The top finding is critique pass 77's LOW row on the /play next-step banner: it labels the Skill draft, the Skill swap and the starter return after a Shop buy "Reward", a word no other page uses (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The draft and swap steps now read "Skill draft" and the starter return reads "Shop". A test in `nextStep.test.ts` pins all three.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the /play next-step banner calls the Skill draft, swap and starter return "Reward"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: relabel the steps in `apps/web/src/play/nextStep.ts`
+- issue: #673
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: no page says the player picks the base hex where their figure starts or comes back
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: add the placement line to "What you have" and "of their choice" to the knockout line
+
 # Site audit — 2026-12-13 (pass 615, cloud tick)
 
 Pass 614 reworded the Sundial clause in the Event Calendar help (4fecd18). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 2 commits ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 9 commits ago and under 48 hours ago, so its window is shut. The top finding is critique pass 77's LOW row on the /config target order line: it says an enemy turns to a player only when the player is at least 2 hexes nearer, then that equally near targets go to a player first, without saying that `rankDistance` adds the 2-hex pull before the tie-break (impact 4, ease 9: 3.6). With a pull above 0, `targetOrderText` now adds "A player exactly 2 hexes nearer ties with a structure." and says "Between tied targets"; with no pull the line is unchanged. `ruleText.test.ts` pins the default line and a 1-hex pull.

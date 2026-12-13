@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /play — the next-step banner calls the Skill draft, the Skill swap and the starter return a "Reward" phase
-- pass: 77 (commit cdf3e8d)
-- viewport: desktop
-- category: voice
-- observation: The banner labels three steps "Reward". No other page uses that word: / and the draft dialog say "Skill draft", and the phase bar shows only Prepare and Combat. Returning a starter card after a Shop buy is a cost, not a reward.
-- evidence: `apps/web/src/play/nextStep.ts:41-43` `step('Reward', 'Choose a Skill to keep')`, `step('Reward', 'Choose a Skill to replace')`, `step('Reward', 'Choose a starter card to return')`; draft dialog title "Skill draft: keep a Skill" (`packages/content/src/ruleText.ts`).
-- suggested fix: Label the draft and swap steps "Skill draft" and the starter-return step "Shop".
-- source: web-fetch
-
 ### [LOW] / — no page says the player picks the base hex where their figure starts or comes back
 - pass: 77 (commit cdf3e8d)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — the next-step banner calls the Skill draft, the Skill swap and the starter return a "Reward" phase
+- pass: 77 (commit cdf3e8d)
+- viewport: desktop
+- category: voice
+- observation: The banner labels three steps "Reward". No other page uses that word: / and the draft dialog say "Skill draft", and the phase bar shows only Prepare and Combat. Returning a starter card after a Shop buy is a cost, not a reward.
+- evidence: `apps/web/src/play/nextStep.ts:41-43` `step('Reward', 'Choose a Skill to keep')`, `step('Reward', 'Choose a Skill to replace')`, `step('Reward', 'Choose a starter card to return')`; draft dialog title "Skill draft: keep a Skill" (`packages/content/src/ruleText.ts`).
+- suggested fix: Label the draft and swap steps "Skill draft" and the starter-return step "Shop".
+- source: web-fetch
+- issue: #673
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the target order line says the tie goes to a player first, but a player at equal distance never wins
 - pass: 77 (commit cdf3e8d)
