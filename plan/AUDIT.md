@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 623, cloud tick)
+
+Pass 622 pinned the hex pixel layout and corner points (a0d6152). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 10 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 16 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 622 left no open runner-up, so this fresh pass mutated `apps/web/src/play/timing.ts`, which times every run for the exported run file and which no pass had mutated (11 mutations, 3 survivors against the whole web unit suite). Its tests checked only that closed and resumed bucket sums match the session length: closing the open wait in the next round, closing it in a phase named "waiting", and dropping the saved phase, decision and round totals on resume all stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `timing.test.ts` pin the phase and round the closing gap lands in and the bucket totals after a resume. All 3 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: run timing close and resume buckets are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin the closing gap's phase and round keys and the resumed bucket totals in `timing.test.ts`
+- issue: #680
+- fixed: (this commit)
+
 # Site audit — 2026-12-13 (pass 622, cloud tick)
 
 Pass 621 pinned a grunt defeat not counting as an elite defeated (d6db170). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 9 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 15 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 621 left no open runner-up, so this fresh pass mutated `apps/web/src/map/geometry.ts`, which places every hex on the /play, /debug and Tile sheet maps and which no pass had mutated (8 mutations, 6 survivors against the whole web unit suite). Its tests pinned only the origin hex and the corner count: changing the 1.5 column step or the root-3 row step, turning the hexes pointy-top, rounding corners to whole pixels, swapping cos for sin, or drawing corners from the center's x all stayed green, and no e2e test measures hex positions (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `geometry.test.ts` pin the east and south neighbour centers, that all 6 neighbour centers sit root 3 sizes away so tiles meet edge to edge, and the exact corner string around an off-origin center. All 8 mutations now fail.

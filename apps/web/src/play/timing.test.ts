@@ -30,6 +30,20 @@ describe('timing', () => {
     expect(total(t.byRound)).toBe(sessionMs(t))
   })
 
+  it('closes the open wait in the current phase and round', () => {
+    const t = closeTiming(recordGap(startTiming(0), 100, 'prepare', 'roll', 2), 400, 'combat', 3)
+    expect(t.byPhase).toEqual({ prepare: 100, combat: 300 })
+    expect(t.byRound).toEqual({ '2': 100, '3': 300 })
+  })
+
+  it('keeps the saved totals on resume', () => {
+    const saved = recordGap(startTiming(0), 500, 'prepare', 'roll', 1)
+    const t = resumeTiming(saved, 10_000)
+    expect(t.byPhase).toEqual({ prepare: 500 })
+    expect(t.byDecision).toEqual({ roll: 500 })
+    expect(t.byRound).toEqual({ '1': 500 })
+  })
+
   it('resumes on a new clock without counting the gap', () => {
     const saved = recordGap(startTiming(0), 500, 'prepare', 'roll', 1)
     const t = resumeTiming(saved, 10_000)
