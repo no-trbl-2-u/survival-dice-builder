@@ -18,6 +18,18 @@ describe('withConfigDefaults', () => {
     expect(filled.clock.forcedRevealEvery).toBeNull()
   })
 
+  it('fills a key missing inside a group the config has, and keeps the keys it has there', () => {
+    const raw = JSON.parse(JSON.stringify(defaultContent.config))
+    delete raw.combat.maxRolls
+    delete raw.combat.engage.hitDamage
+    raw.combat.exchangeRange = 3
+    expect(GameConfigSchema.safeParse(raw).success).toBe(false)
+    const filled = GameConfigSchema.parse(withConfigDefaults(raw))
+    expect(filled.combat.maxRolls).toBe(defaultContent.config.combat.maxRolls)
+    expect(filled.combat.engage.hitDamage).toBe(defaultContent.config.combat.engage.hitDamage)
+    expect(filled.combat.exchangeRange).toBe(3)
+  })
+
   it('Combat v3 (designer 2026-10-09): a config without the keys gets engagements and "hit"', () => {
     const raw = JSON.parse(JSON.stringify(defaultContent.config))
     delete raw.combat.model

@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-13 (pass 619, cloud tick)
+
+Pass 618 named the extra elite in the /config Rungs per extra enemy help (05e87e6). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 6 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 12 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. This fresh pass mutated `packages/content/src/configDefaults.ts`, which fills the keys a saved config lacks from the default config (6 mutations against the content, /config and /play suites, 3 survivors). Two survivors are equivalent or nearly so: dropping the `!isGroup(defaults)` guard only differs when a saved group sits where the default is `null` (it then throws instead of leaving the value for the schema to reject), and starting `out` empty instead of from `raw` only drops keys the default config does not have, which the schema strips anyway. The top finding: filling only top-level keys, keeping a saved group as it is, keeps every test green, because the tests only delete nested keys that the schema already defaults (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A config saved before a release that adds a nested option with no schema default would then fail to load and fall back to the standard rules. A new test in `configDefaults.test.ts` deletes `combat.maxRolls` and `combat.engage.hitDamage`, changes `combat.exchangeRange`, and pins that the two are filled from the defaults while the changed value is kept. The mutation fails only this test.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: filling a key missing inside a saved config group is unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: delete nested keys with no schema default, pin that they are filled and the group's saved values kept
+- issue: #676
+- fixed: (this commit)
+
+### [ ] [0.8] tests: a saved group where the default is null is unpinned
+- category: tests
+- impact: 1
+- ease: 8
+- next: pass an object at `clock.forcedRevealEvery` and pin that it is returned for the schema to reject, not thrown on
+
 # Site audit — 2026-12-13 (pass 618, cloud tick)
 
 Pass 617 said the player picks the free base hex they start on and come back to (8774666). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 5 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 11 commits ago and under 48 hours ago, so its window is shut. The top finding is critique pass 77's last LOW row: the /config "Rungs per extra enemy" help says each spawn node spawns 1 more enemy, but `notorietyDay` also gives each elite spawn node 1 more elite for the same rungs (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The help now reads "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs." `configMetaText.test.ts` pins it. The remaining Pending critique rows all wait for /oversight.
