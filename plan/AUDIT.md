@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 632, cloud tick)
+
+Pass 631 pinned /play hex targets, die plans and Skill fit checks (f4814e7). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 10 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 7 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 631 left no open runner-up. This fresh pass mutated `apps/web/src/play/engageView.ts`, which no pass had mutated. It words the engagement modal's instructions, the foe count, the target-pick line read to screen readers and the result lines (50 mutations, 41 got past its own test file). These all stayed green: the cards, reroll and target instructions, the "Your Skill" fallback, `engageFoes` order, counting, plural and "and" joining, `hitLine` damage and defeat wording, `playerHex` reading the first seat instead of the current one, heals, experience and currency summed as counts, defeats counted once, health damage dropped, an unfinished engagement cut to its first event, a knock-out read before an engagement with no end, and "2 enemies", "2 enemy dice" and "(1 ignored)" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `engageView.test.ts` pin each of these. 49 of the 50 mutations now fail. The last drops a defeat when the same enemy is damaged after it, which the engine never does.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: engagement modal wording and result sums are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin every step's instruction, `engageFoes`, `hitLine`, `playerHex`, heal and gain sums, unfinished engagements and plural wording in `engageView.test.ts`
+- issue: #689
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 631, cloud tick)
 
 Pass 630 pinned /config save messages and stored config checks (4b57f0a). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 9 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 6 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 630 left no open runner-up. This fresh pass mutated `apps/web/src/play/targets.ts`, which no pass had mutated. It groups the /play map actions by hex, keeps the chosen dice, plans where they go on a Skill and says when they fit no Skill (22 mutations: 18 got past its own test file, 12 past the whole web unit suite). These all stayed green: `firstOf` returning the last action, a step or start hex dropping the builds already on it, q and r swapped, `planPlacement` putting dice on a Skill other than the one asked for, `fitsNoSkill` reading the first player's Skills, and `fitsNoSkill` saying "fits no Skill" when only 1 Skill rejects the dice (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `targets.test.ts` pin each of these and `chosenDice`. 14 of the 22 mutations now fail in this file and 17 across the suite. The 5 left change nothing a player sees. One drops `planPlacement`'s retry: no die can take 2 slots of 1 Skill use under the current content. The other 4 drop entries from `COVERED`, a list only the tests read, and dropping an entry makes the coverage check stricter.

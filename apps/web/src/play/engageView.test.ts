@@ -1,17 +1,23 @@
-import type { GameEvent, GameState } from '@survival/engine'
+import { defaultContent, enemyHitText } from '@survival/content'
+import type { Axial, GameEvent, GameState } from '@survival/engine'
 import { describe, expect, it } from 'vitest'
 import {
   asideNote,
   cancelledLine,
+  engageFoes,
   engageHeadline,
   engageInstruction,
   engageInstructionShort,
   engageStage,
+  enemyLabel,
+  hitLine,
   hitsLine,
   lastEngagement,
+  playerHex,
   resultLines,
   rollAgain,
 } from './engageView.ts'
+import { newRun } from './run.ts'
 
 const r = 'Combat v3'
 
@@ -180,5 +186,161 @@ describe('engageView', () => {
 
   it('is null with no engagement', () => {
     expect(lastEngagement([])).toBeNull()
+  })
+
+  /** A 2-player state in an exchange at `step`; Player 2 (at 2,0) engages. */
+  function inExchange(
+    step: string,
+    extra: Partial<GameState> = {},
+    exchange: Record<string, unknown> = {},
+  ): GameState {
+    const s = newRun(defaultContent.config, 1, 2).state
+    const p2: Axial = { q: 2, r: 0 }
+    return {
+      ...s,
+      current: 1,
+      players: s.players.map((p, i) => (i === 1 ? { ...p, hex: p2 } : p)),
+      exchange: { step, queue: [{ skill: 'shot' }], engage: { enemyDice: [] }, ...exchange },
+      ...extra,
+    } as unknown as GameState
+  }
+
+  it('gives every step its own instruction, naming the Skill that picks a target', () => {
+    expect(engageInstruction(inExchange('cards'))).toBe(
+      'Add a card from your hand, or choose Done adding cards.',
+    )
+    expect(engageInstruction(inExchange('reroll'))).toBe(
+      'Choose dice to reroll, or stop rerolling.',
+    )
+    expect(engageInstruction(inExchange('assign'))).toBe(
+      `Select dice. Then choose a Skill they fit. A Star fits any slot. A full Skill fires at once. ${enemyHitText(defaultContent.config)}`,
+    )
+    expect(engageInstruction(inExchange('targets'))).toBe('Shot fires. Choose the enemy it hits.')
+    expect(engageInstruction(inExchange('resolve'))).toBe('Shot fires. Choose the enemy it hits.')
+    expect(engageInstruction(inExchange('targets', {}, { queue: [{ skill: 'gone' }] }))).toBe(
+      'Your Skill fires. Choose the enemy it hits.',
+    )
+    expect(engageInstructionShort(inExchange('cards'))).toBe('Add a card, or Done.')
+    expect(engageInstructionShort(inExchange('reroll'))).toBe('Pick dice to reroll, or stop.')
+    expect(engageInstructionShort(inExchange('assign'))).toBe('Pick dice, then a Skill.')
+    expect(engageInstructionShort(inExchange('resolve'))).toBe('Shot: pick its target.')
+    const idle = { exchange: null } as unknown as GameState
+    expect(engageInstruction(idle)).toBe('')
+    expect(engageInstructionShort(idle)).toBe('')
+  })
+
+  it("sees from the current player's hex, or the origin with no player", () => {
+    const s = inExchange('roll')
+    expect(playerHex(s)).toEqual({ q: 2, r: 0 })
+    expect(playerHex({ ...s, current: 0 })).toEqual(s.players[0]?.hex)
+    expect(playerHex({ ...s, players: [] })).toEqual({ q: 0, r: 0 })
+    const near = inExchange('roll', {
+      enemies: [{ id: 'e1', kind: 'grunt', health: 2, hex: { q: 2, r: 0 } }],
+    })
+    expect(enemyLabel(near, 'e1', playerHex(near))).toBe('grunt, on your hex')
+  })
+
+  it('counts the foes by kind in content order, each enemy once, gone ones by their kind', () => {
+    const at: Axial = { q: 3, r: 0 }
+    const foes = (enemyDice: { enemy: string }[], extra: Partial<GameState> = {}) =>
+      engageFoes(inExchange('roll', extra, { engage: { enemyDice } }))
+    const enemies = [
+      { id: 'e1', kind: 'elite', health: 12, hex: at },
+      { id: 'e2', kind: 'grunt', health: 2, hex: at },
+      { id: 'e3', kind: 'grunt', health: 2, hex: at },
+    ]
+    expect(foes([])).toBe('')
+    expect(foes([{ enemy: 'e2' }, { enemy: 'e2' }], { enemies })).toBe('1 grunt')
+    expect(foes([{ enemy: 'e1' }, { enemy: 'e2' }, { enemy: 'e3' }], { enemies })).toBe(
+      '2 grunts and 1 elite',
+    )
+    const log: GameEvent[] = [
+      { type: 'enemyDefeated', rule: r, enemy: 'e8', kind: 'grunt', by: 'p1' },
+      { type: 'enemyDefeated', rule: r, enemy: 'e9', kind: 'elite', by: 'p1' },
+    ]
+    expect(foes([{ enemy: 'e9' }], { enemies, log })).toBe('1 elite')
+    expect(foes([{ enemy: 'e7' }], { enemies, log })).toBe('1 enemy')
+    expect(
+      foes([{ enemy: 'e7' }, { enemy: 'e1' }, { enemy: 'e2' }], {
+        enemies,
+        log,
+        content: {
+          ...defaultContent,
+          enemies: {
+            ...defaultContent.enemies,
+            enemies: [...defaultContent.enemies.enemies].reverse(),
+          },
+        },
+      }),
+    ).toBe('1 enemy, 1 elite and 1 grunt')
+  })
+
+  it('reads a target pick aloud: the hits, then the defeats, from the picker', () => {
+    const before = inExchange('targets', {
+      enemies: [
+        { id: 'e1', kind: 'elite', health: 12, hex: { q: 2, r: 0 } },
+        { id: 'e2', kind: 'grunt', health: 2, hex: { q: 2, r: 0 } },
+      ],
+    })
+    const events: GameEvent[] = [
+      { type: 'enemyDamaged', rule: r, enemy: 'e1', amount: 2, health: 10 },
+      { type: 'enemyDamaged', rule: r, enemy: 'e2', amount: 2, health: 0 },
+      { type: 'enemyDefeated', rule: r, enemy: 'e2', kind: 'grunt', by: 'p2' },
+    ]
+    expect(hitLine(before, events)).toBe(
+      'Shot hit elite, on your hex: 2 damage, 10 health left. Shot defeated grunt, on your hex.',
+    )
+    expect(hitLine(before, [])).toBe('')
+  })
+
+  it('sums heals, gains, defeats and health damage, and an unfinished engagement to the end', () => {
+    const log: GameEvent[] = [
+      { type: 'engaged', rule: r, player: 'p1', card: 'c1', enemyDice: [] },
+      { type: 'enemyDefeated', rule: r, enemy: 'e1', kind: 'grunt', by: 'p1' },
+      { type: 'enemyDefeated', rule: r, enemy: 'e2', kind: 'grunt', by: 'p1' },
+      { type: 'playerDamaged', rule: r, player: 'p1', toGuard: 0, toHealth: 3, health: 2 },
+      { type: 'healed', rule: r, player: 'p1', amount: 2, health: 4 },
+      { type: 'experienceGained', rule: r, amount: 4, experience: 4 },
+      { type: 'currencyGained', rule: r, player: 'p1', amount: 5, currency: 5 },
+      { type: 'healed', rule: r, player: 'p1', amount: 1, health: 5 },
+    ]
+    const s = lastEngagement(log)!
+    expect(s).toMatchObject({
+      defeated: 2,
+      toHealth: 3,
+      healed: 3,
+      experience: 4,
+      currency: 5,
+      knockedOut: false,
+    })
+    expect(s.events).toHaveLength(8)
+    // A knock-out counts only right after the engagement's end.
+    const out: GameEvent = {
+      type: 'playerKnockedOut',
+      rule: r,
+      player: 'p1',
+      materialsLost: 0,
+      currencyLost: 0,
+    }
+    expect(lastEngagement([out, log[0]!])?.knockedOut).toBe(false)
+  })
+
+  it('words plural defeats, hits and ignored hits, and gains of one kind', () => {
+    const base = lastEngagement([
+      { type: 'engaged', rule: r, player: 'p1', card: 'c1', enemyDice: [] },
+    ])!
+    const s = { ...base, dealt: 5, defeated: 2, hitsTaken: 2, toGuard: 1, toHealth: 1 }
+    expect(engageHeadline(s)).toBe('You defeated 2 enemies and took 1 damage.')
+    expect(engageHeadline(base)).toBe('You dealt no damage and took no damage.')
+    expect(resultLines({ ...s, ignored: 1, experience: 2 })).toEqual({
+      dealt: 'You dealt 5 damage and defeated 2 enemies.',
+      healed: null,
+      gained: ['You gained 2 experience.'],
+      hit: '2 enemy dice hit you: 1 to guard, 1 to health (1 ignored).',
+    })
+    expect(resultLines({ ...base, ignored: 2, currency: 1 }).hit).toBe(
+      'No enemy die hit you (2 ignored).',
+    )
+    expect(resultLines({ ...base, currency: 1 }).gained).toEqual(['You gained 1 currency.'])
   })
 })
