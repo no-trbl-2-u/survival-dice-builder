@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 631, cloud tick)
+
+Pass 630 pinned /config save messages and stored config checks (4b57f0a). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 9 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 6 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 630 left no open runner-up. This fresh pass mutated `apps/web/src/play/targets.ts`, which no pass had mutated. It groups the /play map actions by hex, keeps the chosen dice, plans where they go on a Skill and says when they fit no Skill (22 mutations: 18 got past its own test file, 12 past the whole web unit suite). These all stayed green: `firstOf` returning the last action, a step or start hex dropping the builds already on it, q and r swapped, `planPlacement` putting dice on a Skill other than the one asked for, `fitsNoSkill` reading the first player's Skills, and `fitsNoSkill` saying "fits no Skill" when only 1 Skill rejects the dice (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `targets.test.ts` pin each of these and `chosenDice`. 14 of the 22 mutations now fail in this file and 17 across the suite. The 5 left change nothing a player sees. One drops `planPlacement`'s retry: no die can take 2 slots of 1 Skill use under the current content. The other 4 drop entries from `COVERED`, a list only the tests read, and dropping an entry makes the coverage check stricter.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: /play hex targets, die plans and Skill fit checks are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin hex grouping in any order with q and r, `firstOf` order, `chosenDice`, the asked Skill in `planPlacement` and `fitsNoSkill` with a partly fitting Skill list and a second player in `targets.test.ts`
+- issue: #688
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 630, cloud tick)
 
 Pass 629 pinned piece names for pieces off the map and the engine id pattern (c29bd53). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 8 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 5 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 629 left no open runner-up. This fresh pass mutated `apps/web/src/config/configStore.ts`, which no pass had mutated. It saves and loads the /config rules every new run uses and words every save problem (22 mutations, 16 survived the config, decisions and run file tests). Every `plainMessage` number bound, "Enter a list.", the wrong-type fallback, the list at-most and singular "item" wording stayed green. So did reading a stored config with no number version or no changed-field list, a versioned save losing the fields it lists as changed, the saved app version, the "config" fallback path, reset leaving a pre-version save behind, and reset throwing on blocked storage (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `configStore.test.ts` pin each of these and the blocked-save message. All 16 mutations now fail, and 21 of the 22 fail in this one file. The last, `browserStorage`, needs a browser window and is caught by the page tests.
