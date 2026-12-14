@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — readings 64 and 70 still propose "every N rounds" and "within N hexes" with no value
-- pass: 78 (commit 0ef68d0)
-- viewport: desktop
-- category: comprehension
-- observation: The proposal lines on /decisions keep a placeholder N, and the Setting line shows only the default ("off"). The bot results under each reading never say which value was measured, so a reader cannot tell what "with the proposal 9" means. /config already says "Apply sets <label> to <value>" for the same proposals (pass 74).
-- evidence: Row 64: "Each node spawns 1 more enemy per Combat every N rounds" then "Setting: Spawn ramp every: off" then "standard rules 10, with the proposal 9." Row 70: "Only nodes within N hexes of a player figure, ..." then "Setting: Spawn range: off". Source text: `OPEN-QUESTIONS.md:79` and `OPEN-QUESTIONS.md:85` (experiment values 4 and 4).
-- suggested fix: Put the experiment value in the proposal text ("every 4 rounds", "within 4 hexes"), or render it from the same helper /config uses, so no N is left on the page.
-- source: web-fetch
-
 ### [LOW] /decisions — reading 70 says "the nearest grunt promotes" and "a Base tile hex", unlike rule 10.5 and /config
 - pass: 78 (commit 0ef68d0)
 - viewport: desktop
@@ -118,6 +109,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — readings 64 and 70 still propose "every N rounds" and "within N hexes" with no value
+- pass: 78 (commit 0ef68d0)
+- viewport: desktop
+- category: comprehension
+- observation: The proposal lines on /decisions keep a placeholder N, and the Setting line shows only the default ("off"). The bot results under each reading never say which value was measured, so a reader cannot tell what "with the proposal 9" means. /config already says "Apply sets <label> to <value>" for the same proposals (pass 74).
+- evidence: Row 64: "Each node spawns 1 more enemy per Combat every N rounds" then "Setting: Spawn ramp every: off" then "standard rules 10, with the proposal 9." Row 70: "Only nodes within N hexes of a player figure, ..." then "Setting: Spawn range: off". Source text: `OPEN-QUESTIONS.md:79` and `OPEN-QUESTIONS.md:85` (experiment values 4 and 4).
+- suggested fix: Put the experiment value in the proposal text ("every 4 rounds", "within 4 hexes"), or render it from the same helper /config uses, so no N is left on the page.
+- source: web-fetch
+- issue: #681
+- fixed: (this commit)
+- resolution: Readings 63, 64 and 70 now give the experiment value the bot measured: "in the last 3 rounds", "every 4 rounds", "within 4 hexes". A decisions test bars a placeholder "N rounds" or "N hexes" from every open reading. docs/DECISIONS.md is regenerated.
 
 ### [x] [LOW] /config — the "Rungs per extra enemy" help leaves out the extra elite
 - pass: 77 (commit cdf3e8d)

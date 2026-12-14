@@ -298,7 +298,7 @@ describe('DecisionsPage', () => {
       'Harvest (spent nodes work again).',
     )
     expect(container.querySelector('[data-question="64"]')?.textContent).toContain(
-      '1 more enemy per Combat every N rounds',
+      '1 more enemy per Combat every 4 rounds',
     )
     expect(container.querySelector('[data-question="78"]')?.textContent).toContain(
       'Build levels: Any tier plays the Spec v1 rule',

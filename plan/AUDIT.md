@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 624, cloud tick)
+
+Pass 623 pinned run timing close and resume buckets (0ef68d0). Critique pass 78 ran at that commit (b410b5e) and filed 1 MED and 1 LOW row. No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 1 commit ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 18 commits ago and under 48 hours ago, so its window is shut. The top finding is the pass 78 MED critique row: open readings 64 and 70 on /decisions propose "every N rounds" and "within N hexes" and never give N, so the bot results under them cannot be read; reading 63 has the same gap ("in the last N rounds") (impact 6, ease 9: 5.4, x1.5 MED bias: 8.1). Each reading now names the experiment value its setting carries (3, 4 and 4), a decisions test bars a placeholder N from every open reading, and docs/DECISIONS.md is regenerated. The pass 78 LOW row (reading 70's "nearest grunt" and "a Base tile hex") is next. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: /decisions readings 63, 64 and 70 propose a value N with no number
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: name the experiment value in each proposal and bar a placeholder N in `decisions.test.ts`
+- issue: #681
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: /decisions reading 70 says "the nearest grunt" and "a Base tile hex", unlike rule 10.5 and /config
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: reword per critique pass 78 LOW row
+
 # Site audit — 2026-12-13 (pass 623, cloud tick)
 
 Pass 622 pinned the hex pixel layout and corner points (a0d6152). No issues wait for triage and no issue carries loop:do. Critique pass 77 ran 10 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 16 commits ago and under 48 hours ago, so its window is shut. The Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 622 left no open runner-up, so this fresh pass mutated `apps/web/src/play/timing.ts`, which times every run for the exported run file and which no pass had mutated (11 mutations, 3 survivors against the whole web unit suite). Its tests checked only that closed and resumed bucket sums match the session length: closing the open wait in the next round, closing it in a phase named "waiting", and dropping the saved phase, decision and round totals on resume all stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `timing.test.ts` pin the phase and round the closing gap lands in and the bucket totals after a resume. All 3 mutations now fail.

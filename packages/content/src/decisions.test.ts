@@ -254,6 +254,18 @@ describe('decisions', () => {
     }
   })
 
+  it('an open proposal with an experiment value names that value, not a placeholder N (critique pass 78)', () => {
+    const open = openQuestions(parseQuestions(questionsMd))
+    const withValue = open.filter((r) => /\(experiment: \d+\)/.test(r.flag))
+    expect(withValue.map((r) => r.number)).toEqual(expect.arrayContaining([63, 64, 70]))
+    for (const { number, reading } of open)
+      expect(reading, `row ${number} reading`).not.toMatch(/\bN (rounds?|hexes)\b/)
+    const reading = (n: number) => open.find((r) => r.number === n)?.reading ?? ''
+    expect(reading(63)).toContain('in the last 3 rounds')
+    expect(reading(64)).toContain('every 4 rounds')
+    expect(reading(70)).toContain('within 4 hexes')
+  })
+
   it('row 67 states the problem under the default rules: 2 upgrades in reach, no starter card leaves (critique pass 65)', () => {
     const { question } = parseQuestions(questionsMd).find((r) => r.number === 67)!
     expect(question).not.toMatch(/10-card minimum|6 upgrades|cost 33/)
