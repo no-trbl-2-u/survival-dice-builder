@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 626, cloud tick)
+
+Pass 625 named the grunt nearest the base and any Base tile hex in reading 70 (f7d1e41). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 4 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 50 ran 1 commit ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 625 left no open runner-up, so this fresh pass mutated `apps/web/src/dice3d/orientation.ts`, which poses every 3D die frame by frame so the engine's rolled face lands on top, and which no pass had mutated (11 mutations, all survived the dice3d tests). The tests checked only the rest pose at exactly t = 1 and the start height. But the last animation frame always lands after the throw's length (t > 1), so dropping the clamp leaves the die resting tilted, and after a long pause it rests on the wrong face. Removing either bounce, a linear spin, a straight-line fall, no half turn about Y, no tumble about Z, and one throw for every die also stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `orientation.test.ts` pin the start and rest poses for frames before the start and after the end, the fall and bounce heights, the start spin and its ease-out, and a different throw for each die of a roll. 9 of the 11 mutations now fail. The other 2 change nothing a player sees: swapping two side faces (rule 2.3 needs only the rolled face on top and all 6 faces on the die), and taking the max of fall and bounce instead of their sum (the two never overlap).
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: 3D die pose past the throw's end and its bounce are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin clamped poses, fall and bounce heights, start spin and ease-out, and per-die throws in `orientation.test.ts`
+- issue: #683
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 625, cloud tick)
 
 Pass 624 gave the experiment value in readings 63, 64 and 70 (2abf86a). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 2 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 19 commits ago and under 48 hours ago, so its window is shut. The top finding is the pass 78 LOW critique row: open reading 70 on /decisions says "the nearest grunt promotes", nearest to nothing named, where rule 10.5 says the grunt nearest to the base, and anchors spawn range on "a Base tile hex" where /config says "any hex of the Base tile" (impact 3, ease 9: 2.7; the only Pending critique row /iterate may edit). The reading now says "at the miniature limit (20) the grunt nearest the base becomes an elite" and "any hex of the Base tile", a decisions test pins both wordings, and docs/DECISIONS.md is regenerated. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.
