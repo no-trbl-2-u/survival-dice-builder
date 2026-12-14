@@ -266,6 +266,14 @@ describe('decisions', () => {
     expect(reading(70)).toContain('within 4 hexes')
   })
 
+  it('row 70 names the grunt nearest the base and any hex of the Base tile, as rule 10.5 and /config do (critique pass 78)', () => {
+    const reading =
+      openQuestions(parseQuestions(questionsMd)).find((r) => r.number === 70)?.reading ?? ''
+    expect(reading).toContain('the grunt nearest the base becomes an elite')
+    expect(reading).toContain('any hex of the Base tile')
+    expect(reading).not.toMatch(/nearest grunt|Base tile hex/)
+  })
+
   it('row 67 states the problem under the default rules: 2 upgrades in reach, no starter card leaves (critique pass 65)', () => {
     const { question } = parseQuestions(questionsMd).find((r) => r.number === 67)!
     expect(question).not.toMatch(/10-card minimum|6 upgrades|cost 33/)

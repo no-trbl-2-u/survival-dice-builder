@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 70 says "the nearest grunt promotes" and "a Base tile hex", unlike rule 10.5 and /config
-- pass: 78 (commit 0ef68d0)
-- viewport: desktop
-- category: voice
-- observation: Rule 10.5 promotes "the grunt nearest to the base"; row 70 says only "the nearest grunt", nearest to nothing named. The same row anchors spawn range on "a Base tile hex", while /config and the ruleText clause say "any hex of the Base tile" (settled in an earlier pass).
-- evidence: /decisions row 70: "each spills to the nearest empty hex, and the nearest grunt promotes at the miniature limit (20), every round." and "... a Barricade, a Tower or a Base tile hex spawn." (`OPEN-QUESTIONS.md:85`); `spec/01-spec-v2-rules.md` 10.5: "the grunt nearest to the base becomes an elite".
-- suggested fix: Reword to "at the miniature limit (20) the grunt nearest the base becomes an elite" and "or any hex of the Base tile".
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -110,6 +101,18 @@
 
 ## Done
 
+### [x] [LOW] /decisions — reading 70 says "the nearest grunt promotes" and "a Base tile hex", unlike rule 10.5 and /config
+- pass: 78 (commit 0ef68d0)
+- viewport: desktop
+- category: voice
+- observation: Rule 10.5 promotes "the grunt nearest to the base"; row 70 says only "the nearest grunt", nearest to nothing named. The same row anchors spawn range on "a Base tile hex", while /config and the ruleText clause say "any hex of the Base tile" (settled in an earlier pass).
+- evidence: /decisions row 70: "each spills to the nearest empty hex, and the nearest grunt promotes at the miniature limit (20), every round." and "... a Barricade, a Tower or a Base tile hex spawn." (`OPEN-QUESTIONS.md:85`); `spec/01-spec-v2-rules.md` 10.5: "the grunt nearest to the base becomes an elite".
+- suggested fix: Reword to "at the miniature limit (20) the grunt nearest the base becomes an elite" and "or any hex of the Base tile".
+- source: web-fetch
+- issue: #682
+- fixed: (this commit)
+- resolution: Reading 70 now says "at the miniature limit (20) the grunt nearest the base becomes an elite" and "any hex of the Base tile". A decisions test pins both wordings. docs/DECISIONS.md is regenerated.
+
 ### [x] [MED] /decisions — readings 64 and 70 still propose "every N rounds" and "within N hexes" with no value
 - pass: 78 (commit 0ef68d0)
 - viewport: desktop
@@ -119,7 +122,7 @@
 - suggested fix: Put the experiment value in the proposal text ("every 4 rounds", "within 4 hexes"), or render it from the same helper /config uses, so no N is left on the page.
 - source: web-fetch
 - issue: #681
-- fixed: (this commit)
+- fixed: 2abf86a
 - resolution: Readings 63, 64 and 70 now give the experiment value the bot measured: "in the last 3 rounds", "every 4 rounds", "within 4 hexes". A decisions test bars a placeholder "N rounds" or "N hexes" from every open reading. docs/DECISIONS.md is regenerated.
 
 ### [x] [LOW] /config — the "Rungs per extra enemy" help leaves out the extra elite

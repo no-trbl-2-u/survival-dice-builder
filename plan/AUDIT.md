@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 625, cloud tick)
+
+Pass 624 gave the experiment value in readings 63, 64 and 70 (2abf86a). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 2 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 19 commits ago and under 48 hours ago, so its window is shut. The top finding is the pass 78 LOW critique row: open reading 70 on /decisions says "the nearest grunt promotes", nearest to nothing named, where rule 10.5 says the grunt nearest to the base, and anchors spawn range on "a Base tile hex" where /config says "any hex of the Base tile" (impact 3, ease 9: 2.7; the only Pending critique row /iterate may edit). The reading now says "at the miniature limit (20) the grunt nearest the base becomes an elite" and "any hex of the Base tile", a decisions test pins both wordings, and docs/DECISIONS.md is regenerated. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: /decisions reading 70 says "the nearest grunt" and "a Base tile hex", unlike rule 10.5 and /config
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: reword per critique pass 78 LOW row and pin the wording in `decisions.test.ts`
+- issue: #682
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 624, cloud tick)
 
 Pass 623 pinned run timing close and resume buckets (0ef68d0). Critique pass 78 ran at that commit (b410b5e) and filed 1 MED and 1 LOW row. No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 1 commit ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 49 ran 18 commits ago and under 48 hours ago, so its window is shut. The top finding is the pass 78 MED critique row: open readings 64 and 70 on /decisions propose "every N rounds" and "within N hexes" and never give N, so the bot results under them cannot be read; reading 63 has the same gap ("in the last N rounds") (impact 6, ease 9: 5.4, x1.5 MED bias: 8.1). Each reading now names the experiment value its setting carries (3, 4 and 4), a decisions test bars a placeholder N from every open reading, and docs/DECISIONS.md is regenerated. The pass 78 LOW row (reading 70's "nearest grunt" and "a Base tile hex") is next. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight.
@@ -19,11 +33,12 @@ Pass 623 pinned run timing close and resume buckets (0ef68d0). Critique pass 78 
 - issue: #681
 - fixed: (this commit)
 
-### [ ] [2.7] external-critique: /decisions reading 70 says "the nearest grunt" and "a Base tile hex", unlike rule 10.5 and /config
+### [x] [2.7] external-critique: /decisions reading 70 says "the nearest grunt" and "a Base tile hex", unlike rule 10.5 and /config
 - category: external-critique
 - impact: 3
 - ease: 9
 - next: reword per critique pass 78 LOW row
+- fixed: carried to pass 625
 
 # Site audit — 2026-12-13 (pass 623, cloud tick)
 
