@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 629, cloud tick)
+
+Pass 628 pinned hex, defense and figure names on the map (92c8930). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 7 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 4 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 628 left no open runner-up. This fresh pass mutated `apps/web/src/names/pieceNames.ts`, which no pass had mutated. It names every enemy and defense in /play's choices, log and next-step banner (18 mutations, 16 got past its own test file). The tests checked only live pieces and the base-center wording for pieces off it. These mutations all stayed green: naming a promoted elite "grunt", dropping the log fallback for an enemy that has left the map, "here" for "on your hex", "of the base center" for a piece on it, and non-numeric id order (e10 before e9). So did a wrong origin fallback, a destroyed defense losing its place, an unknown defense kind shown as "Tower", `onMap` always true, and `ENGINE_ID` missing player ids or presets (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `pieceNames.test.ts` pin each of these. All 18 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: piece names for pieces off the map, the base center and the id pattern are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin log fallbacks, base-center wording, numeric ordinals, destroyed defenses, `onMap` and `ENGINE_ID` in `pieceNames.test.ts`
+- issue: #686
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 628, cloud tick)
 
 Pass 627 pinned run file import errors and autosave resume (4896d43). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 8 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 50 ran 3 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 627 left no open runner-up, so this fresh pass mutated `apps/web/src/map/places.ts`, which names every hex, defense and figure for the /play map's text alternatives, the next-step banner and the /debug log, and which no pass had mutated (18 mutations, 12 survivors against the whole web unit suite). Its tests had nothing on `defenseName`, a spent gathering node, an elite spawn node, a node whose tile is missing, the round a row 66 wait ends, the delay switched off, the origin fallback before a base exists, defenses or figures on a hex, or the east and west bearings. Ending the wait a round late, showing "your figure" to every player of a 2-player game, numbering seats from 0, listing unplaced figures and showing a defense's kind id instead of its name all stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `places.test.ts` pin each of these. All 12 mutations now fail.

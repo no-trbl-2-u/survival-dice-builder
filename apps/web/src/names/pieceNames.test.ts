@@ -11,9 +11,12 @@ import { newRun, step } from '../play/run.ts'
 import {
   baseCentre,
   defenseNameFromBase,
+  enemyKind,
   enemyName,
   enemyNameFromBase,
   ENGINE_ID,
+  kindFromBase,
+  onMap,
 } from './pieceNames.ts'
 
 const config = defaultContent.config
@@ -112,4 +115,106 @@ describe('no engine ids in /play text', () => {
     },
     60_000,
   )
+})
+
+describe('piece names: pieces off the map, the base center and the id pattern', () => {
+  const at = (s: GameState, dq: number, dr: number): Axial => {
+    const base = baseCentre(s.map)
+    return { q: base.q + dq, r: base.r + dr }
+  }
+
+  it('names an enemy gone from the map by its kind from the log, first entry first', () => {
+    const s = twoGrunts()
+    const hex = at(s, 1, 0)
+    const log = [
+      { type: 'enemySpawned', rule: '10.1', enemy: 'e20', kind: 'grunt', hex },
+      { type: 'eliteReplaced', rule: '10.5', grunt: 'e20', elite: 'e21', hex },
+      { type: 'enemyDefeated', rule: '7.8', enemy: 'e21', kind: 'grunt' },
+      { type: 'enemyDefeated', rule: '7.8', enemy: 'e22', kind: 'brute' },
+    ] as unknown as GameState['log']
+    const n = { ...s, log }
+    expect(enemyName(n, 'e20', hex)).toBe('grunt')
+    expect(enemyName(n, 'e21', hex)).toBe('elite')
+    expect(enemyNameFromBase(n, 'e22')).toBe('brute')
+    expect(enemyKind(n, 'e22')).toBe('brute')
+    expect(enemyKind(n, 'e99')).toBe('enemy')
+    expect(enemyNameFromBase(n, 'e99')).toBe('enemy')
+  })
+
+  it('takes an enemy on the map over the log', () => {
+    const s = twoGrunts()
+    const log = [
+      { type: 'enemyDefeated', rule: '7.8', enemy: 'e9', kind: 'brute' },
+    ] as unknown as GameState['log']
+    expect(enemyKind({ ...s, log }, 'e9')).toBe('grunt')
+    expect(enemyKind({ content: s.content }, 'e9')).toBe('enemy')
+  })
+
+  it('says "on your hex" and "at the base center" for a piece on that hex', () => {
+    const s = twoGrunts()
+    const base = baseCentre(s.map)
+    const enemies = [{ id: 'e5', kind: 'grunt', health: 2, hex: base }]
+    expect(enemyName({ ...s, enemies }, 'e5', base)).toBe('grunt, on your hex')
+    expect(enemyNameFromBase({ ...s, enemies }, 'e5')).toBe('grunt at the base center')
+    expect(kindFromBase(s, 'Tower', at(s, -1, 0))).toBe('Tower 1 hex north-west of the base center')
+  })
+
+  it('numbers two pieces that read the same in id order, e9 before e10', () => {
+    const s = twoGrunts()
+    const hex = at(s, 2, -1)
+    const enemies = [
+      { id: 'e10', kind: 'grunt', health: 2, hex },
+      { id: 'e9', kind: 'grunt', health: 2, hex },
+    ]
+    const n = { ...s, enemies }
+    expect(enemyNameFromBase(n, 'e9')).toMatch(/ \(1\)$/)
+    expect(enemyNameFromBase(n, 'e10')).toMatch(/ \(2\)$/)
+  })
+
+  it('names a destroyed defense where the log built it, and an unknown kind by its id', () => {
+    const s = twoGrunts()
+    const log = [
+      {
+        type: 'defenseBuilt',
+        rule: '8.1',
+        player: 'p1',
+        defense: 'd4',
+        kind: 'tower',
+        hex: at(s, 0, 1),
+        cost: 2,
+      },
+      {
+        type: 'defenseBuilt',
+        rule: '8.1',
+        player: 'p1',
+        defense: 'd5',
+        kind: 'moat',
+        hex: at(s, 0, 1),
+        cost: 2,
+      },
+    ] as unknown as GameState['log']
+    const n = { ...s, defenses: [], log }
+    expect(defenseNameFromBase(n, 'd4')).toBe('Tower 1 hex south of the base center')
+    expect(defenseNameFromBase(n, 'd5')).toBe('moat 1 hex south of the base center')
+    const odd = [{ id: 'd6', kind: 'moat', hex: baseCentre(s.map), health: 1, builder: 'p1' }]
+    expect(defenseNameFromBase({ ...s, defenses: odd }, 'd6')).toBe('moat at the base center')
+  })
+
+  it('falls back to the origin before there is a base, and knows which hexes are on the map', () => {
+    const s = twoGrunts()
+    expect(baseCentre(undefined)).toEqual({ q: 0, r: 0 })
+    expect(baseCentre({ ...s.map, hexes: {} })).toEqual({ q: 0, r: 0 })
+    const baseHex = Object.values(s.map.hexes).find((h) => h.site === 'base')!
+    const moved = { ...s.map, hexes: { '0,0': { ...baseHex, site: null }, '3,-2': baseHex } }
+    expect(baseCentre(moved)).toEqual({ q: 3, r: -2 })
+    expect(onMap(s, baseCentre(s.map))).toBe(true)
+    expect(onMap(s, { q: 999, r: 999 })).toBe(false)
+    expect(onMap({ content: s.content }, baseCentre(s.map))).toBe(false)
+  })
+
+  it('the id pattern catches engine ids and nothing else', () => {
+    for (const id of ['e3', 'd2', 'c14', 'p1', 'preset-2', 'hit e3.']) expect(id).toMatch(ENGINE_ID)
+    for (const word of ['e', 'level3', 'p', 'preset', 'x1', '3e', 'grunt (2)'])
+      expect(word).not.toMatch(ENGINE_ID)
+  })
 })
