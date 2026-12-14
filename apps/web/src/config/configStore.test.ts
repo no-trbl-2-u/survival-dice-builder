@@ -1,5 +1,6 @@
 import { defaultContent } from '@survival/content'
 import { describe, expect, it } from 'vitest'
+import { APP_VERSION } from '../appInfo.ts'
 import { newRun } from '../play/run.ts'
 import { numberMin, setAt } from './ConfigPage.tsx'
 import {
@@ -165,5 +166,107 @@ describe('config store (spec 6)', () => {
     ])
     expect(saveConfig(store, loaded.config)).toEqual([])
     expect(store.data.has(LEGACY_CONFIG_KEY)).toBe(false)
+  })
+
+  it('a stored config without a number version or a changed-field list cannot be read', () => {
+    for (const saved of [
+      { values: defaultContent.config, changedKeys: [] },
+      { version: '2', values: defaultContent.config, changedKeys: [] },
+      { version: CONFIG_VERSION, values: defaultContent.config },
+      { version: CONFIG_VERSION, values: defaultContent.config, changedKeys: 'miniatureLimit' },
+    ]) {
+      const store = memory()
+      store.setItem(CONFIG_KEY, JSON.stringify(saved))
+      expect(loadConfig(store)).toMatchObject({
+        config: defaultContent.config,
+        custom: false,
+        error: 'The saved config cannot be read; playing with the standard rules.',
+      })
+    }
+  })
+
+  it('a versioned save keeps the fields it lists as changed when the defaults move', () => {
+    const store = memory()
+    store.setItem(
+      CONFIG_KEY,
+      JSON.stringify({
+        version: 1,
+        values: defaultsAt(1, defaultContent.config),
+        changedKeys: ['combat.model'],
+      }),
+    )
+    const loaded = loadConfig(store)
+    expect(loaded.config.combat.model).toBe(defaultsAt(1, defaultContent.config).combat.model)
+    expect(loaded.config.combat.model).not.toBe(defaultContent.config.combat.model)
+    expect(loaded.updated).not.toContain('combat.model')
+    expect(loaded.updated).toContain('deck.preset')
+  })
+
+  it('saves the release it was saved with', () => {
+    const store = memory()
+    expect(saveConfig(store, defaultContent.config)).toEqual([])
+    expect(JSON.parse(store.data.get(CONFIG_KEY) ?? '').appVersion).toBe(APP_VERSION)
+  })
+
+  it('a value that is not a config at all is filed under "config"', () => {
+    expect(saveConfig(memory(), 'nope')).toEqual([
+      { path: 'config', message: 'This value has the wrong type.' },
+    ])
+  })
+
+  it('reset removes a config saved before versions too', () => {
+    const store = memory()
+    store.setItem(LEGACY_CONFIG_KEY, JSON.stringify(defaultsAt(1, defaultContent.config)))
+    resetConfig(store)
+    expect(store.data.has(LEGACY_CONFIG_KEY)).toBe(false)
+    expect(loadConfig(store).error).toBeNull()
+  })
+
+  it('a browser that blocks storage: save reports it and reset does not throw', () => {
+    const blocked: KeyValue = {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('blocked')
+      },
+      removeItem: () => {
+        throw new Error('blocked')
+      },
+    }
+    expect(saveConfig(blocked, defaultContent.config)).toEqual([
+      { path: 'config', message: 'This browser does not allow saving.' },
+    ])
+    expect(() => resetConfig(blocked)).not.toThrow()
+  })
+})
+
+describe('plainMessage', () => {
+  const issue = (fields: Partial<Parameters<typeof plainMessage>[0]>) =>
+    plainMessage({ code: 'custom', message: 'zod text', path: [], ...fields })
+
+  it('names the type a wrong value should have', () => {
+    expect(issue({ code: 'invalid_type', expected: 'int' })).toBe('Enter a whole number.')
+    expect(issue({ code: 'invalid_type', expected: 'number' })).toBe('Enter a number.')
+    expect(issue({ code: 'invalid_type', expected: 'array' })).toBe('Enter a list.')
+    expect(issue({ code: 'invalid_type', expected: 'string' })).toBe(
+      'This value has the wrong type.',
+    )
+  })
+
+  it('gives a number bound with or without the bound itself', () => {
+    const small = { code: 'too_small', origin: 'number', minimum: 1 }
+    const big = { code: 'too_big', origin: 'number', maximum: 6 }
+    expect(issue({ ...small, inclusive: true })).toBe('Enter a number of 1 or more.')
+    expect(issue({ ...small, inclusive: false })).toBe('Enter a number more than 1.')
+    expect(issue({ ...big, inclusive: true })).toBe('Enter a number of 6 or less.')
+    expect(issue({ ...big, inclusive: false })).toBe('Enter a number less than 6.')
+  })
+
+  it('gives a list length as at least, at most or exactly, with 1 item singular', () => {
+    expect(issue({ code: 'too_small', origin: 'array', minimum: 1 })).toBe('List at least 1 item.')
+    expect(issue({ code: 'too_small', origin: 'array', minimum: 2 })).toBe('List at least 2 items.')
+    expect(issue({ code: 'too_big', origin: 'array', maximum: 3 })).toBe('List at most 3 items.')
+    expect(issue({ code: 'too_big', origin: 'array', maximum: 1, exact: true })).toBe(
+      'List exactly 1 item.',
+    )
   })
 })

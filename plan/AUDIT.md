@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 630, cloud tick)
+
+Pass 629 pinned piece names for pieces off the map and the engine id pattern (c29bd53). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 8 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 5 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 629 left no open runner-up. This fresh pass mutated `apps/web/src/config/configStore.ts`, which no pass had mutated. It saves and loads the /config rules every new run uses and words every save problem (22 mutations, 16 survived the config, decisions and run file tests). Every `plainMessage` number bound, "Enter a list.", the wrong-type fallback, the list at-most and singular "item" wording stayed green. So did reading a stored config with no number version or no changed-field list, a versioned save losing the fields it lists as changed, the saved app version, the "config" fallback path, reset leaving a pre-version save behind, and reset throwing on blocked storage (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `configStore.test.ts` pin each of these and the blocked-save message. All 16 mutations now fail, and 21 of the 22 fail in this one file. The last, `browserStorage`, needs a browser window and is caught by the page tests.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: /config save messages and stored config checks are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin `plainMessage` bounds and types, stored config shape checks, kept changed fields, app version, root path and reset in `configStore.test.ts`
+- issue: #687
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 629, cloud tick)
 
 Pass 628 pinned hex, defense and figure names on the map (92c8930). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 7 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 4 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 628 left no open runner-up. This fresh pass mutated `apps/web/src/names/pieceNames.ts`, which no pass had mutated. It names every enemy and defense in /play's choices, log and next-step banner (18 mutations, 16 got past its own test file). The tests checked only live pieces and the base-center wording for pieces off it. These mutations all stayed green: naming a promoted elite "grunt", dropping the log fallback for an enemy that has left the map, "here" for "on your hex", "of the base center" for a piece on it, and non-numeric id order (e10 before e9). So did a wrong origin fallback, a destroyed defense losing its place, an unknown defense kind shown as "Tower", `onMap` always true, and `ENGINE_ID` missing player ids or presets (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `pieceNames.test.ts` pin each of these. All 18 mutations now fail.
