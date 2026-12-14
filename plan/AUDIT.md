@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 628, cloud tick)
+
+Pass 627 pinned run file import errors and autosave resume (4896d43). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 8 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 50 ran 3 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 627 left no open runner-up, so this fresh pass mutated `apps/web/src/map/places.ts`, which names every hex, defense and figure for the /play map's text alternatives, the next-step banner and the /debug log, and which no pass had mutated (18 mutations, 12 survivors against the whole web unit suite). Its tests had nothing on `defenseName`, a spent gathering node, an elite spawn node, a node whose tile is missing, the round a row 66 wait ends, the delay switched off, the origin fallback before a base exists, defenses or figures on a hex, or the east and west bearings. Ending the wait a round late, showing "your figure" to every player of a 2-player game, numbering seats from 0, listing unplaced figures and showing a defense's kind id instead of its name all stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `places.test.ts` pin each of these. All 12 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: hex, defense and figure names on the map are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin spent and elite nodes, the row 66 wait's last round, defenses, figures and `defenseName` in `places.test.ts`
+- issue: #685
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 627, cloud tick)
 
 Pass 626 pinned 3D die poses past the throw's end and its bounce (a8a3ee8). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 6 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 50 ran 2 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 626 left no open runner-up, so this fresh pass mutated `apps/web/src/play/exportRun.ts`, which saves and loads every run file and reads the autosave that /play, the Start panel and /config resume from, and which no pass had mutated (14 mutations, 8 survivors against the whole web unit suite). Its tests covered the round trip, the version checks and the file name, but nothing pinned the invalid-config message, the missing seed or action list message, a file with no player count loading as solo, the exported milestones and end reason, or `readAutosave` at all: returning null for every autosave, reading another key, and loading with the clock at 0 instead of now (which would count the whole time since 1970 as the next wait) all stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `exportRun.test.ts` pin both import messages, the solo default, the end reason and milestones, and `readAutosave` loading the saved run with its clock moved to now and giving null for no store, another key, a bad file or a store that throws. All 8 mutations now fail.
