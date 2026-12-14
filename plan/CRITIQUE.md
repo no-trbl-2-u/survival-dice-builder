@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the Spawn ramp and Spawn range helps say "spawn node", but both options also act on elite spawn nodes
-- pass: 79 (commit 06318c5)
-- viewport: desktop
-- category: comprehension
-- observation: / and /tiles treat a spawn node (grunts) and an elite spawn node (elites) as two kinds of site. The Spawn ramp every and Spawn range helps name only "spawn node", while readings 64 and 70 say "each node" and the engine applies both options to elite spawn nodes too. A reader of /config will think elites are not affected.
-- evidence: /config Spawn ramp every "Each spawn node spawns 1 more enemy every this many rounds."; Spawn range "A spawn node spawns only when a player figure, a Barricade, a Tower or any hex of the Base tile is within this many hexes." (`packages/content/data/config.meta.json:194`, `:212`); /tiles "Elite spawn node: It gets 1 elite at each Combat."; `packages/engine/src/enemies/spawning.ts` applies the count to both kinds.
-- suggested fix: Write "Each spawn node and elite spawn node" in both helps.
-- source: web-fetch
-
 ### [LOW] /config — the Spawn ramp every help does not say it does nothing while an Event Calendar is on
 - pass: 79 (commit 06318c5)
 - viewport: desktop
@@ -145,6 +136,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the Spawn ramp and Spawn range helps say "spawn node", but both options also act on elite spawn nodes
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: / and /tiles treat a spawn node (grunts) and an elite spawn node (elites) as two kinds of site. The Spawn ramp every and Spawn range helps name only "spawn node", while readings 64 and 70 say "each node" and the engine applies both options to elite spawn nodes too. A reader of /config will think elites are not affected.
+- evidence: /config Spawn ramp every "Each spawn node spawns 1 more enemy every this many rounds."; Spawn range "A spawn node spawns only when a player figure, a Barricade, a Tower or any hex of the Base tile is within this many hexes." (`packages/content/data/config.meta.json:194`, `:212`); /tiles "Elite spawn node: It gets 1 elite at each Combat."; `packages/engine/src/enemies/spawning.ts` applies the count to both kinds.
+- suggested fix: Write "Each spawn node and elite spawn node" in both helps.
+- source: web-fetch
+- issue: #690
+- fixed: (this commit)
+- resolution: The Spawn ramp every help now says "Each spawn node and elite spawn node spawns 1 more enemy" and the Spawn range help says "A spawn node or elite spawn node spawns only when". A content test pins both helps.
 
 ### [x] [LOW] /decisions — reading 70 says "the nearest grunt promotes" and "a Base tile hex", unlike rule 10.5 and /config
 - pass: 78 (commit 0ef68d0)

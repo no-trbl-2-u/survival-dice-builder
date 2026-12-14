@@ -191,7 +191,7 @@
   },
   "spawn.rampEvery": {
     "label": "Spawn ramp every",
-    "help": "Each spawn node spawns 1 more enemy every this many rounds. Off (default): as in the written rules.",
+    "help": "Each spawn node and elite spawn node spawns 1 more enemy every this many rounds. Off (default): as in the written rules.",
     "rule": "7.3 (open question 64)",
     "empty": "Off",
     "range": [1, 10]
@@ -209,7 +209,7 @@
   },
   "spawn.nodeRange": {
     "label": "Spawn range",
-    "help": "A spawn node spawns only when a player figure, a Barricade, a Tower or any hex of the Base tile is within this many hexes. Off (default): as in the written rules.",
+    "help": "A spawn node or elite spawn node spawns only when a player figure, a Barricade, a Tower or any hex of the Base tile is within this many hexes. Off (default): as in the written rules.",
     "rule": "7.3 (open question 70)",
     "empty": "Off",
     "range": [1, 10]

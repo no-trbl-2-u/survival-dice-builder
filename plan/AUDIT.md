@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 633, cloud tick)
+
+Pass 632 pinned engagement modal wording and result sums (06318c5). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 9 commits ago and under 48 hours ago, so its window is shut. Critique pass 79 filed 1 MED and 4 LOW rows on /config helps. The MED row wins: the Spawn ramp every and Spawn range helps name only "spawn node", while the engine applies both options to elite spawn nodes too (impact 5, ease 9: 4.5, x1.5 for the external-critique MED bias: 6.75). The 4 LOW rows from pass 79 stay Pending for the next ticks.
+
+## Top 5 findings (scored)
+
+### [x] [6.75] external-critique: /config spawn ramp and spawn range helps leave out elite spawn nodes
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: name elite spawn nodes in both helps in `config.meta.json`; pin both in `configMetaText.test.ts`
+- issue: #690
+- fixed: (this commit)
+
+### [ ] [3.2] external-critique: the Spawn ramp every help does not say it does nothing while an Event Calendar is on
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: add "Not used while an Event Calendar is on; the calendar sets its own ramp." to the help (critique pass 79 LOW)
+
+### [ ] [3.2] external-critique: the Forced reveal every help leaves out "the tile deck is not empty"
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: add "and the tile deck is not empty" to the help (critique pass 79 LOW)
+
 # Site audit — 2026-12-14 (pass 632, cloud tick)
 
 Pass 631 pinned /play hex targets, die plans and Skill fit checks (f4814e7). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 10 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 7 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 631 left no open runner-up. This fresh pass mutated `apps/web/src/play/engageView.ts`, which no pass had mutated. It words the engagement modal's instructions, the foe count, the target-pick line read to screen readers and the result lines (50 mutations, 41 got past its own test file). These all stayed green: the cards, reroll and target instructions, the "Your Skill" fallback, `engageFoes` order, counting, plural and "and" joining, `hitLine` damage and defeat wording, `playerHex` reading the first seat instead of the current one, heals, experience and currency summed as counts, defeats counted once, health damage dropped, an unfinished engagement cut to its first event, a knock-out read before an engagement with no end, and "2 enemies", "2 enemy dice" and "(1 ignored)" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `engageView.test.ts` pin each of these. 49 of the 50 mutations now fail. The last drops a defeat when the same enemy is damaged after it, which the engine never does.

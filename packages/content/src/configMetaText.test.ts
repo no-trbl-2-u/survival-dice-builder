@@ -373,6 +373,15 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(help).toContain('for every this many rungs')
   })
 
+  it('the Spawn ramp and Spawn range helps name elite spawn nodes too (critique pass 79)', () => {
+    expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
+      'Each spawn node and elite spawn node spawns 1 more enemy every this many rounds.',
+    )
+    expect(defaultConfigMeta['spawn.nodeRange']?.help ?? '').toContain(
+      'A spawn node or elite spawn node spawns only when',
+    )
+  })
+
   it('the Build levels help names the Build numeral, not the card level (critique pass 46)', () => {
     const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
     expect(help).toContain(
