@@ -1,11 +1,20 @@
 import { botChoice } from '@survival/bot'
 import { applyProposal, defaultContent, defaultProposals } from '@survival/content'
 import { serialize, type GameEvent } from '@survival/engine'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { AUTOSAVE_KEY, type KeyValue } from '../config/configStore.ts'
 import { baseCentre, ENGINE_ID } from '../names/pieceNames.ts'
 import { describeEvent } from './describeEvent.ts'
-import { NOT_A_RUN_FILE, exportFileName, exportRun, importRun, replayExport } from './exportRun.ts'
+import {
+  NOT_A_RUN_FILE,
+  exportFileName,
+  exportRun,
+  importRun,
+  readAutosave,
+  replayExport,
+} from './exportRun.ts'
 import { newRun, step, undo, type Run } from './run.ts'
+import { sessionMs } from './timing.ts'
 
 const config = defaultContent.config
 
@@ -46,6 +55,15 @@ describe('exportRun', () => {
     expect(exportRun(newRun(applyProposal(config, reveal), 4)).proposals).toEqual([reveal.id])
   })
 
+  it('records why the run ended and the milestones it reached', () => {
+    const { run } = botRun(4)
+    const data = exportRun(run)
+    expect(run.state.endedBecause).toBe('base')
+    expect(data.endedBecause).toBe('base')
+    expect(run.state.milestones.length).toBeGreaterThan(0)
+    expect(data.milestones).toEqual(run.state.milestones)
+  })
+
   it('records the base health at the start of each round', () => {
     const { run } = botRun(4)
     expect(run.baseCurve).toHaveLength(run.state.round)
@@ -69,6 +87,26 @@ describe('save and load (spec 6)', () => {
     expect(importRun('{"version":2}')).toEqual({
       error: 'This run file is from an earlier version and cannot be replayed.',
     })
+  })
+
+  it('names a bad config, and a missing seed or action list', () => {
+    const data = JSON.parse(JSON.stringify(exportRun(newRun(config, 4))))
+    expect(importRun(JSON.stringify({ ...data, config: { miniatureLimit: 'many' } }))).toEqual({
+      error: 'The run file has an invalid config.',
+    })
+    const noSeed = { error: 'The run file has no seed or no action list.' }
+    expect(importRun(JSON.stringify({ ...data, seed: '4' }))).toEqual(noSeed)
+    expect(importRun(JSON.stringify({ ...data, actions: undefined }))).toEqual(noSeed)
+  })
+
+  it('a file with no player count loads as a solo run', () => {
+    const { run } = botRun(6)
+    const data = JSON.parse(JSON.stringify(exportRun(run)))
+    delete data.players
+    const loaded = importRun(JSON.stringify(data))
+    if (!('run' in loaded)) throw new Error(loaded.error)
+    expect(loaded.run.players).toBe(1)
+    expect(serialize(loaded.run.state)).toBe(serialize(run.state))
   })
 
   it('a version 3 file (phase 21, no phase 22 options) loads to the same run', () => {
@@ -252,5 +290,46 @@ describe('describeEvent voice', () => {
     const line = describeEvent(spawned as never, state)
     expect(line).toMatch(/^An elite appears on .+ \(0,0\)\.$/)
     expect(line).not.toMatch(/on \(0,0\)/)
+  })
+})
+
+describe('readAutosave', () => {
+  afterEach(() => vi.useRealTimers())
+
+  /** A store holding one key, as localStorage would. */
+  function storeWith(key: string, value: string): KeyValue {
+    const map = new Map([[key, value]])
+    return {
+      getItem: (k) => map.get(k) ?? null,
+      setItem: (k, v) => void map.set(k, v),
+      removeItem: (k) => void map.delete(k),
+    }
+  }
+
+  it('loads the autosaved run, its clock moved to now', () => {
+    const { run } = botRun(6, 2)
+    const data = exportRun(run)
+    vi.useFakeTimers()
+    vi.setSystemTime(5_000_000)
+    const loaded = readAutosave(storeWith(AUTOSAVE_KEY, JSON.stringify(data)))
+    expect(loaded).not.toBeNull()
+    expect(serialize(loaded!.state)).toBe(serialize(run.state))
+    expect(loaded!.players).toBe(2)
+    expect(loaded!.timing.lastAt).toBe(5_000_000)
+    expect(sessionMs(loaded!.timing)).toBe(data.sessionMs)
+  })
+
+  it('gives null for no store, no autosave, another key, or a bad file', () => {
+    const data = JSON.stringify(exportRun(newRun(config, 4)))
+    expect(readAutosave(undefined)).toBeNull()
+    expect(readAutosave(storeWith('survival.config', data))).toBeNull()
+    expect(readAutosave(storeWith(AUTOSAVE_KEY, 'not json'))).toBeNull()
+    const throwing = {
+      ...storeWith(AUTOSAVE_KEY, data),
+      getItem: () => {
+        throw new Error('denied')
+      },
+    }
+    expect(readAutosave(throwing)).toBeNull()
   })
 })

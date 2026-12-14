@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-14 (pass 627, cloud tick)
+
+Pass 626 pinned 3D die poses past the throw's end and its bounce (a8a3ee8). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 6 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 50 ran 2 commits ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 626 left no open runner-up, so this fresh pass mutated `apps/web/src/play/exportRun.ts`, which saves and loads every run file and reads the autosave that /play, the Start panel and /config resume from, and which no pass had mutated (14 mutations, 8 survivors against the whole web unit suite). Its tests covered the round trip, the version checks and the file name, but nothing pinned the invalid-config message, the missing seed or action list message, a file with no player count loading as solo, the exported milestones and end reason, or `readAutosave` at all: returning null for every autosave, reading another key, and loading with the clock at 0 instead of now (which would count the whole time since 1970 as the next wait) all stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `exportRun.test.ts` pin both import messages, the solo default, the end reason and milestones, and `readAutosave` loading the saved run with its clock moved to now and giving null for no store, another key, a bad file or a store that throws. All 8 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: run file import errors and autosave resume are unpinned
+- category: tests
+- impact: 2
+- ease: 9
+- next: pin the import error messages, the solo default, end reason, milestones and `readAutosave` in `exportRun.test.ts`
+- issue: #684
+- fixed: (this commit)
+
 # Site audit — 2026-12-14 (pass 626, cloud tick)
 
 Pass 625 named the grunt nearest the base and any Base tile hex in reading 70 (f7d1e41). No issues wait for triage and no issue carries loop:do. Critique pass 78 ran 4 commits ago and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked), and expand pass 50 ran 1 commit ago and under 48 hours ago, so its window is shut. The remaining Pending critique rows edit `[needs-user-call]` items or the locked URL contract and wait for /oversight. Pass 625 left no open runner-up, so this fresh pass mutated `apps/web/src/dice3d/orientation.ts`, which poses every 3D die frame by frame so the engine's rolled face lands on top, and which no pass had mutated (11 mutations, all survived the dice3d tests). The tests checked only the rest pose at exactly t = 1 and the start height. But the last animation frame always lands after the throw's length (t > 1), so dropping the clamp leaves the die resting tilted, and after a long pause it rests on the wrong face. Removing either bounce, a linear spin, a straight-line fall, no half turn about Y, no tumble about Z, and one throw for every die also stayed green (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `orientation.test.ts` pin the start and rest poses for frames before the start and after the end, the fall and bounce heights, the start spin and its ease-out, and a different throw for each die of a roll. 9 of the 11 mutations now fail. The other 2 change nothing a player sees: swapping two side faces (rule 2.3 needs only the rolled face on top and all 6 faces on the die), and taking the max of fall and bounce instead of their sum (the two never overlap).
