@@ -1,13 +1,58 @@
 # Critique log
 
-> Last pass: 2026-12-13 at commit 0ef68d0
-> Pass count: 78
+> Last pass: 2026-12-14 at commit 06318c5
+> Pass count: 79
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the Spawn ramp and Spawn range helps say "spawn node", but both options also act on elite spawn nodes
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: / and /tiles treat a spawn node (grunts) and an elite spawn node (elites) as two kinds of site. The Spawn ramp every and Spawn range helps name only "spawn node", while readings 64 and 70 say "each node" and the engine applies both options to elite spawn nodes too. A reader of /config will think elites are not affected.
+- evidence: /config Spawn ramp every "Each spawn node spawns 1 more enemy every this many rounds."; Spawn range "A spawn node spawns only when a player figure, a Barricade, a Tower or any hex of the Base tile is within this many hexes." (`packages/content/data/config.meta.json:194`, `:212`); /tiles "Elite spawn node: It gets 1 elite at each Combat."; `packages/engine/src/enemies/spawning.ts` applies the count to both kinds.
+- suggested fix: Write "Each spawn node and elite spawn node" in both helps.
+- source: web-fetch
+
+### [LOW] /config — the Spawn ramp every help does not say it does nothing while an Event Calendar is on
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: The engine ignores `spawn.rampEvery` while an Event Calendar is on, because the calendar has its own ramp. Neither the Spawn ramp help nor the Event Calendar help says so, so a playtester who sets both cannot tell which one sets the spawns.
+- evidence: /config Spawn ramp every "Each spawn node spawns 1 more enemy every this many rounds. Off (default): as in the written rules." (`packages/content/data/config.meta.json:194`); `packages/engine/src/enemies/spawning.ts` "The Event Calendar has its own ramp (laps, dice, rungs), so `spawn.rampEvery` does not stack."
+- suggested fix: Add to the Spawn ramp help: "Not used while an Event Calendar is on; the calendar sets its own ramp."
+- source: web-fetch
+
+### [LOW] /config — the Forced reveal every help leaves out "the tile deck is not empty"
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 63 and the engine place a tile only while the tile deck is not empty. Read alone, the /config help says a tile is placed every N quiet rounds with no end.
+- evidence: /config "At round end, if no tile was revealed in this many rounds, the top tile of the tile deck is placed next to the map, in the free tile space nearest the base." (`packages/content/data/config.meta.json:184`); /decisions 63 "if no tile was revealed in the last 3 rounds and the tile deck is not empty"; `packages/engine/src/explore/explore.ts:54`.
+- suggested fix: Add "and the tile deck is not empty" after "in this many rounds".
+- source: web-fetch
+
+### [LOW] /config — Countryside tiles and Core tiles are number fields that only one value can save
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: Both fields accept 1 to 10, but the help says any value other than the Tile sheet count blocks saving, so only 3 and 5 can be saved. They are fixed values shown as settings; the Base group already lists its fixed values as having "no field here".
+- evidence: /config Countryside tiles "The game has this many Countryside tiles. Rule 2.2." ... "These numbers must match the tile set on the Tile sheet, or the config cannot be saved."; /tiles "1 Base tile, 3 Countryside tiles and 5 Core tiles".
+- suggested fix: Drop the two fields and add the tile counts to the "fixed in this build and have no field here" note, or show them read-only.
+- source: web-fetch
+
+### [LOW] /config — the Supplies line describes level 2 and 3 supplies without the note that only Shop I and Training I can be bought
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: The Copies of each card line describes 3 supplies, one per level, each drawing from "the highest level opened". It does not add the note that the Base fields and the Skills revealed help already end with: Build cards can buy only Shop I and Training I, so levels 2 and 3 never open under the default rules.
+- evidence: /config Copies of each card "The Shop offers cards from 3 supplies, one for each level from 1 to 3, with 2 copies of each card (28 cards in all)," ... "Each draws from the highest level opened, or from a lower level when that one runs out."; /config Base "Build cards can buy only Shop I and Training I."
+- suggested fix: End the Supplies line with the same "Build cards can buy only Shop I and Training I." note when tiers II and III are out of reach.
+- source: web-fetch
 
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
