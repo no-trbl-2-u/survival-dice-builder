@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-14 at commit 06318c5
-> Pass count: 79
+> Last pass: 2026-12-15 at commit 51346df
+> Pass count: 80
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -97,6 +97,51 @@
 - observation: The check says rows 7, 55, 30 and 49 are still to be designed, but the same page lists row 7 under "Decided recently" and / gives the elite's siege damage. Their row links go to GitHub because the rows are no longer open.
 - evidence: `plan/AUDIT.md` "[needs-user-call] **Spec v2 design work (2026-10-04).**" item (rendered via `apps/web/src/decisions/DecisionsPage.tsx:93`); `OPEN-QUESTIONS.md` rows 7, 30, 49, 55 "decided 2026-10-11"
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
+- source: web-fetch
+
+### [MED] /config — two Spawn pressure helps and the Event Calendar "Off" text name only spawn nodes; the engine counts elite spawn nodes too
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: comprehension
+- observation: Spawn ramp and Spawn range now name "spawn node and elite spawn node", but Spawns scale with players, New tile waits and the Event Calendar "Off" text still say only "spawn node". Read side by side, these three seem to leave elite spawn nodes out. The engine applies all three to both kinds (`spawnCount` multiplies both, `activeSpawnNodes` filters both by the delay).
+- evidence: "each spawn node spawns 1 enemy per 2 players" and "before its spawn nodes spawn" (`packages/content/data/config.meta.json:207`, `:201`); "Off (default): every spawn node spawns at each Combat" (`config.meta.json:222`, `packages/content/src/ruleText.ts:841`); `packages/engine/src/enemies/spawning.ts:64-68`, `:118-121`.
+- suggested fix: Write "each spawn node and elite spawn node spawns 1 enemy per 2 players", "before its spawn nodes and elite spawn nodes spawn" and "every spawn node and elite spawn node spawns at each Combat".
+- source: web-fetch
+
+### [MED] /config — the Event Calendar helps put the extra elite at "the spawn node nearest the base"; the engine picks either kind
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: comprehension
+- observation: The page now treats spawn node and elite spawn node as two kinds, so "the spawn node nearest the base" reads as grunt spawn nodes only. The engine takes the nearest active node of either kind.
+- evidence: Threat die faces "Elite (an elite at the spawn node nearest the base)"; Rungs per nearest-base elite "1 elite comes at the spawn node nearest the base." (`config.meta.json:277`, `:297`); `nodeNearestBase(state, nodes)` over `activeSpawnNodes` (`spawning.ts:128`).
+- suggested fix: Write "at the spawn node or elite spawn node nearest the base" in both helps and in the matching calendar text in `ruleText.ts`.
+- source: web-fetch
+
+### [LOW] /config — the Spawn ramp help says an elite spawn node "spawns 1 more enemy"
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: voice
+- observation: An elite spawn node only spawns elites. The Notoriety field on the same page already uses the exact wording.
+- evidence: Spawn ramp every "Each spawn node and elite spawn node spawns 1 more enemy every this many rounds." vs Rungs per extra enemy "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs." (`config.meta.json:194`, `:291`)
+- suggested fix: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds."
+- source: web-fetch
+
+### [LOW] /config — only the Spawn ramp says what an Event Calendar does to it; the other Spawn pressure fields stay silent
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: comprehension
+- observation: Spawn ramp says "Not used while an Event Calendar is on". Spawns scale with players, New tile waits and Spawn range say nothing, though the engine still applies all three under a calendar. A reader can take the whole section as switched off by a calendar.
+- evidence: `config.meta.json:194-215`; `spawning.ts:118-121` "perNode = (node.kind === 'grunt' ? day.grunts : day.elites) * count" over `activeSpawnNodes`.
+- suggested fix: Add one section line under Spawn pressure: "An Event Calendar replaces only the ramp; the other three fields still apply."
+- source: web-fetch
+
+### [LOW] /config — the Supplies line says Build cards reach only Shop I and Training I but not what that means for the supplies
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: comprehension
+- observation: The line describes 3 supplies (28 cards) drawn "from the highest level opened", then adds the Build-card note. The reader must work out that levels 2 and 3 never open under the defaults. Follow-on to the pass 79 row that added the note.
+- evidence: "... Each draws from the highest level opened, or from a lower level when that one runs out. Build cards can buy only Shop I and Training I." (`packages/content/src/ruleText.ts:1411`, `suppliesText` + `upgradesReachNote`)
+- suggested fix: End with "Build cards can buy only Shop I and Training I, so only the level 1 supplies open."
 - source: web-fetch
 
 ## Done
