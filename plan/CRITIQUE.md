@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — Countryside tiles and Core tiles are number fields that only one value can save
-- pass: 79 (commit 06318c5)
-- viewport: desktop
-- category: comprehension
-- observation: Both fields accept 1 to 10, but the help says any value other than the Tile sheet count blocks saving, so only 3 and 5 can be saved. They are fixed values shown as settings; the Base group already lists its fixed values as having "no field here".
-- evidence: /config Countryside tiles "The game has this many Countryside tiles. Rule 2.2." ... "These numbers must match the tile set on the Tile sheet, or the config cannot be saved."; /tiles "1 Base tile, 3 Countryside tiles and 5 Core tiles".
-- suggested fix: Drop the two fields and add the tile counts to the "fixed in this build and have no field here" note, or show them read-only.
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — Countryside tiles and Core tiles are number fields that only one value can save
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: Both fields accept 1 to 10, but the help says any value other than the Tile sheet count blocks saving, so only 3 and 5 can be saved. They are fixed values shown as settings; the Base group already lists its fixed values as having "no field here".
+- evidence: /config Countryside tiles "The game has this many Countryside tiles. Rule 2.2." ... "These numbers must match the tile set on the Tile sheet, or the config cannot be saved."; /tiles "1 Base tile, 3 Countryside tiles and 5 Core tiles".
+- suggested fix: Drop the two fields and add the tile counts to the "fixed in this build and have no field here" note, or show them read-only.
+- source: web-fetch
+- issue: #694
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Supplies line describes level 2 and 3 supplies without the note that only Shop I and Training I can be bought
 - pass: 79 (commit 06318c5)

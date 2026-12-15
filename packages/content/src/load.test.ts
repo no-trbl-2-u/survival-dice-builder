@@ -100,15 +100,22 @@ describe('default content', () => {
     )
   })
 
-  it('2.2: a tile set short of a core tile is an error in tiles.json, not the config', () => {
-    const raw = rawCopy()
-    const file = raw['tiles.json'] as { tiles: { kind: string }[] }
-    file.tiles.splice(
-      file.tiles.findIndex((t) => t.kind === 'core'),
+  it('2.2: the tile set alone sets the tile counts; only a missing Base tile is an error', () => {
+    const short = rawCopy()
+    const shortTiles = short['tiles.json'] as { tiles: { kind: string }[] }
+    shortTiles.tiles.splice(
+      shortTiles.tiles.findIndex((t) => t.kind === 'core'),
       1,
     )
-    expect(errorsOf(raw)).toEqual([
-      'tiles.json: tiles: config needs 5 core tiles; the tile set has 4',
+    expect(errorsOf(short)).toEqual([])
+    const noBase = rawCopy()
+    const noBaseTiles = noBase['tiles.json'] as { tiles: { kind: string }[] }
+    noBaseTiles.tiles.splice(
+      noBaseTiles.tiles.findIndex((t) => t.kind === 'base'),
+      1,
+    )
+    expect(errorsOf(noBase)).toEqual([
+      'tiles.json: tiles: config needs exactly 1 base tile; the tile set has 0',
     ])
   })
 

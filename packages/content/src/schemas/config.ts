@@ -147,8 +147,6 @@ export const GameConfigSchema = z.object({
   }),
   supplies: z.object({ copiesPerCard: PositiveInt, copiesPerSkill: PositiveInt }),
   tiles: z.object({
-    countryside: PositiveInt,
-    core: PositiveInt,
     /** The movement a step off the map edge costs (core loop v2: 1). */
     revealMoveCost: PositiveInt,
   }),

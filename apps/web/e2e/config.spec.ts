@@ -21,6 +21,13 @@ test('/config: each field has a label, help with its rules section, and plain op
   await expect(page.getByRole('group', { name: 'Base', exact: true })).toHaveAccessibleDescription(
     'Barricade and Tower costs, health, damage and range, the base upgrade prices, the Shop card prices and the currency each enemy gives are fixed in this build and have no field here.',
   )
+  // The tile counts come from the Tile sheet alone; no field can only save one value (critique pass 79).
+  const tiles = page.getByRole('group', { name: 'Map tiles', exact: true })
+  await expect(tiles).toHaveAccessibleDescription(
+    'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here.',
+  )
+  await expect(page.getByLabel('Countryside tiles')).toHaveCount(0)
+  await expect(page.getByLabel('Core tiles')).toHaveCount(0)
 })
 
 test('/config: the written rules link says it opens GitHub, as on the home page (critique pass 33)', async ({

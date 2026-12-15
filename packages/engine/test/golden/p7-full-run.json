@@ -73,6 +73,84 @@
       "perSeat": false,
       "nodeRange": null
     },
+    "calendar": {
+      "system": "off",
+      "respite": {
+        "heal": 3,
+        "repair": 3
+      },
+      "sundial": {
+        "eraEvery": 8,
+        "days": [
+          {
+            "name": "Dawn",
+            "grunts": 0,
+            "elites": 0,
+            "extraElites": 0,
+            "boon": "respite"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          },
+          {
+            "name": "Harvest",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "harvest"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          },
+          {
+            "name": "Feast",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "respite"
+          },
+          {
+            "name": "Blood Moon",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 1,
+            "boon": "none"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          }
+        ]
+      },
+      "threatDice": {
+        "startDice": 1,
+        "addDieEvery": 3,
+        "faces": ["calm", "raid", "raid", "raid", "elite", "boon"]
+      },
+      "notoriety": {
+        "rungEvery": 3,
+        "rungsPerGrunt": 3,
+        "eliteEveryRungs": 3
+      }
+    },
     "gather": {
       "offNodeAmount": 0
     },
@@ -95,8 +173,6 @@
       "copiesPerSkill": 1
     },
     "tiles": {
-      "countryside": 3,
-      "core": 5,
       "revealMoveCost": 1
     },
     "milestones": {
@@ -1130,5 +1206,5 @@
       "enemy": "e34"
     }
   ],
-  "expectedHash": "f318b3d38a74bca2a36577e559900ad4eda2bd2cc69976a4f7724af311dfc2e1"
+  "expectedHash": "8c4de570485de76ae077419af12195f35e6c55cd3747921b1f50e3d55e8f0dc8"
 }

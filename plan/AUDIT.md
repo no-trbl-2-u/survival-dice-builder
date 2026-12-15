@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-15 (pass 637, cloud tick)
+
+Pass 636 said the /config Supplies line only reaches Shop I and Training I (1dfaa46). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 13 commits ago and under 48 hours ago, so its window is shut. The Countryside and Core tiles row is the last open critique pass 79 row (impact 4, ease 6: 2.4; below 3.0, but expand's window is shut). The engine never read `tiles.countryside` or `tiles.core`: `createGame` builds the tile deck from the tile set, and the two keys only made `configRefs` block any save that did not match it. Both keys leave the config schema, the defaults and the /config meta, with `tileDeckText` and its rule line. The Map tiles group help now says how the tile deck is made and that the tiles and their counts on the Tile sheet are fixed and have no field here, the way the Base group does. `configRefs` keeps the 1 Base tile check. Old saved configs lose the two keys silently (the schema strips unknown keys, as it did for `options.skillUses`). The 5 goldens were regenerated: their action lists are unchanged; the stored config and the hash moved. The MED /decisions rows from passes 20 and 21 edit durable `[needs-user-call]` items and keep waiting for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: Countryside tiles and Core tiles are number fields only one value can save
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: drop the two config keys; say in the Map tiles group help that the Tile sheet fixes the counts; pin it in `configMetaText.test.ts` and `config.spec.ts`
+- issue: #694
+- fixed: (this commit)
+
 # Site audit — 2026-12-15 (pass 636, cloud tick)
 
 Pass 635 said the /config Forced reveal needs a non-empty tile deck (3bef406). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 11 commits ago and under 48 hours ago, so its window is shut. The Supplies row wins (impact 4, ease 7.5: 3.0): `suppliesText` now ends with `upgradesReachNote`, the same note the Base and Build levels lines carry. The Countryside and Core tiles row stays Pending for the next tick. The MED /decisions rows from passes 20 and 21 edit durable `[needs-user-call]` items and keep waiting for /oversight.

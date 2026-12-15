@@ -39,10 +39,14 @@ describe('config references (rules 1.5, 4.10, 11.9, 18.1)', () => {
     ])
   })
 
-  it('names a tile count the tile set cannot fill', () => {
-    expect(check({ ...base, tiles: { ...base.tiles, core: 9 } })).toEqual([
-      'tiles.core: config needs 9 core tiles; the tile set has 5',
-    ])
+  it('2.2: has no tile count to check; a tile set without exactly 1 Base tile is the only tile problem', () => {
+    expect(Object.keys(base.tiles)).toEqual(['revealMoveCost'])
+    const twoBases = [...defaultContent.tiles, defaultContent.tiles.find((t) => t.kind === 'base')!]
+    expect(
+      configReferenceProblems(base, { ...defaultContent, tiles: twoBases }).map(
+        (p) => `${p.file}: ${p.message}`,
+      ),
+    ).toEqual(['tiles.json: config needs exactly 1 base tile; the tile set has 2'])
   })
 
   it('names a smallest value above its largest', () => {

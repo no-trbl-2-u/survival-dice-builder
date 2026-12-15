@@ -121,7 +121,6 @@ export {
   repairText,
   combatOpenText,
   revealText,
-  tileDeckText,
   tileSitesText,
   roundText,
   configRuleNote,

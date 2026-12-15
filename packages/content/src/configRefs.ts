@@ -20,7 +20,7 @@ export type ConfigRefContent = Readonly<{
 
 /**
  * Every value in a config that the shape check cannot catch but that would break a run: a
- * card, Skill, or deck preset that does not exist, a tile count the tile set cannot fill, a
+ * card, Skill, or deck preset that does not exist, a tile set without exactly 1 Base tile, a
  * duplicate preset id, and a smallest value above its largest (players, draft keep/reveal).
  * The default config is checked with this at load; /config checks a config with it on save.
  *
@@ -71,24 +71,14 @@ export function configReferenceProblems(
       message: `unknown Skill "${config.milestones.skillFired}" (not in skills.json)`,
     })
 
-  const count = (kind: TileDef['kind']) => content.tiles.filter((t) => t.kind === kind).length
-  const tileChecks = [
-    ['base', 1, 'exactly 1 base tile', null],
-    [
-      'countryside',
-      config.tiles.countryside,
-      `${config.tiles.countryside} countryside tiles`,
-      'countryside',
-    ],
-    ['core', config.tiles.core, `${config.tiles.core} core tiles`, 'core'],
-  ] as const
-  for (const [kind, want, label, field] of tileChecks)
-    if (count(kind) !== want)
-      problems.push({
-        path: field ? ['tiles', field] : ['tiles'],
-        file: 'tiles.json',
-        message: `config needs ${label}; the tile set has ${count(kind)}`,
-      })
+  // 2.2: the tile counts live in the tile set alone (tiles.json); the config only needs its Base tile.
+  const bases = content.tiles.filter((t) => t.kind === 'base').length
+  if (bases !== 1)
+    problems.push({
+      path: ['tiles'],
+      file: 'tiles.json',
+      message: `config needs exactly 1 base tile; the tile set has ${bases}`,
+    })
 
   if (config.players.min > config.players.max)
     problems.push({

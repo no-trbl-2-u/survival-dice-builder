@@ -170,8 +170,6 @@
     "copiesPerSkill": 1
   },
   "tiles": {
-    "countryside": 3,
-    "core": 5,
     "revealMoveCost": 1
   },
   "milestones": {

@@ -437,8 +437,6 @@ describe('config.meta.json placeholders and help read as player text (critique p
       'draft.keep',
       'supplies.copiesPerCard',
       'supplies.copiesPerSkill',
-      'tiles.countryside',
-      'tiles.core',
       'milestones.upgradesBought',
       'milestones.tilesRevealed',
     ]
@@ -449,6 +447,16 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(missing).toEqual([])
     expect(defaultConfigMeta['player.startingDice']?.help).toBe(
       'Each player has this many action dice at level 1.',
+    )
+  })
+})
+
+describe('Map tiles group (rule 2.2, critique pass 79)', () => {
+  it('has no tile count fields and says the Tile sheet fixes the counts', () => {
+    expect(defaultConfigMeta['tiles.countryside']).toBeUndefined()
+    expect(defaultConfigMeta['tiles.core']).toBeUndefined()
+    expect(defaultConfigMeta['tiles']?.help).toBe(
+      'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here.',
     )
   })
 })

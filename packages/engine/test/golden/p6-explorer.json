@@ -73,6 +73,84 @@
       "perSeat": false,
       "nodeRange": null
     },
+    "calendar": {
+      "system": "off",
+      "respite": {
+        "heal": 3,
+        "repair": 3
+      },
+      "sundial": {
+        "eraEvery": 8,
+        "days": [
+          {
+            "name": "Dawn",
+            "grunts": 0,
+            "elites": 0,
+            "extraElites": 0,
+            "boon": "respite"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          },
+          {
+            "name": "Harvest",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "harvest"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          },
+          {
+            "name": "Feast",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "respite"
+          },
+          {
+            "name": "Blood Moon",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 1,
+            "boon": "none"
+          },
+          {
+            "name": "Raid",
+            "grunts": 1,
+            "elites": 1,
+            "extraElites": 0,
+            "boon": "none"
+          }
+        ]
+      },
+      "threatDice": {
+        "startDice": 1,
+        "addDieEvery": 3,
+        "faces": ["calm", "raid", "raid", "raid", "elite", "boon"]
+      },
+      "notoriety": {
+        "rungEvery": 3,
+        "rungsPerGrunt": 3,
+        "eliteEveryRungs": 3
+      }
+    },
     "gather": {
       "offNodeAmount": 0
     },
@@ -95,8 +173,6 @@
       "copiesPerSkill": 1
     },
     "tiles": {
-      "countryside": 3,
-      "core": 5,
       "revealMoveCost": 1
     },
     "milestones": {
@@ -623,5 +699,5 @@
       "type": "confirmAssignment"
     }
   ],
-  "expectedHash": "0c6370695383b75614622e90f2bfdb335f06b03e317707c3f815a2ccff9135a6"
+  "expectedHash": "c44f32618d95080a34007cc648f3d16ecb70efff8159ab9cbdaaf46e32916229"
 }

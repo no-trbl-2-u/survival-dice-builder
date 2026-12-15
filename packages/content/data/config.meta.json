@@ -382,19 +382,8 @@
     "range": [1, 4]
   },
   "tiles": {
-    "label": "Map tiles"
-  },
-  "tiles.countryside": {
-    "label": "Countryside tiles",
-    "help": "The game has this many Countryside tiles.",
-    "rule": "2.2",
-    "range": [1, 10]
-  },
-  "tiles.core": {
-    "label": "Core tiles",
-    "help": "The game has this many Core tiles.",
-    "rule": "2.2",
-    "range": [1, 10]
+    "label": "Map tiles",
+    "help": "The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here."
   },
   "tiles.revealMoveCost": {
     "label": "Movement to reveal a tile",

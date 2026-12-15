@@ -53,20 +53,6 @@ export function revealText(config: GameConfig): string {
 }
 
 /**
- * How the tile deck is made at setup, with the tile counts from the tile set: the /config
- * Countryside tiles and Core tiles fields' line. The counts must match the tile set (`configRefs`
- * blocks the save otherwise), so the line says where they come from and what a mismatch does.
- *
- * @rule 2.2, 4.1, 4.3
- */
-export function tileDeckText(content: Pick<Content, 'tiles'>): string {
-  const count = (kind: string) => content.tiles.filter((t) => t.kind === kind).length
-  const countryside = plural(count('countryside'), 'Countryside tile', 'Countryside tiles')
-  const core = plural(count('core'), 'Core tile', 'Core tiles')
-  return `The map starts with the Base tile alone. The tile deck is the ${countryside}, shuffled, on top of the ${core}, shuffled. These numbers must match the tile set on the Tile sheet, or the config cannot be saved.`
-}
-
-/**
  * Where the gathering nodes and spawn nodes come from, counted from the tile set: the Base tile
  * starts the map alone, and each revealed tile brings its printed sites. For the map line on /.
  *
@@ -1519,7 +1505,6 @@ export function ruleLineFor(
     return startText(config, content)
   if (group === 'base') return baseText(config, content)
   if (path === 'tiles.revealMoveCost') return revealText(config)
-  if (path === 'tiles.countryside' || path === 'tiles.core') return tileDeckText(content)
   if (group === 'spawn') return spawnText(config)
   if (group === 'calendar')
     return config.calendar ? calendarFieldText(config.calendar, key ?? '') : null
