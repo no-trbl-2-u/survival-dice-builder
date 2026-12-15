@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-15 (pass 641, cloud tick)
+
+Pass 640 refused sim `--set` paths that end on an inherited name (493d228). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 9 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 17 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/report.ts`, which no pass had mutated. It writes the sim CLI's compare table and timing report (33 mutations, 23 got past the sim suite). The tests checked a few rows with `toContain`, so these stayed green: the Runs, Errors, Stalled, Range and Median level rows reading another field, every play total but hits and defenses built reading hits, causes left unsorted or joined with a space, timing buckets not added over exports (the last export won), share rows smallest first, and the median minutes per round taken from unsorted rounds, at the first quarter, or with an export that has no rounds left in (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `report.test.ts` now pins a full compare table from a hand-built summary where every field differs, and a full timing report over 4 exports (shared buckets, unsorted rounds, an export with timing but no rounds put first). 28 of the 33 mutations now fail. The 5 left are equivalent: `fmt` checking `isNaN` for `isFinite` (no reachable value is infinite), `percent` taking a whole of 0 (0/0 is NaN and prints -), `sumBuckets` without its no-timing skip (only timed exports reach it), `minutesPerRound` without its no-rounds exit (0/0 is NaN), and a missing session time read as 1 ms (prints 0.0).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: sim compare table and timing report rows are mostly unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin a full compare table and a full timing report in `report.test.ts`
+- issue: #698
+- fixed: (this commit)
+
 # Site audit — 2026-12-15 (pass 640, cloud tick)
 
 Pass 639 pinned sim CSV rows and `--set` path edge cases (d0a6819). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 16 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This pass takes the pass 639 leftover: `setIn` and `getPath` in `tools/sim/src/optionSets.ts` checked keys with `in`, which also sees `Object.prototype` names. So `--set spawn.toString=1` passed the key check, the config schema stripped the unknown key, and the batch ran on the defaults with no error; `getPath(config, 'spawn.toString')` returned a function (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Both now check own keys with `Object.hasOwn`. `optionSets.test.ts` pins `spawn.toString`, `constructor` and `spawn.__proto__` as "is not a config key" and `getPath` as undefined for inherited names; both new tests fail on the old code.
