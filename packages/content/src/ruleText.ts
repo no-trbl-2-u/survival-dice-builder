@@ -838,7 +838,7 @@ export function respiteText(calendar: Calendar): string {
  */
 export function calendarText(calendar: Calendar, system: CalendarSystem = calendar.system): string {
   if (system === 'off')
-    return 'The Event Calendar is off: every spawn node spawns at each Combat, as in the written rules.'
+    return 'The Event Calendar is off: every spawn node and elite spawn node spawns at each Combat, as in the written rules.'
   const respite = ` ${respiteText(calendar)}`
   if (system === 'sundial') {
     const { eraEvery, days } = calendar.sundial

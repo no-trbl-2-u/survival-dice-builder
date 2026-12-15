@@ -358,7 +358,7 @@ describe('rule text from config', () => {
     const calendar = base.calendar
     if (!calendar) throw new Error('the default config has the Event Calendar group')
     expect(calendarText(calendar)).toBe(
-      'The Event Calendar is off: every spawn node spawns at each Combat, as in the written rules.',
+      'The Event Calendar is off: every spawn node and elite spawn node spawns at each Combat, as in the written rules.',
     )
     const respite =
       'A Respite gives each player who is not knocked out 3 health and the base 3 health, never above the maximum.'

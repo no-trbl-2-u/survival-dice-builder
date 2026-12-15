@@ -382,6 +382,18 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
+  it('Spawns scale with players, New tile waits and the calendar Off text name elite spawn nodes too (critique pass 80)', () => {
+    expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').toContain(
+      'each spawn node and elite spawn node spawns 1 enemy per 2 players',
+    )
+    expect(defaultConfigMeta['spawn.newTileDelay']?.help ?? '').toContain(
+      'before its spawn nodes and elite spawn nodes spawn.',
+    )
+    expect(defaultConfigMeta['calendar.system']?.help ?? '').toContain(
+      'Off (default): every spawn node and elite spawn node spawns at each Combat',
+    )
+  })
+
   it('the Spawn ramp help says an Event Calendar replaces it (critique pass 79)', () => {
     expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
       'Not used while an Event Calendar is on; the calendar sets its own ramp.',

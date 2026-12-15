@@ -99,15 +99,6 @@
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
 - source: web-fetch
 
-### [MED] /config — two Spawn pressure helps and the Event Calendar "Off" text name only spawn nodes; the engine counts elite spawn nodes too
-- pass: 80 (commit 51346df)
-- viewport: desktop
-- category: comprehension
-- observation: Spawn ramp and Spawn range now name "spawn node and elite spawn node", but Spawns scale with players, New tile waits and the Event Calendar "Off" text still say only "spawn node". Read side by side, these three seem to leave elite spawn nodes out. The engine applies all three to both kinds (`spawnCount` multiplies both, `activeSpawnNodes` filters both by the delay).
-- evidence: "each spawn node spawns 1 enemy per 2 players" and "before its spawn nodes spawn" (`packages/content/data/config.meta.json:207`, `:201`); "Off (default): every spawn node spawns at each Combat" (`config.meta.json:222`, `packages/content/src/ruleText.ts:841`); `packages/engine/src/enemies/spawning.ts:64-68`, `:118-121`.
-- suggested fix: Write "each spawn node and elite spawn node spawns 1 enemy per 2 players", "before its spawn nodes and elite spawn nodes spawn" and "every spawn node and elite spawn node spawns at each Combat".
-- source: web-fetch
-
 ### [MED] /config — the Event Calendar helps put the extra elite at "the spawn node nearest the base"; the engine picks either kind
 - pass: 80 (commit 51346df)
 - viewport: desktop
@@ -145,6 +136,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — two Spawn pressure helps and the Event Calendar "Off" text name only spawn nodes; the engine counts elite spawn nodes too
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: comprehension
+- observation: Spawn ramp and Spawn range now name "spawn node and elite spawn node", but Spawns scale with players, New tile waits and the Event Calendar "Off" text still say only "spawn node". Read side by side, these three seem to leave elite spawn nodes out. The engine applies all three to both kinds (`spawnCount` multiplies both, `activeSpawnNodes` filters both by the delay).
+- evidence: "each spawn node spawns 1 enemy per 2 players" and "before its spawn nodes spawn" (`packages/content/data/config.meta.json:207`, `:201`); "Off (default): every spawn node spawns at each Combat" (`config.meta.json:222`, `packages/content/src/ruleText.ts:841`); `packages/engine/src/enemies/spawning.ts:64-68`, `:118-121`.
+- suggested fix: Write "each spawn node and elite spawn node spawns 1 enemy per 2 players", "before its spawn nodes and elite spawn nodes spawn" and "every spawn node and elite spawn node spawns at each Combat".
+- source: web-fetch
+- issue: #700
+- fixed: (this commit)
 
 ### [x] [LOW] /config — Countryside tiles and Core tiles are number fields that only one value can save
 - pass: 79 (commit 06318c5)
