@@ -1,5 +1,5 @@
 import { describe as suite, expect, it } from 'vitest'
-import { describe, toJson } from './format.ts'
+import { CSV_COLUMNS, csvField, describe, toCsv, toJson } from './format.ts'
 import { EMPTY_TALLY, type RunResult, type Summary } from './run.ts'
 
 /** A hand-built batch summary; only the fields `describe` prints matter. */
@@ -59,5 +59,67 @@ suite('toJson', () => {
     expect(parsed.summary.medianEndRound).toBe(10)
     // JSON has no NaN; a batch where no run reached the cap writes null.
     expect(parsed.summary.medianCapRound).toBeNull()
+  })
+})
+
+suite('toCsv', () => {
+  /** A hand-built run: every field differs, so a swapped or missing column shows. */
+  const run: RunResult = {
+    seed: 7,
+    endRound: 12,
+    cause: 'error',
+    error: 'bad move, "q"\nat round 12',
+    baseHealth: 3,
+    baseCurve: [10, 8, 3],
+    enemyCurve: [0, 2, 5],
+    levelCurve: [1, 1, 2],
+    capReachedRound: 9,
+    level: 2,
+    skills: ['strike', 'mend'],
+    milestones: ['firstUpgrade', 'survive5'],
+    actions: 140,
+    tally: { ...EMPTY_TALLY, hits: 4, combats: 6 },
+  }
+
+  it('writes the header, then 1 line per run in column order, with a final newline', () => {
+    const text = toCsv([
+      run,
+      { ...run, seed: 8, error: null, cause: 'base', capReachedRound: null },
+    ])
+    expect(text.endsWith('\n')).toBe(true)
+    const tally = Object.keys(EMPTY_TALLY)
+    expect(CSV_COLUMNS).toEqual([
+      'seed',
+      'endRound',
+      'cause',
+      'baseHealth',
+      'level',
+      'actions',
+      'skills',
+      'milestones',
+      'baseCurve',
+      'enemyCurve',
+      'levelCurve',
+      'capReachedRound',
+      'error',
+      ...tally,
+    ])
+    const counts = tally.map((k) => (k === 'hits' ? '4' : k === 'combats' ? '6' : '0'))
+    const front = '12,3,2,140,strike|mend,firstUpgrade|survive5,10|8|3,0|2|5,1|1|2'
+    expect(text).toBe(
+      [
+        CSV_COLUMNS.join(','),
+        // The error holds a comma, a quote and a line break, so it is quoted.
+        `7,${front.replace('12,', '12,error,')},9,"bad move, ""q""\nat round 12",${counts.join(',')}`,
+        // No cap round and no error write empty fields.
+        `8,${front.replace('12,', '12,base,')},,,${counts.join(',')}`,
+        '',
+      ].join('\n'),
+    )
+  })
+
+  it('quotes a field with a line break or carriage return', () => {
+    expect(csvField('a\nb')).toBe('"a\nb"')
+    expect(csvField('a\rb')).toBe('"a\rb"')
   })
 })

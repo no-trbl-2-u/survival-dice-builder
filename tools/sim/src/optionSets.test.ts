@@ -52,6 +52,24 @@ describe('setPath', () => {
     expect(() => setPath(config, 'nope.deeper', 2)).toThrow('is not a config key')
     expect(() => setPath(config, 'combat.model', 'melee')).toThrow('combat.model="melee"')
   })
+
+  it('refuses a path that goes through a null value or into a list', () => {
+    expect(config.spawn.rampEvery).toBeNull()
+    expect(() => setPath(config, 'spawn.rampEvery.x', 2)).toThrow(
+      'spawn.rampEvery.x is not a config key',
+    )
+    expect(() => setPath(config, 'milestones.surviveRounds.0', 6)).toThrow(
+      'milestones.surviveRounds.0 is not a config key',
+    )
+  })
+})
+
+describe('getPath', () => {
+  it('is undefined past a null value, and for a missing key', () => {
+    expect(getPath(config, 'spawn.rampEvery')).toBeNull()
+    expect(getPath(config, 'spawn.rampEvery.x')).toBeUndefined()
+    expect(getPath(config, 'spawn.nope')).toBeUndefined()
+  })
 })
 
 describe('parseValue', () => {
@@ -63,5 +81,11 @@ describe('parseValue', () => {
     expect(parseValue('null')).toBeNull()
     expect(parseValue('engage')).toBe('engage')
     expect(parseValue('')).toBe('')
+  })
+
+  it('keeps blank and infinite text as strings, not numbers', () => {
+    expect(parseValue(' ')).toBe(' ')
+    expect(parseValue('Infinity')).toBe('Infinity')
+    expect(parseValue('-Infinity')).toBe('-Infinity')
   })
 })
