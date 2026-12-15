@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Forced reveal every help leaves out "the tile deck is not empty"
-- pass: 79 (commit 06318c5)
-- viewport: desktop
-- category: comprehension
-- observation: Reading 63 and the engine place a tile only while the tile deck is not empty. Read alone, the /config help says a tile is placed every N quiet rounds with no end.
-- evidence: /config "At round end, if no tile was revealed in this many rounds, the top tile of the tile deck is placed next to the map, in the free tile space nearest the base." (`packages/content/data/config.meta.json:184`); /decisions 63 "if no tile was revealed in the last 3 rounds and the tile deck is not empty"; `packages/engine/src/explore/explore.ts:54`.
-- suggested fix: Add "and the tile deck is not empty" after "in this many rounds".
-- source: web-fetch
-
 ### [LOW] /config — Countryside tiles and Core tiles are number fields that only one value can save
 - pass: 79 (commit 06318c5)
 - viewport: desktop
@@ -127,6 +118,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Forced reveal every help leaves out "the tile deck is not empty"
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: Reading 63 and the engine place a tile only while the tile deck is not empty. Read alone, the /config help says a tile is placed every N quiet rounds with no end.
+- evidence: /config "At round end, if no tile was revealed in this many rounds, the top tile of the tile deck is placed next to the map, in the free tile space nearest the base." (`packages/content/data/config.meta.json:184`); /decisions 63 "if no tile was revealed in the last 3 rounds and the tile deck is not empty"; `packages/engine/src/explore/explore.ts:54`.
+- suggested fix: Add "and the tile deck is not empty" after "in this many rounds".
+- source: web-fetch
+- issue: #692
+- fixed: (this commit)
+- resolution: The Forced reveal every help now says "if no tile was revealed in this many rounds and the tile deck is not empty". A content test pins the sentence.
 
 ### [x] [LOW] /config — the Spawn ramp every help does not say it does nothing while an Event Calendar is on
 - pass: 79 (commit 06318c5)

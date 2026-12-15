@@ -388,6 +388,12 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
+  it('the Forced reveal every help says an empty tile deck reveals nothing (critique pass 79)', () => {
+    expect(defaultConfigMeta['clock.forcedRevealEvery']?.help ?? '').toContain(
+      'if no tile was revealed in this many rounds and the tile deck is not empty, the top tile',
+    )
+  })
+
   it('the Build levels help names the Build numeral, not the card level (critique pass 46)', () => {
     const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
     expect(help).toContain(
