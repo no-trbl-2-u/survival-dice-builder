@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-15 (pass 642, cloud tick)
+
+Pass 641 pinned the sim compare table and timing report (608e801). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 10 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 18 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/sweep.ts`, which no pass had mutated. It reads `--set key=a,b,c`, lists the sweep batches and writes the sweep table (30 mutations, 21 got past the sim suite). The one table test pinned a row where most totals were 0 and matched the header with a prefix, so these stayed green: Stalled and Errors, Hits taken and Health lost, and Spill-overs and Promotions per Combat swapped in rows or headers, Hits taken reading Dice cancelled, string values not JSON-quoted, the divider one cell short, no `-` for a batch with no Combat, and untrimmed keys and values (`a=1, ,2` read a blank value) (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `sweep.test.ts` now pins a full table from two hand-built summaries where every field differs (one with no Combat), a table with no sets and one with no batches, and the trim and blank-value cases of `parseSet`. 26 of the 30 mutations now fail. The 4 left are equivalent: `eq >= 0` for `eq > 0` twice (at 0 the key is empty and it throws anyway), dropping `values.length === 0` (split never returns an empty list, and an empty key throws first), and reading the paths from the last row (every row has the same paths).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: sim sweep table columns and --set trimming are mostly unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin a full sweep table from hand-built summaries and the `parseSet` trim cases in `sweep.test.ts`
+- issue: #699
+- fixed: (this commit)
+
 # Site audit — 2026-12-15 (pass 641, cloud tick)
 
 Pass 640 refused sim `--set` paths that end on an inherited name (493d228). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 9 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 17 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/report.ts`, which no pass had mutated. It writes the sim CLI's compare table and timing report (33 mutations, 23 got past the sim suite). The tests checked a few rows with `toContain`, so these stayed green: the Runs, Errors, Stalled, Range and Median level rows reading another field, every play total but hits and defenses built reading hits, causes left unsorted or joined with a space, timing buckets not added over exports (the last export won), share rows smallest first, and the median minutes per round taken from unsorted rounds, at the first quarter, or with an export that has no rounds left in (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `report.test.ts` now pins a full compare table from a hand-built summary where every field differs, and a full timing report over 4 exports (shared buckets, unsorted rounds, an export with timing but no rounds put first). 28 of the 33 mutations now fail. The 5 left are equivalent: `fmt` checking `isNaN` for `isFinite` (no reachable value is infinite), `percent` taking a whole of 0 (0/0 is NaN and prints -), `sumBuckets` without its no-timing skip (only timed exports reach it), `minutesPerRound` without its no-rounds exit (0/0 is NaN), and a missing session time read as 1 ms (prints 0.0).
