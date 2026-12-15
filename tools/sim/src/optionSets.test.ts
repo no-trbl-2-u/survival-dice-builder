@@ -62,6 +62,14 @@ describe('setPath', () => {
       'milestones.surviveRounds.0 is not a config key',
     )
   })
+
+  it('refuses a path that ends on an inherited name, not just an own key', () => {
+    expect(() => setPath(config, 'spawn.toString', 1)).toThrow('spawn.toString is not a config key')
+    expect(() => setPath(config, 'constructor', 1)).toThrow('constructor is not a config key')
+    expect(() => setPath(config, 'spawn.__proto__', 1)).toThrow(
+      'spawn.__proto__ is not a config key',
+    )
+  })
 })
 
 describe('getPath', () => {
@@ -69,6 +77,11 @@ describe('getPath', () => {
     expect(getPath(config, 'spawn.rampEvery')).toBeNull()
     expect(getPath(config, 'spawn.rampEvery.x')).toBeUndefined()
     expect(getPath(config, 'spawn.nope')).toBeUndefined()
+  })
+
+  it('is undefined for an inherited name', () => {
+    expect(getPath(config, 'spawn.toString')).toBeUndefined()
+    expect(getPath(config, 'constructor')).toBeUndefined()
   })
 })
 

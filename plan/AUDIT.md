@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-15 (pass 640, cloud tick)
+
+Pass 639 pinned sim CSV rows and `--set` path edge cases (d0a6819). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 16 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This pass takes the pass 639 leftover: `setIn` and `getPath` in `tools/sim/src/optionSets.ts` checked keys with `in`, which also sees `Object.prototype` names. So `--set spawn.toString=1` passed the key check, the config schema stripped the unknown key, and the batch ran on the defaults with no error; `getPath(config, 'spawn.toString')` returned a function (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Both now check own keys with `Object.hasOwn`. `optionSets.test.ts` pins `spawn.toString`, `constructor` and `spawn.__proto__` as "is not a config key" and `getPath` as undefined for inherited names; both new tests fail on the old code.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: sim --set silently ignores a path ending on an inherited name
+- category: tests
+- impact: 3
+- ease: 9
+- next: check own keys with `Object.hasOwn` in `setIn` and `getPath`; pin inherited names in `optionSets.test.ts`
+- issue: #697
+- fixed: (this commit)
+
 # Site audit — 2026-12-15 (pass 639, cloud tick)
 
 Pass 638 pinned Shop buy costs, instance ids, refills and deck starter returns (2463d04). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 15 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. Every engine module has had a mutation pass, so this fresh pass mutated the sim CLI's `tools/sim/src/format.ts` and `tools/sim/src/optionSets.ts`, which no pass had mutated (26 mutations, 17 got past the sim suite). In `toCsv` 11 of 13 stayed green: the only test checks the header's first 3 names and the line count, so swapping, dropping or misjoining data columns, writing "null" for no cap round or no error, dropping the tally counts, the `error` header or the final newline, and not quoting a line break or carriage return all passed. In `optionSets.ts`, a `--set` path through a null value (`spawn.rampEvery.x`) or into a list (`milestones.surviveRounds.0`) threw a TypeError or a schema error, not "is not a config key"; `getPath` past a null threw; and `--set x=Infinity` read as a number (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new `toCsv` suite in `format.test.ts` pins the column list and two full hand-built rows (one quoted error with a comma, quote and line break; one with no cap round and no error), and `optionSets.test.ts` pins the null, list and Infinity cases. All 13 `format.ts` mutations now fail. 3 `optionSets.ts` mutations stay green and are equivalent or caught elsewhere: `getPath` without `key in node` returns the same value (`in` sees inherited names too), returning the unparsed config gives the same values for a valid set, and `optionSet` refusing `exp` fails `cli.test.ts`. Left over: `setPath(config, 'spawn.toString', 1)` passes the `key in node` check on an inherited name, and the schema strips it, so the `--set` is silently ignored.

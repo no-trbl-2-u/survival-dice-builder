@@ -35,24 +35,24 @@ export function optionSet(name: string): OptionSet | undefined {
   return name === 'rec' || name === 'exp' ? OPTION_SETS[name] : undefined
 }
 
-/** The value at a dotted path, or undefined when the path is not there. */
+/** The value at a dotted path, or undefined when the path is not there (own keys only). */
 export function getPath(config: unknown, path: string): unknown {
   return path
     .split('.')
     .reduce<unknown>(
       (node, key) =>
-        node !== null && typeof node === 'object' && key in node
+        node !== null && typeof node === 'object' && Object.hasOwn(node, key)
           ? (node as Record<string, unknown>)[key]
           : undefined,
       config,
     )
 }
 
-/** A copy of `node` with `value` at `keys`; every key but the last must already exist. */
+/** A copy of `node` with `value` at `keys`; every key must already be an own key of the config. */
 function setIn(node: unknown, keys: readonly string[], value: unknown, path: string): unknown {
   const [key, ...rest] = keys
   if (key === undefined) return value
-  if (node === null || typeof node !== 'object' || Array.isArray(node) || !(key in node))
+  if (node === null || typeof node !== 'object' || Array.isArray(node) || !Object.hasOwn(node, key))
     throw new Error(`${path} is not a config key`)
   const record = node as Record<string, unknown>
   return { ...record, [key]: setIn(record[key], rest, value, path) }
