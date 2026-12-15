@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-15 (pass 638, cloud tick)
+
+Pass 637 dropped the /config Countryside and Core tile fields (b0c2eef). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 6 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 14 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/engine/src/progression/shop.ts`, which no pass had mutated. It refills the Shop offers, lists the cards a player can buy, buys a card and returns a starter card (34 mutations, 12 got past the whole engine suite). These stayed green: the `cardBought` event's cost set to 0, `nextCardId` never moving so every buy reuses one instance id, buying 1 of 2 offers of the same card removing both, a refill leaving its card in the supply, an empty supply looping forever where it should leave fewer offers (no test emptied every open level), a starter card in the deck not returnable, and a returned deck starter left in the deck (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). New tests in `test/progression.test.ts` pin each of these, and `RULES-COVERAGE.md` cites them on the Shop and starter return rows. 29 of the 34 mutations now fail. The 5 left are equivalent: `drawLevel` returns null for a closed Shop, so the `highest === 0` exit changes nothing, and `legalActions` already returns before `legalBuys` when the run has ended, a starter return is pending or a Skill draft is open; in setup the player is unplaced, so never on the base.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: Shop buys, refills and starter returns are partly unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin the `cardBought` cost, new instance ids, a duplicate offer, the supply shrinking, every open level empty and a deck starter returned in `test/progression.test.ts`
+- issue: #695
+- fixed: (this commit)
+
 # Site audit — 2026-12-15 (pass 637, cloud tick)
 
 Pass 636 said the /config Supplies line only reaches Shop I and Training I (1dfaa46). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 13 commits ago and under 48 hours ago, so its window is shut. The Countryside and Core tiles row is the last open critique pass 79 row (impact 4, ease 6: 2.4; below 3.0, but expand's window is shut). The engine never read `tiles.countryside` or `tiles.core`: `createGame` builds the tile deck from the tile set, and the two keys only made `configRefs` block any save that did not match it. Both keys leave the config schema, the defaults and the /config meta, with `tileDeckText` and its rule line. The Map tiles group help now says how the tile deck is made and that the tiles and their counts on the Tile sheet are fixed and have no field here, the way the Base group does. `configRefs` keeps the 1 Base tile check. Old saved configs lose the two keys silently (the schema strips unknown keys, as it did for `options.skillUses`). The 5 goldens were regenerated: their action lists are unchanged; the stored config and the hash moved. The MED /decisions rows from passes 20 and 21 edit durable `[needs-user-call]` items and keep waiting for /oversight.

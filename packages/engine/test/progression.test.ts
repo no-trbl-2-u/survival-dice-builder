@@ -357,6 +357,54 @@ describe('Shop (6.8, 11.5, 13.1, 18.1)', () => {
     expect(twice.progress.cardsBought).toBe(s.progress.cardsBought + 2)
   })
 
+  it('6.8, 13.1 the cardBought event gives the cost paid, and each buy gets a new instance id', () => {
+    const s = shopping(6)
+    const card = s.shopOffers[0]!
+    const cost = s.content.cards.find((c) => c.id === card)!.cost
+    const once = applyAction(s, { type: 'buyCard', card })
+    expect(once.events.find((e) => e.type === 'cardBought')).toEqual({
+      type: 'cardBought',
+      rule: '6.8, 13.1',
+      player: 'p1',
+      card,
+      instance: `c${s.nextCardId}`,
+      cost,
+    })
+    expect(once.state.nextCardId).toBe(s.nextCardId + 1)
+    const twice = applyAction(once.state, { type: 'buyCard', card: once.state.shopOffers[0]! })
+    const ids = twice.state.players[0]!.discard.map((c) => c.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('11.5 buying 1 of 2 offers of the same card leaves the other on offer', () => {
+    const base = shopping(3)
+    const [a, b] = base.shopOffers
+    const s = { ...base, shopOffers: [a!, a!, b!] }
+    const { state } = applyAction(s, { type: 'buyCard', card: a! })
+    expect(state.shopOffers.filter((c) => c === a)).toHaveLength(1)
+    expect(state.shopOffers).toHaveLength(3)
+  })
+
+  it('11.5 a refill takes the new offer off the top of its supply', () => {
+    const s = shopping(3)
+    const supply = s.supplies.cards['1']!
+    const { state, events } = applyAction(s, { type: 'buyCard', card: s.shopOffers[0]! })
+    expect(events.find((e) => e.type === 'offerAdded')).toMatchObject({ card: supply[0] })
+    expect(state.shopOffers.at(-1)).toBe(supply[0])
+    expect(state.supplies.cards['1']).toEqual(supply.slice(1))
+  })
+
+  it('11.5 with every open level empty, a buy leaves fewer offers', () => {
+    const base = shopping(3)
+    const s = {
+      ...base,
+      supplies: { ...base.supplies, cards: { ...base.supplies.cards, '1': [] } },
+    }
+    const { state, events } = applyAction(s, { type: 'buyCard', card: s.shopOffers[0]! })
+    expect(state.shopOffers).toHaveLength(2)
+    expect(events.some((e) => e.type === 'offerAdded')).toBe(false)
+  })
+
   it('11.5 with Shop II open, new offers come from Level 2', () => {
     const s = shopping(3, ['shop-1', 'shop-2'])
     const { events } = applyAction(s, { type: 'buyCard', card: s.shopOffers[0]! })
@@ -432,6 +480,25 @@ describe('Shop (6.8, 11.5, 13.1, 18.1)', () => {
     expect(returnableStarters(player, s)).toEqual(starters.map((c) => c.id))
     // Without the table card the player is at the minimum: nothing is returned.
     expect(returnableStarters({ ...player, inPlay: [] }, s)).toEqual([])
+  })
+
+  it('18.1 a starter card in the deck can be returned, and it leaves the deck', () => {
+    const cfg = {
+      ...config,
+      options: { ...config.options, boughtCards: 'replace-starter' as const },
+    }
+    const base = { ...shopping(3), config: cfg }
+    const p = base.players[0]!
+    // Half the starter cards in the deck, half in the discard pile.
+    const s = withPlayer(base, { deck: p.discard.slice(0, 5), discard: p.discard.slice(5) })
+    const bought = applyAction(s, { type: 'buyCard', card: s.shopOffers[0]! }).state
+    const fromDeck = bought.players[0]!.deck[0]!.id
+    expect(returnableStarters(bought.players[0]!, bought)).toContain(fromDeck)
+    const after = applyAction(bought, { type: 'returnStarter', card: fromDeck }).state
+    const q = after.players[0]!
+    expect(q.deck.map((c) => c.id)).not.toContain(fromDeck)
+    expect(q.deck).toHaveLength(4)
+    expect(q.discard).toHaveLength(6)
   })
 })
 
