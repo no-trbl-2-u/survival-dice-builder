@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Spawn ramp every help does not say it does nothing while an Event Calendar is on
-- pass: 79 (commit 06318c5)
-- viewport: desktop
-- category: comprehension
-- observation: The engine ignores `spawn.rampEvery` while an Event Calendar is on, because the calendar has its own ramp. Neither the Spawn ramp help nor the Event Calendar help says so, so a playtester who sets both cannot tell which one sets the spawns.
-- evidence: /config Spawn ramp every "Each spawn node spawns 1 more enemy every this many rounds. Off (default): as in the written rules." (`packages/content/data/config.meta.json:194`); `packages/engine/src/enemies/spawning.ts` "The Event Calendar has its own ramp (laps, dice, rungs), so `spawn.rampEvery` does not stack."
-- suggested fix: Add to the Spawn ramp help: "Not used while an Event Calendar is on; the calendar sets its own ramp."
-- source: web-fetch
-
 ### [LOW] /config — the Forced reveal every help leaves out "the tile deck is not empty"
 - pass: 79 (commit 06318c5)
 - viewport: desktop
@@ -136,6 +127,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Spawn ramp every help does not say it does nothing while an Event Calendar is on
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: The engine ignores `spawn.rampEvery` while an Event Calendar is on, because the calendar has its own ramp. Neither the Spawn ramp help nor the Event Calendar help says so, so a playtester who sets both cannot tell which one sets the spawns.
+- evidence: /config Spawn ramp every "Each spawn node spawns 1 more enemy every this many rounds. Off (default): as in the written rules." (`packages/content/data/config.meta.json:194`); `packages/engine/src/enemies/spawning.ts` "The Event Calendar has its own ramp (laps, dice, rungs), so `spawn.rampEvery` does not stack."
+- suggested fix: Add to the Spawn ramp help: "Not used while an Event Calendar is on; the calendar sets its own ramp."
+- source: web-fetch
+- issue: #691
+- fixed: (this commit)
+- resolution: The Spawn ramp every help now says "Not used while an Event Calendar is on; the calendar sets its own ramp." A content test pins the sentence.
 
 ### [x] [MED] /config — the Spawn ramp and Spawn range helps say "spawn node", but both options also act on elite spawn nodes
 - pass: 79 (commit 06318c5)

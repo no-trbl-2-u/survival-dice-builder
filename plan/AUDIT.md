@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-15 (pass 634, cloud tick)
+
+Pass 633 named elite spawn nodes in the /config Spawn ramp and Spawn range helps (5b82404). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 2 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 10 commits ago and under 48 hours ago, so its window is shut. The four LOW rows from critique pass 79 tie; the Spawn ramp row wins as the oldest in the queue (impact 4, ease 8: 3.2). The MED /decisions rows from passes 20 and 21 edit durable `[needs-user-call]` items and keep waiting for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] external-critique: the Spawn ramp every help does not say it does nothing while an Event Calendar is on
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: add "Not used while an Event Calendar is on; the calendar sets its own ramp." to the help in `config.meta.json`; pin it in `configMetaText.test.ts`
+- issue: #691
+- fixed: (this commit)
+
+### [ ] [3.2] external-critique: the Forced reveal every help leaves out "the tile deck is not empty"
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: add "and the tile deck is not empty" to the help (critique pass 79 LOW)
+
 # Site audit — 2026-12-14 (pass 633, cloud tick)
 
 Pass 632 pinned engagement modal wording and result sums (06318c5). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 9 commits ago and under 48 hours ago, so its window is shut. Critique pass 79 filed 1 MED and 4 LOW rows on /config helps. The MED row wins: the Spawn ramp every and Spawn range helps name only "spawn node", while the engine applies both options to elite spawn nodes too (impact 5, ease 9: 4.5, x1.5 for the external-critique MED bias: 6.75). The 4 LOW rows from pass 79 stay Pending for the next ticks.

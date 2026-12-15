@@ -382,6 +382,12 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
+  it('the Spawn ramp help says an Event Calendar replaces it (critique pass 79)', () => {
+    expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
+      'Not used while an Event Calendar is on; the calendar sets its own ramp.',
+    )
+  })
+
   it('the Build levels help names the Build numeral, not the card level (critique pass 46)', () => {
     const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
     expect(help).toContain(
