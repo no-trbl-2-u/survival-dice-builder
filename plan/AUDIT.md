@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-15 (pass 636, cloud tick)
+
+Pass 635 said the /config Forced reveal needs a non-empty tile deck (3bef406). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 11 commits ago and under 48 hours ago, so its window is shut. The Supplies row wins (impact 4, ease 7.5: 3.0): `suppliesText` now ends with `upgradesReachNote`, the same note the Base and Build levels lines carry. The Countryside and Core tiles row stays Pending for the next tick. The MED /decisions rows from passes 20 and 21 edit durable `[needs-user-call]` items and keep waiting for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [3.0] external-critique: the Supplies line describes level 2 and 3 supplies without the Shop I and Training I note
+- category: external-critique
+- impact: 4
+- ease: 7.5
+- next: end `suppliesText` with `upgradesReachNote`; pin it in `ruleText.test.ts`
+- issue: #693
+- fixed: (this commit)
+
+### [ ] [2.4] external-critique: Countryside tiles and Core tiles are number fields only one value can save
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: move the two counts into the Base group's fixed-values note, or show them read-only (critique pass 79 LOW)
+
 # Site audit — 2026-12-15 (pass 635, cloud tick)
 
 Pass 634 said an Event Calendar replaces the /config Spawn ramp (15d5030). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 3 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 10 commits ago and under 48 hours ago, so its window is shut. The three remaining LOW rows from critique pass 79 tie; the Forced reveal row wins as the cheapest (impact 4, ease 8: 3.2). The Countryside and Core tiles row and the Supplies row stay Pending for the next ticks. The MED /decisions rows from passes 20 and 21 edit durable `[needs-user-call]` items and keep waiting for /oversight.

@@ -18,15 +18,6 @@
 - suggested fix: Drop the two fields and add the tile counts to the "fixed in this build and have no field here" note, or show them read-only.
 - source: web-fetch
 
-### [LOW] /config — the Supplies line describes level 2 and 3 supplies without the note that only Shop I and Training I can be bought
-- pass: 79 (commit 06318c5)
-- viewport: desktop
-- category: comprehension
-- observation: The Copies of each card line describes 3 supplies, one per level, each drawing from "the highest level opened". It does not add the note that the Base fields and the Skills revealed help already end with: Build cards can buy only Shop I and Training I, so levels 2 and 3 never open under the default rules.
-- evidence: /config Copies of each card "The Shop offers cards from 3 supplies, one for each level from 1 to 3, with 2 copies of each card (28 cards in all)," ... "Each draws from the highest level opened, or from a lower level when that one runs out."; /config Base "Build cards can buy only Shop I and Training I."
-- suggested fix: End the Supplies line with the same "Build cards can buy only Shop I and Training I." note when tiers II and III are out of reach.
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Supplies line describes level 2 and 3 supplies without the note that only Shop I and Training I can be bought
+- pass: 79 (commit 06318c5)
+- viewport: desktop
+- category: comprehension
+- observation: The Copies of each card line describes 3 supplies, one per level, each drawing from "the highest level opened". It does not add the note that the Base fields and the Skills revealed help already end with: Build cards can buy only Shop I and Training I, so levels 2 and 3 never open under the default rules.
+- evidence: /config Copies of each card "The Shop offers cards from 3 supplies, one for each level from 1 to 3, with 2 copies of each card (28 cards in all)," ... "Each draws from the highest level opened, or from a lower level when that one runs out."; /config Base "Build cards can buy only Shop I and Training I."
+- suggested fix: End the Supplies line with the same "Build cards can buy only Shop I and Training I." note when tiers II and III are out of reach.
+- source: web-fetch
+- issue: #693
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Forced reveal every help leaves out "the tile deck is not empty"
 - pass: 79 (commit 06318c5)

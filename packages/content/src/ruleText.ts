@@ -1403,14 +1403,16 @@ export function buildOnNodeText(config: GameConfig): string {
  * card and Copies of each Skill fields. Default: "The Shop offers cards from 3 supplies, one for
  * each level from 1 to 3, with 2 copies of each card (28 cards in all), and the Training Ground
  * draft offers Skills from 3 supplies, one for each level, with 1 copy of each Skill (14 Skills in
- * all). Each draws from the highest level opened, or from a lower level when that one runs out.",
- * as `buildSupplies` and `drawLevel` play it.
+ * all). Each draws from the highest level opened, or from a lower level when that one runs out.
+ * Build cards can buy only Shop I and Training I.", as `buildSupplies` and `drawLevel` play it.
+ * The last sentence is `upgradesReachNote` (critique pass 79: levels 2 and 3 never open while
+ * the higher tiers are out of reach), dropped when every upgrade is in reach.
  *
- * @rule 2.2, 11.5, 11.8, Table 8, Table 9, OPEN-QUESTIONS row 18
+ * @rule 2.2, 11.4, 11.5, 11.8, Table 8, Table 9, OPEN-QUESTIONS rows 18, 78
  */
 export function suppliesText(
   config: GameConfig,
-  content: Pick<Content, 'cards' | 'skills'>,
+  content: Pick<Content, 'cards' | 'skills' | 'upgrades'>,
 ): string {
   const inSupply = (items: readonly { level: number }[]) =>
     items.filter((x) => x.level >= 1 && x.level <= 3)
@@ -1418,7 +1420,9 @@ export function suppliesText(
     new Set(inSupply(items).map((x) => x.level)).size
   const cards = config.supplies.copiesPerCard
   const skills = config.supplies.copiesPerSkill
-  return `The Shop offers cards from ${plural(levels(content.cards), 'supply', 'supplies')}, one for each level from 1 to 3, with ${plural(cards, 'copy', 'copies')} of each card (${plural(cards * inSupply(content.cards).length, 'card', 'cards')} in all), and the Training Ground draft offers Skills from ${plural(levels(content.skills), 'supply', 'supplies')}, one for each level, with ${plural(skills, 'copy', 'copies')} of each Skill (${plural(skills * inSupply(content.skills).length, 'Skill', 'Skills')} in all). Each draws from the highest level opened, or from a lower level when that one runs out.`
+  const note = upgradesReachNote(config, content)
+  const reach = note ? ` ${note}.` : ''
+  return `The Shop offers cards from ${plural(levels(content.cards), 'supply', 'supplies')}, one for each level from 1 to 3, with ${plural(cards, 'copy', 'copies')} of each card (${plural(cards * inSupply(content.cards).length, 'card', 'cards')} in all), and the Training Ground draft offers Skills from ${plural(levels(content.skills), 'supply', 'supplies')}, one for each level, with ${plural(skills, 'copy', 'copies')} of each Skill (${plural(skills * inSupply(content.skills).length, 'Skill', 'Skills')} in all). Each draws from the highest level opened, or from a lower level when that one runs out.${reach}`
 }
 
 /**

@@ -887,8 +887,10 @@ describe('rule text from config', () => {
 
   it('supplies: copies per card and Skill, and the level fallback (Tables 8-9, row 18)', () => {
     expect(suppliesText(base, defaultContent)).toBe(
-      'The Shop offers cards from 3 supplies, one for each level from 1 to 3, with 2 copies of each card (28 cards in all), and the Training Ground draft offers Skills from 3 supplies, one for each level, with 1 copy of each Skill (14 Skills in all). Each draws from the highest level opened, or from a lower level when that one runs out.',
+      'The Shop offers cards from 3 supplies, one for each level from 1 to 3, with 2 copies of each card (28 cards in all), and the Training Ground draft offers Skills from 3 supplies, one for each level, with 1 copy of each Skill (14 Skills in all). Each draws from the highest level opened, or from a lower level when that one runs out. Build cards can buy only Shop I and Training I.',
     )
+    const any = With((c) => ({ ...c, rulings: { ...c.rulings, buildLevels: 'any' as const } }))
+    expect(suppliesText(any, defaultContent)).toMatch(/when that one runs out\.$/)
     const one = With((c) => ({ ...c, supplies: { copiesPerCard: 1, copiesPerSkill: 3 } }))
     expect(suppliesText(one, defaultContent)).toMatch(
       /with 1 copy of each card \(14 cards in all\)/,
