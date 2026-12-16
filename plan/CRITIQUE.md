@@ -1,13 +1,58 @@
 # Critique log
 
-> Last pass: 2026-12-15 at commit 51346df
-> Pass count: 80
+> Last pass: 2026-12-16 at commit 2fc5c84
+> Pass count: 81
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the "Spawns scale with players" help gives a fixed count that is wrong under an Event Calendar
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: comprehension
+- observation: The Spawn pressure section line says "Spawns scale with players" still applies under an Event Calendar. The field help gives only a fixed count, 1 enemy per 2 players. Under a calendar the engine multiplies the calendar day's count instead, so a day of 2 grunts with 3 players gives 4 grunts per spawn node. A reader who follows the help gets the wrong number.
+- evidence: Field help "When ticked, each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4)." (`packages/content/data/config.meta.json:208`); `packages/engine/src/enemies/spawning.ts:121` `const perNode = (node.kind === 'grunt' ? day.grunts : day.elites) * count`.
+- suggested fix: Add to the field help: "With an Event Calendar on, each count the calendar gives is multiplied by this (2 for 3-4 players)."; update the help test.
+- source: web-fetch
+
+### [LOW] /config — the Spawn pressure section line names fields without quotes and shortens "Spawn ramp every"
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: voice
+- observation: The new section line names four fields without quote marks, so it reads as a run-on list of nouns, and it calls the "Spawn ramp every" field "the Spawn ramp". The Event Calendar help puts field labels in quotes, so the two lines follow different conventions.
+- evidence: "An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply." (`config.meta.json:191`) vs Event Calendar help "(set in \"Add a threat die every\")".
+- suggested fix: Reword to: An Event Calendar replaces only "Spawn ramp every"; "New tile waits", "Spawns scale with players" and "Spawn range" still apply.
+- source: web-fetch
+
+### [LOW] /config — the Threat die faces help says "1 enemy" per Raid where the rewritten helps say grunt
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: voice
+- observation: The Threat die faces help says a spawn node spawns "1 enemy" per Raid, while the Notoriety and Spawn ramp helps now say "grunt" for the same thing. It ends "the spawn nodes spawn nothing" without saying whether elite spawn nodes are included, while the other rewritten helps name both kinds.
+- evidence: "Raid (each spawn node spawns 1 enemy per Raid, and any Raid also brings 1 elite at each elite spawn node; with no Raid, the spawn nodes spawn nothing)" (`config.meta.json:278`) vs "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite" (`config.meta.json:195`).
+- suggested fix: Write "each spawn node spawns 1 grunt per Raid ... with no Raid, no spawn node or elite spawn node spawns".
+- source: web-fetch
+
+### [LOW] /config — the Spawn ramp help says a calendar "sets its own ramp", a word no calendar help uses
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: comprehension
+- observation: None of the three calendar helps uses the word "ramp"; each describes its growth differently (a die every so many rounds, laps, rungs). A stranger cannot tell which calendar setting stands in for the ramp.
+- evidence: "Not used while an Event Calendar is on; the calendar sets its own ramp." (`config.meta.json:195`); calendar helps "1 more threat die every this many rounds." / "After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0." / "The threat climbs 1 rung every this many rounds."
+- suggested fix: Reword to "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow."
+- source: web-fetch
+
+### [LOW] /config — the label "Rungs per nearest-base elite" does not read as a phrase
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: voice
+- observation: The Notoriety field label uses a hyphenated compound modifier that the plain rules style avoids; it only makes sense after reading the help.
+- evidence: Label "Rungs per nearest-base elite" (`config.meta.json:297`); help "Each time Notoriety climbs this many rungs, 1 elite comes at the spawn node or elite spawn node nearest the base."
+- suggested fix: Rename to "Rungs per elite near the base"; update any test that pins the label.
+- source: web-fetch
 
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
