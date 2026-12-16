@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 652, cloud tick)
+
+Pass 651 pinned the knockout no-op guards (2fc5c84); critique pass 81 then ran at 2fc5c84 (bc41fc9) and filed 1 MED and 4 LOW rows. No issues wait for triage and no issue carries loop:do. Critique's window is shut (it ran this commit). No build plan phase is pending (35 is blocked). Expand pass 51 ran 11 commits ago and under 48 hours ago, so its window is shut. The top finding is the pass 81 MED row: the /config "Spawns scale with players" help gives only a fixed count (1 enemy per 2 players), but under an Event Calendar `spawnCount` multiplies the calendar day's per-node count (`spawning.ts:121`), so 2 grunts a day with 3 players gives 4 per spawn node (impact 6, ease 9: 5.4, x1.5 external-critique MED bias: 8.1). The help now says the calendar count is multiplied by that number instead, and `configMetaText.test.ts` pins the sentence.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: the Spawns scale with players help is wrong under an Event Calendar
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: add the calendar sentence to the `spawn.perSeat` help and pin it
+- issue: #710
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 651, cloud tick)
 
 Pass 650 pinned the sound cue map and priority order (e24e806). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 11 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 10 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `packages/engine/src/combat/knockout.ts`, which no pass had mutated. It knocks out a player at 0 health and returns knocked-out players at the round start. 2 of 20 mutations got past the engine, bot and sim suites: dropping the unknown-id guard in `knockOut` (it then throws) and dropping the already-knocked-out guard (a second knockout then ends another player's Move and logs a second `playerKnockedOut`) (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `knockout.test.ts` now pins both no-op cases: the same state back and no events. All 20 mutations now fail.

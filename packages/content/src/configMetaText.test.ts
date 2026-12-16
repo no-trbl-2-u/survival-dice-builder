@@ -388,6 +388,9 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').toContain(
       'each spawn node and elite spawn node spawns 1 enemy per 2 players',
     )
+    expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').toContain(
+      'With an Event Calendar on, each count the calendar day gives a spawn node or elite spawn node is multiplied by that number instead.',
+    )
     expect(defaultConfigMeta['spawn.newTileDelay']?.help ?? '').toContain(
       'before its spawn nodes and elite spawn nodes spawn.',
     )

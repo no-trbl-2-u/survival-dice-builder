@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the "Spawns scale with players" help gives a fixed count that is wrong under an Event Calendar
-- pass: 81 (commit 2fc5c84)
-- viewport: desktop
-- category: comprehension
-- observation: The Spawn pressure section line says "Spawns scale with players" still applies under an Event Calendar. The field help gives only a fixed count, 1 enemy per 2 players. Under a calendar the engine multiplies the calendar day's count instead, so a day of 2 grunts with 3 players gives 4 grunts per spawn node. A reader who follows the help gets the wrong number.
-- evidence: Field help "When ticked, each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4)." (`packages/content/data/config.meta.json:208`); `packages/engine/src/enemies/spawning.ts:121` `const perNode = (node.kind === 'grunt' ? day.grunts : day.elites) * count`.
-- suggested fix: Add to the field help: "With an Event Calendar on, each count the calendar gives is multiplied by this (2 for 3-4 players)."; update the help test.
-- source: web-fetch
-
 ### [LOW] /config — the Spawn pressure section line names fields without quotes and shortens "Spawn ramp every"
 - pass: 81 (commit 2fc5c84)
 - viewport: desktop
@@ -145,6 +136,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the "Spawns scale with players" help gives a fixed count that is wrong under an Event Calendar
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: comprehension
+- observation: The Spawn pressure section line says "Spawns scale with players" still applies under an Event Calendar. The field help gives only a fixed count, 1 enemy per 2 players. Under a calendar the engine multiplies the calendar day's count instead, so a day of 2 grunts with 3 players gives 4 grunts per spawn node. A reader who follows the help gets the wrong number.
+- evidence: Field help "When ticked, each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4)." (`packages/content/data/config.meta.json:208`); `packages/engine/src/enemies/spawning.ts:121` `const perNode = (node.kind === 'grunt' ? day.grunts : day.elites) * count`.
+- suggested fix: Add to the field help: "With an Event Calendar on, each count the calendar gives is multiplied by this (2 for 3-4 players)."; update the help test.
+- source: web-fetch
+- issue: #710
+- fixed: (this commit)
 
 ### [x] [LOW] /config — only the Spawn ramp says what an Event Calendar does to it; the other Spawn pressure fields stay silent
 - pass: 80 (commit 51346df)
