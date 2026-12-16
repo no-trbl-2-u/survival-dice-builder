@@ -99,15 +99,6 @@
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
 - source: web-fetch
 
-### [LOW] /config — the Spawn ramp help says an elite spawn node "spawns 1 more enemy"
-- pass: 80 (commit 51346df)
-- viewport: desktop
-- category: voice
-- observation: An elite spawn node only spawns elites. The Notoriety field on the same page already uses the exact wording.
-- evidence: Spawn ramp every "Each spawn node and elite spawn node spawns 1 more enemy every this many rounds." vs Rungs per extra enemy "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs." (`config.meta.json:194`, `:291`)
-- suggested fix: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds."
-- source: web-fetch
-
 ### [LOW] /config — only the Spawn ramp says what an Event Calendar does to it; the other Spawn pressure fields stay silent
 - pass: 80 (commit 51346df)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Spawn ramp help says an elite spawn node "spawns 1 more enemy"
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: voice
+- observation: An elite spawn node only spawns elites. The Notoriety field on the same page already uses the exact wording.
+- evidence: Spawn ramp every "Each spawn node and elite spawn node spawns 1 more enemy every this many rounds." vs Rungs per extra enemy "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, for every this many rungs." (`config.meta.json:194`, `:291`)
+- suggested fix: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds."
+- source: web-fetch
+- issue: #702
+- fixed: (this commit). The help reads "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds."; `configMetaText.test.ts` pins it and bars "1 more enemy".
 
 ### [x] [MED] /config — the Event Calendar helps put the extra elite at "the spawn node nearest the base"; the engine picks either kind
 - pass: 80 (commit 51346df)

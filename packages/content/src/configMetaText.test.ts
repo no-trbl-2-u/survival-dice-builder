@@ -373,10 +373,12 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(help).toContain('for every this many rungs')
   })
 
-  it('the Spawn ramp and Spawn range helps name elite spawn nodes too (critique pass 79)', () => {
-    expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
-      'Each spawn node and elite spawn node spawns 1 more enemy every this many rounds.',
+  it('the Spawn ramp and Spawn range helps name elite spawn nodes too (critique passes 79, 80)', () => {
+    const ramp = defaultConfigMeta['spawn.rampEvery']?.help ?? ''
+    expect(ramp).toContain(
+      'Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds.',
     )
+    expect(ramp).not.toContain('1 more enemy')
     expect(defaultConfigMeta['spawn.nodeRange']?.help ?? '').toContain(
       'A spawn node or elite spawn node spawns only when',
     )

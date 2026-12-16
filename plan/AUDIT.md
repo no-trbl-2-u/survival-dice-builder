@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 644, cloud tick)
+
+Pass 643 named both node kinds where the extra elite lands (7473bbd). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 3 commits ago and under 48 hours ago, so its window is shut. The top open row is critique pass 80 [LOW]: the Spawn ramp help says "Each spawn node and elite spawn node spawns 1 more enemy every this many rounds", but `spawnAtNodes` adds `spawnCount` grunts at a spawn node and elites at an elite spawn node, so an elite spawn node never ramps a grunt (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The help now reads "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds.", the Notoriety field's wording, and so does the `spawn.rampEvery` schema comment. `configMetaText.test.ts` pins the new sentence and bars "1 more enemy" from the help. The OPEN-QUESTIONS row 64 reading keeps its own words; only the designer edits it. The other two LOW pass 80 /config rows stay open for later ticks.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the Spawn ramp help says an elite spawn node spawns "1 more enemy"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds." in the Spawn ramp help
+- issue: #702
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 643, cloud tick)
 
 Pass 642 pinned the sim sweep table and `--set` trimming (51346df); b6222f8 then named elite spawn nodes in three Spawn pressure helps. No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 3 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 2 commits ago and under 48 hours ago, so its window is shut. The top open row is critique pass 80 [MED]: the Threat dice Elite face help, the Rungs per nearest-base elite help, the Notoriety ladder rule line and the /play calendar log all put the extra elite at "the spawn node nearest the base". The page now treats spawn nodes and elite spawn nodes as two kinds, but `nodeNearestBase` picks over `activeSpawnNodes`, which holds both (impact 6, ease 9: 5.4, x1.5 MED bias: 8.1). All four now say "the spawn node or elite spawn node nearest the base", and so does the `nodeNearestBase` TSDoc. `configMetaText.test.ts` pins both helps; `ruleText.test.ts` and `calendarLog.test.ts` carry the new wording. The three LOW pass 80 /config rows stay open for later ticks.

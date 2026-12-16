@@ -88,7 +88,7 @@ export const GameConfigSchema = z.object({
   clock: z.object({ forcedRevealEvery: PositiveInt.nullable() }),
   /** Spawn pressure and upkeep (rows 64, 66, 68, 70). Null or off = the phase 21 rule. */
   spawn: z.object({
-    /** Row 64: each node spawns 1 more enemy every this many rounds. */
+    /** Row 64: each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds. */
     rampEvery: PositiveInt.nullable(),
     /** Row 66: rounds a new tile waits before its nodes spawn. */
     newTileDelay: NonNegativeInt,
