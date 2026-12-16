@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 649, cloud tick)
+
+Pass 648 pinned the mini map tag placement fallbacks (abd58eb). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 9 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 8 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `packages/engine/src/deck/deck.ts`, which no pass had mutated. It moves cards between deck, hand, play and discard. 7 of 16 mutations got past the engine suite: `drawHand` dropping the cards already in hand or putting the new ones before them, removing the unknown-id guard in `discardFromHand` and in `playToTable`, putting the played cards above the hand in `clearTable`, and putting the cards still in the deck above the turned pile in `rotateDeck`. The seventh, slicing the deck at `count` instead of the drawn length, is equivalent (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The `clearTable` and `rotateDeck` TSDoc now say the two pile orders: the hand lands above the played cards, the last card in hand on top, and cards still in the deck go under the turned pile. Spec v2 does not say either order; the TSDoc states what the engine plays. `deck.test.ts` pins a new hand after the cards still in hand, the unknown-id guards, the `clearTable` order and the `rotateDeck` order with its unchanged RNG. All 15 non-equivalent mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the deck pile orders and unknown-card guards are unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: say the clearTable and rotateDeck pile orders in the TSDoc; pin the non-empty hand, unknown-id, clearTable order and rotateDeck order cases in `deck.test.ts`
+- issue: #707
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 648, cloud tick)
 
 Pass 647 pinned the RULES-COVERAGE citation checker cases (1f090b7). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 8 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 7 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `apps/web/src/play/mapTag.ts`, which no pass had mutated. Its `placeTag` places the mini map's target tag. The doc comment said that when no side is clear, the fallback picks "the side that leaves the frame least". The code applies only a flat penalty for leaving the frame and never measures how far the tag leaves it. 6 of 11 mutations got past the 5-case suite: the below offset, `<=` for a token that only touches the tag, and each of the 4 frame edges made strict. The tie order and the fewest-covered fallback were held only by side effects of other cases (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The doc comment now says what the code does: a side in the frame beats one that leaves it, then fewest tokens covered, then the earlier side, and a touching token does not count. `mapTag.test.ts` pins the below and left placements, the fewest-covered fallback with its tie order, the tangent case and all 4 frame edges. All 11 mutations now fail.

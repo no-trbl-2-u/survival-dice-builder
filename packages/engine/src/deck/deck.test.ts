@@ -98,4 +98,29 @@ describe('deck', () => {
     const [p] = drawHand(player(4, 2), 3)
     expect(ownedCards(playToTable(p, 'c1'))).toHaveLength(6)
   })
+
+  it('6.4 a new hand goes after the cards still in hand', () => {
+    const p = { ...player(4), hand: [card(9)] }
+    const [after, drawn] = drawHand(p, 2)
+    expect(drawn).toEqual(['c1', 'c2'])
+    expect(after.hand.map((c) => c.id)).toEqual(['c9', 'c1', 'c2'])
+  })
+
+  it('6.3, 7.8 a card id not in the hand leaves the player unchanged', () => {
+    const [p] = drawHand(player(3, 1), 2)
+    expect(discardFromHand(p, 'c3')).toBe(p)
+    expect(playToTable(p, 'c3')).toBe(p)
+  })
+
+  it('7.8 step 10: the hand lands above the played cards, the last card in hand on top', () => {
+    const [p] = drawHand(player(3, 1), 3)
+    const after = clearTable(playToTable(p, 'c1'))
+    expect(after.discard.map((c) => c.id)).toEqual(['c3', 'c2', 'c1', 'c100'])
+  })
+
+  it('10.6 cards still in the deck go under the turned pile', () => {
+    const [after, rng] = rotateDeck(player(2, 3), 'top', 7, false)
+    expect(after.deck.map((c) => c.id)).toEqual(['c100', 'c101', 'c102', 'c1', 'c2'])
+    expect(rng).toBe(7)
+  })
 })

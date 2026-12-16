@@ -58,7 +58,12 @@ export function clearPlayed(player: Player): Player {
   return { ...player, discard: [...[...player.inPlay].reverse(), ...player.discard], inPlay: [] }
 }
 
-/** Puts every card in play and in hand on the discard pile. @rule 7.8 step 10, 7.9 */
+/**
+ * Puts every card in play and in hand on the discard pile. The hand lands above the cards in
+ * play, the last card in hand on top.
+ *
+ * @rule 7.8 step 10, 7.9
+ */
 export function clearTable(player: Player): Player {
   return {
     ...player,
@@ -70,7 +75,8 @@ export function clearTable(player: Player): Player {
 
 /**
  * Turns the discard pile 180 degrees and makes it the deck. When `shuffleFirst` is set the pile
- * is shuffled first (Combat, 7.1); otherwise its order stays (Explore, 10.6).
+ * is shuffled first (Combat, 7.1); otherwise its order stays (Explore, 10.6). Cards still in the
+ * deck go under the turned pile.
  *
  * @param player - the player whose pile turns.
  * @param orientation - the half that is up afterwards.
