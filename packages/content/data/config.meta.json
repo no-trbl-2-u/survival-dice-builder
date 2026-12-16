@@ -187,7 +187,8 @@
     "range": [1, 10]
   },
   "spawn": {
-    "label": "Spawn pressure (experiment)"
+    "label": "Spawn pressure (experiment)",
+    "help": "An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply."
   },
   "spawn.rampEvery": {
     "label": "Spawn ramp every",

@@ -411,6 +411,12 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
+  it('the Spawn pressure section says an Event Calendar replaces only the ramp (critique pass 80)', () => {
+    expect(defaultConfigMeta['spawn']?.help).toBe(
+      'An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply.',
+    )
+  })
+
   it('the Forced reveal every help says an empty tile deck reveals nothing (critique pass 79)', () => {
     expect(defaultConfigMeta['clock.forcedRevealEvery']?.help ?? '').toContain(
       'if no tile was revealed in this many rounds and the tile deck is not empty, the top tile',

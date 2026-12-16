@@ -99,7 +99,9 @@
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
 - source: web-fetch
 
-### [LOW] /config — only the Spawn ramp says what an Event Calendar does to it; the other Spawn pressure fields stay silent
+## Done
+
+### [x] [LOW] /config — only the Spawn ramp says what an Event Calendar does to it; the other Spawn pressure fields stay silent
 - pass: 80 (commit 51346df)
 - viewport: desktop
 - category: comprehension
@@ -107,8 +109,8 @@
 - evidence: `config.meta.json:194-215`; `spawning.ts:118-121` "perNode = (node.kind === 'grunt' ? day.grunts : day.elites) * count" over `activeSpawnNodes`.
 - suggested fix: Add one section line under Spawn pressure: "An Event Calendar replaces only the ramp; the other three fields still apply."
 - source: web-fetch
-
-## Done
+- issue: #704
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Supplies line says Build cards reach only Shop I and Training I but not what that means for the supplies
 - pass: 80 (commit 51346df)

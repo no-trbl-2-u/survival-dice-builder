@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 646, cloud tick)
+
+Pass 645 said the /config Supplies line opens only the level 1 supplies (2d19755). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 6 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 5 commits ago and under 48 hours ago, so its window is shut. The other Pending critique rows edit `[needs-user-call]` items and wait for /oversight. The top open row is critique pass 80 [LOW]: only the Spawn ramp help says what an Event Calendar does to it, so a reader can take the whole Spawn pressure section as switched off by a calendar, though `activeSpawnNodes` still applies New tile waits and Spawn range and `spawnCount` still applies Spawns scale with players (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The Spawn pressure group now has a section line: "An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply." `configMetaText.test.ts` pins it.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the /config Spawn pressure section does not say a calendar replaces only the ramp
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: add a Spawn pressure section line saying the other three fields still apply under an Event Calendar
+- issue: #704
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 645, cloud tick)
 
 Pass 644 said what each node kind adds in the Spawn ramp help (00be4c8). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 4 commits ago and under 48 hours ago, so its window is shut. The top open row is critique pass 80 [LOW]: the /config Supplies line names 3 supplies drawn "from the highest level opened", then says Build cards can buy only Shop I and Training I, and leaves the reader to work out that levels 2 and 3 never open (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `suppliesText` now ends "Build cards can buy only Shop I and Training I, so only the level 1 supplies open." The clause comes from a new `suppliesOpenClause`, which reads the `opensLevel` of each reachable upgrade, as `openLevel` plays it, so it says "only the supplies up to level 2", "no supply opens", or one clause per track when the Shop and the Training Ground stop at different levels. `ruleText.test.ts` pins the default sentence and the level 2, nothing-reachable and split-track cases. The other LOW pass 80 /config row (Spawn pressure section line) stays open for a later tick.
