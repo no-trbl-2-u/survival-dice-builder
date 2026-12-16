@@ -870,7 +870,26 @@ describe('rule text from config', () => {
 
   it('supplies: copies per card and Skill, and the level fallback (Tables 8-9, row 18)', () => {
     expect(suppliesText(base, defaultContent)).toBe(
-      'The Shop offers cards from 3 supplies, one for each level from 1 to 3, with 2 copies of each card (28 cards in all), and the Training Ground draft offers Skills from 3 supplies, one for each level, with 1 copy of each Skill (14 Skills in all). Each draws from the highest level opened, or from a lower level when that one runs out. Build cards can buy only Shop I and Training I.',
+      'The Shop offers cards from 3 supplies, one for each level from 1 to 3, with 2 copies of each card (28 cards in all), and the Training Ground draft offers Skills from 3 supplies, one for each level, with 1 copy of each Skill (14 Skills in all). Each draws from the highest level opened, or from a lower level when that one runs out. Build cards can buy only Shop I and Training I, so only the level 1 supplies open.',
+    )
+    const build = (level: number) => (c: (typeof defaultContent.cards)[number]) =>
+      c.top.kind === 'build' ? { ...c, top: { ...c.top, level } } : c
+    const twoUp = { ...defaultContent, cards: defaultContent.cards.map(build(2)) }
+    expect(suppliesText(base, twoUp)).toMatch(
+      /Build cards can buy only Shop I and Shop II and Training I and Training II, so only the supplies up to level 2 open\.$/,
+    )
+    const noBuild = { ...defaultContent, cards: defaultContent.cards.map(build(0)) }
+    expect(suppliesText(base, noBuild)).toMatch(
+      /Build cards can buy nothing, so no supply opens\.$/,
+    )
+    const shopTwo = {
+      ...defaultContent,
+      upgrades: defaultContent.upgrades.map((u) =>
+        u.id === 'shop-1' ? { ...u, opensLevel: 2 as const } : u,
+      ),
+    }
+    expect(suppliesText(base, shopTwo)).toMatch(
+      /so the Shop opens only its supplies up to level 2 and the Training Ground opens only its level 1 supply\.$/,
     )
     const any = With((c) => ({ ...c, rulings: { ...c.rulings, buildLevels: 'any' as const } }))
     expect(suppliesText(any, defaultContent)).toMatch(/when that one runs out\.$/)

@@ -1385,14 +1385,43 @@ export function buildOnNodeText(config: GameConfig): string {
 }
 
 /**
+ * Which supply levels the reachable upgrades open, for the end of the /config Supplies line when
+ * some upgrades are out of reach (critique pass 80): "so only the level 1 supplies open" by
+ * default, "so only the supplies up to level 2 open", "so no supply opens", or one clause per
+ * track when the Shop and the Training Ground stop at different levels. Reads each reachable
+ * upgrade's `opensLevel`, as `openLevel` plays it.
+ *
+ * @rule 11.4, 11.8, Table 6, OPEN-QUESTIONS row 78
+ */
+function suppliesOpenClause(
+  config: GameConfig,
+  content: Pick<Content, 'cards' | 'upgrades'>,
+): string {
+  const reachable = upgradesReachable(config, content)
+  const top = (track: 'shop' | 'training') =>
+    reachable.filter((u) => u.track === track).reduce((max, u) => Math.max(max, u.opensLevel), 0)
+  const shop = top('shop')
+  const training = top('training')
+  const upTo = (level: number) =>
+    level === 1 ? 'only the level 1 supplies' : `only the supplies up to level ${level}`
+  if (shop === training) return shop === 0 ? 'so no supply opens' : `so ${upTo(shop)} open`
+  const track = (name: string, level: number) =>
+    level === 0
+      ? `the ${name} opens no supply`
+      : `the ${name} opens ${level === 1 ? 'only its level 1 supply' : `only its supplies up to level ${level}`}`
+  return `so ${track('Shop', shop)} and ${track('Training Ground', training)}`
+}
+
+/**
  * Where the Shop offers and the Training Ground draft come from, for the /config Copies of each
  * card and Copies of each Skill fields. Default: "The Shop offers cards from 3 supplies, one for
  * each level from 1 to 3, with 2 copies of each card (28 cards in all), and the Training Ground
  * draft offers Skills from 3 supplies, one for each level, with 1 copy of each Skill (14 Skills in
  * all). Each draws from the highest level opened, or from a lower level when that one runs out.
- * Build cards can buy only Shop I and Training I.", as `buildSupplies` and `drawLevel` play it.
- * The last sentence is `upgradesReachNote` (critique pass 79: levels 2 and 3 never open while
- * the higher tiers are out of reach), dropped when every upgrade is in reach.
+ * Build cards can buy only Shop I and Training I, so only the level 1 supplies open.", as
+ * `buildSupplies` and `drawLevel` play it. The last sentence is `upgradesReachNote` (critique
+ * pass 79) and `suppliesOpenClause` (critique pass 80: levels 2 and 3 never open while the higher
+ * tiers are out of reach), dropped when every upgrade is in reach.
  *
  * @rule 2.2, 11.4, 11.5, 11.8, Table 8, Table 9, OPEN-QUESTIONS rows 18, 78
  */
@@ -1407,7 +1436,7 @@ export function suppliesText(
   const cards = config.supplies.copiesPerCard
   const skills = config.supplies.copiesPerSkill
   const note = upgradesReachNote(config, content)
-  const reach = note ? ` ${note}.` : ''
+  const reach = note ? ` ${note}, ${suppliesOpenClause(config, content)}.` : ''
   return `The Shop offers cards from ${plural(levels(content.cards), 'supply', 'supplies')}, one for each level from 1 to 3, with ${plural(cards, 'copy', 'copies')} of each card (${plural(cards * inSupply(content.cards).length, 'card', 'cards')} in all), and the Training Ground draft offers Skills from ${plural(levels(content.skills), 'supply', 'supplies')}, one for each level, with ${plural(skills, 'copy', 'copies')} of each Skill (${plural(skills * inSupply(content.skills).length, 'Skill', 'Skills')} in all). Each draws from the highest level opened, or from a lower level when that one runs out.${reach}`
 }
 

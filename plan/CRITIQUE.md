@@ -108,7 +108,9 @@
 - suggested fix: Add one section line under Spawn pressure: "An Event Calendar replaces only the ramp; the other three fields still apply."
 - source: web-fetch
 
-### [LOW] /config — the Supplies line says Build cards reach only Shop I and Training I but not what that means for the supplies
+## Done
+
+### [x] [LOW] /config — the Supplies line says Build cards reach only Shop I and Training I but not what that means for the supplies
 - pass: 80 (commit 51346df)
 - viewport: desktop
 - category: comprehension
@@ -116,8 +118,9 @@
 - evidence: "... Each draws from the highest level opened, or from a lower level when that one runs out. Build cards can buy only Shop I and Training I." (`packages/content/src/ruleText.ts:1411`, `suppliesText` + `upgradesReachNote`)
 - suggested fix: End with "Build cards can buy only Shop I and Training I, so only the level 1 supplies open."
 - source: web-fetch
+- issue: #703
+- fixed: (this commit)
 
-## Done
 
 ### [x] [LOW] /config — the Spawn ramp help says an elite spawn node "spawns 1 more enemy"
 - pass: 80 (commit 51346df)

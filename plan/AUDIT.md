@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 645, cloud tick)
+
+Pass 644 said what each node kind adds in the Spawn ramp help (00be4c8). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 4 commits ago and under 48 hours ago, so its window is shut. The top open row is critique pass 80 [LOW]: the /config Supplies line names 3 supplies drawn "from the highest level opened", then says Build cards can buy only Shop I and Training I, and leaves the reader to work out that levels 2 and 3 never open (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `suppliesText` now ends "Build cards can buy only Shop I and Training I, so only the level 1 supplies open." The clause comes from a new `suppliesOpenClause`, which reads the `opensLevel` of each reachable upgrade, as `openLevel` plays it, so it says "only the supplies up to level 2", "no supply opens", or one clause per track when the Shop and the Training Ground stop at different levels. `ruleText.test.ts` pins the default sentence and the level 2, nothing-reachable and split-track cases. The other LOW pass 80 /config row (Spawn pressure section line) stays open for a later tick.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the /config Supplies line does not say only the level 1 supplies open
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: end the Supplies line with "so only the level 1 supplies open", derived from the reachable upgrades
+- issue: #703
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 644, cloud tick)
 
 Pass 643 named both node kinds where the extra elite lands (7473bbd). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 3 commits ago and under 48 hours ago, so its window is shut. The top open row is critique pass 80 [LOW]: the Spawn ramp help says "Each spawn node and elite spawn node spawns 1 more enemy every this many rounds", but `spawnAtNodes` adds `spawnCount` grunts at a spawn node and elites at an elite spawn node, so an elite spawn node never ramps a grunt (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The help now reads "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds.", the Notoriety field's wording, and so does the `spawn.rampEvery` schema comment. `configMetaText.test.ts` pins the new sentence and bars "1 more enemy" from the help. The OPEN-QUESTIONS row 64 reading keeps its own words; only the designer edits it. The other two LOW pass 80 /config rows stay open for later ticks.
