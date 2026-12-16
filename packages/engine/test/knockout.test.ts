@@ -71,6 +71,26 @@ describe('knockout (core loop v2, row 55)', () => {
     expect(out.players[0]!.materials).toBe(4)
   })
 
+  it('14.2 knocking out an unknown player id changes nothing and logs nothing', () => {
+    const s = duo()
+    const [out, events] = knockOut(s, 'p9')
+    expect(out).toBe(s)
+    expect(events).toEqual([])
+  })
+
+  it('14.2 knocking out a player already knocked out changes nothing and logs nothing', () => {
+    const [once] = knockOut(duo(), 'p1')
+    // p2 is mid-Move: a second knockout of p1 must not end it.
+    const moving: GameState = {
+      ...once,
+      current: 1,
+      active: { kind: 'move', hexesLeft: 2, ignoreEnemyCost: false },
+    }
+    const [twice, events] = knockOut(moving, 'p1')
+    expect(twice).toBe(moving)
+    expect(events).toEqual([])
+  })
+
   it('core loop v2 a knocked-out figure is off the map: it blocks nothing and takes no turns', () => {
     const [out] = knockOut(duo(), 'p1')
     expect(placedPlayers(out).map((p) => p.id)).toEqual(['p2'])

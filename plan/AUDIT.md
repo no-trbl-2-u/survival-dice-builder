@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 651, cloud tick)
+
+Pass 650 pinned the sound cue map and priority order (e24e806). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 11 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 10 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `packages/engine/src/combat/knockout.ts`, which no pass had mutated. It knocks out a player at 0 health and returns knocked-out players at the round start. 2 of 20 mutations got past the engine, bot and sim suites: dropping the unknown-id guard in `knockOut` (it then throws) and dropping the already-knocked-out guard (a second knockout then ends another player's Move and logs a second `playerKnockedOut`) (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `knockout.test.ts` now pins both no-op cases: the same state back and no events. All 20 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the knockout no-op guards are unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin the unknown-id and already-knocked-out cases in `knockout.test.ts`
+- issue: #709
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 650, cloud tick)
 
 Pass 649 pinned the deck pile orders and unknown-card guards (a3f04b0). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 10 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 9 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `apps/web/src/sound/cues.ts`, which no pass had mutated. It picks the sounds for one action's events. 20 of 23 mutations got past its suite: deleting any of 13 event-to-cue entries (every one but diceRolled, enemyDamaged and levelReached), and swapping 7 neighbouring pairs in the cue priority order (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `cues.test.ts` now pins the cue of each of the 16 sounding events and the full order of the 11 cues. All 23 mutations now fail.
