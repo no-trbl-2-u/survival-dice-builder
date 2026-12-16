@@ -38,6 +38,27 @@ describe('parseCitations', () => {
       { file: 'z.test.ts', titles: [] },
     ])
   })
+
+  it('reads no title from a quote inside backticks', () => {
+    expect(parseCitations('`a.test.ts` "kept" `"inside"`')).toEqual([
+      { file: 'a.test.ts', titles: ['kept'] },
+    ])
+  })
+})
+
+describe('parseCoverage', () => {
+  it('keeps an escaped pipe inside the Test(s) cell', () => {
+    const [row] = parseCoverage('| 6.1 | `f` | `a.test.ts` "x \\| y" |')
+    expect(row?.tests).toBe('`a.test.ts` "x \\| y"')
+    expect(row?.citations).toEqual([{ file: 'a.test.ts', titles: ['x \\| y'] }])
+  })
+
+  it('marks a row superseded only on "superseded by", in any case', () => {
+    const rows = parseCoverage(
+      ['| 6.1 | — | Superseded by row 55 |', '| 6.2 | — | superseded in Spec v2 |'].join('\n'),
+    )
+    expect(rows.map((r) => r.superseded)).toEqual([true, false])
+  })
 })
 
 describe('titleFragments', () => {
@@ -47,6 +68,14 @@ describe('titleFragments', () => {
       'with every phase 22 option off matches',
     ])
     expect(titleFragments('8.5 ...')).toEqual([])
+  })
+
+  it('also cuts at "…" and keeps a piece of exactly 4 characters', () => {
+    expect(titleFragments('6.7 a Move card… ends the turn')).toEqual([
+      '6.7 a Move card',
+      'ends the turn',
+    ])
+    expect(titleFragments('8.5 … abcd')).toEqual(['abcd'])
   })
 })
 
@@ -71,6 +100,34 @@ describe('checkCoverage', () => {
       { rule: '6.1', problem: 'no test file test/gone.test.ts' },
       { rule: '6.2', problem: 'no test titled "6.1 draws 3 cards" in test/a.test.ts' },
       { rule: '6.3', problem: 'cites no test and is not marked superseded' },
+    ])
+  })
+
+  it('lets a "schema validation only" row cite no test', () => {
+    const rows = parseCoverage('| 6.5 | `S` | schema validation only |')
+    expect(checkCoverage(rows, files)).toEqual([])
+  })
+
+  it('matches a cited path only at a "/" boundary', () => {
+    const rows = parseCoverage('| 6.1 | `f` | `a.test.ts` "6.1 draws 5 cards" |')
+    expect(checkCoverage(rows, files)).toEqual([])
+    const near = new Map([['packages/engine/test/ba.test.ts', "it('6.1 draws 5 cards')"]])
+    expect(checkCoverage(rows, near)).toEqual([{ rule: '6.1', problem: 'no test file a.test.ts' }])
+  })
+
+  it('reports a missing file once, not each title under it', () => {
+    const rows = parseCoverage('| 6.1 | `f` | `test/gone.test.ts` "6.1 draws 5 cards" |')
+    expect(checkCoverage(rows, files)).toEqual([
+      { rule: '6.1', problem: 'no test file test/gone.test.ts' },
+    ])
+  })
+
+  it('needs every piece of a cut title, and names no file for a title with no path', () => {
+    const rows = parseCoverage(
+      ['| 6.1 | `f` | "6.1 draws...9 cards" |', '| 6.2 | `f` | "6.1 draws...5 cards" |'].join('\n'),
+    )
+    expect(checkCoverage(rows, files)).toEqual([
+      { rule: '6.1', problem: 'no test titled "6.1 draws...9 cards"' },
     ])
   })
 })

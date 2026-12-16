@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 647, cloud tick)
+
+Pass 646 said an Event Calendar replaces only the /config Spawn ramp (c0a9120). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 6 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `tools/sim/src/rulesCoverage.ts`, which no pass had mutated. It checks that each `RULES-COVERAGE.md` row cites test files and titles that exist (22 mutations, 14 got past its suite). These stayed green: splitting cells at an escaped pipe, reading a quote inside backticks as a title, matching "superseded by" in one case only or "superseded" without "by", dropping the "schema validation only" exemption, not cutting titles at "…", a 5-character fragment floor, matching a cited path without the "/" boundary (`a.test.ts` matched `ba.test.ts`), checking titles under a missing file, needing only one piece of a cut title, and naming "in null" for a title with no path (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `rulesCoverage.test.ts` now pins each case. 20 of the 22 mutations now fail. The 2 left are equivalent: splitting lines at `\n` only (`cells` trims the `\r`), and dropping the skip for a title with no fragments (`every` over no fragments is true, and the scope is never empty there).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the RULES-COVERAGE citation checker cases are mostly unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin escaped pipes, backticked quotes, superseded and schema-only rows, "…" cuts, the path boundary and cut-title checks in `rulesCoverage.test.ts`
+- issue: #705
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 646, cloud tick)
 
 Pass 645 said the /config Supplies line opens only the level 1 supplies (2d19755). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 6 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 5 commits ago and under 48 hours ago, so its window is shut. The other Pending critique rows edit `[needs-user-call]` items and wait for /oversight. The top open row is critique pass 80 [LOW]: only the Spawn ramp help says what an Event Calendar does to it, so a reader can take the whole Spawn pressure section as switched off by a calendar, though `activeSpawnNodes` still applies New tile waits and Spawn range and `spawnCount` still applies Spawns scale with players (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The Spawn pressure group now has a section line: "An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply." `configMetaText.test.ts` pins it.
