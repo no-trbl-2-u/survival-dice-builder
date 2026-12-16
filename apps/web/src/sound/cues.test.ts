@@ -17,6 +17,59 @@ describe('sound cues', () => {
     expect(cuesFor(events, 5)).toEqual(['levelUp', 'hit', 'roll'])
   })
 
+  it('gives each sounding event its own cue', () => {
+    const expected: Record<string, string> = {
+      diceRolled: 'roll',
+      dieRerolled: 'roll',
+      cardPlayed: 'card',
+      cardBought: 'card',
+      skillDrafted: 'card',
+      enemyDamaged: 'hit',
+      playerDamaged: 'hurt',
+      enemyDefeated: 'defeat',
+      towerAttacked: 'tower',
+      defenseBuilt: 'build',
+      upgradeBought: 'build',
+      baseDamaged: 'base',
+      defenseDamaged: 'base',
+      tilePlaced: 'tile',
+      levelReached: 'levelUp',
+      runEnded: 'end',
+    }
+    for (const [type, cue] of Object.entries(expected)) {
+      expect(cuesFor([ev({ type })]), type).toEqual([cue])
+    }
+  })
+
+  it('orders every cue from the run end down to a card', () => {
+    const oneOfEach = [
+      'cardPlayed',
+      'tilePlaced',
+      'defenseBuilt',
+      'diceRolled',
+      'enemyDamaged',
+      'towerAttacked',
+      'enemyDefeated',
+      'playerDamaged',
+      'baseDamaged',
+      'levelReached',
+      'runEnded',
+    ].map((type) => ev({ type }))
+    expect(cuesFor(oneOfEach, 11)).toEqual([
+      'end',
+      'levelUp',
+      'base',
+      'hurt',
+      'defeat',
+      'tower',
+      'hit',
+      'roll',
+      'build',
+      'tile',
+      'card',
+    ])
+  })
+
   it('is silent for bookkeeping events', () => {
     expect(cuesFor([ev({ type: 'dieKept', player: 'p1', die: 0, kept: true })])).toEqual([])
     expect(cuesFor([])).toEqual([])

@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 650, cloud tick)
+
+Pass 649 pinned the deck pile orders and unknown-card guards (a3f04b0). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 10 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 9 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `apps/web/src/sound/cues.ts`, which no pass had mutated. It picks the sounds for one action's events. 20 of 23 mutations got past its suite: deleting any of 13 event-to-cue entries (every one but diceRolled, enemyDamaged and levelReached), and swapping 7 neighbouring pairs in the cue priority order (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `cues.test.ts` now pins the cue of each of the 16 sounding events and the full order of the 11 cues. All 23 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the sound cue map and priority order are mostly unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin each event's cue and the full priority order in `cues.test.ts`
+- issue: #708
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 649, cloud tick)
 
 Pass 648 pinned the mini map tag placement fallbacks (abd58eb). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 9 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 8 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `packages/engine/src/deck/deck.ts`, which no pass had mutated. It moves cards between deck, hand, play and discard. 7 of 16 mutations got past the engine suite: `drawHand` dropping the cards already in hand or putting the new ones before them, removing the unknown-id guard in `discardFromHand` and in `playToTable`, putting the played cards above the hand in `clearTable`, and putting the cards still in the deck above the turned pile in `rotateDeck`. The seventh, slicing the deck at `count` instead of the drawn length, is equivalent (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The `clearTable` and `rotateDeck` TSDoc now say the two pile orders: the hand lands above the played cards, the last card in hand on top, and cards still in the deck go under the turned pile. Spec v2 does not say either order; the TSDoc states what the engine plays. `deck.test.ts` pins a new hand after the cards still in hand, the unknown-id guards, the `clearTable` order and the `rotateDeck` order with its unchanged RNG. All 15 non-equivalent mutations now fail.
