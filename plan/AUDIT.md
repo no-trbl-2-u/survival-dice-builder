@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 648, cloud tick)
+
+Pass 647 pinned the RULES-COVERAGE citation checker cases (1f090b7). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 8 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 7 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `apps/web/src/play/mapTag.ts`, which no pass had mutated. Its `placeTag` places the mini map's target tag. The doc comment said that when no side is clear, the fallback picks "the side that leaves the frame least". The code applies only a flat penalty for leaving the frame and never measures how far the tag leaves it. 6 of 11 mutations got past the 5-case suite: the below offset, `<=` for a token that only touches the tag, and each of the 4 frame edges made strict. The tie order and the fewest-covered fallback were held only by side effects of other cases (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The doc comment now says what the code does: a side in the frame beats one that leaves it, then fewest tokens covered, then the earlier side, and a touching token does not count. `mapTag.test.ts` pins the below and left placements, the fewest-covered fallback with its tie order, the tangent case and all 4 frame edges. All 11 mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the mini map tag placement fallbacks are unpinned and the doc comment overstates them
+- category: tests
+- impact: 3
+- ease: 9
+- next: match the `placeTag` doc comment to the flat frame penalty; pin below, left, fewest-covered, tie order, tangent and frame-edge cases in `mapTag.test.ts`
+- issue: #706
+- fixed: (this commit)
+
 # Site audit — 2026-12-16 (pass 647, cloud tick)
 
 Pass 646 said an Event Calendar replaces only the /config Spawn ramp (c0a9120). No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 6 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item and waits for /oversight. This fresh pass mutated `tools/sim/src/rulesCoverage.ts`, which no pass had mutated. It checks that each `RULES-COVERAGE.md` row cites test files and titles that exist (22 mutations, 14 got past its suite). These stayed green: splitting cells at an escaped pipe, reading a quote inside backticks as a title, matching "superseded by" in one case only or "superseded" without "by", dropping the "schema validation only" exemption, not cutting titles at "…", a 5-character fragment floor, matching a cited path without the "/" boundary (`a.test.ts` matched `ba.test.ts`), checking titles under a missing file, needing only one piece of a cut title, and naming "in null" for a title with no path (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `rulesCoverage.test.ts` now pins each case. 20 of the 22 mutations now fail. The 2 left are equivalent: splitting lines at `\n` only (`cells` trims the `\r`), and dropping the skip for a title with no fragments (`every` over no fragments is true, and the scope is never empty there).

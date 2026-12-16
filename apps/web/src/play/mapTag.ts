@@ -32,8 +32,9 @@ const inside = (box: Box, frame: Box) =>
 
 /**
  * Where the mini map's target tag goes: the first side (right, left, above, below) that stays
- * in the frame and covers no other token; else the side that leaves the frame least and covers
- * the fewest tokens. Labels only: no rule is decided here.
+ * in the frame and covers no other token. Else a side in the frame beats any side that leaves
+ * it, then the side covering the fewest tokens wins, and a tie goes to the earlier side. A token
+ * that only touches the tag does not count as covered. Labels only: no rule is decided here.
  *
  * @param at - the target token's centre and radius.
  * @param size - the tag's width and height.

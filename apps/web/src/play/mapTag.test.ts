@@ -30,4 +30,44 @@ describe('placeTag', () => {
     const beside = { x: 120, y: -180, r: 16 }
     expect(placeTag(corner, size, frame, [beside]).side).toBe('left')
   })
+
+  it('goes below when the right, left and above sides are all taken', () => {
+    const left = { x: -50, y: 0, r: 16 }
+    const right = { x: 50, y: 0, r: 16 }
+    const above = { x: 0, y: -35, r: 10 }
+    expect(placeTag(at, size, frame, [left, right, above])).toEqual({
+      side: 'below',
+      x: -40,
+      y: 28,
+    })
+  })
+
+  it('places the left tag flush with the token, centred on it', () => {
+    const you = { x: 50, y: 5, r: 9 }
+    expect(placeTag(at, size, frame, [you])).toEqual({ side: 'left', x: -100, y: -15 })
+  })
+
+  it('picks the side covering the fewest tokens, the earlier side on a tie', () => {
+    const tokens = [
+      { x: 50, y: -10, r: 5 },
+      { x: 50, y: 10, r: 5 },
+      { x: -50, y: 0, r: 5 },
+      { x: 0, y: -35, r: 5 },
+      { x: 0, y: 40, r: 5 },
+    ]
+    expect(placeTag(at, size, frame, tokens)).toEqual({ side: 'left', x: -100, y: -15 })
+  })
+
+  it('does not count a token that only touches the tag', () => {
+    const touching = { x: 110, y: 0, r: 10 }
+    expect(placeTag(at, size, frame, [touching]).side).toBe('right')
+  })
+
+  it('keeps a tag that meets the frame edge exactly', () => {
+    expect(placeTag({ ...at, x: 100 }, size, frame, []).side).toBe('right')
+    const blocker = { x: -50, y: 0, r: 16 }
+    expect(placeTag({ ...at, x: -100 }, size, frame, [blocker]).side).toBe('left')
+    expect(placeTag({ ...at, y: 170 }, { w: 80, h: 60 }, frame, []).side).toBe('right')
+    expect(placeTag({ ...at, y: -170 }, { w: 80, h: 60 }, frame, []).side).toBe('right')
+  })
 })
