@@ -99,15 +99,6 @@
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
 - source: web-fetch
 
-### [MED] /config — the Event Calendar helps put the extra elite at "the spawn node nearest the base"; the engine picks either kind
-- pass: 80 (commit 51346df)
-- viewport: desktop
-- category: comprehension
-- observation: The page now treats spawn node and elite spawn node as two kinds, so "the spawn node nearest the base" reads as grunt spawn nodes only. The engine takes the nearest active node of either kind.
-- evidence: Threat die faces "Elite (an elite at the spawn node nearest the base)"; Rungs per nearest-base elite "1 elite comes at the spawn node nearest the base." (`config.meta.json:277`, `:297`); `nodeNearestBase(state, nodes)` over `activeSpawnNodes` (`spawning.ts:128`).
-- suggested fix: Write "at the spawn node or elite spawn node nearest the base" in both helps and in the matching calendar text in `ruleText.ts`.
-- source: web-fetch
-
 ### [LOW] /config — the Spawn ramp help says an elite spawn node "spawns 1 more enemy"
 - pass: 80 (commit 51346df)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the Event Calendar helps put the extra elite at "the spawn node nearest the base"; the engine picks either kind
+- pass: 80 (commit 51346df)
+- viewport: desktop
+- category: comprehension
+- observation: The page now treats spawn node and elite spawn node as two kinds, so "the spawn node nearest the base" reads as grunt spawn nodes only. The engine takes the nearest active node of either kind.
+- evidence: Threat die faces "Elite (an elite at the spawn node nearest the base)"; Rungs per nearest-base elite "1 elite comes at the spawn node nearest the base." (`config.meta.json:277`, `:297`); `nodeNearestBase(state, nodes)` over `activeSpawnNodes` (`spawning.ts:128`).
+- suggested fix: Write "at the spawn node or elite spawn node nearest the base" in both helps and in the matching calendar text in `ruleText.ts`.
+- source: web-fetch
+- issue: #701
+- fixed: (this commit)
 
 ### [x] [MED] /config — two Spawn pressure helps and the Event Calendar "Off" text name only spawn nodes; the engine counts elite spawn nodes too
 - pass: 80 (commit 51346df)

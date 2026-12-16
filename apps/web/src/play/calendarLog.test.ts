@@ -21,7 +21,7 @@ describe('Event Calendar text in the log (rule 7.3, Event Calendar experiment)',
         faces: [],
       }),
     ).toBe(
-      'Event Calendar: Notoriety rung 3. Each spawn node spawns 2 enemies; each elite spawn node spawns 2 elites. 2 extra elites at the spawn node nearest the base. Boon: Respite.',
+      'Event Calendar: Notoriety rung 3. Each spawn node spawns 2 enemies; each elite spawn node spawns 2 elites. 2 extra elites at the spawn node or elite spawn node nearest the base. Boon: Respite.',
     )
   })
 
@@ -37,7 +37,7 @@ describe('Event Calendar text in the log (rule 7.3, Event Calendar experiment)',
         faces: ['raid', 'elite', 'boon', 'boon'],
       }),
     ).toBe(
-      'Event Calendar: Threat dice. Threat dice: Raid, Elite, Boon, Boon. Each spawn node spawns 1 enemy; each elite spawn node spawns 1 elite. 1 extra elite at the spawn node nearest the base. Boon: Respite and Harvest.',
+      'Event Calendar: Threat dice. Threat dice: Raid, Elite, Boon, Boon. Each spawn node spawns 1 enemy; each elite spawn node spawns 1 elite. 1 extra elite at the spawn node or elite spawn node nearest the base. Boon: Respite and Harvest.',
     )
   })
 

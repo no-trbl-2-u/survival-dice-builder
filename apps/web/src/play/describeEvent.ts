@@ -228,7 +228,7 @@ export function describeEvent(event: GameEvent, names: Names): string {
         ? ` Threat dice: ${event.faces.map(capital).join(', ')}.`
         : ''
       const extra = event.extraElites
-        ? ` ${count(event.extraElites, 'extra elite', 'extra elites')} at the spawn node nearest the base.`
+        ? ` ${count(event.extraElites, 'extra elite', 'extra elites')} at the spawn node or elite spawn node nearest the base.`
         : ''
       return `Event Calendar: ${capital(event.day)}.${faces} Each spawn node spawns ${count(event.grunts, 'enemy', 'enemies')}; each elite spawn node spawns ${count(event.elites, 'elite', 'elites')}.${extra}${boons}`
     }

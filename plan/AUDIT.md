@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-16 (pass 643, cloud tick)
+
+Pass 642 pinned the sim sweep table and `--set` trimming (51346df); b6222f8 then named elite spawn nodes in three Spawn pressure helps. No issues wait for triage and no issue carries loop:do. Critique pass 80 ran at 51346df, 3 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 2 commits ago and under 48 hours ago, so its window is shut. The top open row is critique pass 80 [MED]: the Threat dice Elite face help, the Rungs per nearest-base elite help, the Notoriety ladder rule line and the /play calendar log all put the extra elite at "the spawn node nearest the base". The page now treats spawn nodes and elite spawn nodes as two kinds, but `nodeNearestBase` picks over `activeSpawnNodes`, which holds both (impact 6, ease 9: 5.4, x1.5 MED bias: 8.1). All four now say "the spawn node or elite spawn node nearest the base", and so does the `nodeNearestBase` TSDoc. `configMetaText.test.ts` pins both helps; `ruleText.test.ts` and `calendarLog.test.ts` carry the new wording. The three LOW pass 80 /config rows stay open for later ticks.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: the extra elite helps say "spawn node" where the engine picks either kind
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: write "the spawn node or elite spawn node nearest the base" in both helps, the Notoriety rule line and the calendar log
+- issue: #701
+- fixed: (this commit)
+
 # Site audit — 2026-12-15 (pass 642, cloud tick)
 
 Pass 641 pinned the sim compare table and timing report (608e801). No issues wait for triage and no issue carries loop:do. Critique pass 79 ran at 06318c5, 10 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 50 ran 18 commits ago and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/sweep.ts`, which no pass had mutated. It reads `--set key=a,b,c`, lists the sweep batches and writes the sweep table (30 mutations, 21 got past the sim suite). The one table test pinned a row where most totals were 0 and matched the header with a prefix, so these stayed green: Stalled and Errors, Hits taken and Health lost, and Spill-overs and Promotions per Combat swapped in rows or headers, Hits taken reading Dice cancelled, string values not JSON-quoted, the divider one cell short, no `-` for a batch with no Combat, and untrimmed keys and values (`a=1, ,2` read a blank value) (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `sweep.test.ts` now pins a full table from two hand-built summaries where every field differs (one with no Combat), a table with no sets and one with no batches, and the trim and blank-value cases of `parseSet`. 26 of the 30 mutations now fail. The 4 left are equivalent: `eq >= 0` for `eq > 0` twice (at 0 the key is empty and it throws anyway), dropping `values.length === 0` (split never returns an empty list, and an empty key throws first), and reading the paths from the last row (every row has the same paths).

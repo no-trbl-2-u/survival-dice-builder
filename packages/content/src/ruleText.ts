@@ -853,7 +853,7 @@ export function calendarText(calendar: Calendar, system: CalendarSystem = calend
   }
   const { rungEvery, rungsPerGrunt, eliteEveryRungs } = calendar.notoriety
   const elite = every(eliteEveryRungs, 'rung', 'rungs')
-  return `Notoriety ladder: the threat climbs 1 rung ${every(rungEvery, 'round', 'rounds')} and 1 rung at each new milestone, and each new rung gives a Respite. Each spawn node spawns 1 grunt and each elite spawn node 1 elite, plus 1 more for ${every(rungsPerGrunt, 'rung', 'rungs')}. ${elite.charAt(0).toUpperCase() + elite.slice(1)}, 1 elite also comes to the spawn node nearest the base.${respite}`
+  return `Notoriety ladder: the threat climbs 1 rung ${every(rungEvery, 'round', 'rounds')} and 1 rung at each new milestone, and each new rung gives a Respite. Each spawn node spawns 1 grunt and each elite spawn node 1 elite, plus 1 more for ${every(rungsPerGrunt, 'rung', 'rungs')}. ${elite.charAt(0).toUpperCase() + elite.slice(1)}, 1 elite also comes to the spawn node or elite spawn node nearest the base.${respite}`
 }
 
 /**

@@ -394,6 +394,15 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
+  it('the Threat dice Elite face and nearest-base elite helps name elite spawn nodes too (critique pass 80)', () => {
+    expect(defaultConfigMeta['calendar.threatDice.faces']?.help ?? '').toContain(
+      'Elite (an elite at the spawn node or elite spawn node nearest the base)',
+    )
+    expect(defaultConfigMeta['calendar.notoriety.eliteEveryRungs']?.help).toBe(
+      'Each time Notoriety climbs this many rungs, 1 elite comes at the spawn node or elite spawn node nearest the base.',
+    )
+  })
+
   it('the Spawn ramp help says an Event Calendar replaces it (critique pass 79)', () => {
     expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
       'Not used while an Event Calendar is on; the calendar sets its own ramp.',

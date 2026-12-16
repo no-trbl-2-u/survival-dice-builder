@@ -203,7 +203,8 @@ export function applyBoons(state: GameState, boons: readonly CalendarBoon[]): St
 }
 
 /**
- * The active spawn node nearest the base (ties: map order), where a day's extra elites come.
+ * The active spawn node or elite spawn node nearest the base (ties: map order), where a day's extra
+ * elites come.
  *
  * @rule 7.3 (Event Calendar experiment), 9.8
  */
