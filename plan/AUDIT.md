@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 661, cloud tick)
+
+Pass 660 pinned the content loader's duplicate-id check and error formats (9bf2994). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 10 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 3 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A fresh mutation probe of five /play helpers no pass had mutated (`upgradeLabel.ts`, `starterChoices.ts`, `prefs.ts`, `damageFloats.ts`, `effectText.ts`) ran 15 mutations against the web suite: 11 killed, 4 survived. The survivors: the Buy label's fallback to the upgrade id and its price-less form for an upgrade content does not have, a damage float's enemy kind (every test enemy shared one kind, so a hardcoded "grunt" passed), and saving 3D dice as "off" (no test turned it off after on, so writing "on" always passed). The colocated tests now pin each one, and all 4 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] tests: four /play helper mutants survive (Buy label fallback, float kind, 3D dice off)
+- category: tests
+- impact: 4
+- ease: 8
+- next: pin each in `upgradeLabel.test.ts`, `damageFloats.test.ts` and `prefs.test.ts`
+- issue: #718
+- fixed: (this commit)
+
 # Site audit — 2026-12-17 (pass 660, cloud tick)
 
 Pass 659 dropped the Prepare banner's dead buyUpgrade check (84f085c). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 9 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 3 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/content/src/load.ts`, which validates every content file and which no pass had mutated. 8 of 14 mutations got past the content, engine and /config suites: the duplicate-id check (never seeing an id, never recording one, dropping the record index from the path, and skipping it for cards, skills or tiles), the path-less form of `formatContentError`, and keeping only a file's first Zod issue. A ninth, dropping `!enemies || !defenses || !upgrades` from the final guard, is equivalent: a failed parse has already pushed its errors (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `load.test.ts` now pins a repeated id in each of cards.json, skills.json and tiles.json, a root-level error format and two errors inside skills.json. All 13 non-equivalent mutations now fail.

@@ -63,4 +63,19 @@ describe('damageFloats (the board damage number after a target pick)', () => {
     ])
     expect(damageFloats(before, events)[1]?.hex).toEqual(b.hex)
   })
+
+  it("takes each float's kind from its own enemy, so an elite fades as an elite", () => {
+    const state = stateWithEnemies()
+    const a = { ...state.enemies[0]!, kind: 'grunt' }
+    const b = { ...a, id: `${a.id}-elite`, kind: 'elite', hex: { q: a.hex.q + 1, r: a.hex.r } }
+    const before = { ...state, enemies: [a, b] }
+    const events: GameEvent[] = [
+      { type: 'enemyDamaged', rule: '7.8', enemy: b.id, amount: 2, health: 3 },
+      { type: 'enemyDamaged', rule: '7.8', enemy: a.id, amount: 1, health: 1 },
+    ]
+    expect(damageFloats(before, events).map((f) => [f.enemy, f.kind])).toEqual([
+      [b.id, 'elite'],
+      [a.id, 'grunt'],
+    ])
+  })
 })

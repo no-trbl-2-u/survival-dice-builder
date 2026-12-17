@@ -45,4 +45,11 @@ describe('upgrade Buy labels (rules 11.2, 11.4)', () => {
       'Buy Shop I (4 materials)',
     )
   })
+
+  it('an upgrade id content does not have reads as the id, with no price', () => {
+    expect(upgradeBuyLabel(building(0, 1), 'no-such-upgrade')).toBe('Buy no-such-upgrade')
+    expect(upgradeBuyLabel(createGame(defaultContent.config, 1), 'no-such-upgrade')).toBe(
+      'Buy no-such-upgrade',
+    )
+  })
 })
