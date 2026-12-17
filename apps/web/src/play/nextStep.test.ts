@@ -116,6 +116,14 @@ describe('nextStep', () => {
     expect(nextStep(poor, legalActions(poor)).step).toBe(
       'Build: not enough materials for anything here, so stop building',
     )
+    // Off the base no upgrade is ever in reach, so the line is about materials, not upgrades.
+    const away = {
+      ...bought,
+      players: bought.players.map((p) => ({ ...p, materials: 0, hex: { q: 3, r: -3 } })),
+    }
+    expect(nextStep(away, []).step).toBe(
+      'Build: not enough materials for anything here, so stop building',
+    )
   })
 
   it('the Build banner names the unit of the builds left, singular for 1', () => {
@@ -154,6 +162,46 @@ describe('nextStep', () => {
     expect(nextStep(moving, legalActions(moving)).step).toBe(
       'Move: click a highlighted hex (1 movement left), or stop moving',
     )
+  })
+
+  it('names the ended run, and a Move in the Combat phase under Combat', () => {
+    const start = createGame(config, 1)
+    const placed = applyAction(start, { type: 'placeFigure', q: 0, r: 0 }).state
+    expect(nextStep({ ...placed, phase: 'ended' }, [])).toEqual({
+      phase: 'Run over',
+      step: 'The base fell',
+    })
+    const moving = {
+      ...placed,
+      active: { kind: 'move', hexesLeft: 2, ignoreEnemyCost: false } as const,
+      enemies: [],
+    } as GameState
+    expect(nextStep({ ...moving, phase: 'combat' }, []).phase).toBe('Combat')
+    expect(nextStep({ ...moving, phase: 'prepare' }, []).phase).toBe('Prepare')
+  })
+
+  it('Exchanges: the assign banner says when no enemy is in range of an attack Skill', () => {
+    const exchange = { ...config, combat: { ...config.combat, model: 'exchange' as const } }
+    let s = createGame(exchange, 7)
+    for (
+      let i = 0;
+      i < 400 && !(s.exchange && !s.exchange.engage && s.exchange.step === 'assign');
+      i++
+    )
+      s = applyAction(s, legalActions(s)[0] as Action).state
+    expect(s.exchange?.step).toBe('assign')
+    const far = ' (no enemy is in range of your attack Skills)'
+    const player = s.players[s.current]!
+    const attack = player.skills.some(
+      (id) => s.content.skills.find((k) => k.id === id)?.effect.kind === 'damage',
+    )
+    expect(attack).toBe(true)
+    const none = { ...s, enemies: [] }
+    expect(nextStep(none, legalActions(none)).step.endsWith(far)).toBe(true)
+    const near = { ...s, enemies: [{ id: 'e1', kind: 'grunt', hex: player.hex, health: 1 }] }
+    expect(nextStep(near, legalActions(near)).step).not.toContain(far)
+    const rolling = { ...none, exchange: { ...s.exchange!, step: 'roll' as const } }
+    expect(nextStep(rolling, []).step).not.toContain(far)
   })
 
   it('names the seat in a multi-player run as an address, one colon only', () => {

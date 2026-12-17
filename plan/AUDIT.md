@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 658, cloud tick)
+
+Pass 657 handed to /expand (pass 52, bc42b99). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 1 commit ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A fresh mutation probe of `apps/web/src/play/nextStep.ts`, the /play banner helper no pass had mutated, ran 36 mutations: the "Run over / The base fell" line, the assign step's "(no enemy is in range of your attack Skills)" suffix (dropping its assign-only guard, inverting it), the Combat label of a Move during Combat and the off-base Build line all survived. `nextStep.test.ts` now pins each one, and all six of those mutants die. Still surviving, left as they are: the `kind === 'damage'` filter in `attackInReach` (no default Skill is an attack without a range), the `model === 'engage'` guard and the Combat "Waiting" label (no reachable state reaches them under the default rules), the Shop clause dropping `buyUpgrade` when `buyCard` is also legal, and two `towerTargetLabel` details tested only outside `play/`.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] tests: the next-step banner's Run over, out-of-range, Combat Move and off-base Build lines are untested
+- category: tests
+- impact: 4
+- ease: 8
+- next: pin each line in `nextStep.test.ts`
+- issue: #715
+- fixed: (this commit)
+
 # Site audit — 2026-12-17 (pass 657, cloud tick)
 
 Pass 656 renamed the Notoriety elite label to "Rungs per elite near the base" (e389a7f). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 6 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 17 commits ago and under 48 hours ago, so the /march expand window is shut. Every Pending critique row now edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight; pass 81's rows are all shipped. The older `[ ]` rows below were checked against the code and are already fixed by later passes (the /decisions route description is pinned in `routes.test.ts`; `pendingTargets` was pinned by pass 581). A fresh mutation probe of `hex.ts`, the last engine source file no pass had mutated, ran 6 mutations against the engine, content, web and sim suites: 5 killed (the distance sign, the distance formula, the tile hex order, two direction-order swaps), 1 equivalent (`| 0` on an integer distance). No finding scores 3.0 or more, and the posture is bold, so per iterate §6 failure mode 6 this tick hands to /expand (pass 52).
