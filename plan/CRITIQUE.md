@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Spawn pressure section line names fields without quotes and shortens "Spawn ramp every"
-- pass: 81 (commit 2fc5c84)
-- viewport: desktop
-- category: voice
-- observation: The new section line names four fields without quote marks, so it reads as a run-on list of nouns, and it calls the "Spawn ramp every" field "the Spawn ramp". The Event Calendar help puts field labels in quotes, so the two lines follow different conventions.
-- evidence: "An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply." (`config.meta.json:191`) vs Event Calendar help "(set in \"Add a threat die every\")".
-- suggested fix: Reword to: An Event Calendar replaces only "Spawn ramp every"; "New tile waits", "Spawns scale with players" and "Spawn range" still apply.
-- source: web-fetch
-
 ### [LOW] /config — the Threat die faces help says "1 enemy" per Raid where the rewritten helps say grunt
 - pass: 81 (commit 2fc5c84)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Spawn pressure section line names fields without quotes and shortens "Spawn ramp every"
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: voice
+- observation: The new section line names four fields without quote marks, so it reads as a run-on list of nouns, and it calls the "Spawn ramp every" field "the Spawn ramp". The Event Calendar help puts field labels in quotes, so the two lines follow different conventions.
+- evidence: "An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply." (`config.meta.json:191`) vs Event Calendar help "(set in \"Add a threat die every\")".
+- suggested fix: Reword to: An Event Calendar replaces only "Spawn ramp every"; "New tile waits", "Spawns scale with players" and "Spawn range" still apply.
+- source: web-fetch
+- issue: #712
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Spawn ramp help says a calendar "sets its own ramp", a word no calendar help uses
 - pass: 81 (commit 2fc5c84)

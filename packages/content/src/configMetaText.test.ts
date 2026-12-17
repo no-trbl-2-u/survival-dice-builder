@@ -414,9 +414,9 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
-  it('the Spawn pressure section says an Event Calendar replaces only the ramp (critique pass 80)', () => {
+  it('the Spawn pressure section says an Event Calendar replaces only the ramp, with quoted field labels (critique passes 80, 81)', () => {
     expect(defaultConfigMeta['spawn']?.help).toBe(
-      'An Event Calendar replaces only the Spawn ramp; New tile waits, Spawns scale with players and Spawn range still apply.',
+      'An Event Calendar replaces only "Spawn ramp every"; "New tile waits", "Spawns scale with players" and "Spawn range" still apply.',
     )
   })
 
