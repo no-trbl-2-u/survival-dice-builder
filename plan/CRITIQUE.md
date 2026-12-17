@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-16 at commit 2fc5c84
-> Pass count: 81
+> Last pass: 2026-12-17 at commit 00311bb
+> Pass count: 82
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the "Spawns scale with players" help says "calendar day", says "that number" for a count it never names, and does not say the extra elite stays at 1
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: comprehension
+- observation: The new Event Calendar sentence says "the calendar day", but only the Sundial has days; Threat dice have rolls and the Notoriety ladder has rungs. "that number" points back to a count the sentence never names. The sentence also leaves out that the extra elite at the node nearest the base is not multiplied: the engine multiplies only the per-node grunt and elite counts.
+- evidence: "With an Event Calendar on, each count the calendar day gives a spawn node or elite spawn node is multiplied by that number instead." (`packages/content/data/config.meta.json:208`); engine `packages/engine/src/enemies/spawning.ts:121` `(node.kind === 'grunt' ? day.grunts : day.elites) * count`, `:129` `n < day.extraElites` (not scaled).
+- suggested fix: Reword to "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not." and pin it in the config meta test.
+- source: web-fetch
+
+### [LOW] /config — the Notoriety helps say "the threat climbs" while the label and the next help say "Notoriety climbs"
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: voice
+- observation: The field label names Notoriety as the thing that climbs, but its help and the Event Calendar help say "the threat" climbs. A first-time reader can take "the threat" for a second track. The "Rungs per elite near the base" help in the same section says "Notoriety climbs". Different from the Done row that renamed the option to "Notoriety ladder".
+- evidence: Label "Notoriety climbs every"; help "The threat climbs 1 rung every this many rounds." (`config.meta.json:286`); Event Calendar help "Notoriety ladder: the threat climbs 1 rung every so many rounds" (`config.meta.json:223`); rule line "Notoriety ladder: the threat climbs 1 rung ..." (`packages/content/src/ruleText.ts:856`); "Rungs per elite near the base" help "Each time Notoriety climbs this many rungs, ...".
+- suggested fix: Write "Notoriety climbs 1 rung ..." in the field help, the Event Calendar help and the rule line, and update the pinned tests.
+- source: web-fetch
+
+### [LOW] /decisions — readings 11 and 14 still say "each node" spawns "enemy"; /config names both node kinds and says grunt and elite
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: voice
+- observation: The /config helps for the same two options now say "each spawn node ... 1 more grunt, and each elite spawn node 1 more elite" and "each spawn node and elite spawn node". The /decisions readings for those options still say "Each node" and "enemy", so the two pages describe the same option in different words.
+- evidence: /decisions reading 11: "Each node spawns 1 more enemy per Combat every 4 rounds, with the usual spill-over and miniature limit." (`OPEN-QUESTIONS.md:79`, row 64); reading 14: "Each node spawns 1 enemy per 2 players, rounded up." (`OPEN-QUESTIONS.md:83`, row 68); /config Spawn ramp every: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds."
+- suggested fix: In OPEN-QUESTIONS.md rows 64 and 68 write "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds, ..." and "Each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up."
+- source: web-fetch
+
+### [LOW] /credits — the enemy die face rows put two colons in one line
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: voice
+- observation: Each enemy die face row reads "Enemy die face: Hit (claw marks): drawn for this game", so the face name reads as a second label. The action die rows use one colon ("Blank die face (empty): drawn for this game"). Different from the Done row that capitalised the face names.
+- evidence: "Enemy die face: Hit (claw marks): drawn for this game"; "Enemy die face: Miss (empty): ..."; "Enemy die face: Special (skull): ..." (`ASSETS.md:24-26`).
+- suggested fix: Rename the ASSETS.md rows to "Hit enemy die face (claw marks)", "Miss enemy die face (empty)" and "Special enemy die face (skull)", and update the CreditsPage test.
+- source: web-fetch
 
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
