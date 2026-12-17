@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 655, cloud tick)
+
+Pass 654 quoted the field labels in the Spawn pressure section line (207c2bb). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 14 commits ago and under 48 hours ago, so its window is shut. Two pass 81 LOW rows on /config wait; both score alike (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). This pass takes the oldest-listed one: the Threat die faces help said a spawn node spawns "1 enemy" per Raid, while the Notoriety and Spawn ramp helps say "grunt", and it ended "the spawn nodes spawn nothing" without naming elite spawn nodes. The engine gives each spawn node 1 grunt per Raid and each elite spawn node 1 elite only on a Raid day (`calendar.ts:100-105`), so the Raid face now says "1 grunt per Raid" and "with no Raid, no spawn node or elite spawn node spawns"; `configMetaText.test.ts` pins the sentence.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the Threat die faces help says "1 enemy" where the other helps say grunt
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: reword the `calendar.threatDice.faces` help and its pinning test
+- issue: #713
+- fixed: (this commit)
+
 # Site audit — 2026-12-17 (pass 654, cloud tick)
 
 Pass 653 fixed the Spawn ramp help under an Event Calendar (9ccb9d3). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 3 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 14 commits ago and under 48 hours ago, so its window is shut. Three pass 81 LOW rows on /config wait; all score alike (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). This pass takes the oldest-listed one: the Spawn pressure section line named four fields without quote marks and shortened "Spawn ramp every" to "the Spawn ramp", while the Event Calendar help quotes field labels. The line now quotes each label as /config shows it, and `configMetaText.test.ts` pins the sentence.

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Threat die faces help says "1 enemy" per Raid where the rewritten helps say grunt
-- pass: 81 (commit 2fc5c84)
-- viewport: desktop
-- category: voice
-- observation: The Threat die faces help says a spawn node spawns "1 enemy" per Raid, while the Notoriety and Spawn ramp helps now say "grunt" for the same thing. It ends "the spawn nodes spawn nothing" without saying whether elite spawn nodes are included, while the other rewritten helps name both kinds.
-- evidence: "Raid (each spawn node spawns 1 enemy per Raid, and any Raid also brings 1 elite at each elite spawn node; with no Raid, the spawn nodes spawn nothing)" (`config.meta.json:278`) vs "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite" (`config.meta.json:195`).
-- suggested fix: Write "each spawn node spawns 1 grunt per Raid ... with no Raid, no spawn node or elite spawn node spawns".
-- source: web-fetch
-
 ### [LOW] /config — the label "Rungs per nearest-base elite" does not read as a phrase
 - pass: 81 (commit 2fc5c84)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Threat die faces help says "1 enemy" per Raid where the rewritten helps say grunt
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: voice
+- observation: The Threat die faces help says a spawn node spawns "1 enemy" per Raid, while the Notoriety and Spawn ramp helps now say "grunt" for the same thing. It ends "the spawn nodes spawn nothing" without saying whether elite spawn nodes are included, while the other rewritten helps name both kinds.
+- evidence: "Raid (each spawn node spawns 1 enemy per Raid, and any Raid also brings 1 elite at each elite spawn node; with no Raid, the spawn nodes spawn nothing)" (`config.meta.json:278`) vs "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite" (`config.meta.json:195`).
+- suggested fix: Write "each spawn node spawns 1 grunt per Raid ... with no Raid, no spawn node or elite spawn node spawns".
+- source: web-fetch
+- issue: #713
+- fixed: (this commit) — the Raid face now reads "each spawn node spawns 1 grunt per Raid ... with no Raid, no spawn node or elite spawn node spawns"; `configMetaText.test.ts` pins it.
 
 ### [x] [LOW] /config — the Spawn pressure section line names fields without quotes and shortens "Spawn ramp every"
 - pass: 81 (commit 2fc5c84)
