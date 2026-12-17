@@ -192,7 +192,7 @@
   },
   "spawn.rampEvery": {
     "label": "Spawn ramp every",
-    "help": "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds. Not used while an Event Calendar is on; the calendar sets its own ramp. Off (default): as in the written rules.",
+    "help": "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds. Not used while an Event Calendar is on; the calendar's own settings set how spawns grow. Off (default): as in the written rules.",
     "rule": "7.3 (open question 64)",
     "empty": "Off",
     "range": [1, 10]

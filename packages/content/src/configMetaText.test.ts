@@ -408,9 +408,9 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
-  it('the Spawn ramp help says an Event Calendar replaces it (critique pass 79)', () => {
+  it('the Spawn ramp help says an Event Calendar replaces it with its own settings (critique passes 79, 81)', () => {
     expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
-      'Not used while an Event Calendar is on; the calendar sets its own ramp.',
+      "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow.",
     )
   })
 

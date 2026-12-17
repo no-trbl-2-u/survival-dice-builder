@@ -27,15 +27,6 @@
 - suggested fix: Write "each spawn node spawns 1 grunt per Raid ... with no Raid, no spawn node or elite spawn node spawns".
 - source: web-fetch
 
-### [LOW] /config — the Spawn ramp help says a calendar "sets its own ramp", a word no calendar help uses
-- pass: 81 (commit 2fc5c84)
-- viewport: desktop
-- category: comprehension
-- observation: None of the three calendar helps uses the word "ramp"; each describes its growth differently (a die every so many rounds, laps, rungs). A stranger cannot tell which calendar setting stands in for the ramp.
-- evidence: "Not used while an Event Calendar is on; the calendar sets its own ramp." (`config.meta.json:195`); calendar helps "1 more threat die every this many rounds." / "After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0." / "The threat climbs 1 rung every this many rounds."
-- suggested fix: Reword to "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow."
-- source: web-fetch
-
 ### [LOW] /config — the label "Rungs per nearest-base elite" does not read as a phrase
 - pass: 81 (commit 2fc5c84)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Spawn ramp help says a calendar "sets its own ramp", a word no calendar help uses
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: comprehension
+- observation: None of the three calendar helps uses the word "ramp"; each describes its growth differently (a die every so many rounds, laps, rungs). A stranger cannot tell which calendar setting stands in for the ramp.
+- evidence: "Not used while an Event Calendar is on; the calendar sets its own ramp." (`config.meta.json:195`); calendar helps "1 more threat die every this many rounds." / "After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0." / "The threat climbs 1 rung every this many rounds."
+- suggested fix: Reword to "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow."
+- source: web-fetch
+- issue: #711
+- fixed: (this commit)
 
 ### [x] [MED] /config — the "Spawns scale with players" help gives a fixed count that is wrong under an Event Calendar
 - pass: 81 (commit 2fc5c84)
