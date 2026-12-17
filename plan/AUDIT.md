@@ -5,6 +5,14 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 657, cloud tick)
+
+Pass 656 renamed the Notoriety elite label to "Rungs per elite near the base" (e389a7f). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 6 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 17 commits ago and under 48 hours ago, so the /march expand window is shut. Every Pending critique row now edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight; pass 81's rows are all shipped. The older `[ ]` rows below were checked against the code and are already fixed by later passes (the /decisions route description is pinned in `routes.test.ts`; `pendingTargets` was pinned by pass 581). A fresh mutation probe of `hex.ts`, the last engine source file no pass had mutated, ran 6 mutations against the engine, content, web and sim suites: 5 killed (the distance sign, the distance formula, the tile hex order, two direction-order swaps), 1 equivalent (`| 0` on an integer distance). No finding scores 3.0 or more, and the posture is bold, so per iterate §6 failure mode 6 this tick hands to /expand (pass 52).
+
+## Top 5 findings (scored)
+
+None open. `hex.ts`: 0 survivors.
+
 # Site audit — 2026-12-17 (pass 656, cloud tick)
 
 Pass 655 said grunt and named both node kinds in the Raid face help (fc6908c). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 16 commits ago and under 48 hours ago, so its window is shut. One pass 81 LOW row on /config waits; every other Pending critique row edits a `[needs-user-call]` item and waits for /oversight. It scores impact 3, ease 9: 2.7 (below 3.0, but expand's window is shut). The Notoriety field label "Rungs per nearest-base elite" leaned on a hyphenated compound its neighbours avoid and only read after the help. It now reads "Rungs per elite near the base", and `configMetaText.test.ts` pins the label.
