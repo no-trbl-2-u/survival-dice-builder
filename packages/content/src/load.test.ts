@@ -126,6 +126,37 @@ describe('default content', () => {
     expect(errorsOf(raw).length).toBeGreaterThanOrEqual(2)
   })
 
+  it('reports every error inside one file, not just its first', () => {
+    const raw = rawCopy()
+    const skills = (raw['skills.json'] as { skills: { faces: string[] }[] }).skills
+    skills[1]!.faces = []
+    skills[2]!.faces = []
+    expect(errorsOf(raw)).toEqual(
+      expect.arrayContaining([
+        'skills.json: skills[1].faces: must have at least 1 face',
+        'skills.json: skills[2].faces: must have at least 1 face',
+      ]),
+    )
+  })
+
+  it.each([
+    ['cards.json', 'cards'],
+    ['skills.json', 'skills'],
+    ['tiles.json', 'tiles'],
+  ] as const)('a repeated id in %s names the later record', (file, key) => {
+    const raw = rawCopy()
+    const items = (raw[file] as Record<string, { id: string }[]>)[key]!
+    const id = items[0]!.id
+    items[2]!.id = id
+    expect(errorsOf(raw)).toContain(`${file}: ${key}[2].id: duplicate id "${id}"`)
+  })
+
+  it('formats an error at the file root without a path', () => {
+    expect(formatContentError({ file: 'tiles.json', path: '', message: 'no tiles' })).toBe(
+      'tiles.json: no tiles',
+    )
+  })
+
   it('a missing upgrade tier is rejected (11.4: I, II, III in sequence)', () => {
     const raw = rawCopy()
     const file = raw['upgrades.json'] as { upgrades: { id: string }[] }

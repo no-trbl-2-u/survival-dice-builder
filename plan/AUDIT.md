@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 660, cloud tick)
+
+Pass 659 dropped the Prepare banner's dead buyUpgrade check (84f085c). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 9 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 3 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/content/src/load.ts`, which validates every content file and which no pass had mutated. 8 of 14 mutations got past the content, engine and /config suites: the duplicate-id check (never seeing an id, never recording one, dropping the record index from the path, and skipping it for cards, skills or tiles), the path-less form of `formatContentError`, and keeping only a file's first Zod issue. A ninth, dropping `!enemies || !defenses || !upgrades` from the final guard, is equivalent: a failed parse has already pushed its errors (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `load.test.ts` now pins a repeated id in each of cards.json, skills.json and tiles.json, a root-level error format and two errors inside skills.json. All 13 non-equivalent mutations now fail.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: the content loader's duplicate-id check and error formats are unpinned
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin repeated ids, a path-less error and two errors in one file in `load.test.ts`
+- issue: #717
+- fixed: (this commit)
+
 # Site audit — 2026-12-17 (pass 659, cloud tick)
 
 Pass 658 pinned the next-step banner's Run over, out-of-range, Combat Move and off-base Build lines (1d9709b). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 8 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 2 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. Of pass 658's surviving `nextStep.ts` mutants, the Shop clause is the one with a cause in the code: the Prepare line offered "or buy on the Base tile" when `buyCard` or `buyUpgrade` was legal, but the engine only offers `buyUpgrade` inside a Build on the base (`legalActions.ts:101-108`), which the banner names earlier. The dead `buyUpgrade` half is gone, and `nextStep.test.ts` now drives the line from `legalActions` with an affordable Shop offer on the base, asserting no `buyUpgrade` appears there.
