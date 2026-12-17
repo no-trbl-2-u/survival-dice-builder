@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 659, cloud tick)
+
+Pass 658 pinned the next-step banner's Run over, out-of-range, Combat Move and off-base Build lines (1d9709b). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 8 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 2 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. Of pass 658's surviving `nextStep.ts` mutants, the Shop clause is the one with a cause in the code: the Prepare line offered "or buy on the Base tile" when `buyCard` or `buyUpgrade` was legal, but the engine only offers `buyUpgrade` inside a Build on the base (`legalActions.ts:101-108`), which the banner names earlier. The dead `buyUpgrade` half is gone, and `nextStep.test.ts` now drives the line from `legalActions` with an affordable Shop offer on the base, asserting no `buyUpgrade` appears there.
+
+## Top 5 findings (scored)
+
+### [x] [3.0] tests: the Prepare banner's buy clause checks a buyUpgrade it never gets
+- category: tests
+- impact: 3
+- ease: 10
+- next: drop the dead clause and pin the line against `legalActions`
+- issue: #716
+- fixed: (this commit)
+
 # Site audit — 2026-12-17 (pass 658, cloud tick)
 
 Pass 657 handed to /expand (pass 52, bc42b99). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 1 commit ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A fresh mutation probe of `apps/web/src/play/nextStep.ts`, the /play banner helper no pass had mutated, ran 36 mutations: the "Run over / The base fell" line, the assign step's "(no enemy is in range of your attack Skills)" suffix (dropping its assign-only guard, inverting it), the Combat label of a Move during Combat and the off-base Build line all survived. `nextStep.test.ts` now pins each one, and all six of those mutants die. Still surviving, left as they are: the `kind === 'damage'` filter in `attackInReach` (no default Skill is an attack without a range), the `model === 'engage'` guard and the Combat "Waiting" label (no reachable state reaches them under the default rules), the Shop clause dropping `buyUpgrade` when `buyCard` is also legal, and two `towerTargetLabel` details tested only outside `play/`.

@@ -83,6 +83,17 @@ describe('nextStep', () => {
     const buy: Action[] = [{ type: 'buyCard', card: 'c1' }]
     expect(nextStep(placed, buy).step).toBe('Play a card from your hand, or buy on the Base tile')
     expect(nextStep(placed, []).step).toBe('Play a card from your hand')
+    // From the engine itself: a Shop offer the player can afford on the base is a buyCard, and
+    // no buyUpgrade is ever legal in Prepare outside a Build.
+    const rich = {
+      ...placed,
+      shopOffers: placed.supplies.cards['1']!.slice(0, 1),
+      players: placed.players.map((p) => ({ ...p, currency: 99 })),
+    }
+    const legal = legalActions(rich)
+    expect(legal.some((a) => a.type === 'buyCard')).toBe(true)
+    expect(legal.some((a) => a.type === 'buyUpgrade')).toBe(false)
+    expect(nextStep(rich, legal).step).toBe('Play a card from your hand, or buy on the Base tile')
   })
 
   it('a Build on the base offers the affordable upgrades in the banner', () => {

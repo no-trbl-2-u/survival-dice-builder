@@ -89,7 +89,9 @@ export function nextStep(state: GameState, legal: readonly Action[]): NextStep {
   if (state.phase === 'combat' && state.config.combat.model === 'engage')
     return step('Combat', cardStepText(state.config, 'engage'))
   if (state.phase === 'prepare') {
-    const shop = has('buyCard') || has('buyUpgrade') ? ', or buy on the Base tile' : ''
+    // A base upgrade is only ever bought inside a Build (handled above), so a Shop card is the
+    // only buy this line can name.
+    const shop = has('buyCard') ? ', or buy on the Base tile' : ''
     return step('Prepare', `Play a card from your hand${shop}`)
   }
   return step(state.phase === 'combat' ? 'Combat' : 'Setup', 'Waiting')
