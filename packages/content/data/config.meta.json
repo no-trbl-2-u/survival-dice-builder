@@ -294,7 +294,7 @@
     "range": [1, 10]
   },
   "calendar.notoriety.eliteEveryRungs": {
-    "label": "Rungs per nearest-base elite",
+    "label": "Rungs per elite near the base",
     "help": "Each time Notoriety climbs this many rungs, 1 elite comes at the spawn node or elite spawn node nearest the base.",
     "rule": "7.3 (Event Calendar experiment)",
     "range": [1, 10]

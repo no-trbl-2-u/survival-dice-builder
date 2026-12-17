@@ -414,6 +414,12 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
+  it('the Notoriety elite label reads as a phrase (critique pass 81)', () => {
+    expect(defaultConfigMeta['calendar.notoriety.eliteEveryRungs']?.label).toBe(
+      'Rungs per elite near the base',
+    )
+  })
+
   it('the Spawn ramp help says an Event Calendar replaces it with its own settings (critique passes 79, 81)', () => {
     expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
       "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow.",

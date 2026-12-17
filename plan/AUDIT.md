@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 656, cloud tick)
+
+Pass 655 said grunt and named both node kinds in the Raid face help (fc6908c). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 16 commits ago and under 48 hours ago, so its window is shut. One pass 81 LOW row on /config waits; every other Pending critique row edits a `[needs-user-call]` item and waits for /oversight. It scores impact 3, ease 9: 2.7 (below 3.0, but expand's window is shut). The Notoriety field label "Rungs per nearest-base elite" leaned on a hyphenated compound its neighbours avoid and only read after the help. It now reads "Rungs per elite near the base", and `configMetaText.test.ts` pins the label.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the Notoriety elite label "Rungs per nearest-base elite" does not read as a phrase
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: rename the `calendar.notoriety.eliteEveryRungs` label and pin it
+- issue: #714
+- fixed: (this commit)
+
 # Site audit — 2026-12-17 (pass 655, cloud tick)
 
 Pass 654 quoted the field labels in the Spawn pressure section line (207c2bb). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 51 ran 14 commits ago and under 48 hours ago, so its window is shut. Two pass 81 LOW rows on /config wait; both score alike (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). This pass takes the oldest-listed one: the Threat die faces help said a spawn node spawns "1 enemy" per Raid, while the Notoriety and Spawn ramp helps say "grunt", and it ended "the spawn nodes spawn nothing" without naming elite spawn nodes. The engine gives each spawn node 1 grunt per Raid and each elite spawn node 1 elite only on a Raid day (`calendar.ts:100-105`), so the Raid face now says "1 grunt per Raid" and "with no Raid, no spawn node or elite spawn node spawns"; `configMetaText.test.ts` pins the sentence.

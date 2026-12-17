@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the label "Rungs per nearest-base elite" does not read as a phrase
-- pass: 81 (commit 2fc5c84)
-- viewport: desktop
-- category: voice
-- observation: The Notoriety field label uses a hyphenated compound modifier that the plain rules style avoids; it only makes sense after reading the help.
-- evidence: Label "Rungs per nearest-base elite" (`config.meta.json:297`); help "Each time Notoriety climbs this many rungs, 1 elite comes at the spawn node or elite spawn node nearest the base."
-- suggested fix: Rename to "Rungs per elite near the base"; update any test that pins the label.
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the label "Rungs per nearest-base elite" does not read as a phrase
+- pass: 81 (commit 2fc5c84)
+- viewport: desktop
+- category: voice
+- observation: The Notoriety field label uses a hyphenated compound modifier that the plain rules style avoids; it only makes sense after reading the help.
+- evidence: Label "Rungs per nearest-base elite" (`config.meta.json:297`); help "Each time Notoriety climbs this many rungs, 1 elite comes at the spawn node or elite spawn node nearest the base."
+- suggested fix: Rename to "Rungs per elite near the base"; update any test that pins the label.
+- source: web-fetch
+- issue: #714
+- fixed: (this commit) — the label now reads "Rungs per elite near the base"; `configMetaText.test.ts` pins it.
 
 ### [x] [LOW] /config — the Threat die faces help says "1 enemy" per Raid where the rewritten helps say grunt
 - pass: 81 (commit 2fc5c84)
