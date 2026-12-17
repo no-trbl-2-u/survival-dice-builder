@@ -57,4 +57,42 @@ describe('credits', () => {
   it('lists the fonts', () => {
     expect(fontCredits(register).map((f) => f.font)).toEqual(['Alfa Slab One', 'Bitter'])
   })
+
+  it('credits only full register rows whose file lives under assets/', () => {
+    const text = [
+      '| Asset | Local path | Source | License | License URL | Attribution | Status | Checked |',
+      '|---|---|---|---|---|---|---|---|',
+      '| Sword | `assets/icons/dice/sword.svg` | src | CC BY 3.0 | url | Sword by Lorc, game-icons.net | in use | 2026-10-01 |',
+      '| Logo | `public/logo.svg` | src | CC0 | url | none required | in use | 2026-10-01 |',
+      '| Short | `assets/icons/short.svg` | src | CC0 | url | none required | in use |',
+    ].join('\n')
+    expect(assetCredits(text).map((c) => c.asset)).toEqual(['Sword'])
+  })
+
+  it('counts licenses to find the common one, whatever comes first', () => {
+    const credit = (license: string) => ({
+      asset: license,
+      path: '',
+      source: '',
+      license,
+      licenseUrl: `${license} url`,
+      attribution: '',
+    })
+    expect(commonLicense([credit('CC0'), credit('CC BY 3.0'), credit('CC BY 3.0')])).toEqual({
+      license: 'CC BY 3.0',
+      licenseUrl: 'CC BY 3.0 url',
+    })
+  })
+
+  it('skips font rows that do not have the five font columns', () => {
+    const text = [
+      '## Fonts',
+      '| Font | Role | Source | License | License URL |',
+      '|---|---|---|---|---|',
+      '| Bitter | body | src | SIL OFL 1.1 | url |',
+      '| Stray | body | src | SIL OFL 1.1 | url | extra |',
+      '## Libraries',
+    ].join('\n')
+    expect(fontCredits(text).map((f) => f.font)).toEqual(['Bitter'])
+  })
 })

@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-17 (pass 662, cloud tick)
+
+Pass 661 pinned the Buy label fallback, damage float kind and 3D dice off (5a6faf4). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 11 commits and just under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 5 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. Two /debug and /credits helpers no pass had mutated were probed. `stepStatus.ts`: 8 mutations, 7 killed; the survivor, `n <= 1` in `plural`, would say "0 action" for an empty step (impact 2, ease 9: 1.8, left for a later pass). `credits.ts`: 20 mutations against the credits suite, 4 survived that are not equivalent. Dropping the asset row's 8-column check, dropping its `assets/` path check, `commonLicense` no longer counting (every real list has the majority license first), and dropping the font row's 5-column check all passed, because the tests only read the real ASSETS.md. Two more are equivalent: splitting on `\n` instead of `\r?\n` (`cells` trims the `\r`) and dropping the attribution regex's `$` (the greedy `[^,]+` ends the same). `credits.test.ts` now pins each guard with a small synthetic register, and all 4 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: four credits.ts guards survive mutation (row width, assets/ path, license count, font width)
+- category: tests
+- impact: 3
+- ease: 9
+- next: pin each guard in `credits.test.ts` with a synthetic register
+- issue: #719
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-17 (pass 661, cloud tick)
 
 Pass 660 pinned the content loader's duplicate-id check and error formats (9bf2994). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 10 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 3 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. A fresh mutation probe of five /play helpers no pass had mutated (`upgradeLabel.ts`, `starterChoices.ts`, `prefs.ts`, `damageFloats.ts`, `effectText.ts`) ran 15 mutations against the web suite: 11 killed, 4 survived. The survivors: the Buy label's fallback to the upgrade id and its price-less form for an upgrade content does not have, a damage float's enemy kind (every test enemy shared one kind, so a hardcoded "grunt" passed), and saving 3D dice as "off" (no test turned it off after on, so writing "on" always passed). The colocated tests now pin each one, and all 4 mutants die.
