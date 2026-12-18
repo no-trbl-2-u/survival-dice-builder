@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-17 at commit 00311bb
-> Pass count: 82
+> Last pass: 2026-12-18 at commit 829630c
+> Pass count: 83
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /config — calendar sub-fields write "the Event Calendar is Off" with a capital, while the Event Calendar line says "off"
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: voice
+- observation: The off state of the Event Calendar is written two ways on one page. The Event Calendar line says "off"; the 10 calendar sub-fields say "Off" mid-sentence, which reads as a proper noun. Under another calendar the same template gives "the Event Calendar is Sundial".
+- evidence: "The Event Calendar is off: every spawn node and elite spawn node spawns at each Combat"; Respite heal, Sundial lap, Threat dice at the start and others: "Not in play: the Event Calendar is Off." (`packages/content/src/ruleText.ts:874`, `${CALENDAR_NAMES[calendar.system]}`).
+- suggested fix: Write "Not in play: the Event Calendar is off." when off, and "Not in play: the Event Calendar is set to Sundial." for the other calendars.
+- source: web-fetch
+
+### [LOW] /config — each Threat dice and Notoriety field repeats the whole calendar line, so one paragraph shows three times in a row
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: comprehension
+- observation: calendarFieldText returns the full system line (ending with the Respite sentence) for every field of that system. The same paragraph shows under Threat dice at the start, Add a threat die every and Threat die faces, and again under the Notoriety fields. Starting base health had the same pattern and was fixed to show only its own sentence.
+- evidence: Each of the three Threat dice fields: "Threat dice: ... The faces are ... A Respite gives each player who is not knocked out 3 health and the base 3 health, never above the maximum. Not in play: the Event Calendar is Off." (`packages/content/src/ruleText.ts:879`).
+- suggested fix: Show the full system line once (under the Event Calendar field) and give each sub-field only the sentence about its own value.
+- source: web-fetch
+
+### [LOW] / — the Combat step and the enemy-move line say only "the spawn nodes spawn"; elite spawn nodes go unnamed
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: comprehension
+- observation: The home page Combat step and enemy-move rule name only spawn nodes. The same page's Enemies line, /tiles and the rewritten /config helps name elite spawn nodes too (the /config wording was fixed in an earlier pass; these two builders were not).
+- evidence: "First the enemies move, then the spawn nodes spawn and each Tower shoots." and "At each Combat, before the spawn nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it." vs "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat." (`packages/content/src/ruleText.ts:432`, `:657`).
+- suggested fix: Write "the spawn nodes and elite spawn nodes spawn" in combatOpenText and enemyMoveText, and update their tests.
+- source: web-fetch
+
+### [LOW] /tiles — the lede names the Play page but does not link it
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: navigation
+- observation: The Tile sheet's first sentence names the Play page, and the body has no links. A visitor who lands on /tiles first reaches the game only through the nav. The home page links every page it names.
+- evidence: "The game on the Play page builds its map from these 9 tiles: 1 Base tile, 3 Countryside tiles and 5 Core tiles." (`apps/web/src/tiles/TileSheet.tsx:79`).
+- suggested fix: Link "the Play page" to /play in the /tiles lede.
+- source: web-fetch
 
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
