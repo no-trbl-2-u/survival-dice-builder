@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 667, cloud tick)
+
+Pass 666 gave the /credits enemy die face lines one colon (90bcfa4). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 5 commits and about twelve hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 11 commits and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/head.ts`, which writes every served page's head and which no pass had mutated. Of 15 mutations run against the head, web manifest and home page suites, 10 survived. Two are equivalent: writing the no-JavaScript line unescaped (it has no character to escape) and joining the tags with no whitespace. The other 8 are real: dropping the og:description, og:type, og:site_name, og:image:width, og:image:height or og:image:alt tag, writing the image alt unescaped (it quotes the tagline, so its quote marks would end the attribute early), and writing the tab title or the data-page path unescaped. `head.test.ts` now pins each tag and both pageHtml escapes, and all 8 mutants die. The pass 662 runner-up stays open.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] tests: eight head.ts mutants survive (preview tags and escapes)
+- category: tests
+- impact: 4
+- ease: 9
+- next: pin each tag and both pageHtml escapes in `head.test.ts`
+- issue: #724
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-18 (pass 666, cloud tick)
 
 Pass 665 reworded readings 64 and 68 (3d58260). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 4 commits and about ten hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 10 commits and under 48 hours ago, so its window is shut. The top finding is the pass 82 LOW voice row: the /credits enemy die face lines read "Enemy die face: Hit (claw marks): drawn for this game", two colons in one line, where the action die face lines use one. The three ASSETS.md rows are now "Hit enemy die face (claw marks)", "Miss enemy die face (empty)" and "Special enemy die face (skull)". The CreditsPage test pins all three lines and that no line says "Enemy die face:".

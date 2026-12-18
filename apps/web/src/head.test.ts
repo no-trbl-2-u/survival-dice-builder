@@ -55,6 +55,21 @@ describe('headTags', () => {
     }
   })
 
+  it('writes the preview description, type, site name and image size and alt', () => {
+    const tiles = routes.find((r) => r.path === '/tiles')!
+    const tags = headTags(headFor(tiles))
+    expect(tags).toContain(`<meta property="og:description" content="${tiles.description}" />`)
+    expect(tags).toContain('<meta property="og:type" content="website" />')
+    expect(tags).toContain('<meta property="og:site_name" content="Survival Dice-Builder" />')
+    expect(tags).toContain('<meta property="og:image:width" content="1200" />')
+    expect(tags).toContain('<meta property="og:image:height" content="630" />')
+    // The alt quotes the tagline, so its quote marks are escaped inside the attribute.
+    expect(OG_IMAGE.alt).toContain('"')
+    expect(tags).toContain(
+      `<meta property="og:image:alt" content="${OG_IMAGE.alt.replace(/"/g, '&quot;')}" />`,
+    )
+  })
+
   it('names a preview image that is in public/ at the size the tags give', () => {
     const png = fs.readFileSync(
       path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'og-card.png'),
@@ -124,6 +139,13 @@ describe('pageHtml', () => {
         'JavaScript. Turn JavaScript on to play.',
     )
     expect(html).toContain(`<noscript><p>${NOSCRIPT_TEXT}</p></noscript>`)
+  })
+
+  it('escapes the tab title and the data-page path', () => {
+    const odd = { title: 'A & <B>', description: 'd', url: null, noindex: false }
+    const html = pageHtml(TEMPLATE, odd, '<p>hi</p>', '/x"y')
+    expect(html).toContain('<title>A &amp; &lt;B&gt;</title>')
+    expect(html).toContain('<div id="root" data-page="/x&quot;y"><p>hi</p></div>')
   })
 
   it('does not read $ patterns in the body as replacement tokens', () => {
