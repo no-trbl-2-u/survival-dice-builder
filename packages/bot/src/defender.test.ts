@@ -9,7 +9,7 @@ import {
   type GameState,
 } from '@survival/engine'
 import { describe, expect, it } from 'vitest'
-import { bestTarget } from './defender.ts'
+import { bestTarget, defenderChoice } from './defender.ts'
 import { goal, guardPost, POST_RANGE, threat } from './goals.ts'
 import { botChoice } from './policy.ts'
 
@@ -265,5 +265,89 @@ describe('the defender bot (phase 36)', () => {
     expect(botChoice(hurt, defender)).toEqual({ type: 'playOption', card: 'c1', option: 0 })
     const fine = combat(['starter-gather', 'starter-rest'])
     expect(botChoice(fine, defender)).toEqual({ type: 'engage', card: 'c0', option: 0 })
+  })
+
+  it('among enemies the hit defeats with equal dice, takes the one worth more experience', () => {
+    // Both fall to 2 damage and neither rolled dice: the elite (4 experience) beats the nearer
+    // grunt (1).
+    const s = started({ enemies: [enemy('e1', 'elite', 1, 4, 0), enemy('e2', 'grunt', 1, 2, 0)] })
+    expect(bestTarget(s, ['e1', 'e2'], 2)).toBe('e1')
+  })
+
+  it("counts the queued Skill's bonus damage when it picks a target", () => {
+    // Strike deals 2: with 1 bonus it defeats e1 (3 health, far); without, neither falls and
+    // the nearer e2 would win.
+    const exchange = (step: 'targets' | 'resolve') => ({
+      step,
+      dice: [],
+      rollsUsed: 1,
+      rerollsLeft: 0,
+      rerolled: [],
+      bonusDamage: 0,
+      ignoreHits: 0,
+      assignments: [],
+      queue: [{ skill: 'strike', use: 0, bonusDamage: 1 }],
+      engage: { enemyDice: [] },
+    })
+    const s = (step: 'targets' | 'resolve') =>
+      started({
+        phase: 'combat',
+        enemies: [enemy('e1', 'grunt', 3, 4, 0), enemy('e2', 'grunt', 4, 2, 0)],
+        exchange: exchange(step),
+      })
+    const targets = [
+      { type: 'chooseTarget', enemy: 'e2' },
+      { type: 'chooseTarget', enemy: 'e1' },
+    ] as const
+    expect(defenderChoice(s('targets'), targets)).toEqual(targets[1])
+    const resolves = [
+      { type: 'resolveSkill', skill: 'strike', use: 0, enemy: 'e2' },
+      { type: 'resolveSkill', skill: 'strike', use: 0, enemy: 'e1' },
+    ] as const
+    expect(defenderChoice(s('resolve'), resolves)).toEqual(resolves[1])
+  })
+
+  it("in an engagement's card step, plays a heal card when hurt, else ends the cards", () => {
+    const cards = (health: number) =>
+      withPlayer(
+        started({
+          phase: 'combat',
+          exchange: {
+            step: 'cards',
+            dice: [],
+            rollsUsed: 1,
+            rerollsLeft: 0,
+            rerolled: [],
+            bonusDamage: 0,
+            ignoreHits: 0,
+            assignments: [],
+            queue: [],
+            engage: { enemyDice: [] },
+          },
+        }),
+        { health, hand: [{ id: 'c0', def: 'starter-rest' }] },
+      )
+    const actions = [{ type: 'endCards' }, { type: 'playOption', card: 'c0', option: 0 }] as const
+    expect(defenderChoice(cards(10), actions)).toEqual(actions[1])
+    expect(defenderChoice(cards(cards(10).players[0]!.maxHealth), actions)).toEqual(actions[0])
+  })
+
+  it('plays the biggest heal and the longest Move first', () => {
+    // Bandage heals 2, Field Medic 3.
+    const hurt = withPlayer(combat(['bandage', 'field-medic']), { health: 10 })
+    expect(botChoice(hurt, defender)).toEqual({ type: 'playOption', card: 'c1', option: 0 })
+    // A Move 2 and a Move 4, the threat out of range: the Move 4.
+    const far = combat(['starter-move', 'dash'], { enemies: [enemy('e1', 'grunt', 2, 4, 0)] })
+    expect(botChoice(far, defender)).toEqual({ type: 'playOption', card: 'c1', option: 0 })
+  })
+
+  it('does not move when it already stands next to the threat', () => {
+    // No damage Skill, so nothing is in range; the threat is next to the figure, so it engages
+    // (keeping its Move card) rather than moving.
+    const s = withPlayer(
+      combat(['starter-move', 'starter-gather'], { enemies: [enemy('e1', 'grunt', 2, 2, 0)] }),
+      { skills: [], hex: { q: 1, r: 0 } },
+    )
+    expect(botChoice(s, defender)).toEqual({ type: 'engage', card: 'c1', option: 0 })
   })
 })

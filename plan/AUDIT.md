@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 672, cloud tick)
+
+Pass 671 pinned the row 17 rule, the elite bonus and the elites-defeated count in `experience.ts` (2f4c79a). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 10 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 16 commits and about 36 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/bot/src/defender.ts`, the defender bot behind the phase 36 sim reports. No pass had mutated any file in the bot package before. Of 35 mutations run against the engine, bot, content and sim suites, 12 survived. Five are equivalent under the current content: the 0 fallback for a Tower's attack damage (every Tower has one), the cost order among non-Training upgrades (only one tier per track is ever on offer), the engage fallback for a card with no Combat options (every card has them), the Combat-phase guard and the no-engage-no-option guard in `betweenEngagements` (the fall-through returns the same action). The other 7 are real: the experience tie-break in `bestTarget`, the queued Skill's bonus damage in the target pick and in the resolve pick, the heal card in an engagement's card step, the biggest-first order of heal and Move plays (the sort and the Move size), and the no-move check when the figure already stands next to the threat. `defender.test.ts` now pins each one, and all 7 mutants die. The pass 662 runner-up stays open.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] tests: 7 bot/defender.ts mutants survive
+- category: tests
+- impact: 4
+- ease: 9
+- next: pin the experience tie-break, the bonus damage in both target picks, the card-step heal, the biggest-first plays and the adjacent no-move in `defender.test.ts`
+- issue: #729
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
+### [ ] [1.2] tests: the base target's health in `allTargets` survives (tie-break only, one base)
+- category: tests
+- impact: 1
+- ease: 9
+- next: pin the base Target record from `rankTargets` in `enemies.test.ts`
+
 # Site audit — 2026-12-18 (pass 671, cloud tick)
 
 Pass 670 pinned the state lookups in `helpers.ts` (235d309). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 9 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 15 commits and about 34 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated three engine files no pass had mutated, against the engine, bot, content and sim suites. `enemies/targets.ts`: 27 of 28 mutants die; the survivor writes 0 for the base target's own health, which only breaks ties among targets of one kind, and there is one base. `progression/levels.ts`: all 8 die. `progression/experience.ts`: 25 mutants, 5 survive. One is equivalent: a cap of 99 in place of no cap when `options.maxLevel` is null. The other 4 are real: the level an elite spawn gives (row 17) reached under rule "8.3" in place of "row 17" (two mutants: the default rule and the argument), the experienceGained amount leaving out `experience.eliteBonus`, and the elites-defeated count restarting at 1. The new `experience.test.ts` pins the row 17 rule, the bonus in the amount and the count, and all 4 mutants die. The pass 662 runner-up stays open.
