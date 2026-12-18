@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 670, cloud tick)
+
+Pass 669 pinned the describeEvent log lines (2ff248f). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 8 commits and about 21 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 14 commits and about 33 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/engine/src/state/helpers.ts`, the lookups every engine step uses, which no pass had mutated. Of 14 mutations run against the engine, bot, content and sim suites, 10 survived, and none is equivalent: the throw guard and the error message of `currentPlayer`, `cardDef`, `skillDef` and `enemyDef`, the unknown preset guard in `handSize` (`createGame` checks the preset first, so no test reached it), and `handSize` reading the first deck preset in place of the chosen one. `helpers.test.ts` now pins each lookup, each message and the chosen preset's hand size, and all 14 mutants die. The pass 662 runner-up stays open.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] tests: 10 state/helpers.ts lookup mutants survive
+- category: tests
+- impact: 4
+- ease: 9
+- next: pin each lookup, its error message and the chosen preset's hand size in `helpers.test.ts`
+- issue: #727
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-18 (pass 669, cloud tick)
 
 Pass 668 pinned every describeAction label (6b5e5f7). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 7 commits and about nineteen hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 13 commits and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/play/describeEvent.ts`, which writes every /play log line and which no pass had mutated. Of 53 mutations run against the web suite, 14 survived, and none is equivalent: the card count plural on a draw, the played half, "without its effect" on a discard, the extra dice face separator, an enemy's health after damage, a defeated enemy's kind, whom an enemy attacks, the enemy beside each enemy die, "the base" on a repair, the spawn spill note, what a moving enemy heads for, the enemy a tower hits, "the base" on a structure attack, and a drafted Skill's name. `describeEvent.test.ts` now pins each line, and all 14 mutants die. The pass 662 runner-up stays open.
