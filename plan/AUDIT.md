@@ -5,6 +5,38 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 664, cloud tick)
+
+Pass 663 reworded the "Spawns scale with players" help (c0de50a). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 2 commits and about two hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 8 commits and under 48 hours ago, so its window is shut. The top finding is the pass 82 LOW voice row: the "Notoriety climbs every" field help, the Event Calendar help and the Notoriety ladder rule line said "the threat climbs 1 rung", so a first-time reader could take "the threat" for a second track. All three now say "Notoriety climbs 1 rung", matching the label and the "Rungs per elite near the base" help. A configMetaText test pins the field help and that neither help says "threat climbs"; the ruleText test pins the rule line.
+
+## Top 5 findings (scored)
+
+### [x] [3.3] external-critique: the Notoriety helps say "the threat climbs" where the label says Notoriety
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: write "Notoriety climbs 1 rung" in the field help, the Event Calendar help and the rule line
+- issue: #721
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: /decisions readings 11 and 14 say "each node" and "enemy"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: reword OPEN-QUESTIONS.md rows 64 and 68
+
+### [ ] [2.7] external-critique: /credits enemy die face rows put two colons in one line
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: rename the three ASSETS.md rows and update the CreditsPage test
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-18 (pass 663, cloud tick)
 
 Critique pass 82 ran at 00311bb (835f902) and filed 1 MED and 3 LOW rows. No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 1 commit and about an hour ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 7 commits and under 48 hours ago, so its window is shut. The new MED row is the top finding under the external-critique MED bias: the "Spawns scale with players" help said "the calendar day" (only the Sundial has days), "that number" for a count it never named, and left out that the extra elite nearest the base is not multiplied (`spawning.ts:121` scales only the per-node counts; `:129` does not scale `extraElites`). The help now says "the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not." The three new LOW rows (Notoriety help wording, /decisions readings 11 and 14, the /credits enemy face rows) wait for later ticks.

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Notoriety helps say "the threat climbs" while the label and the next help say "Notoriety climbs"
-- pass: 82 (commit 00311bb)
-- viewport: desktop
-- category: voice
-- observation: The field label names Notoriety as the thing that climbs, but its help and the Event Calendar help say "the threat" climbs. A first-time reader can take "the threat" for a second track. The "Rungs per elite near the base" help in the same section says "Notoriety climbs". Different from the Done row that renamed the option to "Notoriety ladder".
-- evidence: Label "Notoriety climbs every"; help "The threat climbs 1 rung every this many rounds." (`config.meta.json:286`); Event Calendar help "Notoriety ladder: the threat climbs 1 rung every so many rounds" (`config.meta.json:223`); rule line "Notoriety ladder: the threat climbs 1 rung ..." (`packages/content/src/ruleText.ts:856`); "Rungs per elite near the base" help "Each time Notoriety climbs this many rungs, ...".
-- suggested fix: Write "Notoriety climbs 1 rung ..." in the field help, the Event Calendar help and the rule line, and update the pinned tests.
-- source: web-fetch
-
 ### [LOW] /decisions — readings 11 and 14 still say "each node" spawns "enemy"; /config names both node kinds and says grunt and elite
 - pass: 82 (commit 00311bb)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Notoriety helps say "the threat climbs" while the label and the next help say "Notoriety climbs"
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: voice
+- observation: The field label names Notoriety as the thing that climbs, but its help and the Event Calendar help say "the threat" climbs. A first-time reader can take "the threat" for a second track. The "Rungs per elite near the base" help in the same section says "Notoriety climbs". Different from the Done row that renamed the option to "Notoriety ladder".
+- evidence: Label "Notoriety climbs every"; help "The threat climbs 1 rung every this many rounds." (`config.meta.json:286`); Event Calendar help "Notoriety ladder: the threat climbs 1 rung every so many rounds" (`config.meta.json:223`); rule line "Notoriety ladder: the threat climbs 1 rung ..." (`packages/content/src/ruleText.ts:856`); "Rungs per elite near the base" help "Each time Notoriety climbs this many rungs, ...".
+- suggested fix: Write "Notoriety climbs 1 rung ..." in the field help, the Event Calendar help and the rule line, and update the pinned tests.
+- source: web-fetch
+- issue: #721
+- fixed: (this commit)
 
 ### [x] [MED] /config — the "Spawns scale with players" help says "calendar day", says "that number" for a count it never names, and does not say the extra elite stays at 1
 - pass: 82 (commit 00311bb)

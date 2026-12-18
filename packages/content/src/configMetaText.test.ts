@@ -345,7 +345,7 @@ describe('config.meta.json placeholders and help read as player text (critique p
 
   it('the Event Calendar help names Notoriety ladder and the fields that set each step (critique passes 47, 55)', () => {
     const help = defaultConfigMeta['calendar.system']?.help ?? ''
-    expect(help).toContain('Notoriety ladder: the threat climbs 1 rung every so many rounds')
+    expect(help).toContain('Notoriety ladder: Notoriety climbs 1 rung every so many rounds')
     expect(help).toContain('(set in "Notoriety climbs every")')
     expect(help).toContain('(set in "Add a threat die every")')
     expect(help).not.toMatch(/ every sets\b/)
@@ -356,6 +356,14 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(defaultConfigMeta['calendar.threatDice.addDieEvery']?.label).toBe(
       'Add a threat die every',
     )
+  })
+
+  it('the Notoriety helps say Notoriety climbs, as the label does, not "the threat" (critique pass 82)', () => {
+    expect(defaultConfigMeta['calendar.notoriety.rungEvery']?.help).toMatch(
+      /^Notoriety climbs 1 rung every this many rounds\./,
+    )
+    expect(defaultConfigMeta['calendar.system']?.help).not.toMatch(/threat climbs/i)
+    expect(defaultConfigMeta['calendar.notoriety.rungEvery']?.help).not.toMatch(/threat climbs/i)
   })
 
   it('the Raid face says each Raid is the whole spawn count, with its elite (critique pass 46)', () => {

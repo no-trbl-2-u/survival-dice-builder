@@ -370,7 +370,7 @@ describe('rule text from config', () => {
       `Threat dice: 1 die in round 1, and 1 more every 3 rounds. The faces are Calm, Raid, Raid, Raid, Elite and Boon. ${respite}`,
     )
     expect(calendarText(calendar, 'notoriety')).toBe(
-      `Notoriety ladder: the threat climbs 1 rung every 3 rounds and 1 rung at each new milestone, and each new rung gives a Respite. Each spawn node spawns 1 grunt and each elite spawn node 1 elite, plus 1 more for every 3 rungs. Every 3 rungs, 1 elite also comes to the spawn node or elite spawn node nearest the base. ${respite}`,
+      `Notoriety ladder: Notoriety climbs 1 rung every 3 rounds and 1 rung at each new milestone, and each new rung gives a Respite. Each spawn node spawns 1 grunt and each elite spawn node 1 elite, plus 1 more for every 3 rungs. Every 3 rungs, 1 elite also comes to the spawn node or elite spawn node nearest the base. ${respite}`,
     )
     const quick = {
       ...calendar,
