@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 668, cloud tick)
+
+Pass 667 pinned the head's preview tags and escapes (ec354d5). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 6 commits and about seventeen hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 12 commits and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/debug/describeAction.ts`, which writes the label of every action button on /play and /debug and which no pass had mutated. Of 39 mutations run against the web suite, 28 survived. Two are equivalent: dropping the `finally` reset of the id flag (every call sets it again on entry) and changing the fallback hex for a missing current player (a player always exists). The other 26 are real: the card half by phase, the card id fallback, Keep or Release, a die with no face, the roll count and limit, the Reroll and Take back die names, the five stop and confirm labels, a target's health out of its maximum, the second seat's number, the defense name and its id fallback, the Shop price and its "?" fallback, a starter in the discard pile, Replace, the Combat option text and its number fallback, Engage, a Skill target's place and health, and the one-target no-effect note. `describeAction.test.ts` now pins each label, and all 26 mutants die. The pass 662 runner-up stays open.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] tests: 26 describeAction label mutants survive
+- category: tests
+- impact: 4
+- ease: 9
+- next: pin each action label in `describeAction.test.ts`
+- issue: #725
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-18 (pass 667, cloud tick)
 
 Pass 666 gave the /credits enemy die face lines one colon (90bcfa4). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 5 commits and about twelve hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 11 commits and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/head.ts`, which writes every served page's head and which no pass had mutated. Of 15 mutations run against the head, web manifest and home page suites, 10 survived. Two are equivalent: writing the no-JavaScript line unescaped (it has no character to escape) and joining the tags with no whitespace. The other 8 are real: dropping the og:description, og:type, og:site_name, og:image:width, og:image:height or og:image:alt tag, writing the image alt unescaped (it quotes the tagline, so its quote marks would end the attribute early), and writing the tab title or the data-page path unescaped. `head.test.ts` now pins each tag and both pageHtml escapes, and all 8 mutants die. The pass 662 runner-up stays open.
