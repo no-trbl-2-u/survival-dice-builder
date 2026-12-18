@@ -75,7 +75,7 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 ### 64. How does pressure grow as the rounds pass? (rule Core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: Difficulty follows the map, not the round: spawns per Combat equal the revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes), and the players choose which tiles to reveal. **Proposed: spawn ramp**. Each node spawns 1 more enemy per Combat every 4 rounds, with the usual spill-over and miniature limit.
+- Reading: Difficulty follows the map, not the round: spawns per Combat equal the revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes), and the players choose which tiles to reveal. **Proposed: spawn ramp**. Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds, with the usual spill-over and miniature limit.
 - Setting: `spawn.rampEvery` = `empty`
 
 ### 66. A tile revealed in Prepare spawns at that same round's Combat. The explorer ends Prepare on that fresh tile and starts Combat next to the new spawns. Is that the intended cost of exploring? (rule Core loop v2)
@@ -93,7 +93,7 @@ Combat uses Engagements by default. A reading marked "Exchanges only" changes no
 ### 68. Should spawns grow with the number of players? (rule 16, core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: Co-op does not scale pressure: spawns per node are fixed per Combat whatever the number of players, while player damage grows with players and materials per player fall (row 67). **Proposed: Spawns scale with players**. Each node spawns 1 enemy per 2 players, rounded up.
+- Reading: Co-op does not scale pressure: spawns per node are fixed per Combat whatever the number of players, while player damage grows with players and materials per player fall (row 67). **Proposed: Spawns scale with players**. Each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up.
 - Setting: `spawn.perSeat` = `false`
 
 ### 70. Is placing up to 13 new enemies each Combat too much work? (rule Core loop v2, physical edition)

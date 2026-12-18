@@ -297,9 +297,14 @@ describe('DecisionsPage', () => {
     expect(container.querySelector('[data-question="79"]')?.textContent).toContain(
       'Harvest (spent nodes work again).',
     )
+    // Readings 64 and 68 name both node kinds, as the /config helps do (critique pass 82).
     expect(container.querySelector('[data-question="64"]')?.textContent).toContain(
-      '1 more enemy per Combat every 4 rounds',
+      'Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds',
     )
+    expect(container.querySelector('[data-question="68"]')?.textContent).toContain(
+      'Each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up.',
+    )
+    expect(readings).not.toContain('Each node spawns')
     expect(container.querySelector('[data-question="78"]')?.textContent).toContain(
       'Build levels: Any tier plays the Spec v1 rule',
     )

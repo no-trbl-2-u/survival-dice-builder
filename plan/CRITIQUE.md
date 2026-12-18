@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — readings 11 and 14 still say "each node" spawns "enemy"; /config names both node kinds and says grunt and elite
-- pass: 82 (commit 00311bb)
-- viewport: desktop
-- category: voice
-- observation: The /config helps for the same two options now say "each spawn node ... 1 more grunt, and each elite spawn node 1 more elite" and "each spawn node and elite spawn node". The /decisions readings for those options still say "Each node" and "enemy", so the two pages describe the same option in different words.
-- evidence: /decisions reading 11: "Each node spawns 1 more enemy per Combat every 4 rounds, with the usual spill-over and miniature limit." (`OPEN-QUESTIONS.md:79`, row 64); reading 14: "Each node spawns 1 enemy per 2 players, rounded up." (`OPEN-QUESTIONS.md:83`, row 68); /config Spawn ramp every: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds."
-- suggested fix: In OPEN-QUESTIONS.md rows 64 and 68 write "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds, ..." and "Each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up."
-- source: web-fetch
-
 ### [LOW] /credits — the enemy die face rows put two colons in one line
 - pass: 82 (commit 00311bb)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — readings 11 and 14 still say "each node" spawns "enemy"; /config names both node kinds and says grunt and elite
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: voice
+- observation: The /config helps for the same two options now say "each spawn node ... 1 more grunt, and each elite spawn node 1 more elite" and "each spawn node and elite spawn node". The /decisions readings for those options still say "Each node" and "enemy", so the two pages describe the same option in different words.
+- evidence: /decisions reading 11: "Each node spawns 1 more enemy per Combat every 4 rounds, with the usual spill-over and miniature limit." (`OPEN-QUESTIONS.md:79`, row 64); reading 14: "Each node spawns 1 enemy per 2 players, rounded up." (`OPEN-QUESTIONS.md:83`, row 68); /config Spawn ramp every: "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds."
+- suggested fix: In OPEN-QUESTIONS.md rows 64 and 68 write "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds, ..." and "Each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up."
+- source: web-fetch
+- issue: #722
+- fixed: (this commit)
 
 ### [x] [LOW] /config — the Notoriety helps say "the threat climbs" while the label and the next help say "Notoriety climbs"
 - pass: 82 (commit 00311bb)
