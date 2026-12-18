@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /credits — the enemy die face rows put two colons in one line
-- pass: 82 (commit 00311bb)
-- viewport: desktop
-- category: voice
-- observation: Each enemy die face row reads "Enemy die face: Hit (claw marks): drawn for this game", so the face name reads as a second label. The action die rows use one colon ("Blank die face (empty): drawn for this game"). Different from the Done row that capitalised the face names.
-- evidence: "Enemy die face: Hit (claw marks): drawn for this game"; "Enemy die face: Miss (empty): ..."; "Enemy die face: Special (skull): ..." (`ASSETS.md:24-26`).
-- suggested fix: Rename the ASSETS.md rows to "Hit enemy die face (claw marks)", "Miss enemy die face (empty)" and "Special enemy die face (skull)", and update the CreditsPage test.
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /credits — the enemy die face rows put two colons in one line
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: voice
+- observation: Each enemy die face row reads "Enemy die face: Hit (claw marks): drawn for this game", so the face name reads as a second label. The action die rows use one colon ("Blank die face (empty): drawn for this game"). Different from the Done row that capitalised the face names.
+- evidence: "Enemy die face: Hit (claw marks): drawn for this game"; "Enemy die face: Miss (empty): ..."; "Enemy die face: Special (skull): ..." (`ASSETS.md:24-26`).
+- suggested fix: Rename the ASSETS.md rows to "Hit enemy die face (claw marks)", "Miss enemy die face (empty)" and "Special enemy die face (skull)", and update the CreditsPage test.
+- source: web-fetch
+- issue: #723
+- fixed: (this commit)
 
 ### [x] [LOW] /decisions — readings 11 and 14 still say "each node" spawns "enemy"; /config names both node kinds and says grunt and elite
 - pass: 82 (commit 00311bb)

@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 666, cloud tick)
+
+Pass 665 reworded readings 64 and 68 (3d58260). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 4 commits and about ten hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 10 commits and under 48 hours ago, so its window is shut. The top finding is the pass 82 LOW voice row: the /credits enemy die face lines read "Enemy die face: Hit (claw marks): drawn for this game", two colons in one line, where the action die face lines use one. The three ASSETS.md rows are now "Hit enemy die face (claw marks)", "Miss enemy die face (empty)" and "Special enemy die face (skull)". The CreditsPage test pins all three lines and that no line says "Enemy die face:".
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: /credits enemy die face rows put two colons in one line
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: rename the three ASSETS.md rows and update the CreditsPage test
+- issue: #723
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-18 (pass 665, cloud tick)
 
 Pass 664 reworded the Notoriety helps (f9f4367). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 3 commits and about nine hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 9 commits and under 48 hours ago, so its window is shut. The top finding is the pass 82 LOW voice row: /decisions readings 11 and 14 (OPEN-QUESTIONS rows 64 and 68) said "Each node spawns" and "enemy" where the /config helps for the same options name both node kinds and say grunt and elite. Row 64 now says "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds" and row 68 "Each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up." Both rows stay proposed; only the wording changed. `docs/DECISIONS.md` is regenerated, and the DecisionsPage test pins both readings and that no reading says "Each node spawns".

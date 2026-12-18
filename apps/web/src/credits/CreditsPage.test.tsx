@@ -16,16 +16,24 @@ describe('CreditsPage', () => {
     render(<CreditsPage />)
     const list = screen.getByTestId('credits-assets').textContent
     expect(list).toContain('Blank die face (empty): drawn for this game')
-    expect(list).toContain('Enemy die face: Miss (empty): drawn for this game')
+    expect(list).toContain('Miss enemy die face (empty): drawn for this game')
     expect(list).not.toContain('Project-owned')
     expect(list).not.toMatch(/shows nothing/)
   })
   it('capitalises the enemy die faces as the rules and /play do', () => {
     render(<CreditsPage />)
     const list = screen.getByTestId('credits-assets').textContent
-    expect(list).toContain('Enemy die face: Hit (claw marks)')
-    expect(list).toContain('Enemy die face: Special (skull)')
-    expect(list).not.toMatch(/Enemy die face: (hit|miss|special)/)
+    expect(list).toContain('Hit enemy die face (claw marks): drawn for this game')
+    expect(list).toContain('Special enemy die face (skull): drawn for this game')
+    expect(list).not.toMatch(/(hit|miss|special) enemy die face/)
+  })
+  it('gives each enemy die face line one colon, as the action die face lines do', () => {
+    render(<CreditsPage />)
+    const list = screen.getByTestId('credits-assets').textContent ?? ''
+    expect(list).not.toContain('Enemy die face:')
+    for (const face of ['Hit', 'Miss', 'Special']) {
+      expect(list).toMatch(new RegExp(`${face} enemy die face \\([a-z ]+\\): drawn for this game`))
+    }
   })
   it('names the elite spawn node on the Ogre line, as /tiles and /play draw it with that icon', () => {
     render(<CreditsPage />)
