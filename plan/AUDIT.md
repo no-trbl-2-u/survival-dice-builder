@@ -5,6 +5,32 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 671, cloud tick)
+
+Pass 670 pinned the state lookups in `helpers.ts` (235d309). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 9 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 15 commits and about 34 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated three engine files no pass had mutated, against the engine, bot, content and sim suites. `enemies/targets.ts`: 27 of 28 mutants die; the survivor writes 0 for the base target's own health, which only breaks ties among targets of one kind, and there is one base. `progression/levels.ts`: all 8 die. `progression/experience.ts`: 25 mutants, 5 survive. One is equivalent: a cap of 99 in place of no cap when `options.maxLevel` is null. The other 4 are real: the level an elite spawn gives (row 17) reached under rule "8.3" in place of "row 17" (two mutants: the default rule and the argument), the experienceGained amount leaving out `experience.eliteBonus`, and the elites-defeated count restarting at 1. The new `experience.test.ts` pins the row 17 rule, the bonus in the amount and the count, and all 4 mutants die. The pass 662 runner-up stays open.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] tests: 4 progression/experience.ts mutants survive
+- category: tests
+- impact: 4
+- ease: 9
+- next: pin the row 17 rule, the bonus in the amount and the elites-defeated count in `experience.test.ts`
+- issue: #728
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
+### [ ] [1.2] tests: the base target's health in `allTargets` survives (tie-break only, one base)
+- category: tests
+- impact: 1
+- ease: 9
+- next: pin the base Target record from `rankTargets` in `enemies.test.ts`
+
 # Site audit — 2026-12-18 (pass 670, cloud tick)
 
 Pass 669 pinned the describeEvent log lines (2ff248f). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 8 commits and about 21 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 14 commits and about 33 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/engine/src/state/helpers.ts`, the lookups every engine step uses, which no pass had mutated. Of 14 mutations run against the engine, bot, content and sim suites, 10 survived, and none is equivalent: the throw guard and the error message of `currentPlayer`, `cardDef`, `skillDef` and `enemyDef`, the unknown preset guard in `handSize` (`createGame` checks the preset first, so no test reached it), and `handSize` reading the first deck preset in place of the chosen one. `helpers.test.ts` now pins each lookup, each message and the chosen preset's hand size, and all 14 mutants die. The pass 662 runner-up stays open.
