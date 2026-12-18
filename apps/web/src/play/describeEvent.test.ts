@@ -151,3 +151,116 @@ describe('shop and Skill lines in the log', () => {
     )
   })
 })
+
+describe('card and dice lines in the log', () => {
+  /** A solo run whose player holds card `c3`, a Move. */
+  const withHand = (event: Record<string, unknown>) =>
+    describeEvent(
+      { rule: '0', ...event } as unknown as GameEvent,
+      {
+        content: defaultContent,
+        players: [
+          {
+            id: 'p1',
+            hand: [{ id: 'c3', def: 'starter-move' }],
+            deck: [],
+            discard: [],
+            inPlay: [],
+          },
+        ],
+      } as never,
+    )
+
+  it('counts the cards drawn, one card or many', () => {
+    expect(line({ type: 'cardsDrawn', player: 'p1', cards: ['c1'] })).toBe('You draw 1 card.')
+    expect(line({ type: 'cardsDrawn', player: 'p2', cards: ['c1', 'c2'] }, 2)).toBe(
+      'Player 2 draws 2 cards.',
+    )
+  })
+
+  it('names the half a card is played for', () => {
+    expect(withHand({ type: 'cardPlayed', player: 'p1', card: 'c3', half: 'top' })).toBe(
+      'You play Move (top half).',
+    )
+  })
+
+  it('says when a discarded card has no effect', () => {
+    expect(withHand({ type: 'cardDiscarded', player: 'p1', card: 'c3', unplayed: true })).toBe(
+      'You discard Move without its effect.',
+    )
+    expect(withHand({ type: 'cardDiscarded', player: 'p1', card: 'c3' })).toBe('You discard Move.')
+  })
+
+  it('lists the extra dice faces with a comma and a space', () => {
+    expect(line({ type: 'extraDice', player: 'p1', faces: ['hit', 'block'] })).toBe(
+      'Your extra dice rolled: hit, block.',
+    )
+  })
+
+  it('names a drafted Skill by name', () => {
+    expect(line({ type: 'skillDrafted', player: 'p1', skill: 'strike' })).toBe('You keep Strike.')
+  })
+})
+
+describe('enemy and structure lines in the log', () => {
+  it('gives the damage to an enemy and its health left', () => {
+    expect(line({ type: 'enemyDamaged', enemy: 'e9', amount: 2, health: 1 })).toBe(
+      'Enemy takes 2 damage (health 1).',
+    )
+  })
+
+  it('names a defeated enemy by its kind once it is off the map', () => {
+    expect(line({ type: 'enemyDefeated', enemy: 'e9', kind: 'grunt' })).toBe('Grunt is defeated.')
+  })
+
+  it('names whom an enemy attacks', () => {
+    expect(line({ type: 'enemyAttacked', enemy: 'e9', player: 'p1', damage: 2 })).toBe(
+      'Enemy attacks you for 2 damage.',
+    )
+    expect(line({ type: 'enemyAttacked', enemy: 'e9', player: 'p2', damage: 2 }, 2)).toBe(
+      'Enemy attacks Player 2 for 2 damage.',
+    )
+  })
+
+  it('names the enemy beside each enemy die face', () => {
+    expect(line({ type: 'engaged', player: 'p1', enemyDice: [{ enemy: 'e9', face: 'hit' }] })).toBe(
+      'You engage. Enemy dice: enemy hit.',
+    )
+  })
+
+  it('names the base when it is repaired', () => {
+    expect(line({ type: 'repaired', player: 'p1', structure: 'base', amount: 2, health: 9 })).toBe(
+      'You repair the base by 2 health (health 9).',
+    )
+  })
+
+  it('says when a spawn spills off a taken node', () => {
+    const spawn = { type: 'enemySpawned', enemy: 'e9', kind: 'grunt', hex: { q: 2, r: 0 } }
+    expect(line({ ...spawn, spilled: true })).toBe(
+      'A grunt appears on (2,0) (node taken: nearest empty hex).',
+    )
+    expect(line(spawn)).toBe('A grunt appears on (2,0).')
+  })
+
+  it('names what a moving enemy heads for', () => {
+    const move = { type: 'enemyMoved', enemy: 'e9', from: { q: 2, r: 0 }, to: { q: 1, r: 0 } }
+    expect(line({ ...move, target: 'base' })).toBe(
+      'Enemy 2 hexes south-east of the base center moves to (1,0) toward the base.',
+    )
+    expect(line({ ...move, target: 'p1' })).toBe(
+      'Enemy 2 hexes south-east of the base center moves to (1,0) toward you.',
+    )
+  })
+
+  it('names the enemy a tower hits', () => {
+    expect(line({ type: 'towerAttacked', tower: 'd1', enemy: 'e9', damage: 1 })).toBe(
+      'A defense hits enemy for 1 damage.',
+    )
+  })
+
+  it('names the base when an enemy attacks it', () => {
+    expect(line({ type: 'structureAttacked', enemy: 'e9', structure: 'base', damage: 1 })).toBe(
+      'Enemy attacks the base for 1 damage.',
+    )
+  })
+})

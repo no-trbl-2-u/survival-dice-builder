@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 669, cloud tick)
+
+Pass 668 pinned every describeAction label (6b5e5f7). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 7 commits and about nineteen hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 13 commits and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/play/describeEvent.ts`, which writes every /play log line and which no pass had mutated. Of 53 mutations run against the web suite, 14 survived, and none is equivalent: the card count plural on a draw, the played half, "without its effect" on a discard, the extra dice face separator, an enemy's health after damage, a defeated enemy's kind, whom an enemy attacks, the enemy beside each enemy die, "the base" on a repair, the spawn spill note, what a moving enemy heads for, the enemy a tower hits, "the base" on a structure attack, and a drafted Skill's name. `describeEvent.test.ts` now pins each line, and all 14 mutants die. The pass 662 runner-up stays open.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] tests: 14 describeEvent log line mutants survive
+- category: tests
+- impact: 4
+- ease: 9
+- next: pin each log line in `describeEvent.test.ts`
+- issue: #726
+- fixed: (this commit)
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-18 (pass 668, cloud tick)
 
 Pass 667 pinned the head's preview tags and escapes (ec354d5). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 6 commits and about seventeen hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 12 commits and under 48 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/debug/describeAction.ts`, which writes the label of every action button on /play and /debug and which no pass had mutated. Of 39 mutations run against the web suite, 28 survived. Two are equivalent: dropping the `finally` reset of the id flag (every call sets it again on entry) and changing the fallback hex for a missing current player (a player always exists). The other 26 are real: the card half by phase, the card id fallback, Keep or Release, a die with no face, the roll count and limit, the Reroll and Take back die names, the five stop and confirm labels, a target's health out of its maximum, the second seat's number, the defense name and its id fallback, the Shop price and its "?" fallback, a starter in the discard pile, Replace, the Combat option text and its number fallback, Engage, a Skill target's place and health, and the one-target no-effect note. `describeAction.test.ts` now pins each label, and all 26 mutants die. The pass 662 runner-up stays open.
