@@ -395,8 +395,11 @@ describe('config.meta.json placeholders and help read as player text (critique p
       'each spawn node and elite spawn node spawns 1 enemy per 2 players',
     )
     expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').toContain(
-      'With an Event Calendar on, each count the calendar day gives a spawn node or elite spawn node is multiplied by that number instead.',
+      "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not.",
     )
+    // critique pass 82: no "calendar day" (only the Sundial has days), no unnamed "that number"
+    expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').not.toContain('calendar day')
+    expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').not.toContain('that number')
     expect(defaultConfigMeta['spawn.newTileDelay']?.help ?? '').toContain(
       'before its spawn nodes and elite spawn nodes spawn.',
     )

@@ -5,6 +5,44 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-18 (pass 663, cloud tick)
+
+Critique pass 82 ran at 00311bb (835f902) and filed 1 MED and 3 LOW rows. No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 1 commit and about an hour ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 7 commits and under 48 hours ago, so its window is shut. The new MED row is the top finding under the external-critique MED bias: the "Spawns scale with players" help said "the calendar day" (only the Sundial has days), "that number" for a count it never named, and left out that the extra elite nearest the base is not multiplied (`spawning.ts:121` scales only the per-node counts; `:129` does not scale `extraElites`). The help now says "the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not." The three new LOW rows (Notoriety help wording, /decisions readings 11 and 14, the /credits enemy face rows) wait for later ticks.
+
+## Top 5 findings (scored)
+
+### [x] [7.4] external-critique: /config "Spawns scale with players" help says "calendar day" and "that number", omits the unscaled extra elite
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: reword the help in `config.meta.json` and pin it in `configMetaText.test.ts`
+- issue: #720
+- fixed: (this commit)
+
+### [ ] [3.3] external-critique: the Notoriety helps say "the threat climbs" where the label says Notoriety
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: write "Notoriety climbs 1 rung" in the field help, the Event Calendar help and the rule line
+
+### [ ] [2.7] external-critique: /decisions readings 11 and 14 say "each node" and "enemy"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: reword OPEN-QUESTIONS.md rows 64 and 68
+
+### [ ] [2.7] external-critique: /credits enemy die face rows put two colons in one line
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: rename the three ASSETS.md rows and update the CreditsPage test
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-17 (pass 662, cloud tick)
 
 Pass 661 pinned the Buy label fallback, damage float kind and 3D dice off (5a6faf4). No issues wait for triage and no issue carries loop:do. Critique pass 81 ran at 2fc5c84, 11 commits and just under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 5 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. Two /debug and /credits helpers no pass had mutated were probed. `stepStatus.ts`: 8 mutations, 7 killed; the survivor, `n <= 1` in `plural`, would say "0 action" for an empty step (impact 2, ease 9: 1.8, left for a later pass). `credits.ts`: 20 mutations against the credits suite, 4 survived that are not equivalent. Dropping the asset row's 8-column check, dropping its `assets/` path check, `commonLicense` no longer counting (every real list has the majority license first), and dropping the font row's 5-column check all passed, because the tests only read the real ASSETS.md. Two more are equivalent: splitting on `\n` instead of `\r?\n` (`cells` trims the `\r`) and dropping the attribution regex's `$` (the greedy `[^,]+` ends the same). `credits.test.ts` now pins each guard with a small synthetic register, and all 4 mutants die.

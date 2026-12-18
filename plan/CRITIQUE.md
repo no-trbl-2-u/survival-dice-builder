@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the "Spawns scale with players" help says "calendar day", says "that number" for a count it never names, and does not say the extra elite stays at 1
-- pass: 82 (commit 00311bb)
-- viewport: desktop
-- category: comprehension
-- observation: The new Event Calendar sentence says "the calendar day", but only the Sundial has days; Threat dice have rolls and the Notoriety ladder has rungs. "that number" points back to a count the sentence never names. The sentence also leaves out that the extra elite at the node nearest the base is not multiplied: the engine multiplies only the per-node grunt and elite counts.
-- evidence: "With an Event Calendar on, each count the calendar day gives a spawn node or elite spawn node is multiplied by that number instead." (`packages/content/data/config.meta.json:208`); engine `packages/engine/src/enemies/spawning.ts:121` `(node.kind === 'grunt' ? day.grunts : day.elites) * count`, `:129` `n < day.extraElites` (not scaled).
-- suggested fix: Reword to "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not." and pin it in the config meta test.
-- source: web-fetch
-
 ### [LOW] /config — the Notoriety helps say "the threat climbs" while the label and the next help say "Notoriety climbs"
 - pass: 82 (commit 00311bb)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the "Spawns scale with players" help says "calendar day", says "that number" for a count it never names, and does not say the extra elite stays at 1
+- pass: 82 (commit 00311bb)
+- viewport: desktop
+- category: comprehension
+- observation: The new Event Calendar sentence says "the calendar day", but only the Sundial has days; Threat dice have rolls and the Notoriety ladder has rungs. "that number" points back to a count the sentence never names. The sentence also leaves out that the extra elite at the node nearest the base is not multiplied: the engine multiplies only the per-node grunt and elite counts.
+- evidence: "With an Event Calendar on, each count the calendar day gives a spawn node or elite spawn node is multiplied by that number instead." (`packages/content/data/config.meta.json:208`); engine `packages/engine/src/enemies/spawning.ts:121` `(node.kind === 'grunt' ? day.grunts : day.elites) * count`, `:129` `n < day.extraElites` (not scaled).
+- suggested fix: Reword to "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not." and pin it in the config meta test.
+- source: web-fetch
+- issue: #720
+- fixed: (this commit) — the help now says "the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not."; `configMetaText.test.ts` pins it and bars "calendar day" and "that number".
 
 ### [x] [LOW] /config — the label "Rungs per nearest-base elite" does not read as a phrase
 - pass: 81 (commit 2fc5c84)
