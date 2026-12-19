@@ -508,7 +508,9 @@ describe('Build (12.1-12.4)', () => {
     s = applyAction(s, { type: 'build', defense: 'barricade', q: 1, r: 1 }).state
     expect(s.active).toMatchObject({ buildsLeft: 1 })
     s = applyAction(s, { type: 'build', defense: 'barricade', q: 2, r: 0 }).state
-    expect(s.defenses).toHaveLength(2)
+    // Each build takes the next id (12.1): d1, then d2, and the counter moves on to 3.
+    expect(s.defenses.map((d) => d.id)).toEqual(['d1', 'd2'])
+    expect(s.nextDefenseId).toBe(3)
     expect(s.active).toBeNull()
   })
 
