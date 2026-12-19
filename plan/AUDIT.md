@@ -5,6 +5,38 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-19 (pass 675, cloud tick)
+
+Pass 674 named elite spawn nodes in the Combat step and enemy-move lines (736a2c3), and expand pass 53 then filed no new candidates (15c8b40). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 3 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 1 commit ago, so its window is shut. Two pass 83 rows are actionable without /oversight. The cheapest is the /tiles lede, which named the Play page without linking it while the home page links every page it names. "the Play page" in the lede now links /play; the lede's text content is unchanged, a new unit test pins the one link, and the served-HTML e2e check for /tiles now expects the linked phrase. The Threat dice and Notoriety row stays open.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the /tiles lede names the Play page without a link
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: link "the Play page" to /play in `TileSheet.tsx`
+- issue: #732
+- fixed: (this commit)
+
+### [ ] [2.4] external-critique: each Threat dice and Notoriety field repeats the whole calendar line
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: give each calendar sub-field only the sentence about its own value
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
+### [ ] [1.2] tests: the base target's health in `allTargets` survives (tie-break only, one base)
+- category: tests
+- impact: 1
+- ease: 9
+- next: pin the base Target record from `rankTargets` in `enemies.test.ts`
+
 # Site audit — 2026-12-19 (pass 674, cloud tick)
 
 Pass 673 wrote the Event Calendar off note in lower case (b338bbc). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 2 commits ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 19 commits and about 34 hours ago, so its window is shut. Three pass 83 rows are actionable without /oversight. The next one is the Combat step and the enemy-move line on / and /play, which said only "the spawn nodes spawn" while the Enemies line, /tiles and the /config helps name elite spawn nodes too. `combatOpenText` and `enemyMoveText` now say "the spawn nodes and elite spawn nodes spawn". The /config Enemy move help in `config.meta.json` had the same gap ("before the spawn nodes spawn; it stops") and now names elite spawn nodes in the same words. The other two pass 83 rows stay open.

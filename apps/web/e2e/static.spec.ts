@@ -8,7 +8,7 @@ const ROUTES: readonly (readonly [path: string, title: string, copy: string | nu
   [
     '/tiles',
     'Tile sheet - Survival Dice-Builder',
-    'The game on the Play page builds its map from these',
+    'The game on <a href="/play">the Play page</a> builds its map from these',
   ],
   ['/decisions', 'Decisions - Survival Dice-Builder', 'wait on the designer'],
   [

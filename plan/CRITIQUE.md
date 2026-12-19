@@ -18,15 +18,6 @@
 - suggested fix: Show the full system line once (under the Event Calendar field) and give each sub-field only the sentence about its own value.
 - source: web-fetch
 
-### [LOW] /tiles — the lede names the Play page but does not link it
-- pass: 83 (commit 829630c)
-- viewport: desktop
-- category: navigation
-- observation: The Tile sheet's first sentence names the Play page, and the body has no links. A visitor who lands on /tiles first reaches the game only through the nav. The home page links every page it names.
-- evidence: "The game on the Play page builds its map from these 9 tiles: 1 Base tile, 3 Countryside tiles and 5 Core tiles." (`apps/web/src/tiles/TileSheet.tsx:79`).
-- suggested fix: Link "the Play page" to /play in the /tiles lede.
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles — the lede names the Play page but does not link it
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: navigation
+- observation: The Tile sheet's first sentence names the Play page, and the body has no links. A visitor who lands on /tiles first reaches the game only through the nav. The home page links every page it names.
+- evidence: "The game on the Play page builds its map from these 9 tiles: 1 Base tile, 3 Countryside tiles and 5 Core tiles." (`apps/web/src/tiles/TileSheet.tsx:79`).
+- suggested fix: Link "the Play page" to /play in the /tiles lede.
+- source: web-fetch
+- issue: #732
+- fixed: (this commit)
 
 ### [x] [LOW] / — the Combat step and the enemy-move line say only "the spawn nodes spawn"; elite spawn nodes go unnamed
 - pass: 83 (commit 829630c)

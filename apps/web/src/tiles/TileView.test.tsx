@@ -47,6 +47,14 @@ describe('TileSheet', () => {
     )
   })
 
+  it('links the Play page it names in the lede', () => {
+    const { container } = render(<TileSheet />)
+    const links = [...container.querySelectorAll('#tiles-intro a')]
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['the Play page', '/play'],
+    ])
+  })
+
   it('says a tile joins the map when a player steps off the edge, and what the step costs', () => {
     const { container } = render(<TileSheet />)
     const lede = container.querySelector('#tiles-intro')!.textContent
