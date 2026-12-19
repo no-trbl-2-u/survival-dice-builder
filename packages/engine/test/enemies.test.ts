@@ -91,6 +91,18 @@ describe('targets (9.3)', () => {
     expect(rankTargets(s, { q: 3, r: 0 }).map((t) => t.id)).toEqual(['d1', 'base', 'p1'])
   })
 
+  it('9.3 row 16 the base target is the nearest Base tile hex and carries the base health', () => {
+    const s = board(corridor(-6, 6), { q: -5, r: 0 }, [], {
+      base: { ...createGame(config, 1).base, health: 7 },
+    })
+    expect(rankTargets(s, { q: 3, r: 0 }).find((t) => t.id === 'base')).toEqual({
+      id: 'base',
+      kind: 'base',
+      hex: { q: 0, r: 0 },
+      health: 7,
+    })
+  })
+
   it('9.3 row 15 at equal distance: player, then Tower, then Barricade, then base', () => {
     const s = board(corridor(-6, 6), { q: 4, r: 0 }, [], {
       config: pull(0),

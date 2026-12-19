@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-19 (pass 678, cloud tick)
+
+Pass 677 pinned a zero count in the debug console status line (7197d6e). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 4 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. The top open finding is the base target in `allTargets`: no test read its record, so its health (a tie-break only, with one base) survived mutation (impact 1, ease 9: 1.2; below 3.0, but expand's window is shut). `enemies.test.ts` now pins the whole base Target record from `rankTargets` (id, kind, nearest Base tile hex, base health); replacing the health with 0 now fails.
+
+## Top 5 findings (scored)
+
+### [x] [1.2] tests: the base target's health in `allTargets` survives (tie-break only, one base)
+- category: tests
+- impact: 1
+- ease: 9
+- next: pin the base Target record from `rankTargets` in `enemies.test.ts`
+- issue: #735
+- fixed: (this commit)
+
 # Site audit — 2026-12-19 (pass 677, cloud tick)
 
 Pass 676 gave each Event Calendar field on /config only its own sentence (96d72d5). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 6 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 3 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. The top open finding is the debug console's `stepStatus`, which no test gave a zero count, so `n <= 1` in its `plural` helper survived and a 0-action Autoplay could read "0 action" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `stepStatus.test.ts` now pins an Autoplay of 0 actions and an action with 0 new events; the `n <= 1` mutation now fails.
