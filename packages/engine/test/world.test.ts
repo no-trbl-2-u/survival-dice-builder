@@ -345,6 +345,19 @@ describe('Gather (6.7, Table 1, core loop v2)', () => {
     expect(events).toContainEqual(expect.objectContaining({ type: 'gathered', spent: true }))
   })
 
+  it('6.7 Gather adds the card amount to the materials already held', () => {
+    const s = withPlayer(world(), {
+      hex: { q: 1, r: 2 },
+      hand: [{ id: 'x1', def: 'starter-gather' }],
+      materials: 3,
+    })
+    const { state, events } = applyAction(s, { type: 'playCard', card: 'x1' })
+    expect(state.players[0]!.materials).toBe(5)
+    expect(events).toContainEqual(
+      expect.objectContaining({ type: 'gathered', amount: 2, materials: 5 }),
+    )
+  })
+
   it('core loop v2 a spent node gives nothing', () => {
     const s = { ...gathering('starter-gather'), spentNodes: [{ q: 1, r: 2 }] }
     const { state } = applyAction(s, { type: 'playCard', card: 'x1' })

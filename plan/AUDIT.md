@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-19 (pass 679, cloud tick)
+
+Pass 678 pinned the base target record in `rankTargets` (cacff2e). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 8 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 5 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. The top open finding is Gather (6.7): every Gather test started the player at 0 materials, so replacing `player.materials + gained` with `gained` in `gather.ts` failed only the opaque golden replay hashes and an unrelated bot model check (impact 1, ease 9: 1.2; below 3.0, but expand's window is shut). `world.test.ts` now has a player holding 3 materials gather 2 on a live node and pins the total of 5 on the player and on the `gathered` event; the mutation now fails a 6.7 test.
+
+## Top 5 findings (scored)
+
+### [x] [1.2] tests: no Gather test starts with materials in hand, so `player.materials + gained` is pinned only by golden hashes
+- category: tests
+- impact: 1
+- ease: 9
+- next: add a 6.7 test in `world.test.ts` that gathers with materials already held
+- issue: #736
+- fixed: (this commit)
+
 # Site audit — 2026-12-19 (pass 678, cloud tick)
 
 Pass 677 pinned a zero count in the debug console status line (7197d6e). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 7 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 4 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. The top open finding is the base target in `allTargets`: no test read its record, so its health (a tie-break only, with one base) survived mutation (impact 1, ease 9: 1.2; below 3.0, but expand's window is shut). `enemies.test.ts` now pins the whole base Target record from `rankTargets` (id, kind, nearest Base tile hex, base health); replacing the health with 0 now fails.
