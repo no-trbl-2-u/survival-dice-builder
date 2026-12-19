@@ -5,6 +5,44 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-19 (pass 673, cloud tick)
+
+Pass 672 pinned the defender bot's picks (829630c), and critique pass 83 then filed 4 LOW rows (5b9547c). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 18 commits and about 38 hours ago, so its window is shut. Four pass 83 rows are actionable without /oversight. The cheapest is the capital "Off" in the calendar sub-field notes on /config: `calendarFieldText` printed the system's /config name, so the off state read "the Event Calendar is Off" while the Event Calendar line says "off", and another calendar read "the Event Calendar is Sundial". The note now says "is off" when off and "is set to Sundial" for another calendar; `CALENDAR_NAMES` drops its unused off entry. The other three pass 83 rows stay open.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: /config calendar sub-fields say "the Event Calendar is Off"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "is off" when off and "is set to <name>" otherwise in `calendarFieldText`; update `ruleText.test.ts`
+- issue: #730
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: the Combat step and enemy-move line name only spawn nodes
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "the spawn nodes and elite spawn nodes spawn" in `combatOpenText` and `enemyMoveText`
+
+### [ ] [2.7] external-critique: the /tiles lede names the Play page without a link
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: link "the Play page" to /play in `TileSheet.tsx`
+
+### [ ] [2.4] external-critique: each Threat dice and Notoriety field repeats the whole calendar line
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: give each calendar sub-field only the sentence about its own value
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
 # Site audit — 2026-12-18 (pass 672, cloud tick)
 
 Pass 671 pinned the row 17 rule, the elite bonus and the elites-defeated count in `experience.ts` (2f4c79a). No issues wait for triage and no issue carries loop:do. Critique pass 82 ran 10 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 16 commits and about 36 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/bot/src/defender.ts`, the defender bot behind the phase 36 sim reports. No pass had mutated any file in the bot package before. Of 35 mutations run against the engine, bot, content and sim suites, 12 survived. Five are equivalent under the current content: the 0 fallback for a Tower's attack damage (every Tower has one), the cost order among non-Training upgrades (only one tier per track is ever on offer), the engage fallback for a card with no Combat options (every card has them), the Combat-phase guard and the no-engage-no-option guard in `betweenEngagements` (the fall-through returns the same action). The other 7 are real: the experience tie-break in `bestTarget`, the queued Skill's bonus damage in the target pick and in the resolve pick, the heal card in an engagement's card step, the biggest-first order of heal and Move plays (the sort and the Move size), and the no-move check when the figure already stands next to the threat. `defender.test.ts` now pins each one, and all 7 mutants die. The pass 662 runner-up stays open.

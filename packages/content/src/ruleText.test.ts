@@ -395,7 +395,7 @@ describe('rule text from config', () => {
     )
     expect(ruleLineFor('calendar.system', base, defaultContent)).toBe(calendarText(calendar))
     expect(ruleLineFor('calendar.sundial.eraEvery', base, defaultContent)).toBe(
-      `${calendarText(calendar, 'sundial')} Not in play: the Event Calendar is Off.`,
+      `${calendarText(calendar, 'sundial')} Not in play: the Event Calendar is off.`,
     )
     expect(defaultConfigMeta['calendar.sundial.eraEvery']?.help).toBe(
       'One lap of the Sundial lasts this many rounds. After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0.',
@@ -406,15 +406,18 @@ describe('rule text from config', () => {
     for (const system of ['sundial', 'notoriety'] as const)
       expect(calendarText(calendar, system)).not.toMatch(/enemies or elites|spawns 1 enemy/)
     expect(ruleLineFor('calendar.respite.heal', base, defaultContent)).toBe(
-      `${respite} Not in play: the Event Calendar is Off.`,
+      `${respite} Not in play: the Event Calendar is off.`,
     )
     const dice: GameConfig = { ...base, calendar: { ...calendar, system: 'threat-dice' } }
     expect(ruleLineFor('calendar.threatDice.faces', dice, defaultContent)).toBe(
       calendarText(calendar, 'threat-dice'),
     )
     expect(ruleLineFor('calendar.respite.repair', dice, defaultContent)).toBe(respite)
+    expect(ruleLineFor('calendar.sundial.eraEvery', dice, defaultContent)).toBe(
+      `${calendarText(calendar, 'sundial')} Not in play: the Event Calendar is set to Threat dice.`,
+    )
     expect(ruleLineFor('calendar.notoriety.rungEvery', dice, defaultContent)).toMatch(
-      / Not in play: the Event Calendar is Threat dice\.$/,
+      / Not in play: the Event Calendar is set to Threat dice\.$/,
     )
     const before: GameConfig = { ...base, calendar: undefined }
     expect(ruleLineFor('calendar.system', before, defaultContent)).toBeNull()

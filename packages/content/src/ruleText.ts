@@ -776,9 +776,8 @@ export function forcedRevealText(config: GameConfig): string {
 type Calendar = NonNullable<GameConfig['calendar']>
 type CalendarSystem = Calendar['system']
 
-/** Each Event Calendar system by its /config name. */
-const CALENDAR_NAMES: Readonly<Record<CalendarSystem, string>> = {
-  off: 'Off',
+/** Each Event Calendar system that can be in play, by its /config name. */
+const CALENDAR_NAMES: Readonly<Record<Exclude<CalendarSystem, 'off'>, string>> = {
   'threat-dice': 'Threat dice',
   sundial: 'Sundial',
   notoriety: 'Notoriety ladder',
@@ -871,7 +870,10 @@ export function calendarFieldText(calendar: Calendar, key: string): string | nul
     notoriety: 'notoriety',
   }
   if (key === 'system') return calendarText(calendar)
-  const off = `Not in play: the Event Calendar is ${CALENDAR_NAMES[calendar.system]}.`
+  const off =
+    calendar.system === 'off'
+      ? 'Not in play: the Event Calendar is off.'
+      : `Not in play: the Event Calendar is set to ${CALENDAR_NAMES[calendar.system]}.`
   if (key === 'respite')
     return calendar.system === 'off' ? `${respiteText(calendar)} ${off}` : respiteText(calendar)
   const system = owner[key]

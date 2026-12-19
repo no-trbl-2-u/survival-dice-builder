@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — calendar sub-fields write "the Event Calendar is Off" with a capital, while the Event Calendar line says "off"
-- pass: 83 (commit 829630c)
-- viewport: desktop
-- category: voice
-- observation: The off state of the Event Calendar is written two ways on one page. The Event Calendar line says "off"; the 10 calendar sub-fields say "Off" mid-sentence, which reads as a proper noun. Under another calendar the same template gives "the Event Calendar is Sundial".
-- evidence: "The Event Calendar is off: every spawn node and elite spawn node spawns at each Combat"; Respite heal, Sundial lap, Threat dice at the start and others: "Not in play: the Event Calendar is Off." (`packages/content/src/ruleText.ts:874`, `${CALENDAR_NAMES[calendar.system]}`).
-- suggested fix: Write "Not in play: the Event Calendar is off." when off, and "Not in play: the Event Calendar is set to Sundial." for the other calendars.
-- source: web-fetch
-
 ### [LOW] /config — each Threat dice and Notoriety field repeats the whole calendar line, so one paragraph shows three times in a row
 - pass: 83 (commit 829630c)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — calendar sub-fields write "the Event Calendar is Off" with a capital, while the Event Calendar line says "off"
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: voice
+- observation: The off state of the Event Calendar is written two ways on one page. The Event Calendar line says "off"; the 10 calendar sub-fields say "Off" mid-sentence, which reads as a proper noun. Under another calendar the same template gives "the Event Calendar is Sundial".
+- evidence: "The Event Calendar is off: every spawn node and elite spawn node spawns at each Combat"; Respite heal, Sundial lap, Threat dice at the start and others: "Not in play: the Event Calendar is Off." (`packages/content/src/ruleText.ts:874`, `${CALENDAR_NAMES[calendar.system]}`).
+- suggested fix: Write "Not in play: the Event Calendar is off." when off, and "Not in play: the Event Calendar is set to Sundial." for the other calendars.
+- source: web-fetch
+- issue: #730
+- fixed: (this commit)
 
 ### [x] [LOW] /credits — the enemy die face rows put two colons in one line
 - pass: 82 (commit 00311bb)
