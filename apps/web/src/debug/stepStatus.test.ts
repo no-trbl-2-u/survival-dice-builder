@@ -19,4 +19,13 @@ describe('stepStatus', () => {
       'Bot step: 4 new events. Round 3, Combat.',
     )
   })
+
+  it('says a zero count in the plural', () => {
+    expect(stepStatus({ by: 'autoplay', actions: 0, events: 0 }, state(9, 'ended'))).toBe(
+      'Autoplay: 0 actions. The run ended in round 9.',
+    )
+    expect(stepStatus({ by: 'action', actions: 1, events: 0 }, state(1, 'setup'))).toBe(
+      'Action: 0 new events. Round 1, Setup.',
+    )
+  })
 })
