@@ -445,6 +445,24 @@ describe('Build (12.1-12.4)', () => {
     expect(hexes.has('1,1')).toBe(true)
   })
 
+  it('12.2 not on a lake (impassable) or off the map', () => {
+    // Meadowlands has its lake on hex 5: placed at (3,-2), the lake is (2,-1), next to (2,0).
+    const s0 = withPlayer(
+      world({ active: { kind: 'build', buildsLeft: 1, costReduction: 0, level: 1 } }),
+      { hex: { q: 2, r: 0 }, materials: 10 },
+    )
+    const s = { ...s0, map: placeTile(s0.map, tile('meadowlands'), { q: 3, r: -2 }) }
+    expect(s.map.hexes['2,-1']?.terrain).toBe('lake')
+    expect(canBuildOn(s, { q: 2, r: -1 })).toBe(false)
+    expect(s.map.hexes['-2,0']).toBeUndefined()
+    expect(canBuildOn(s, { q: -2, r: 0 })).toBe(false)
+    const hexes = legalActions(s)
+      .filter((a) => a.type === 'build')
+      .map((a) => `${(a as { q: number }).q},${(a as { r: number }).r}`)
+    expect(hexes).not.toContain('2,-1')
+    expect(hexes).toContain('2,0')
+  })
+
   it('12.2 [row 14] a defense may be built on a gathering node', () => {
     const s = withPlayer(
       world({ active: { kind: 'build', buildsLeft: 1, costReduction: 0, level: 1 } }),

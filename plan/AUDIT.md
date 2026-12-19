@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-19 (pass 680, cloud tick)
+
+Pass 679 pinned Gather adding to the materials already held (a37f464). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 9 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 6 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. The top open finding is `canBuildOn` (12.2): no test showed it a lake or an off-map hex, so `!h || !isPassable` → `&&` (a defense on a lake) and `return false` → `return true` on that line both passed everything but the golden replay hashes (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `world.test.ts` now places Meadowlands so its lake is next to a builder on Stony Fields and checks that neither the lake nor an off-map hex can take a defense, while the builder's own hex still can; both mutants now fail a 12.2 test. Next in line: `buildDefense` adds 1 to `nextDefenseId`, and no test builds twice, so `- 1` survives.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: `canBuildOn` is never shown a lake or an off-map hex (12.2)
+- category: tests
+- impact: 2
+- ease: 9
+- next: add a 12.2 test in `world.test.ts` with Meadowlands' lake next to the builder
+- issue: #737
+- fixed: (this commit)
+
+### [ ] [1.2] tests: no test builds two defenses, so `nextDefenseId + 1` → `- 1` survives
+- category: tests
+- impact: 1
+- ease: 9
+- next: build twice in `world.test.ts` and pin the ids d1 and d2
+
 # Site audit — 2026-12-19 (pass 679, cloud tick)
 
 Pass 678 pinned the base target record in `rankTargets` (cacff2e). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 8 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 5 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. The top open finding is Gather (6.7): every Gather test started the player at 0 materials, so replacing `player.materials + gained` with `gained` in `gather.ts` failed only the opaque golden replay hashes and an unrelated bot model check (impact 1, ease 9: 1.2; below 3.0, but expand's window is shut). `world.test.ts` now has a player holding 3 materials gather 2 on a live node and pins the total of 5 on the player and on the `gathered` event; the mutation now fails a 6.7 test.
