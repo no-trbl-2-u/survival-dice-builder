@@ -18,15 +18,6 @@
 - suggested fix: Show the full system line once (under the Event Calendar field) and give each sub-field only the sentence about its own value.
 - source: web-fetch
 
-### [LOW] / — the Combat step and the enemy-move line say only "the spawn nodes spawn"; elite spawn nodes go unnamed
-- pass: 83 (commit 829630c)
-- viewport: desktop
-- category: comprehension
-- observation: The home page Combat step and enemy-move rule name only spawn nodes. The same page's Enemies line, /tiles and the rewritten /config helps name elite spawn nodes too (the /config wording was fixed in an earlier pass; these two builders were not).
-- evidence: "First the enemies move, then the spawn nodes spawn and each Tower shoots." and "At each Combat, before the spawn nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it." vs "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat." (`packages/content/src/ruleText.ts:432`, `:657`).
-- suggested fix: Write "the spawn nodes and elite spawn nodes spawn" in combatOpenText and enemyMoveText, and update their tests.
-- source: web-fetch
-
 ### [LOW] /tiles — the lede names the Play page but does not link it
 - pass: 83 (commit 829630c)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the Combat step and the enemy-move line say only "the spawn nodes spawn"; elite spawn nodes go unnamed
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: comprehension
+- observation: The home page Combat step and enemy-move rule name only spawn nodes. The same page's Enemies line, /tiles and the rewritten /config helps name elite spawn nodes too (the /config wording was fixed in an earlier pass; these two builders were not).
+- evidence: "First the enemies move, then the spawn nodes spawn and each Tower shoots." and "At each Combat, before the spawn nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it." vs "A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat." (`packages/content/src/ruleText.ts:432`, `:657`).
+- suggested fix: Write "the spawn nodes and elite spawn nodes spawn" in combatOpenText and enemyMoveText, and update their tests.
+- source: web-fetch
+- issue: #731
+- fixed: (this commit)
 
 ### [x] [LOW] /config — calendar sub-fields write "the Event Calendar is Off" with a capital, while the Event Calendar line says "off"
 - pass: 83 (commit 829630c)

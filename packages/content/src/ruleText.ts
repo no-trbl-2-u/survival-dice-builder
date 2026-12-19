@@ -421,15 +421,15 @@ export function combatText(
 
 /**
  * What happens on the board as Combat opens, before any card is played: the enemies move, the
- * spawn nodes spawn, then each attacking defense shoots, as `startCombat` chains them. It opens
- * the Combat step on /, so the step reads in the order the engine plays it.
+ * spawn nodes and elite spawn nodes spawn, then each attacking defense shoots, as `startCombat`
+ * chains them. It opens the Combat step on /, so the step reads in the order the engine plays it.
  *
  * @rule 7.5, 7.3, 7.6, 12.3 (Spec v2)
  */
 export function combatOpenText(content: Pick<Content, 'defenses'>): string {
   const shooters = content.defenses.filter((d) => d.attack).map((d) => d.name)
   const shoot = shooters.length > 0 ? ` and each ${shooters.join(' and each ')} shoots` : ''
-  return `First the enemies move, then the spawn nodes spawn${shoot}.`
+  return `First the enemies move, then the spawn nodes and elite spawn nodes spawn${shoot}.`
 }
 
 /**
@@ -648,13 +648,13 @@ export function rollsText(config: GameConfig): string {
 }
 
 /**
- * How far an enemy moves at each Combat: "At each Combat, before the spawn nodes spawn, each
- * enemy, oldest first, moves up to 2 hexes toward its target and stops next to it."
+ * How far an enemy moves at each Combat: "At each Combat, before the spawn nodes and elite spawn
+ * nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it."
  *
  * @rule 7.5
  */
 export function enemyMoveText(config: GameConfig): string {
-  return `At each Combat, before the spawn nodes spawn, each enemy, oldest first, moves up to ${plural(config.combat.enemyMoveHexes, 'hex', 'hexes')} toward its target and stops next to it.`
+  return `At each Combat, before the spawn nodes and elite spawn nodes spawn, each enemy, oldest first, moves up to ${plural(config.combat.enemyMoveHexes, 'hex', 'hexes')} toward its target and stops next to it.`
 }
 
 /**

@@ -5,6 +5,44 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-19 (pass 674, cloud tick)
+
+Pass 673 wrote the Event Calendar off note in lower case (b338bbc). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 2 commits ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 19 commits and about 34 hours ago, so its window is shut. Three pass 83 rows are actionable without /oversight. The next one is the Combat step and the enemy-move line on / and /play, which said only "the spawn nodes spawn" while the Enemies line, /tiles and the /config helps name elite spawn nodes too. `combatOpenText` and `enemyMoveText` now say "the spawn nodes and elite spawn nodes spawn". The /config Enemy move help in `config.meta.json` had the same gap ("before the spawn nodes spawn; it stops") and now names elite spawn nodes in the same words. The other two pass 83 rows stay open.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the Combat step and enemy-move line name only spawn nodes
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "the spawn nodes and elite spawn nodes spawn" in `combatOpenText`, `enemyMoveText` and the Enemy move help
+- issue: #731
+- fixed: (this commit)
+
+### [ ] [2.7] external-critique: the /tiles lede names the Play page without a link
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: link "the Play page" to /play in `TileSheet.tsx`
+
+### [ ] [2.4] external-critique: each Threat dice and Notoriety field repeats the whole calendar line
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: give each calendar sub-field only the sentence about its own value
+
+### [ ] [1.8] tests: `stepStatus` never says a zero count, so `n <= 1` in `plural` survives
+- category: tests
+- impact: 2
+- ease: 9
+- next: add an Autoplay of 0 actions to `stepStatus.test.ts`
+
+### [ ] [1.2] tests: the base target's health in `allTargets` survives (tie-break only, one base)
+- category: tests
+- impact: 1
+- ease: 9
+- next: pin the base Target record from `rankTargets` in `enemies.test.ts`
+
 # Site audit — 2026-12-19 (pass 673, cloud tick)
 
 Pass 672 pinned the defender bot's picks (829630c), and critique pass 83 then filed 4 LOW rows (5b9547c). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 1 commit ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 52 ran 18 commits and about 38 hours ago, so its window is shut. Four pass 83 rows are actionable without /oversight. The cheapest is the capital "Off" in the calendar sub-field notes on /config: `calendarFieldText` printed the system's /config name, so the off state read "the Event Calendar is Off" while the Event Calendar line says "off", and another calendar read "the Event Calendar is Sundial". The note now says "is off" when off and "is set to Sundial" for another calendar; `CALENDAR_NAMES` drops its unused off entry. The other three pass 83 rows stay open.

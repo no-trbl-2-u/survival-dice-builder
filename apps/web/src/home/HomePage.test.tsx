@@ -36,7 +36,7 @@ describe('HomePage', () => {
     const { container } = render(<HomePage />)
     const items = [...container.querySelectorAll('li')].map((li) => li.textContent ?? '')
     expect(items.find((text) => text.startsWith('Enemies:'))).toMatch(
-      /hexes nearer\. At each Combat, before the spawn nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it\. A grunt has 2 health, an elite 14\.$/,
+      /hexes nearer\. At each Combat, before the spawn nodes and elite spawn nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it\. A grunt has 2 health, an elite 14\.$/,
     )
   })
 
@@ -128,7 +128,7 @@ describe('HomePage', () => {
     const items = [...container.querySelectorAll('li')].map((li) => li.textContent ?? '')
     const combat = items.find((text) => text.startsWith('Combat:'))
     expect(combat).toMatch(
-      /^Combat: First the enemies move, then the spawn nodes spawn and each Tower shoots\. Play a card's Engage option \(on Move and Gather\) to start an engagement/,
+      /^Combat: First the enemies move, then the spawn nodes and elite spawn nodes spawn and each Tower shoots\. Play a card's Engage option \(on Move and Gather\) to start an engagement/,
     )
     expect(combat).toMatch(/This is the Combat in the written rules \(on GitHub\)\.$/)
     expect(combat).not.toMatch(/exchange/i)

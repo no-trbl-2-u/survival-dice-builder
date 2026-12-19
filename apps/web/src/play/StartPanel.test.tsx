@@ -39,7 +39,7 @@ describe('StartPanel', () => {
     const { container } = panel({ ...base, combat: { ...base.combat, enemyMoveHexes: 1 } })
     const hint = () => container.querySelector('#combat-hint')?.textContent ?? ''
     const move =
-      'At each Combat, before the spawn nodes spawn, each enemy, oldest first, moves up to 1 hex toward its target and stops next to it.'
+      'At each Combat, before the spawn nodes and elite spawn nodes spawn, each enemy, oldest first, moves up to 1 hex toward its target and stops next to it.'
     expect(hint()).toContain(move)
     fireEvent.change(within(container).getByLabelText(/Combat/), { target: { value: 'exchange' } })
     expect(hint()).toContain(move)

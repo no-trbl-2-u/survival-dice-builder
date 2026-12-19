@@ -585,12 +585,14 @@ describe('rule text from config', () => {
     expect(combatText(base, 'exchange', defaultContent)).not.toContain(enemyDieText(base))
   })
 
-  it('Combat opens on the board: enemies move, spawn nodes spawn, then each Tower shoots (7.5, 7.3, 7.6)', () => {
+  it('Combat opens on the board: enemies move, spawn nodes and elite spawn nodes spawn, then each Tower shoots (7.5, 7.3, 7.6)', () => {
     expect(combatOpenText(defaultContent)).toBe(
-      'First the enemies move, then the spawn nodes spawn and each Tower shoots.',
+      'First the enemies move, then the spawn nodes and elite spawn nodes spawn and each Tower shoots.',
     )
     const unarmed = { defenses: defaultContent.defenses.filter((d) => !d.attack) }
-    expect(combatOpenText(unarmed)).toBe('First the enemies move, then the spawn nodes spawn.')
+    expect(combatOpenText(unarmed)).toBe(
+      'First the enemies move, then the spawn nodes and elite spawn nodes spawn.',
+    )
   })
 
   it("siege: when Combat ends, structures take each enemy record's siege damage (7.10-7.12)", () => {
@@ -716,7 +718,7 @@ describe('rule text from config', () => {
 
   it('enemy move: the hexes each enemy moves follow config, and the field shows the target order (7.5)', () => {
     expect(enemyMoveText(base)).toBe(
-      'At each Combat, before the spawn nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it.',
+      'At each Combat, before the spawn nodes and elite spawn nodes spawn, each enemy, oldest first, moves up to 2 hexes toward its target and stops next to it.',
     )
     const slow = With((c) => ({ ...c, combat: { ...c.combat, enemyMoveHexes: 1 } }))
     expect(enemyMoveText(slow)).toMatch(/moves up to 1 hex toward/)
