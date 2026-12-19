@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-18 at commit 829630c
-> Pass count: 83
+> Last pass: 2026-12-19 at commit 53821b1
+> Pass count: 84
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /play — the New run panel and the game screen never link the home page, where the round and the cards are explained
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: comprehension
+- observation: A visitor who opens Play from the nav gets the goal in one paragraph and the Players, Seed and Combat choices. The only link on the panel goes to the Config page, and the game screen has no link to the rules either. What a player starts with, how a round goes and what each card does are only on the home page.
+- evidence: `apps/web/src/play/StartPanel.tsx:155` the only link is "Change the config"; `apps/web/src/play/PlayPage.tsx` game screen has no link to the home page.
+- suggested fix: Add one line under the New run paragraph, "New here? The home page explains what you start with and how a round goes.", with "home page" linked to /.
+- source: web-fetch
+
+### [LOW] /play — the next-step banner still puts two colons in one line during a Move, a Build and every Combat turn
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: voice
+- observation: The banner prints the phase with a colon, then a step text that starts with its own label and colon. The pass fixing "Player 2:" (issue #443) removed the co-op case only.
+- evidence: `apps/web/src/play/NextStepBanner.tsx:27` "<strong>{phase}:</strong> {step}"; `apps/web/src/play/nextStep.ts:71` gives "Prepare: Move: click a highlighted hex (3 movement left), or stop moving"; `nextStep.ts:86` "Prepare: Build: click a highlighted hex ..."; `packages/content/src/ruleText.ts:572` gives "Combat: Play each card: Engage (roll to attack from where you stand) ...".
+- suggested fix: Drop the inner label from the step texts ("Prepare: Click a highlighted hex to move (3 movement left), or stop moving"; "Combat: Play each card. Engage rolls to attack from where you stand ...") and pin them in the nextStep test.
+- source: web-fetch
+
+### [LOW] /play — Base health shows in two panel headings, written two ways, and the Players heading packs five numbers into one h2
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: a11y
+- observation: The Players heading reads level, experience, the next-level target and base health in one h2, so a screen reader's heading list reads a line of numbers. The Base panel heading gives the same base health as "Base — 25 / 25 health".
+- evidence: `apps/web/src/play/PlayerPanel.tsx:33-42` h2 "You · level 1 · experience 0 (level 2 at 3) · base 25 / 25"; `apps/web/src/play/BasePanel.tsx:50-54` h2 "Base — 25 / 25 health".
+- suggested fix: Drop base health from the Players heading (the Base panel owns it) and move level and experience into the panel body under a short "You" / "Players" heading.
+- source: web-fetch
+
+### [LOW] /play — the miniature limit counter explains its rule only in a title tooltip
+- pass: 84 (commit 53821b1)
+- viewport: mobile
+- category: a11y
+- observation: "Enemies 3 of 20 (miniature limit)" says what happens past the limit (a grunt becomes an elite) only in a title attribute. Touch and keyboard users cannot open it, and screen readers do not reliably read it. Keep the label: the rules term was chosen on purpose (pass fixing "(map limit)").
+- evidence: `apps/web/src/play/PhaseBar.tsx:43-44` `<span data-testid="enemy-count" title={miniatureLimitText(state.config)}>`; `packages/content/src/ruleText.ts:1059` "At most 20 enemies stand on the map. Past that, a new grunt or elite turns the grunt nearest the base into an elite instead."
+- suggested fix: Keep the label and expose the same sentence as visible text (a details toggle or a line in the log when it first applies) or via aria-describedby, not only a title.
+- source: web-fetch
+
+### [LOW] /debug — the intro never says the console always plays 1 player, and "It" reads as the log line
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: comprehension
+- observation: The Engine console has no Players control and always starts a 1-player run, while the home page says "1 to 4 players". The intro does not say so. "It always plays the standard rules" follows a sentence about log lines, so "It" reads as the log line.
+- evidence: `apps/web/src/debug/DebugPage.tsx:40` createGame(defaultContent.config, msg.seed) with no setup (engine default 1 player); `DebugPage.tsx:113-115` "... in [brackets]. It always plays the standard rules, not a config saved on Config."
+- suggested fix: Reword to "The console always plays 1 player under the standard rules, not a config saved on the Config page."
+- source: web-fetch
+
+### [LOW] /credits — no page says who made the game (waits for /oversight)
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: comprehension
+- observation: Credits lists every icon, texture, font and library, but nothing on it or elsewhere names the game's designer or makers. The footer shows only a version and a build hash. The names must come from the designer, so this is a `[needs-user-call]` item.
+- evidence: `apps/web/src/credits/CreditsPage.tsx:114-117` lede "This page lists every asset in the game and its license."; `apps/web/src/App.tsx:51` footer "Survival Dice-Builder v0.1.0 · build 53821b1".
+- suggested fix: /oversight supplies a credit line (designer, builder) for the top of Credits, with a link to the repository.
+- source: web-fetch
 
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
