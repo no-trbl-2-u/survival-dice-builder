@@ -828,6 +828,57 @@ export function respiteText(calendar: Calendar): string {
 }
 
 /**
+ * Each sentence of an Event Calendar system's line, keyed by the /config field it reads (the
+ * field's path under `calendar`), in the order the line gives them, with the config's values.
+ *
+ * @rule 7.3 (Event Calendar experiment)
+ */
+function calendarParts(
+  calendar: Calendar,
+  system: Exclude<CalendarSystem, 'off'>,
+): readonly (readonly [string, string])[] {
+  if (system === 'sundial') {
+    const { eraEvery, days } = calendar.sundial
+    const names = listText(days.map(sundialDayText))
+    return [
+      [
+        'sundial.days',
+        `1 day each round, in a ring of ${plural(days.length, 'day', 'days')}: ${names}.`,
+      ],
+      [
+        'sundial.eraEvery',
+        `After ${every(eraEvery, 'round', 'rounds')}, each number of grunts or elites a day spawns rises by 1, unless it is 0.`,
+      ],
+    ]
+  }
+  if (system === 'threat-dice') {
+    const { startDice, addDieEvery, faces } = calendar.threatDice
+    const names = listText(faces.map((f) => f.charAt(0).toUpperCase() + f.slice(1)))
+    return [
+      ['threatDice.startDice', `${plural(startDice, 'die', 'dice')} in round 1.`],
+      ['threatDice.addDieEvery', `1 more die ${every(addDieEvery, 'round', 'rounds')}.`],
+      ['threatDice.faces', `The faces are ${names}.`],
+    ]
+  }
+  const { rungEvery, rungsPerGrunt, eliteEveryRungs } = calendar.notoriety
+  const elite = every(eliteEveryRungs, 'rung', 'rungs')
+  return [
+    [
+      'notoriety.rungEvery',
+      `Notoriety climbs 1 rung ${every(rungEvery, 'round', 'rounds')} and 1 rung at each new milestone, and each new rung gives a Respite.`,
+    ],
+    [
+      'notoriety.rungsPerGrunt',
+      `Each spawn node spawns 1 grunt and each elite spawn node 1 elite, plus 1 more for ${every(rungsPerGrunt, 'rung', 'rungs')}.`,
+    ],
+    [
+      'notoriety.eliteEveryRungs',
+      `${elite.charAt(0).toUpperCase() + elite.slice(1)}, 1 elite also comes to the spawn node or elite spawn node nearest the base.`,
+    ],
+  ]
+}
+
+/**
  * How an Event Calendar system sets the spawns at each Combat start, with the config's values,
  * as `sundialDay`, `threatDiceDay` and `notorietyDay` play it; a system that can give a Respite
  * adds what a Respite gives.
@@ -838,33 +889,30 @@ export function respiteText(calendar: Calendar): string {
 export function calendarText(calendar: Calendar, system: CalendarSystem = calendar.system): string {
   if (system === 'off')
     return 'The Event Calendar is off: every spawn node and elite spawn node spawns at each Combat, as in the written rules.'
-  const respite = ` ${respiteText(calendar)}`
-  if (system === 'sundial') {
-    const { eraEvery, days } = calendar.sundial
-    const names = listText(days.map(sundialDayText))
-    const rest = days.some((d) => d.boon === 'respite') ? respite : ''
-    return `Sundial: 1 day each round, in a ring of ${plural(days.length, 'day', 'days')}: ${names}. After ${every(eraEvery, 'round', 'rounds')}, each number of grunts or elites a day spawns rises by 1, unless it is 0.${rest}`
-  }
+  const respite =
+    system !== 'sundial' || calendar.sundial.days.some((d) => d.boon === 'respite')
+      ? ` ${respiteText(calendar)}`
+      : ''
+  const parts = calendarParts(calendar, system).map(([, sentence]) => sentence)
   if (system === 'threat-dice') {
-    const { startDice, addDieEvery, faces } = calendar.threatDice
-    const names = listText(faces.map((f) => f.charAt(0).toUpperCase() + f.slice(1)))
-    return `Threat dice: ${plural(startDice, 'die', 'dice')} in round 1, and 1 more ${every(addDieEvery, 'round', 'rounds')}. The faces are ${names}.${respite}`
+    const [start, add, faces] = parts as [string, string, string]
+    const more = add.replace(/^1 more die /, '1 more ')
+    return `Threat dice: ${start.slice(0, -1)}, and ${more} ${faces}${respite}`
   }
-  const { rungEvery, rungsPerGrunt, eliteEveryRungs } = calendar.notoriety
-  const elite = every(eliteEveryRungs, 'rung', 'rungs')
-  return `Notoriety ladder: Notoriety climbs 1 rung ${every(rungEvery, 'round', 'rounds')} and 1 rung at each new milestone, and each new rung gives a Respite. Each spawn node spawns 1 grunt and each elite spawn node 1 elite, plus 1 more for ${every(rungsPerGrunt, 'rung', 'rungs')}. ${elite.charAt(0).toUpperCase() + elite.slice(1)}, 1 elite also comes to the spawn node or elite spawn node nearest the base.${respite}`
+  return `${CALENDAR_NAMES[system]}: ${parts.join(' ')}${respite}`
 }
 
 /**
- * The /config line for an Event Calendar field: the system the field belongs to (the chosen
- * one for the system field, every system for the Respite fields), and a note when that system
- * is not in play.
+ * The /config line for an Event Calendar field: the chosen system's whole line for the system
+ * field, what a Respite gives for the Respite fields, and for a system's own field only the
+ * sentence about that field's value; a note follows when that system is not in play.
  *
- * @param key - the field's key under `calendar`: "system", "respite", "sundial", ...
+ * @param key - the field's path under `calendar`: "system", "respite.heal",
+ *   "threatDice.startDice", ...
  * @rule 7.3 (Event Calendar experiment)
  */
 export function calendarFieldText(calendar: Calendar, key: string): string | null {
-  const owner: Record<string, CalendarSystem> = {
+  const owner: Record<string, Exclude<CalendarSystem, 'off'>> = {
     sundial: 'sundial',
     threatDice: 'threat-dice',
     notoriety: 'notoriety',
@@ -874,11 +922,14 @@ export function calendarFieldText(calendar: Calendar, key: string): string | nul
     calendar.system === 'off'
       ? 'Not in play: the Event Calendar is off.'
       : `Not in play: the Event Calendar is set to ${CALENDAR_NAMES[calendar.system]}.`
-  if (key === 'respite')
+  const [group = ''] = key.split('.')
+  if (group === 'respite')
     return calendar.system === 'off' ? `${respiteText(calendar)} ${off}` : respiteText(calendar)
-  const system = owner[key]
+  const system = owner[group]
   if (!system) return null
-  const line = calendarText(calendar, system)
+  const sentence = calendarParts(calendar, system).find(([field]) => field === key)?.[1]
+  if (!sentence) return null
+  const line = `${CALENDAR_NAMES[system]}: ${sentence}`
   return calendar.system === system ? line : `${line} ${off}`
 }
 
@@ -1538,7 +1589,9 @@ export function ruleLineFor(
   if (path === 'tiles.revealMoveCost') return revealText(config)
   if (group === 'spawn') return spawnText(config)
   if (group === 'calendar')
-    return config.calendar ? calendarFieldText(config.calendar, key ?? '') : null
+    return config.calendar
+      ? calendarFieldText(config.calendar, path.slice('calendar.'.length))
+      : null
   if (group === 'experience' || path === 'options.maxLevel') return levelText(config, content)
   if (group === 'knockout') return knockoutText(config)
   if (path === 'gather.offNodeAmount' || path === 'rulings.gatherNeedsNode')

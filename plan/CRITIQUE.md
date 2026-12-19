@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — each Threat dice and Notoriety field repeats the whole calendar line, so one paragraph shows three times in a row
-- pass: 83 (commit 829630c)
-- viewport: desktop
-- category: comprehension
-- observation: calendarFieldText returns the full system line (ending with the Respite sentence) for every field of that system. The same paragraph shows under Threat dice at the start, Add a threat die every and Threat die faces, and again under the Notoriety fields. Starting base health had the same pattern and was fixed to show only its own sentence.
-- evidence: Each of the three Threat dice fields: "Threat dice: ... The faces are ... A Respite gives each player who is not knocked out 3 health and the base 3 health, never above the maximum. Not in play: the Event Calendar is Off." (`packages/content/src/ruleText.ts:879`).
-- suggested fix: Show the full system line once (under the Event Calendar field) and give each sub-field only the sentence about its own value.
-- source: web-fetch
-
 ### [LOW] /decisions — the tile review check prints the site's full URL instead of linking the Tile sheet (waits for /oversight)
 - pass: 75 (commit 1f9cf15)
 - viewport: desktop
@@ -109,6 +100,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — each Threat dice and Notoriety field repeats the whole calendar line, so one paragraph shows three times in a row
+- pass: 83 (commit 829630c)
+- viewport: desktop
+- category: comprehension
+- observation: calendarFieldText returns the full system line (ending with the Respite sentence) for every field of that system. The same paragraph shows under Threat dice at the start, Add a threat die every and Threat die faces, and again under the Notoriety fields. Starting base health had the same pattern and was fixed to show only its own sentence.
+- evidence: Each of the three Threat dice fields: "Threat dice: ... The faces are ... A Respite gives each player who is not knocked out 3 health and the base 3 health, never above the maximum. Not in play: the Event Calendar is Off." (`packages/content/src/ruleText.ts:879`).
+- suggested fix: Show the full system line once (under the Event Calendar field) and give each sub-field only the sentence about its own value.
+- source: web-fetch
+- issue: #733
+- fixed: (this commit)
 
 ### [x] [LOW] /tiles — the lede names the Play page but does not link it
 - pass: 83 (commit 829630c)
