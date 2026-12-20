@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /play — Base health shows in two panel headings, written two ways, and the Players heading packs five numbers into one h2
-- pass: 84 (commit 53821b1)
-- viewport: desktop
-- category: a11y
-- observation: The Players heading reads level, experience, the next-level target and base health in one h2, so a screen reader's heading list reads a line of numbers. The Base panel heading gives the same base health as "Base — 25 / 25 health".
-- evidence: `apps/web/src/play/PlayerPanel.tsx:33-42` h2 "You · level 1 · experience 0 (level 2 at 3) · base 25 / 25"; `apps/web/src/play/BasePanel.tsx:50-54` h2 "Base — 25 / 25 health".
-- suggested fix: Drop base health from the Players heading (the Base panel owns it) and move level and experience into the panel body under a short "You" / "Players" heading.
-- source: web-fetch
-
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — Base health shows in two panel headings, written two ways, and the Players heading packs five numbers into one h2
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: a11y
+- observation: The Players heading reads level, experience, the next-level target and base health in one h2, so a screen reader's heading list reads a line of numbers. The Base panel heading gives the same base health as "Base — 25 / 25 health".
+- evidence: `apps/web/src/play/PlayerPanel.tsx:33-42` h2 "You · level 1 · experience 0 (level 2 at 3) · base 25 / 25"; `apps/web/src/play/BasePanel.tsx:50-54` h2 "Base — 25 / 25 health".
+- suggested fix: Drop base health from the Players heading (the Base panel owns it) and move level and experience into the panel body under a short "You" / "Players" heading.
+- source: web-fetch
+- issue: #743
+- fixed: (this commit)
 
 ### [x] [LOW] /debug — the intro never says the console always plays 1 player, and "It" reads as the log line
 - pass: 84 (commit 53821b1)

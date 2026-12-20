@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 686, cloud tick)
+
+Pass 685 reworded the /debug intro to say the console plays 1 player under the standard rules (01e95c0). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 13 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's last LOW row not waiting for /oversight: the /play Players h2 packed level, experience, the next-level target and base health into one heading, and base health was also the Base panel's heading (impact 3, ease 6: 1.8; below 3.0, but expand's window is shut). The heading in `PlayerPanel.tsx` is now only "You" (solo) or "Players" (co-op); level and experience sit in a line under it ("Level 1 · experience 0 (level 2 at 3)"), and base health is left to the Base panel. `PlayerPanel.test.tsx` pins the heading, the new line and the missing base health; its two co-op tests passed the seed where the player count belongs and so rendered one seat, and now seat two players. Next in line: every remaining pass 84 and older LOW/MED row waits for /oversight; the next critique pass or expand pass picks up when its window opens.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: base health shows in two /play panel headings, and the Players h2 packs five numbers
+- category: external-critique
+- impact: 3
+- ease: 6
+- next: drop base health from the Players heading in `PlayerPanel.tsx` and move level and experience into the panel body
+- issue: #743
+- fixed: (this commit)
+
 # Site audit — 2026-12-20 (pass 685, cloud tick)
 
 Pass 684 made the /play enemy counter a details toggle that opens the miniature limit rule (fc95903). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 12 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's LOW row: the /debug intro never says the console always plays 1 player, and "It always plays the standard rules" follows a sentence about log lines, so "It" reads as the log line (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The intro now reads "The console always plays 1 player under the standard rules, not a config saved on the Config page." The seat count is not written by hand: `DebugPage.tsx` seats `config.players.min` (passed to `createGame` explicitly instead of the engine default) and words it with `playersText`, so the standing rule 7 guard stays green. `DebugPage.test.tsx` pins the sentence and the Config link; the e2e seed test reads the new sentence. Next in line: the other LOW pass 84 row (base health in two headings).

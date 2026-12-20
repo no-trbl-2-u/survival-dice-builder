@@ -382,6 +382,11 @@
 }
 
 /* Player panel */
+.sharedLevel {
+  margin: 0 0 8px;
+  font-size: var(--text-sm);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));

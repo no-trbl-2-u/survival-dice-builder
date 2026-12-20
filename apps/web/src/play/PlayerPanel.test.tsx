@@ -8,18 +8,19 @@ afterEach(cleanup)
 
 const heading = () =>
   (screen.getByRole('heading', { level: 2 }).textContent ?? '').replace(/\s+/g, ' ')
+const shared = () => (screen.getByTestId('shared-level').textContent ?? '').replace(/\s+/g, ' ')
 
 describe('PlayerPanel', () => {
   it('8.5 shows the experience the next level needs', () => {
     render(<PlayerPanel state={createGame(defaultContent.config, 1)} />)
-    expect(heading()).toContain('level 1 · experience 0 (level 2 at 3) ·')
+    expect(shared()).toBe('Level 1 · experience 0 (level 2 at 3)')
   })
 
   it('8.5 names the next level and its experience total, not a bare "/ total"', () => {
     const state = createGame(defaultContent.config, 1)
     render(<PlayerPanel state={{ ...state, level: 2, experience: 3 }} />)
-    expect(heading()).toContain('level 2 · experience 3 (level 3 at 9) ·')
-    expect(heading()).not.toMatch(/experience 3 \/ /)
+    expect(shared()).toBe('Level 2 · experience 3 (level 3 at 9)')
+    expect(shared()).not.toMatch(/experience 3 \/ /)
   })
 
   it('18.1 at the maximum level names it and drops the next-level target', () => {
@@ -28,8 +29,8 @@ describe('PlayerPanel', () => {
       options: { ...defaultContent.config.options, maxLevel: 1 },
     }
     render(<PlayerPanel state={createGame(config, 1)} />)
-    expect(heading()).toContain('level 1 (maximum) · experience 0 ·')
-    expect(heading()).not.toContain('(level 2 at')
+    expect(shared()).toBe('Level 1 (maximum) · experience 0')
+    expect(shared()).not.toContain('(level 2 at')
   })
 
   it('row 17 with a level per elite spawn the experience has no level target', () => {
@@ -38,8 +39,23 @@ describe('PlayerPanel', () => {
       experience: { ...defaultContent.config.experience, levelPerEliteSpawn: true },
     }
     render(<PlayerPanel state={createGame(config, 1)} />)
-    expect(heading()).toContain('level 1 · experience 0 ·')
-    expect(heading()).not.toContain('(maximum)')
+    expect(shared()).toBe('Level 1 · experience 0')
+    expect(shared()).not.toContain('(maximum)')
+  })
+})
+
+describe('PlayerPanel heading', () => {
+  it('16.3 names only the seat, leaving base health to the Base panel', () => {
+    render(<PlayerPanel state={createGame(defaultContent.config, 1)} />)
+    expect(heading()).toBe('You')
+    expect(screen.getByLabelText('Players').textContent).not.toMatch(/base/i)
+  })
+
+  it('16.3 reads "Players" in co-op', () => {
+    render(
+      <PlayerPanel state={createGame(defaultContent.config, 2, defaultContent, { players: 2 })} />,
+    )
+    expect(heading()).toBe('Players')
   })
 })
 
@@ -64,7 +80,7 @@ describe('PlayerPanel Skills', () => {
   })
 
   it('16.3 shows every seat its own Skills in co-op', () => {
-    const state = createGame(defaultContent.config, 2)
+    const state = createGame(defaultContent.config, 2, defaultContent, { players: 2 })
     render(<PlayerPanel state={state} />)
     const total = state.players.reduce((n, p) => n + p.skills.length, 0)
     expect(screen.getByTestId('player-panel').querySelectorAll('li')).toHaveLength(total)

@@ -17,8 +17,9 @@ export function whose(state: GameState): string {
 }
 
 /**
- * Every player's tracks (the current player first in bold, marked "turn"), the shared level,
- * and the base, as numbers with labels (never a bar alone). All hands are open (16.3). The
+ * Every player's tracks (the current player first in bold, marked "turn") and the shared level,
+ * as numbers with labels (never a bar alone). The heading is only "You" or "Players"; the level
+ * and experience sit in a line under it, and base health is left to the Base panel, which owns it. All hands are open (16.3). The
  * experience shows a next-level target only when experience can still raise the level (18.1,
  * row 17), named as the total that reaches it ("level 3 at 9", 8.5); at a maximum level the
  * level says so. Under the tracks, each player's Skills as a read-only list (name, the dice
@@ -30,16 +31,15 @@ export function PlayerPanel({ state }: Props) {
   const top = state.config.options.maxLevel !== null && state.level >= state.config.options.maxLevel
   return (
     <section className={styles.panel} aria-label="Players">
-      <h2 className={styles.panelTitle}>
-        {state.players.length === 1 ? 'You' : 'Players'} ·{' '}
+      <h2 className={styles.panelTitle}>{state.players.length === 1 ? 'You' : 'Players'}</h2>
+      <p data-testid="shared-level" className={styles.sharedLevel}>
         <span key={state.level} className={state.level > 1 ? styles.levelUp : undefined}>
-          level {state.level}
+          Level {state.level}
           {top ? ' (maximum)' : ''}
         </span>{' '}
         · <GameIcon name="experience" /> experience {state.experience}
-        {next === null ? '' : ` (level ${state.level + 1} at ${next})`} · base {state.base.health} /{' '}
-        {state.base.maxHealth}
-      </h2>
+        {next === null ? '' : ` (level ${state.level + 1} at ${next})`}
+      </p>
       <div data-testid="player-panel" className={styles.playerList}>
         {state.players.map((p, seat) => {
           const current = seat === state.current
