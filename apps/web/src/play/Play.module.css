@@ -228,8 +228,22 @@
 }
 
 .counters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+}
+
+.limitDetails > summary {
+  cursor: pointer;
+}
+
+.limitDetails > p {
+  margin: 4px 0 0;
+  max-inline-size: 40ch;
+  color: var(--color-text);
 }
 
 /* Map */

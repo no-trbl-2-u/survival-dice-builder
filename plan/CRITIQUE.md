@@ -18,15 +18,6 @@
 - suggested fix: Drop base health from the Players heading (the Base panel owns it) and move level and experience into the panel body under a short "You" / "Players" heading.
 - source: web-fetch
 
-### [LOW] /play — the miniature limit counter explains its rule only in a title tooltip
-- pass: 84 (commit 53821b1)
-- viewport: mobile
-- category: a11y
-- observation: "Enemies 3 of 20 (miniature limit)" says what happens past the limit (a grunt becomes an elite) only in a title attribute. Touch and keyboard users cannot open it, and screen readers do not reliably read it. Keep the label: the rules term was chosen on purpose (pass fixing "(map limit)").
-- evidence: `apps/web/src/play/PhaseBar.tsx:43-44` `<span data-testid="enemy-count" title={miniatureLimitText(state.config)}>`; `packages/content/src/ruleText.ts:1059` "At most 20 enemies stand on the map. Past that, a new grunt or elite turns the grunt nearest the base into an elite instead."
-- suggested fix: Keep the label and expose the same sentence as visible text (a details toggle or a line in the log when it first applies) or via aria-describedby, not only a title.
-- source: web-fetch
-
 ### [LOW] /debug — the intro never says the console always plays 1 player, and "It" reads as the log line
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — the miniature limit counter explains its rule only in a title tooltip
+- pass: 84 (commit 53821b1)
+- viewport: mobile
+- category: a11y
+- observation: "Enemies 3 of 20 (miniature limit)" says what happens past the limit (a grunt becomes an elite) only in a title attribute. Touch and keyboard users cannot open it, and screen readers do not reliably read it. Keep the label: the rules term was chosen on purpose (pass fixing "(map limit)").
+- evidence: `apps/web/src/play/PhaseBar.tsx:43-44` `<span data-testid="enemy-count" title={miniatureLimitText(state.config)}>`; `packages/content/src/ruleText.ts:1059` "At most 20 enemies stand on the map. Past that, a new grunt or elite turns the grunt nearest the base into an elite instead."
+- suggested fix: Keep the label and expose the same sentence as visible text (a details toggle or a line in the log when it first applies) or via aria-describedby, not only a title.
+- source: web-fetch
+- issue: #741
+- fixed: (this commit)
 
 ### [x] [LOW] /play — the next-step banner still puts two colons in one line during a Move, a Build and every Combat turn
 - pass: 84 (commit 53821b1)

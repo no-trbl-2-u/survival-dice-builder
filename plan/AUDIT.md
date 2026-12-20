@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 684, cloud tick)
+
+Pass 683 dropped the second label and colon from the next-step banner's Move, Build and Combat lines (bda5d92). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 3 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 11 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's LOW row: the /play enemy counter "Enemies 0 of 20 (miniature limit)" gave what happens past the limit only in a title tooltip, which touch, keyboard and screen reader users cannot open (impact 3, ease 7: 2.1). The counter is now the summary of a details toggle in `PhaseBar.tsx`; opening it shows the same `miniatureLimitText` sentence, and the title is gone. The label is unchanged. `PhaseBar.test.tsx` pins the summary, the sentence and the missing title. Next in line: the other LOW pass 84 rows (base health in two headings, the debug console intro).
+
+## Top 5 findings (scored)
+
+### [x] [2.1] external-critique: the /play miniature limit counter explains its rule only in a title tooltip
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: make the enemy counter a details toggle in `PhaseBar.tsx` that opens the rule sentence
+- issue: #741
+- fixed: (this commit)
+
+### [ ] [1.8] external-critique: the /debug intro never says the console plays 1 player, and "It" reads as the log line
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: reword the intro in `DebugPage.tsx` to "The console always plays 1 player under the standard rules, not a config saved on the Config page."
+
 # Site audit — 2026-12-20 (pass 683, cloud tick)
 
 Pass 682 linked the home page from the /play New run panel (6064d32). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 2 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 10 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's LOW row: the next-step banner prints the phase and a colon, then a step text with its own label and colon ("Prepare: Move: click ...", "Prepare: Build: click ...", "Combat: Play each card: Engage ...") (impact 3, ease 7: 2.1; the voice-category row is the oldest cheapest external-critique item not waiting for /oversight). The Move and Build step texts in `nextStep.ts` now start with the instruction ("Click a highlighted hex to move (3 movement left), or stop moving"; "Click a highlighted hex to build (2 builds left), or stop building"; "Buy a base upgrade, or stop building"), and `cardStepText` for an engagement Combat reads "Play or discard each card. Engage rolls to attack from where you stand" (or "Play each card. ..." when every card must be played). `nextStep.test.ts` and `ruleText.test.ts` pin the new lines, and a 6.2 test checks the engage line has no colon. Next in line: the other LOW pass 84 rows (base health in two headings, the miniature limit tooltip, the debug console intro).
