@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 691, cloud tick)
+
+Pass 690 pinned the "+1 die" card's added die entering unkept (12a361e). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 10 commits and about 23 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 3 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/bot/src/goals.ts`, the goal helpers behind every bot move, which no pass had mutated. Of 48 mutations run against the bot and sim suites and the web tests that load the bot, 1 survived, and it is real: `buildLevel` dropping `player.inPlay` passed every test, though a Build card being played sits in play, so the bot would read its Build level as 0 and head for a node instead of the base (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `goals.test.ts` now pins `buildLevel` reading a Build card held only in play, and the mutant dies.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: `buildLevel` could ignore a Build card in play, and no test notices
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #747
+
 # Site audit — 2026-12-20 (pass 690, cloud tick)
 
 Pass 689 pinned two `botChoice` Prepare picks in `policy.test.ts` (d7ad672). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 9 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 2 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `combat/cardEffects.ts`, which no pass had mutated, against the engine, bot and sim suites. Of 22 mutations, 4 survived. Three are equivalent: the "No exchange in progress" throws in `updateExchange` and `applyBottomEffect` (every caller runs inside an exchange; Combat card plays are legal only at an exchange step) and the numbered reroll's `e.dice.length > 0` step guard (an exchange always holds at least 1 die). One is real: the "+1 die" effect adding its die with `kept: true` passed every test, though the /play dice tray would then show the new die as kept and offer "Release" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The "+1 die" test in `api.test.ts` now pins the added die as not kept, and the mutant dies.

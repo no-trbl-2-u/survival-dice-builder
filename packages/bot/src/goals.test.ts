@@ -57,6 +57,21 @@ describe('the bot goal helpers', () => {
     expect(buildLevel(noBuild)).toBe(0)
   })
 
+  it('buildLevel counts a Build card in play', () => {
+    const s = started()
+    const p = s.players[0]!
+    const all = [...p.hand, ...p.deck, ...p.discard, ...p.inPlay]
+    const builds = all.filter((c) => c.def === 'starter-build')
+    expect(builds.length).toBeGreaterThan(0)
+    const playing = withPlayer(s, {
+      hand: [],
+      deck: all.filter((c) => c.def !== 'starter-build'),
+      discard: [],
+      inPlay: builds,
+    })
+    expect(buildLevel(playing)).toBe(1)
+  })
+
   it('cheapestUpgrade takes the next tier of each track within the Build level (11.4)', () => {
     const s = started()
     expect(cheapestUpgrade(s, 1)).toBe(3)
