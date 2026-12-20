@@ -20,5 +20,7 @@ describe('PhaseBar', () => {
     const details = screen.getByTestId('enemy-limit')
     expect(details.tagName).toBe('DETAILS')
     expect(details.querySelector('p')?.textContent).toBe(miniatureLimitText(defaultContent.config))
+    const tiles = screen.getByText(/^Tiles left/)
+    expect(tiles.querySelector('[aria-hidden="true"]')?.textContent).toBe(' ·')
   })
 })

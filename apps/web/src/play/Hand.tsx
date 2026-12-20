@@ -15,7 +15,9 @@ type Props = Readonly<{
  * 180 degrees so the bottom halves read upright. Each card offers Play and Discard when legal;
  * in Combat, Play names the bottom-half effect it fires rather than the card's (Prepare) name.
  * In Combat v3 each card offers its Combat options (Engage can be played from anywhere).
- * The heading names whose hand it is: "Your hand" solo, "Player 2's hand" in co-op.
+ * The heading names whose hand it is: "Your hand" solo, "Player 2's hand" in co-op. The
+ * halves up and the deck and discard counts sit in a paragraph under it, so the heading stays
+ * short and does not change with every card played.
  */
 export function Hand({ state, legal, act }: Props) {
   const p = state.players[state.current]
@@ -25,11 +27,11 @@ export function Hand({ state, legal, act }: Props) {
   const engageMode = state.config.combat.model === 'engage'
   return (
     <section className={styles.panel} aria-label="Hand">
-      <h2 className={styles.panelTitle}>
-        {whose(state)} hand —{' '}
-        {up === 'top' ? 'top halves up (Prepare)' : 'bottom halves up (Combat)'} · deck{' '}
-        {p.deck.length} · discard {p.discard.length}
-      </h2>
+      <h2 className={styles.panelTitle}>{whose(state)} hand</h2>
+      <p className={styles.muted} data-testid="hand-status">
+        {up === 'top' ? 'Top halves up (Prepare)' : 'Bottom halves up (Combat)'}. Deck{' '}
+        {p.deck.length}, discard {p.discard.length}.
+      </p>
       {p.hand.length === 0 ? <p>No cards in hand.</p> : null}
       <ul className={styles.hand} data-up={up}>
         {p.hand.map((c) => {

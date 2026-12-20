@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 692, cloud tick)
+
+Pass 691 pinned `buildLevel` reading a Build card in play (fc891db). Critique pass 85 then ran (827477d) and filed 6 rows. No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 0 commits ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 5 commits ago, so its window is shut. Two of the new pass 85 rows are MED and take the oversight bias (external-critique MED x1.5). The /play hand heading held the whole status line (halves up, deck and discard counts) and changed on every card played; the phase bar's tile count kept a spoken middle dot (impact 6, ease 8: 4.8, x1.5 = 7.2). The Combat select's 270-word hint ranks second (impact 6, ease 5: 3.0, x1.5 = 4.5). The hand h2 now reads only "Your hand" / "Player 2's hand", the halves and counts sit in a paragraph under it, and the phase bar dot is aria-hidden. `Hand.test.tsx` and `PhaseBar.test.tsx` pin both.
+
+## Top 5 findings (scored)
+
+### [x] [7.2] external-critique: the /play hand h2 holds the whole status line and changes every card played
+- category: external-critique
+- impact: 6
+- ease: 8
+- next: shipped this pass
+- issue: #748
+
+### [ ] [4.5] external-critique: the /play New run Combat select is described by a hint of about 270 words
+- category: external-critique
+- impact: 6
+- ease: 5
+- next: describe the select with one short sentence per choice; move the full rules behind a details element
+
+### [ ] [2.4] external-critique: the first /play banner says "Setup" but the phase bar names only Prepare and Combat
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: show a Setup entry in the phase bar during setup
+
 # Site audit — 2026-12-20 (pass 691, cloud tick)
 
 Pass 690 pinned the "+1 die" card's added die entering unkept (12a361e). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 10 commits and about 23 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 3 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/bot/src/goals.ts`, the goal helpers behind every bot move, which no pass had mutated. Of 48 mutations run against the bot and sim suites and the web tests that load the bot, 1 survived, and it is real: `buildLevel` dropping `player.inPlay` passed every test, though a Build card being played sits in play, so the bot would read its Build level as 0 and head for a node instead of the base (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `goals.test.ts` now pins `buildLevel` reading a Build card held only in play, and the mutant dies.

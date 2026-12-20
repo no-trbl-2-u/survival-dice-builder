@@ -9,7 +9,10 @@ afterEach(cleanup)
 describe('the Hand heading names whose hand it is (16.3)', () => {
   it('reads "Your hand" solo', () => {
     render(<Hand state={createGame(defaultContent.config, 1)} legal={[]} act={() => {}} />)
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toMatch(/^Your hand — /)
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Your hand')
+    expect(screen.getByTestId('hand-status').textContent).toMatch(
+      /^Top halves up \(Prepare\)\. Deck \d+, discard 0\.$/,
+    )
   })
 
   it('reads "Player 2\'s hand" on the second player\'s turn in co-op', () => {
@@ -18,6 +21,6 @@ describe('the Hand heading names whose hand it is (16.3)', () => {
       current: 1,
     }
     render(<Hand state={game} legal={[]} act={() => {}} />)
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toMatch(/^Player 2's hand — /)
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe("Player 2's hand")
   })
 })

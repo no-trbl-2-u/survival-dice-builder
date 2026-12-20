@@ -38,7 +38,7 @@ test('/play: start hex, a reveal off the map edge, the Prepare hands, and 1 Comb
   }
   await expect(page.getByTestId('play-log')).toContainText('Tile revealed')
   await expect(banner).toContainText('roll again or stop rolling')
-  await expect(page.getByLabel('Hand')).toContainText('bottom halves up (Combat)')
+  await expect(page.getByLabel('Hand')).toContainText('Bottom halves up (Combat)')
 
   // Combat exchange: stop rolling, play the bottom halves, put a die on a Skill if one fits.
   await page.getByRole('button', { name: 'Stop rolling' }).click()

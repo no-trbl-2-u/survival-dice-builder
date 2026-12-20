@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /play — the hand panel's h2 holds the whole status line (halves up, deck and discard counts) and changes on every card played
-- pass: 85 (commit fc891db)
-- viewport: desktop
-- category: a11y
-- observation: Heading navigation reads a long string joined by a dash and middle dots, and it changes each time a card is played. The Base and Players headings were cut down for the same reason. The phase bar's "Tiles left 7 ·" also keeps its middle dot in the text, so a screen reader reads it.
-- evidence: `apps/web/src/play/Hand.tsx:28-32` `{whose(state)} hand —{' '}{up === 'top' ? 'top halves up (Prepare)' : 'bottom halves up (Combat)'} · deck{' '}{p.deck.length} · discard {p.discard.length}`; `apps/web/src/play/PhaseBar.tsx:44` `<span>Tiles left {state.tileDeck.length} ·</span>`.
-- suggested fix: Make the h2 "Your hand" / "Player 2's hand", move the halves and counts into a paragraph under it, and mark the phase bar separator aria-hidden.
-- source: web-fetch
-
 ### [MED] /play — the New run panel's Combat select is described by a hint of about 270 words
 - pass: 85 (commit fc891db)
 - viewport: desktop
@@ -163,6 +154,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /play — the hand panel's h2 holds the whole status line (halves up, deck and discard counts) and changes on every card played
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: a11y
+- observation: Heading navigation reads a long string joined by a dash and middle dots, and it changes each time a card is played. The Base and Players headings were cut down for the same reason. The phase bar's "Tiles left 7 ·" also keeps its middle dot in the text, so a screen reader reads it.
+- evidence: `apps/web/src/play/Hand.tsx:28-32` `{whose(state)} hand —{' '}{up === 'top' ? 'top halves up (Prepare)' : 'bottom halves up (Combat)'} · deck{' '}{p.deck.length} · discard {p.discard.length}`; `apps/web/src/play/PhaseBar.tsx:44` `<span>Tiles left {state.tileDeck.length} ·</span>`.
+- suggested fix: Make the h2 "Your hand" / "Player 2's hand", move the halves and counts into a paragraph under it, and mark the phase bar separator aria-hidden.
+- source: web-fetch
+- issue: #748
+- fixed: (this commit)
 
 ### [x] [LOW] /play — Base health shows in two panel headings, written two ways, and the Players heading packs five numbers into one h2
 - pass: 84 (commit 53821b1)

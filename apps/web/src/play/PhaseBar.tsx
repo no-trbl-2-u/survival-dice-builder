@@ -14,7 +14,8 @@ type Props = Readonly<{ state: GameState }>
  * left and enemy miniatures on the map against the miniature limit (rule 10.5). The enemy
  * counter is a toggle that opens the limit's rule sentence, so touch, keyboard and screen
  * reader users can read it, not only mouse users through a tooltip. The arrow
- * on the current phase is decoration; `aria-current` already tells screen readers.
+ * on the current phase is decoration; `aria-current` already tells screen readers, and the
+ * dot after the tile count is hidden from them too.
  */
 export function PhaseBar({ state }: Props) {
   return (
@@ -41,7 +42,10 @@ export function PhaseBar({ state }: Props) {
         })}
       </ol>
       <div className={styles.counters}>
-        <span>Tiles left {state.tileDeck.length} ·</span>
+        <span>
+          Tiles left {state.tileDeck.length}
+          <span aria-hidden="true"> ·</span>
+        </span>
         <details className={styles.limitDetails} data-testid="enemy-limit">
           <summary data-testid="enemy-count">
             Enemies {state.enemies.length} of {state.config.miniatureLimit} (miniature limit)
