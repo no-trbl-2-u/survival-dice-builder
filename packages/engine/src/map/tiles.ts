@@ -1,5 +1,5 @@
 import { IMPASSABLE, type TileDef } from '@survival/content'
-import { hexDistance, hexKey, hexNeighbors, tileHexes, type Axial } from '../hex.ts'
+import { hexDistance, hexKey, tileHexes, type Axial } from '../hex.ts'
 import type { GameMap, MapHex } from '../state/types.ts'
 
 /**
@@ -82,22 +82,6 @@ export function slotCovering(hex: Axial): Axial {
   return center
 }
 
-/**
- * The hexes just off the map: not on any tile, next to a hex that is. Sorted by hex key.
- *
- * @rule 10.1, core loop v2 (exploring)
- */
-export function edgeHexes(map: GameMap): Axial[] {
-  const out = new Map<string, Axial>()
-  for (const key of Object.keys(map.hexes)) {
-    const [q = 0, r = 0] = key.split(',').map(Number)
-    for (const n of hexNeighbors({ q, r })) {
-      if (!map.hexes[hexKey(n)]) out.set(hexKey(n), n)
-    }
-  }
-  return [...out.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, h]) => h)
-}
-
 /** The map hex at a position, or undefined when no tile covers it. */
 export function mapHex(map: GameMap, hex: Axial): MapHex | undefined {
   return map.hexes[hexKey(hex)]
@@ -112,16 +96,6 @@ export function mapHex(map: GameMap, hex: Axial): MapHex | undefined {
 export function isPassable(map: GameMap, hex: Axial): boolean {
   const h = mapHex(map, hex)
   return !!h && !IMPASSABLE.includes(h.terrain)
-}
-
-/** Every hex position with a given site, in map order. @rule 3.5, Table 1 */
-export function hexesWithSite(map: GameMap, site: MapHex['site']): Axial[] {
-  return Object.entries(map.hexes)
-    .filter(([, h]) => h.site === site)
-    .map(([key]) => {
-      const [q, r] = key.split(',').map(Number)
-      return { q: q ?? 0, r: r ?? 0 }
-    })
 }
 
 /** True when two hexes are the same position. */

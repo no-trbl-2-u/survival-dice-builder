@@ -5,6 +5,20 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 687, cloud tick)
+
+Pass 686 kept base health out of the /play Players heading (327d090). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 6 commits and about 14 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 14 commits and about 34 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight; the pass 662 runner-up shipped at pass 676. This fresh pass mutated `enemies/pathing.ts` (8 mutations), `skills/canFire.ts` (5), `api/serialize.ts` (7) and `map/tiles.ts` (15) against the engine, bot and sim suites. Pathing's one survivor (`<= 1` for the goal check) is equivalent: every goal is a base hex, structure or figure an enemy cannot enter. Serialize's one survivor (dropping the `typeof` check) is equivalent: a primitive has no `version`, so it still throws. In tiles.ts, `if (pos)`, the `slotCovering` throw, the negative fix-up in `latticeIndex` and `adjacent` on one hex are the equivalents pass 561 named, and the `placeTile` round default is only read by tests (both callers pass the round). The other 4 survivors share one cause pass 561 missed: `edgeHexes` and `hexesWithSite` have no caller in the engine, bot, sim or web app, and the engine index does not export them (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). Both helpers are deleted, with the now unused `hexNeighbors` import, and the 3.1/10.1 RULES-COVERAGE row no longer lists `edgeHexes`.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: `edgeHexes` and `hexesWithSite` in tiles.ts have no caller, so 4 mutants survive
+- category: tests
+- impact: 2
+- ease: 9
+- next: delete both helpers from `map/tiles.ts` and the `edgeHexes` name from RULES-COVERAGE.md
+- issue: #744
+- fixed: (this commit)
+
 # Site audit — 2026-12-20 (pass 686, cloud tick)
 
 Pass 685 reworded the /debug intro to say the console plays 1 player under the standard rules (01e95c0). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 5 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 13 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's last LOW row not waiting for /oversight: the /play Players h2 packed level, experience, the next-level target and base health into one heading, and base health was also the Base panel's heading (impact 3, ease 6: 1.8; below 3.0, but expand's window is shut). The heading in `PlayerPanel.tsx` is now only "You" (solo) or "Players" (co-op); level and experience sit in a line under it ("Level 1 · experience 0 (level 2 at 3)"), and base health is left to the Base panel. `PlayerPanel.test.tsx` pins the heading, the new line and the missing base health; its two co-op tests passed the seed where the player count belongs and so rendered one seat, and now seat two players. Next in line: every remaining pass 84 and older LOW/MED row waits for /oversight; the next critique pass or expand pass picks up when its window opens.
