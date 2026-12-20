@@ -1,5 +1,5 @@
 import { botChoice } from '@survival/bot'
-import { defaultContent } from '@survival/content'
+import { defaultContent, playersText } from '@survival/content'
 import {
   applyAction,
   createGame,
@@ -32,12 +32,23 @@ type Msg =
 /** Autoplay stops after this many bot actions (a stuck bot cannot freeze the page). */
 const AUTOPLAY_LIMIT = 5000
 
+/** The console seats the fewest players the config allows (rule 1). */
+const CONSOLE_PLAYERS = defaultContent.config.players.min
+
+/** "1 player": the console's seat count, worded by the content layer. */
+const consolePlayersText = playersText({
+  ...defaultContent.config,
+  players: { min: CONSOLE_PLAYERS, max: CONSOLE_PLAYERS },
+})
+
 /** Holds the run as seed + actions; every state comes from the engine. */
 function reducer(run: Run, msg: Msg): Run {
   if (msg.kind === 'new') {
     return {
       seed: msg.seed,
-      state: createGame(defaultContent.config, msg.seed),
+      state: createGame(defaultContent.config, msg.seed, defaultContent, {
+        players: CONSOLE_PLAYERS,
+      }),
       actions: [],
       last: null,
     }
@@ -111,11 +122,12 @@ export function DebugPage() {
     <div className={styles.page}>
       <p>
         Play the rules engine one action at a time. Each log line starts with the section of the{' '}
-        <a href={rulesUrl}>written rules</a> (on GitHub) it follows, in [brackets]. It always plays
-        the standard rules, not a config saved on <a href="/config">Config</a>. Bot step lets the
-        bot choose the next action. Autoplay lets the bot play up to {AUTOPLAY_LIMIT} actions,
-        usually to the end of the run. Copy replay copies the seed and every action, to paste into a
-        bug report: <a href={issuesUrl}>open an issue</a> (on GitHub).
+        <a href={rulesUrl}>written rules</a> (on GitHub) it follows, in [brackets]. The console
+        always plays {consolePlayersText} under the standard rules, not a config saved on the{' '}
+        <a href="/config">Config</a> page. Bot step lets the bot choose the next action. Autoplay
+        lets the bot play up to {AUTOPLAY_LIMIT} actions, usually to the end of the run. Copy replay
+        copies the seed and every action, to paste into a bug report:{' '}
+        <a href={issuesUrl}>open an issue</a> (on GitHub).
       </p>
       <form
         className={styles.controls}

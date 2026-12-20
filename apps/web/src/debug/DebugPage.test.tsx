@@ -21,6 +21,16 @@ describe('/debug intro', () => {
       'to paste into a bug report: open an issue (on GitHub).',
     )
   })
+
+  it('says the console plays 1 player under the standard rules', () => {
+    render(<DebugPage />)
+    const link = screen.getByRole('link', { name: 'Config' })
+    expect(link.getAttribute('href')).toBe('/config')
+    expect(link.parentElement?.textContent).toContain(
+      'The console always plays 1 player under the standard rules, not a config saved on the Config page.',
+    )
+    expect(link.parentElement?.textContent).not.toContain('It always plays')
+  })
 })
 
 describe('/debug seed field', () => {

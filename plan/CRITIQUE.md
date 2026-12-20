@@ -18,15 +18,6 @@
 - suggested fix: Drop base health from the Players heading (the Base panel owns it) and move level and experience into the panel body under a short "You" / "Players" heading.
 - source: web-fetch
 
-### [LOW] /debug — the intro never says the console always plays 1 player, and "It" reads as the log line
-- pass: 84 (commit 53821b1)
-- viewport: desktop
-- category: comprehension
-- observation: The Engine console has no Players control and always starts a 1-player run, while the home page says "1 to 4 players". The intro does not say so. "It always plays the standard rules" follows a sentence about log lines, so "It" reads as the log line.
-- evidence: `apps/web/src/debug/DebugPage.tsx:40` createGame(defaultContent.config, msg.seed) with no setup (engine default 1 player); `DebugPage.tsx:113-115` "... in [brackets]. It always plays the standard rules, not a config saved on Config."
-- suggested fix: Reword to "The console always plays 1 player under the standard rules, not a config saved on the Config page."
-- source: web-fetch
-
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /debug — the intro never says the console always plays 1 player, and "It" reads as the log line
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: comprehension
+- observation: The Engine console has no Players control and always starts a 1-player run, while the home page says "1 to 4 players". The intro does not say so. "It always plays the standard rules" follows a sentence about log lines, so "It" reads as the log line.
+- evidence: `apps/web/src/debug/DebugPage.tsx:40` createGame(defaultContent.config, msg.seed) with no setup (engine default 1 player); `DebugPage.tsx:113-115` "... in [brackets]. It always plays the standard rules, not a config saved on Config."
+- suggested fix: Reword to "The console always plays 1 player under the standard rules, not a config saved on the Config page."
+- source: web-fetch
+- issue: #742
+- fixed: (this commit)
 
 ### [x] [LOW] /play — the miniature limit counter explains its rule only in a title tooltip
 - pass: 84 (commit 53821b1)

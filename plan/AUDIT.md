@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 685, cloud tick)
+
+Pass 684 made the /play enemy counter a details toggle that opens the miniature limit rule (fc95903). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 4 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 12 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's LOW row: the /debug intro never says the console always plays 1 player, and "It always plays the standard rules" follows a sentence about log lines, so "It" reads as the log line (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The intro now reads "The console always plays 1 player under the standard rules, not a config saved on the Config page." The seat count is not written by hand: `DebugPage.tsx` seats `config.players.min` (passed to `createGame` explicitly instead of the engine default) and words it with `playersText`, so the standing rule 7 guard stays green. `DebugPage.test.tsx` pins the sentence and the Config link; the e2e seed test reads the new sentence. Next in line: the other LOW pass 84 row (base health in two headings).
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: the /debug intro never says the console plays 1 player, and "It" reads as the log line
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: reword the intro in `DebugPage.tsx`, deriving the seat count from config
+- issue: #742
+- fixed: (this commit)
+
+### [ ] [1.8] external-critique: base health shows in two /play panel headings, and the Players h2 packs five numbers
+- category: external-critique
+- impact: 3
+- ease: 6
+- next: drop base health from the Players heading in `PlayerPanel.tsx` and move level and experience into the panel body
+
 # Site audit — 2026-12-20 (pass 684, cloud tick)
 
 Pass 683 dropped the second label and colon from the next-step banner's Move, Build and Combat lines (bda5d92). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 3 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 11 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's LOW row: the /play enemy counter "Enemies 0 of 20 (miniature limit)" gave what happens past the limit only in a title tooltip, which touch, keyboard and screen reader users cannot open (impact 3, ease 7: 2.1). The counter is now the summary of a details toggle in `PhaseBar.tsx`; opening it shows the same `miniatureLimitText` sentence, and the title is gone. The label is unchanged. `PhaseBar.test.tsx` pins the summary, the sentence and the missing title. Next in line: the other LOW pass 84 rows (base health in two headings, the debug console intro).
