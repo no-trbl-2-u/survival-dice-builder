@@ -57,6 +57,17 @@ describe('StartPanel', () => {
     expect(solo).not.toMatch(/share one screen/)
   })
 
+  it('links the home page for a newcomer, under the goal paragraph (critique pass 84)', () => {
+    const { container } = panel()
+    const link = within(container).getByRole('link', { name: 'home page' })
+    expect(link.getAttribute('href')).toBe('/')
+    expect(link.closest('p')?.textContent).toBe(
+      'New here? The home page explains what you start with and how a round goes.',
+    )
+    // The goal paragraph stays first.
+    expect(container.querySelector('p')?.textContent).not.toMatch(/New here/)
+  })
+
   it('reads its rule lines and player counts from the saved config, not the default (7.8, 9.7)', () => {
     const base = defaultContent.config
     const view = within(

@@ -91,6 +91,9 @@ export function StartPanel({
         {goalText()} {roundText(config)} {milestoneText(config, defaultContent)}{' '}
         {knockoutText(config)}
       </p>
+      <p className={styles.muted}>
+        New here? The <a href="/">home page</a> explains what you start with and how a round goes.
+      </p>
       <form
         className={styles.startForm}
         onSubmit={(e) => {

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /play — the New run panel and the game screen never link the home page, where the round and the cards are explained
-- pass: 84 (commit 53821b1)
-- viewport: desktop
-- category: comprehension
-- observation: A visitor who opens Play from the nav gets the goal in one paragraph and the Players, Seed and Combat choices. The only link on the panel goes to the Config page, and the game screen has no link to the rules either. What a player starts with, how a round goes and what each card does are only on the home page.
-- evidence: `apps/web/src/play/StartPanel.tsx:155` the only link is "Change the config"; `apps/web/src/play/PlayPage.tsx` game screen has no link to the home page.
-- suggested fix: Add one line under the New run paragraph, "New here? The home page explains what you start with and how a round goes.", with "home page" linked to /.
-- source: web-fetch
-
 ### [LOW] /play — the next-step banner still puts two colons in one line during a Move, a Build and every Combat turn
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -154,6 +145,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /play — the New run panel and the game screen never link the home page, where the round and the cards are explained
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: comprehension
+- observation: A visitor who opens Play from the nav gets the goal in one paragraph and the Players, Seed and Combat choices. The only link on the panel goes to the Config page, and the game screen has no link to the rules either. What a player starts with, how a round goes and what each card does are only on the home page.
+- evidence: `apps/web/src/play/StartPanel.tsx:155` the only link is "Change the config"; `apps/web/src/play/PlayPage.tsx` game screen has no link to the home page.
+- suggested fix: Add one line under the New run paragraph, "New here? The home page explains what you start with and how a round goes.", with "home page" linked to /.
+- source: web-fetch
+- issue: #739
+- fixed: (this commit)
 
 ### [x] [LOW] /config — each Threat dice and Notoriety field repeats the whole calendar line, so one paragraph shows three times in a row
 - pass: 83 (commit 829630c)

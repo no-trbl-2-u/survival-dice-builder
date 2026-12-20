@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 682, cloud tick)
+
+Pass 681 pinned the ids of two defenses built in a row (53821b1), and critique pass 84 followed (9585716). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 1 commit and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 9 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's MED row: the /play New run panel links only the Config page, while what a player starts with and how a round goes are on the home page (impact 6, ease 9: 5.4, times 1.5 for the external-critique MED bias: 8.1). The panel now has a line under the goal paragraph, "New here? The home page explains what you start with and how a round goes.", with "home page" linked to /, pinned in `StartPanel.test.tsx`. Next in line: the LOW pass 84 rows (the double colon in the next-step banner, base health in two headings, the miniature limit tooltip, the debug console intro).
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: the /play New run panel never links the home page that explains a round
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: add a "New here?" line linking / under the New run paragraph in `StartPanel.tsx`
+- issue: #739
+- fixed: (this commit)
+
+### [ ] [3.0] external-critique: the next-step banner puts two colons in one line during Move, Build and Combat
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: drop the inner label from the step texts in `nextStep.ts` and `ruleText.ts`
+
 # Site audit — 2026-12-19 (pass 681, cloud tick)
 
 Pass 680 pinned `canBuildOn` refusing a lake and an off-map hex (b217bc6). No issues wait for triage and no issue carries loop:do. Critique pass 83 ran 10 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 7 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. The top open finding is `buildDefense` (12.1): the Architect test built twice but only counted the defenses, so `nextDefenseId + 1` → `- 1` (ids d1 then d0) passed everything but the golden replay hashes (impact 1, ease 9: 1.2; below 3.0, but expand's window is shut). The Architect test in `world.test.ts` now pins the ids d1 and d2 and the counter at 3; the mutation now fails a 12.1 test.
