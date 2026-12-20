@@ -101,6 +101,24 @@ describe('botChoice', () => {
     expect(botChoice(s)).toEqual({ type: 'playCard', card: 'x2' })
   })
 
+  it("counts a Build card's cost reduction toward an upgrade on the base", () => {
+    // Mason takes 1 off the cost: 2 materials pay for Training I (3).
+    const s = withPlayer(started(), { materials: 2, hand: [{ id: 'x1', def: 'mason' }] })
+    expect(botChoice(s)).toEqual({ type: 'playCard', card: 'x1' })
+    // Without the reduction, 2 materials buy nothing: Build is discarded.
+    const plain = withPlayer(s, { hand: [{ id: 'x1', def: 'starter-build' }] })
+    expect(botChoice(plain)).toEqual({ type: 'discardCard', card: 'x1' })
+  })
+
+  it('plays Gather off a node when gather.offNodeAmount gives materials (row 67)', () => {
+    const base = started()
+    const s = withPlayer(
+      { ...base, config: { ...base.config, gather: { ...base.config.gather, offNodeAmount: 1 } } },
+      { materials: 3, hand: [{ id: 'x1', def: 'starter-gather' }] },
+    )
+    expect(botChoice(s)).toEqual({ type: 'playCard', card: 'x1' })
+  })
+
   it('buys the cheapest upgrade during a Build on the base', () => {
     const s = withPlayer(
       started({ active: { kind: 'build', buildsLeft: 1, costReduction: 0, level: 1 } }),
