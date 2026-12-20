@@ -621,6 +621,7 @@ describe('Combat card effects (7.8 step 5)', () => {
     let s = atCards(['scout'], ['Sword'])
     s = applyAction(s, { type: 'playCard', card: 'x0' }).state
     expect(s.exchange!.dice).toHaveLength(2)
+    expect(s.exchange!.dice[1]!.kept).toBe(false)
     expect(s.players[0]!.dice).toBe(1)
   })
 

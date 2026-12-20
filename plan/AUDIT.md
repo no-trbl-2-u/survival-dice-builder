@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 690, cloud tick)
+
+Pass 689 pinned two `botChoice` Prepare picks in `policy.test.ts` (d7ad672). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 9 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 2 commits ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `combat/cardEffects.ts`, which no pass had mutated, against the engine, bot and sim suites. Of 22 mutations, 4 survived. Three are equivalent: the "No exchange in progress" throws in `updateExchange` and `applyBottomEffect` (every caller runs inside an exchange; Combat card plays are legal only at an exchange step) and the numbered reroll's `e.dice.length > 0` step guard (an exchange always holds at least 1 die). One is real: the "+1 die" effect adding its die with `kept: true` passed every test, though the /play dice tray would then show the new die as kept and offer "Release" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The "+1 die" test in `api.test.ts` now pins the added die as not kept, and the mutant dies.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the "+1 die" card's added die could enter kept, and no test notices
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #746
+
 # Site audit — 2026-12-20 (pass 689, cloud tick)
 
 Pass 689 pinned two `botChoice` Prepare picks in `policy.test.ts`. No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 8 commits and about 21 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 1 commit ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/bot/src/policy.ts`, the default and turtle bot behind every sim run, which no pass had mutated. Of 49 mutations run against the engine, bot, content and sim suites (and the web tests that load the bot), 17 survived. Fifteen are equivalent: the 0 health fallbacks in the Tower and target picks and the damage fallback in the dice rank (every enemy and Skill exists), the missing-card fallback (every hand card has a def), the returnStarter and replaceSkill picks (`legalActions` offers nothing else then), the Build guard (buy and build actions come only with an active Build), the Move exchange guard and the enemy-hex filter (`legalActions` offers no move during an exchange and none into an enemy, 6.9), the closest-step sort (every move is to a neighbour, so every closer step is 1 closer), the turtle start and turtle Base tile filter (the centre comes first in `baseHexes`, and a step toward the centre from the Base tile stays on it), the kept check on a Blank (the bot keeps only non-Blank dice), and the Prepare engage range (no card has an engage top). Two are real: the on-base Build pick ignored the card's `costReduction` (Mason with 2 materials would be discarded though it pays for Training I), and a Gather off a node scored 0 when `gather.offNodeAmount` gives materials but a `> 0` cut would discard it (row 67) (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `policy.test.ts` now pins both, and both mutants die.
