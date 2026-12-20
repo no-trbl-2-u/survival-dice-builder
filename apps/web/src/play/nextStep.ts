@@ -68,22 +68,22 @@ export function nextStep(state: GameState, legal: readonly Action[]): NextStep {
         : ''
     return step(
       state.phase === 'combat' ? 'Combat' : 'Prepare',
-      `Move: click a highlighted hex (${hexesLeft} movement left), or stop moving${costly}`,
+      `Click a highlighted hex to move (${hexesLeft} movement left), or stop moving${costly}`,
     )
   }
   if (state.active?.kind === 'build') {
-    if (has('buyUpgrade')) return step('Prepare', 'Build: buy a base upgrade, or stop building')
+    if (has('buyUpgrade')) return step('Prepare', 'Buy a base upgrade, or stop building')
     const { buildsLeft, level } = state.active
     if (!has('build'))
       return step(
         'Prepare',
         onBase(state) && upgradesInReach(state, level).length === 0
-          ? 'Build: no upgrade left here that this Build card can buy, so stop building'
-          : 'Build: not enough materials for anything here, so stop building',
+          ? 'No upgrade left here that this Build card can buy, so stop building'
+          : 'Not enough materials to build anything here, so stop building',
       )
     return step(
       'Prepare',
-      `Build: click a highlighted hex (${buildsLeft} ${buildsLeft === 1 ? 'build' : 'builds'} left), or stop building`,
+      `Click a highlighted hex to build (${buildsLeft} ${buildsLeft === 1 ? 'build' : 'builds'} left), or stop building`,
     )
   }
   if (state.phase === 'combat' && state.config.combat.model === 'engage')

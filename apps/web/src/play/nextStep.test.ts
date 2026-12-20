@@ -42,7 +42,7 @@ describe('nextStep', () => {
     const placed = applyAction(start, { type: 'placeFigure', q: 0, r: 0 }).state
     const combat = { ...placed, phase: 'combat' as const, active: null, exchange: null }
     expect(nextStep(combat, []).step).toBe(cardStepText(config, 'engage'))
-    expect(nextStep(combat, []).step).toMatch(/or discard it$/)
+    expect(nextStep(combat, []).step).toMatch(/^Play or discard each card\. /)
     const must = {
       ...combat,
       config: { ...config, rulings: { ...config.rulings, mandatoryPlays: true } },
@@ -105,7 +105,7 @@ describe('nextStep', () => {
       players: placed.players.map((p) => ({ ...p, materials: 50 })),
     } as const
     const legal = legalActions(building)
-    expect(nextStep(building, legal).step).toBe('Build: buy a base upgrade, or stop building')
+    expect(nextStep(building, legal).step).toBe('Buy a base upgrade, or stop building')
     expect(bannerActions(legal).map((a) => a.type)).toContain('buyUpgrade')
   })
 
@@ -121,11 +121,11 @@ describe('nextStep', () => {
       }) as const
     const bought = building(50, ['shop-1', 'training-1'])
     expect(nextStep(bought, legalActions(bought)).step).toBe(
-      'Build: no upgrade left here that this Build card can buy, so stop building',
+      'No upgrade left here that this Build card can buy, so stop building',
     )
     const poor = building(0, [])
     expect(nextStep(poor, legalActions(poor)).step).toBe(
-      'Build: not enough materials for anything here, so stop building',
+      'Not enough materials to build anything here, so stop building',
     )
     // Off the base no upgrade is ever in reach, so the line is about materials, not upgrades.
     const away = {
@@ -133,7 +133,7 @@ describe('nextStep', () => {
       players: bought.players.map((p) => ({ ...p, materials: 0, hex: { q: 3, r: -3 } })),
     }
     expect(nextStep(away, []).step).toBe(
-      'Build: not enough materials for anything here, so stop building',
+      'Not enough materials to build anything here, so stop building',
     )
   })
 
@@ -144,10 +144,10 @@ describe('nextStep', () => {
     const building = (buildsLeft: number) =>
       ({ ...placed, active: { kind: 'build', buildsLeft, costReduction: 0, level: 1 } }) as const
     expect(nextStep(building(2), legal).step).toBe(
-      'Build: click a highlighted hex (2 builds left), or stop building',
+      'Click a highlighted hex to build (2 builds left), or stop building',
     )
     expect(nextStep(building(1), legal).step).toBe(
-      'Build: click a highlighted hex (1 build left), or stop building',
+      'Click a highlighted hex to build (1 build left), or stop building',
     )
   })
 
@@ -167,11 +167,11 @@ describe('nextStep', () => {
       config: { ...config, combat: { ...config.combat, moveCostNextToEnemy: 2 } },
     }
     expect(nextStep(surcharge, legalActions(surcharge)).step).toBe(
-      'Move: click a highlighted hex (1 movement left), or stop moving. ' +
+      'Click a highlighted hex to move (1 movement left), or stop moving. ' +
         'A hex next to an enemy costs 2 movement, more than you have left',
     )
     expect(nextStep(moving, legalActions(moving)).step).toBe(
-      'Move: click a highlighted hex (1 movement left), or stop moving',
+      'Click a highlighted hex to move (1 movement left), or stop moving',
     )
   })
 

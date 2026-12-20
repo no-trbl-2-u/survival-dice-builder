@@ -710,11 +710,15 @@ describe('rule text from config', () => {
   it('card step: the discard choice follows rulings.mandatoryPlays under both models', () => {
     expect(cardStepText(base, 'exchange')).toBe('Play or discard each card in your hand')
     expect(cardStepText(base, 'engage')).toBe(
-      'Play each card: Engage (roll to attack from where you stand), another option or discard it',
+      'Play or discard each card. Engage rolls to attack from where you stand',
     )
     const must = With((c) => ({ ...c, rulings: { ...c.rulings, mandatoryPlays: true } }))
     expect(cardStepText(must, 'exchange')).toBe('Play each card in your hand')
-    expect(cardStepText(must, 'engage')).not.toMatch(/discard/)
+    expect(cardStepText(must, 'engage')).toBe(
+      'Play each card. Engage rolls to attack from where you stand',
+    )
+    // The banner prints "Combat:" before this line, so it carries no label and colon of its own.
+    for (const c of [base, must]) expect(cardStepText(c, 'engage')).not.toMatch(/:/)
   })
 
   it('target order: nearest structure first, pull distance, tie-break only for ties (9.3)', () => {

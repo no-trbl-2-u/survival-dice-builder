@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /play — the next-step banner still puts two colons in one line during a Move, a Build and every Combat turn
-- pass: 84 (commit 53821b1)
-- viewport: desktop
-- category: voice
-- observation: The banner prints the phase with a colon, then a step text that starts with its own label and colon. The pass fixing "Player 2:" (issue #443) removed the co-op case only.
-- evidence: `apps/web/src/play/NextStepBanner.tsx:27` "<strong>{phase}:</strong> {step}"; `apps/web/src/play/nextStep.ts:71` gives "Prepare: Move: click a highlighted hex (3 movement left), or stop moving"; `nextStep.ts:86` "Prepare: Build: click a highlighted hex ..."; `packages/content/src/ruleText.ts:572` gives "Combat: Play each card: Engage (roll to attack from where you stand) ...".
-- suggested fix: Drop the inner label from the step texts ("Prepare: Click a highlighted hex to move (3 movement left), or stop moving"; "Combat: Play each card. Engage rolls to attack from where you stand ...") and pin them in the nextStep test.
-- source: web-fetch
-
 ### [LOW] /play — Base health shows in two panel headings, written two ways, and the Players heading packs five numbers into one h2
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -145,6 +136,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — the next-step banner still puts two colons in one line during a Move, a Build and every Combat turn
+- pass: 84 (commit 53821b1)
+- viewport: desktop
+- category: voice
+- observation: The banner prints the phase with a colon, then a step text that starts with its own label and colon. The pass fixing "Player 2:" (issue #443) removed the co-op case only.
+- evidence: `apps/web/src/play/NextStepBanner.tsx:27` "<strong>{phase}:</strong> {step}"; `apps/web/src/play/nextStep.ts:71` gives "Prepare: Move: click a highlighted hex (3 movement left), or stop moving"; `nextStep.ts:86` "Prepare: Build: click a highlighted hex ..."; `packages/content/src/ruleText.ts:572` gives "Combat: Play each card: Engage (roll to attack from where you stand) ...".
+- suggested fix: Drop the inner label from the step texts ("Prepare: Click a highlighted hex to move (3 movement left), or stop moving"; "Combat: Play each card. Engage rolls to attack from where you stand ...") and pin them in the nextStep test.
+- source: web-fetch
+- issue: #740
+- fixed: (this commit)
 
 ### [x] [MED] /play — the New run panel and the game screen never link the home page, where the round and the cards are explained
 - pass: 84 (commit 53821b1)

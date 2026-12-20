@@ -5,6 +5,26 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-20 (pass 683, cloud tick)
+
+Pass 682 linked the home page from the /play New run panel (6064d32). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 2 commits and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 10 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's LOW row: the next-step banner prints the phase and a colon, then a step text with its own label and colon ("Prepare: Move: click ...", "Prepare: Build: click ...", "Combat: Play each card: Engage ...") (impact 3, ease 7: 2.1; the voice-category row is the oldest cheapest external-critique item not waiting for /oversight). The Move and Build step texts in `nextStep.ts` now start with the instruction ("Click a highlighted hex to move (3 movement left), or stop moving"; "Click a highlighted hex to build (2 builds left), or stop building"; "Buy a base upgrade, or stop building"), and `cardStepText` for an engagement Combat reads "Play or discard each card. Engage rolls to attack from where you stand" (or "Play each card. ..." when every card must be played). `nextStep.test.ts` and `ruleText.test.ts` pin the new lines, and a 6.2 test checks the engage line has no colon. Next in line: the other LOW pass 84 rows (base health in two headings, the miniature limit tooltip, the debug console intro).
+
+## Top 5 findings (scored)
+
+### [x] [2.1] external-critique: the next-step banner puts two colons in one line during Move, Build and Combat
+- category: external-critique
+- impact: 3
+- ease: 7
+- next: drop the inner label from the step texts in `nextStep.ts` and `ruleText.ts`
+- issue: #740
+- fixed: (this commit)
+
+### [ ] [1.8] external-critique: the /debug intro never says the console plays 1 player, and "It" reads as the log line
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: reword the intro in `DebugPage.tsx` to "The console always plays 1 player under the standard rules, not a config saved on the Config page."
+
 # Site audit — 2026-12-20 (pass 682, cloud tick)
 
 Pass 681 pinned the ids of two defenses built in a row (53821b1), and critique pass 84 followed (9585716). No issues wait for triage and no issue carries loop:do. Critique pass 84 ran 1 commit and under 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 53 ran 9 commits and under 48 hours ago, so its window is shut. The top open finding is critique pass 84's MED row: the /play New run panel links only the Config page, while what a player starts with and how a round goes are on the home page (impact 6, ease 9: 5.4, times 1.5 for the external-critique MED bias: 8.1). The panel now has a line under the goal paragraph, "New here? The home page explains what you start with and how a round goes.", with "home page" linked to /, pinned in `StartPanel.test.tsx`. Next in line: the LOW pass 84 rows (the double colon in the next-step banner, base health in two headings, the miniature limit tooltip, the debug console intro).
