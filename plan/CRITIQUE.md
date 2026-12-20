@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-19 at commit 53821b1
-> Pass count: 84
+> Last pass: 2026-12-20 at commit fc891db
+> Pass count: 85
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /play — the hand panel's h2 holds the whole status line (halves up, deck and discard counts) and changes on every card played
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: a11y
+- observation: Heading navigation reads a long string joined by a dash and middle dots, and it changes each time a card is played. The Base and Players headings were cut down for the same reason. The phase bar's "Tiles left 7 ·" also keeps its middle dot in the text, so a screen reader reads it.
+- evidence: `apps/web/src/play/Hand.tsx:28-32` `{whose(state)} hand —{' '}{up === 'top' ? 'top halves up (Prepare)' : 'bottom halves up (Combat)'} · deck{' '}{p.deck.length} · discard {p.discard.length}`; `apps/web/src/play/PhaseBar.tsx:44` `<span>Tiles left {state.tileDeck.length} ·</span>`.
+- suggested fix: Make the h2 "Your hand" / "Player 2's hand", move the halves and counts into a paragraph under it, and mark the phase bar separator aria-hidden.
+- source: web-fetch
+
+### [MED] /play — the New run panel's Combat select is described by a hint of about 270 words
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: a11y
+- observation: The Combat select's aria-describedby points at a hint that joins the full engagement rules, the enemy move rule and the siege rule. A screen reader reads all of it each time the select gets focus, and on screen it is one long grey block under the form.
+- evidence: `apps/web/src/play/StartPanel.tsx:38` `${COMBAT_LEAD[combat]} ${combatText(config, combat, defaultContent)} ${enemyMoveText(config)} ${siegeText(defaultContent)}`; the select has `aria-describedby="combat-hint"`, the paragraph `<p id="combat-hint">`.
+- suggested fix: Describe the select with one short sentence per choice, and put the full rules behind a details element or the home page link the panel already has.
+- source: web-fetch
+
+### [LOW] /play — the first screen's banner says "Setup", but the phase bar names only Prepare and Combat
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: comprehension
+- observation: At the start of a run the next-step banner opens "Setup:", while the phase bar lists only Prepare and Combat and marks neither. The home page's round steps also name only Prepare and Combat. A new player cannot match the banner to the bar.
+- evidence: `apps/web/src/play/nextStep.ts:45-47` step 'Setup', "Click a highlighted base hex to place your figure"; `apps/web/src/play/PhaseBar.tsx:5-8` PHASES = Prepare, Combat.
+- suggested fix: Show a Setup entry in the phase bar while the phase is setup (or mark Prepare as next), so bar and banner name the same step.
+- source: web-fetch
+
+### [LOW] / — the Repair and Exchanges list after the round steps has no lead-in
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: comprehension
+- observation: Right after the Prepare and Combat steps comes a two-item list ("Repair:", "Exchanges:") with no lead-in. Repair is a Combat card option and Exchanges is a second Combat model, but the list reads as more round steps or as the start of the next list, which has its own lead-in ("On the board, every round:").
+- evidence: `apps/web/src/home/HomePage.tsx:65-75` `<ul className={styles.board}>` with no label; `:76` `<p id="home-board">On the board, every round:</p>`.
+- suggested fix: Move the Repair sentence into the Combat step and give the Exchanges note its own lead-in (for example "Another Combat, for playtests:").
+- source: web-fetch
+
+### [LOW] / and /play — the siege and first Engage sentences run to 44 and 42 words
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: voice
+- observation: The bearings voice is ASD-STE100 (20 words per instruction, 25 per description). The siege sentence and the first Engage sentence each pack a bracket and a colon list into one sentence. Both show on the home page and in the /play start panel hint.
+- evidence: `packages/content/src/ruleText.ts:520` "When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (a Barricade first, then a Tower, then the base), even when it is next to a player too: a grunt deals 1 damage, an elite 3."; `:413` "Play a card's Engage option (on Move and Gather) to start an engagement, even with no enemy near: roll your dice from where you stand, and each enemy next to you rolls its enemy dice (a grunt rolls 1, an elite 2)."
+- suggested fix: Split each at the bracket and the colon into 2-3 short sentences, keeping the words the rest of the site uses.
+- source: web-fetch
+
+### [LOW] /play — the default Combat banner ends its first sentence with a full stop and its second without, and says Engage "rolls to attack"
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: voice
+- observation: Every other banner line has no full stop; this one has two sentences, the first stopped. "Engage rolls to attack" also differs from the home page, where Engage starts an engagement "even with no enemy near".
+- evidence: `packages/content/src/ruleText.ts:572` `${discard ? 'Play or discard each card' : 'Play each card'}. Engage rolls to attack from where you stand`; `:413` "to start an engagement, even with no enemy near".
+- suggested fix: One line with the home page's verb: "Play or discard each card; Engage starts an engagement where you stand".
+- source: web-fetch
 
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
