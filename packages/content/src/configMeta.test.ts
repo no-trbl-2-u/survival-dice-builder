@@ -37,6 +37,29 @@ describe('config metadata (rule 18.1)', () => {
     ])
   })
 
+  it('checks fields behind a default, a null option, or a list, and help and rule each', () => {
+    const entry = (path: string) => defaultConfigMeta[path]!
+    const broken = {
+      ...defaultConfigMeta,
+      'clock.forcedRevealEvery': { ...entry('clock.forcedRevealEvery'), range: undefined },
+      'combat.engage.hitDamage': { ...entry('combat.engage.hitDamage'), range: undefined },
+      'player.starterSkills': { ...entry('player.starterSkills'), source: undefined },
+      'combat.model': { ...entry('combat.model'), options: { engage: 'Engagements' } },
+      miniatureLimit: { ...entry('miniatureLimit'), rule: undefined },
+      'experience.firstStep': { ...entry('experience.firstStep'), help: undefined },
+    }
+    expect(configMetaProblems(broken, defaultContent.config).sort()).toEqual(
+      [
+        'clock.forcedRevealEvery: no slider range',
+        'combat.engage.hitDamage: no slider range',
+        'player.starterSkills: no source for its choices',
+        'combat.model: no phrase for "exchange"',
+        'miniatureLimit: no help or rule',
+        'experience.firstStep: no help or rule',
+      ].sort(),
+    )
+  })
+
   it('names the roll limit for engagements, as Spec v2 7.8 step 3 does', () => {
     expect(defaultConfigMeta['combat.maxRolls']).toMatchObject({
       label: 'Rolls per engagement',
@@ -141,5 +164,6 @@ describe('config metadata (rule 18.1)', () => {
     expect(metaFor(['deck', 'presets', 0, 'cards'])?.path).toBe('deck.presets')
     expect(metaFor('combat.moveCostNextToEnemy')?.entry.rule).toBe('6.9')
     expect(metaFor('nothing.here')).toBeNull()
+    expect(metaFor('miniatureLimit')?.path).toBe('miniatureLimit')
   })
 })

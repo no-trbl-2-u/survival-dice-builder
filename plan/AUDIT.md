@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 700, cloud tick)
+
+Pass 699 pinned a Move kept off another player's figure (c07a704). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 9 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 13 commits and about 32 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/content/src/configMeta.ts`, the check behind `config.meta.json` (every config path has a label, help, rules section, slider range, choice source and option phrases), which no pass had mutated. Of 18 mutations run against the content tests and the /config and /decisions tests, 8 survived. One is equivalent: `loadMeta` not throwing on problems (the first test already asserts the default metadata has none). Seven are real: the check could stop unwrapping `.nullable()` fields (`clock.forcedRevealEvery`), `.default()` fields (`combat.model`) or `.default()` groups (`combat.engage`), treat a list of ids (`player.starterSkills`) as needing no source, drop either half of "no help or rule", and `metaFor` could skip a top-level path, and every test still passed; the only broken-entry test touched plain fields with both help and rule gone (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `configMeta.test.ts` now breaks one entry behind each wrapper, one field missing only its rule and one only its help, and looks up `metaFor('miniatureLimit')`; all 7 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the config help check could skip wrapped fields, and no test notices
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #756
+
 # Site audit — 2026-12-21 (pass 699, cloud tick)
 
 Pass 698 pinned /credits register rows with spaces around them (0b3d15f). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 8 commits and about 17 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 12 commits and about 27 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/engine/src/movement/move.ts`, the Move step rules, which no pass had mutated. Of 19 mutations run against the engine, bot and sim suites and the /play tests, 4 survived. Three are equivalent: `nextToEnemy` also counting an enemy on the hex itself (its only caller, `moveCost`, is reached only for hexes `legalMoves` has already cleared of enemies), `blockedByFigure` also counting the mover's own figure (`legalMoves` asks only about neighbouring hexes, and a knocked-out player returning is not a placed player), and `stepsOutOfReach` listing its unlimited moves without the card's Blink flag (cost does not change which hexes an unlimited budget reaches). One is real: `legalMoves` dropping its `blockedByFigure` check passed every test, though rule 3.8 keeps a Move off another player's figure; the only 3.8 tests covered setup placement and knockout returns (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `world.test.ts` now pins a 2-player Move that is not offered the other figure's hex, and is with figuresPerHex 2, and the mutant dies.
