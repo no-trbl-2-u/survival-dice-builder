@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / and /play — the siege and first Engage sentences run to 44 and 42 words
-- pass: 85 (commit fc891db)
-- viewport: desktop
-- category: voice
-- observation: The bearings voice is ASD-STE100 (20 words per instruction, 25 per description). The siege sentence and the first Engage sentence each pack a bracket and a colon list into one sentence. Both show on the home page and in the /play start panel hint.
-- evidence: `packages/content/src/ruleText.ts:520` "When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (a Barricade first, then a Tower, then the base), even when it is next to a player too: a grunt deals 1 damage, an elite 3."; `:413` "Play a card's Engage option (on Move and Gather) to start an engagement, even with no enemy near: roll your dice from where you stand, and each enemy next to you rolls its enemy dice (a grunt rolls 1, an elite 2)."
-- suggested fix: Split each at the bracket and the colon into 2-3 short sentences, keeping the words the rest of the site uses.
-- source: web-fetch
-
 ### [LOW] /play — the default Combat banner ends its first sentence with a full stop and its second without, and says Engage "rolls to attack"
 - pass: 85 (commit fc891db)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / and /play — the siege and first Engage sentences run to 44 and 42 words
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: voice
+- observation: The bearings voice is ASD-STE100 (20 words per instruction, 25 per description). The siege sentence and the first Engage sentence each pack a bracket and a colon list into one sentence. Both show on the home page and in the /play start panel hint.
+- evidence: `packages/content/src/ruleText.ts:520` "When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (a Barricade first, then a Tower, then the base), even when it is next to a player too: a grunt deals 1 damage, an elite 3."; `:413` "Play a card's Engage option (on Move and Gather) to start an engagement, even with no enemy near: roll your dice from where you stand, and each enemy next to you rolls its enemy dice (a grunt rolls 1, an elite 2)."
+- suggested fix: Split each at the bracket and the colon into 2-3 short sentences, keeping the words the rest of the site uses.
+- source: web-fetch
+- issue: #752
+- fixed: (this commit); siege now reads "...hits one of them, even when next to a player. It hits a Barricade first, then a Tower, then the base. A grunt deals 1 damage, an elite 3." (24, 10 and 7 words); Engage reads "...even with no enemy near. You roll your dice from where you stand, and each enemy next to you rolls its enemy dice. A grunt rolls 1, an elite 2." ruleText.test.ts pins each sentence at 25 words or fewer
 
 ### [x] [LOW] / — the Repair and Exchanges list after the round steps has no lead-in
 - pass: 85 (commit fc891db)

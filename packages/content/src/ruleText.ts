@@ -410,7 +410,8 @@ export function combatText(
   const dice = enemyDiceText(content)
   const holders = engageCardNames(config, content)
   return (
-    `Play a card's Engage option${holders ? ` (on ${holders})` : ''} to start an engagement, even with no enemy near: roll your dice from where you stand, and each enemy next to you rolls its enemy dice${dice ? ` (${dice})` : ''}. ` +
+    `Play a card's Engage option${holders ? ` (on ${holders})` : ''} to start an engagement, even with no enemy near. ` +
+    `You roll your dice from where you stand, and each enemy next to you rolls its enemy dice.${dice ? ` ${dice.charAt(0).toUpperCase()}${dice.slice(1)}.` : ''} ` +
     'A Skill can hit any enemy within its range, not only the enemies next to you. ' +
     `${rollsText(config)} ` +
     'Put your dice on your Skills one at a time. ' +
@@ -517,7 +518,7 @@ export function siegeText(content: Enemies): string {
         `${withArticle(e.name.toLowerCase())}${i === 0 ? ` deals ${e.siege} damage` : ` ${e.siege}`}`,
     )
     .join(', ')
-  return `When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (a Barricade first, then a Tower, then the base), even when it is next to a player too: ${damage}.`
+  return `When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them, even when next to a player. It hits a Barricade first, then a Tower, then the base.${damage ? ` ${damage.charAt(0).toUpperCase()}${damage.slice(1)}.` : ''}`
 }
 
 /**

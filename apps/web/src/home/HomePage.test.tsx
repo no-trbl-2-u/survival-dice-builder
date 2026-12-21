@@ -149,7 +149,7 @@ describe('HomePage', () => {
     const items = [...container.querySelectorAll('li')].map((li) => li.textContent ?? '')
     const combat = items.find((text) => text.startsWith('Combat:'))
     expect(combat).toMatch(/ When Combat ends, each enemy next to a Barricade/)
-    expect(combat).toMatch(/a grunt deals 1 damage, an elite 3\./)
+    expect(combat).toMatch(/the base\. A grunt deals 1 damage, an elite 3\./)
   })
 
   it('states the player count and knockout from config', () => {

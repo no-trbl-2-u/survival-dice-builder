@@ -520,14 +520,14 @@ describe('rule text from config', () => {
 
   it('Combat: each model has its own text; enemy dice come from each record (Spec v2 9.6)', () => {
     expect(combatText(base, 'engage', defaultContent)).toMatch(
-      /^Play a card's Engage option \(on Move and Gather\) to start an engagement, even with no enemy near: roll your dice from where you stand, and each enemy next to you rolls its enemy dice \(a grunt rolls 1, an elite 2\)\. A Skill can hit any enemy within its range, not only the enemies next to you\. /,
+      /^Play a card's Engage option \(on Move and Gather\) to start an engagement, even with no enemy near\. You roll your dice from where you stand, and each enemy next to you rolls its enemy dice\. A grunt rolls 1, an elite 2\. A Skill can hit any enemy within its range, not only the enemies next to you\. /,
     )
     const elite = {
       cards: [],
       enemies: { enemies: [{ ...defaultContent.enemies.enemies[1]!, dice: 3 }] },
     }
     expect(combatText(base, 'engage', elite)).toMatch(
-      /each enemy next to you rolls its enemy dice \(an elite rolls 3\)\. /,
+      /each enemy next to you rolls its enemy dice\. An elite rolls 3\. /,
     )
     expect(combatText(base, 'engage', elite)).toMatch(
       /^Play a card's Engage option to start an engagement/,
@@ -617,10 +617,16 @@ describe('rule text from config', () => {
 
   it("siege: when Combat ends, structures take each enemy record's siege damage (7.10-7.12)", () => {
     expect(siegeText(defaultContent)).toBe(
-      'When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them (a Barricade first, then a Tower, then the base), even when it is next to a player too: a grunt deals 1 damage, an elite 3.',
+      'When Combat ends, each enemy next to a Barricade, a Tower or the base hits one of them, even when next to a player. It hits a Barricade first, then a Tower, then the base. A grunt deals 1 damage, an elite 3.',
     )
     const elite = { enemies: { enemies: [{ ...defaultContent.enemies.enemies[1]!, siege: 5 }] } }
-    expect(siegeText(elite)).toMatch(/: an elite deals 5 damage\.$/)
+    expect(siegeText(elite)).toMatch(/the base\. An elite deals 5 damage\.$/)
+    const words = (text: string) =>
+      text.split(/(?<=\.) /).map((sentence) => sentence.split(' ').length)
+    expect(Math.max(...words(siegeText(defaultContent)))).toBeLessThanOrEqual(25)
+    expect(
+      Math.max(...words(combatText(base, 'engage', defaultContent)).slice(0, 3)),
+    ).toBeLessThanOrEqual(25)
   })
 
   it('defenses: each cost, health, and effect from defenses.json, a Tower kill paying its builder by enemy, and the no enemy entering any defense hex, and the base health (Table 7, 12.3, 8.2, 9.8)', () => {
