@@ -42,7 +42,7 @@ describe('nextStep', () => {
     const placed = applyAction(start, { type: 'placeFigure', q: 0, r: 0 }).state
     const combat = { ...placed, phase: 'combat' as const, active: null, exchange: null }
     expect(nextStep(combat, []).step).toBe(cardStepText(config, 'engage'))
-    expect(nextStep(combat, []).step).toMatch(/^Play or discard each card\. /)
+    expect(nextStep(combat, []).step).toMatch(/^Play or discard each card; /)
     const must = {
       ...combat,
       config: { ...config, rulings: { ...config.rulings, mandatoryPlays: true } },

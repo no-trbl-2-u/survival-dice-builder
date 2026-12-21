@@ -570,7 +570,7 @@ export function cardStepText(config: GameConfig, model: GameConfig['combat']['mo
   const discard = !config.rulings.mandatoryPlays
   if (model === 'exchange')
     return discard ? 'Play or discard each card in your hand' : 'Play each card in your hand'
-  return `${discard ? 'Play or discard each card' : 'Play each card'}. Engage rolls to attack from where you stand`
+  return `${discard ? 'Play or discard each card' : 'Play each card'}; Engage starts an engagement where you stand`
 }
 
 /** Each tie-break target as the order sentence names it: "a player, then a Tower, ...". */

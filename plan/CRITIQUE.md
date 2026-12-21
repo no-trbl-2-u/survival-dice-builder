@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /play — the default Combat banner ends its first sentence with a full stop and its second without, and says Engage "rolls to attack"
-- pass: 85 (commit fc891db)
-- viewport: desktop
-- category: voice
-- observation: Every other banner line has no full stop; this one has two sentences, the first stopped. "Engage rolls to attack" also differs from the home page, where Engage starts an engagement "even with no enemy near".
-- evidence: `packages/content/src/ruleText.ts:572` `${discard ? 'Play or discard each card' : 'Play each card'}. Engage rolls to attack from where you stand`; `:413` "to start an engagement, even with no enemy near".
-- suggested fix: One line with the home page's verb: "Play or discard each card; Engage starts an engagement where you stand".
-- source: web-fetch
-
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — the default Combat banner ends its first sentence with a full stop and its second without, and says Engage "rolls to attack"
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: voice
+- observation: Every other banner line has no full stop; this one has two sentences, the first stopped. "Engage rolls to attack" also differs from the home page, where Engage starts an engagement "even with no enemy near".
+- evidence: `packages/content/src/ruleText.ts:572` `${discard ? 'Play or discard each card' : 'Play each card'}. Engage rolls to attack from where you stand`; `:413` "to start an engagement, even with no enemy near".
+- suggested fix: One line with the home page's verb: "Play or discard each card; Engage starts an engagement where you stand".
+- source: web-fetch
+- issue: #753
+- fixed: (this commit); the engagement Combat banner now reads "Play or discard each card; Engage starts an engagement where you stand" (or "Play each card; ..." under mandatory plays): one line with no full stop, and the home page's verb. ruleText.test.ts pins no full stop and the shared verb; nextStep.test.ts follows
 
 ### [x] [LOW] / and /play — the siege and first Engage sentences run to 44 and 42 words
 - pass: 85 (commit fc891db)

@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 697, cloud tick)
+
+Pass 696 split the siege and first Engage sentences at the bracket and the colon (68abbc3). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 6 commits and about 14 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 10 commits and about 24 hours ago, so its window is shut. The MED critique rows left all wait for /oversight. The top open row is the pass 85 LOW: the default /play engagement Combat banner stopped its first sentence but not its second, and said Engage "rolls to attack" where the home page says it starts an engagement (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `cardStepText` now gives one line with no full stop and the home page's verb: "Play or discard each card; Engage starts an engagement where you stand". `ruleText.test.ts` pins the line, no full stop and the shared verb; `nextStep.test.ts` follows. Every Pending critique row left waits for /oversight.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the default /play Combat banner mixes full stops and says Engage "rolls to attack"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #753
+
 # Site audit — 2026-12-21 (pass 696, cloud tick)
 
 Pass 695 led the home page's Repair and Exchanges list in as more on Combat (cac9b9e). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 5 commits and about 6 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 9 commits and about 17 hours ago, so its window is shut. The MED critique rows left all wait for /oversight. The top open row is the pass 85 LOW: the siege and first Engage sentences ran to 44 and 42 words against the 25-word description limit (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). `siegeText` and `combatText` now split each at the bracket and the colon: no sentence is over 24 words. They read on /, the /play start panel Combat hint, the /config Combat model help and the playtest kit (`docs/playtests/PROTOCOL.md` regenerated). `ruleText.test.ts` pins the wording and the 25-word cap; `HomePage.test.tsx` follows.

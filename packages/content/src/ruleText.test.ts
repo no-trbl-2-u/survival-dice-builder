@@ -716,15 +716,21 @@ describe('rule text from config', () => {
   it('card step: the discard choice follows rulings.mandatoryPlays under both models', () => {
     expect(cardStepText(base, 'exchange')).toBe('Play or discard each card in your hand')
     expect(cardStepText(base, 'engage')).toBe(
-      'Play or discard each card. Engage rolls to attack from where you stand',
+      'Play or discard each card; Engage starts an engagement where you stand',
     )
     const must = With((c) => ({ ...c, rulings: { ...c.rulings, mandatoryPlays: true } }))
     expect(cardStepText(must, 'exchange')).toBe('Play each card in your hand')
     expect(cardStepText(must, 'engage')).toBe(
-      'Play each card. Engage rolls to attack from where you stand',
+      'Play each card; Engage starts an engagement where you stand',
     )
     // The banner prints "Combat:" before this line, so it carries no label and colon of its own.
     for (const c of [base, must]) expect(cardStepText(c, 'engage')).not.toMatch(/:/)
+    // One line like every other banner step: no full stop, and Engage uses the home page's verb.
+    for (const c of [base, must]) {
+      expect(cardStepText(c, 'engage')).not.toMatch(/\./)
+      expect(combatText(c, 'engage', defaultContent)).toContain('to start an engagement')
+      expect(cardStepText(c, 'engage')).toContain('Engage starts an engagement')
+    }
   })
 
   it('target order: nearest structure first, pull distance, tie-break only for ties (9.3)', () => {
