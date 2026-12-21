@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /play — the first screen's banner says "Setup", but the phase bar names only Prepare and Combat
-- pass: 85 (commit fc891db)
-- viewport: desktop
-- category: comprehension
-- observation: At the start of a run the next-step banner opens "Setup:", while the phase bar lists only Prepare and Combat and marks neither. The home page's round steps also name only Prepare and Combat. A new player cannot match the banner to the bar.
-- evidence: `apps/web/src/play/nextStep.ts:45-47` step 'Setup', "Click a highlighted base hex to place your figure"; `apps/web/src/play/PhaseBar.tsx:5-8` PHASES = Prepare, Combat.
-- suggested fix: Show a Setup entry in the phase bar while the phase is setup (or mark Prepare as next), so bar and banner name the same step.
-- source: web-fetch
-
 ### [LOW] / — the Repair and Exchanges list after the round steps has no lead-in
 - pass: 85 (commit fc891db)
 - viewport: desktop
@@ -145,6 +136,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — the first screen's banner says "Setup", but the phase bar names only Prepare and Combat
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: comprehension
+- observation: At the start of a run the next-step banner opens "Setup:", while the phase bar lists only Prepare and Combat and marks neither. The home page's round steps also name only Prepare and Combat. A new player cannot match the banner to the bar.
+- evidence: `apps/web/src/play/nextStep.ts:45-47` step 'Setup', "Click a highlighted base hex to place your figure"; `apps/web/src/play/PhaseBar.tsx:5-8` PHASES = Prepare, Combat.
+- suggested fix: Show a Setup entry in the phase bar while the phase is setup (or mark Prepare as next), so bar and banner name the same step.
+- source: web-fetch
+- issue: #750
+- fixed: (this commit)
 
 ### [x] [MED] /play — the New run panel's Combat select is described by a hint of about 270 words
 - pass: 85 (commit fc891db)

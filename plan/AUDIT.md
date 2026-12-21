@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 694, cloud tick)
+
+Pass 693 described the /play Combat select with one short sentence (0e2d499). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 3 commits and about 3 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 7 commits and about 14 hours ago, so its window is shut. The top open row is the pass 85 LOW: the first /play banner says "Setup", but the phase bar names only Prepare and Combat and marks neither (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The phase bar now shows a Setup entry, filled and marked current, while the players place their figures; it leaves the bar once Prepare starts. `PhaseBar.test.tsx` and the /play e2e pin both.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: the first /play banner says "Setup" but the phase bar names only Prepare and Combat
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #750
+
+### [ ] [2.4] external-critique: the / Repair and Exchanges list has no lead-in
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: move Repair into the Combat step; give Exchanges its own lead-in
+
 # Site audit — 2026-12-21 (pass 693, cloud tick)
 
 Pass 692 cut the /play hand heading to whose hand it is (cc5630f). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 1 commit and about 2 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 6 commits ago, so its window is shut. The top row is the pass 85 MED: the /play New run Combat select was described by a hint of about 270 words (the full Combat rules, the enemy move rule and the siege), which a screen reader read on each focus (impact 6, ease 5: 3.0, x1.5 = 4.5). The select is now described by one short sentence per choice, and the full rules sit under it in a details element, "How Combat plays with this choice". `StartPanel.test.tsx` and the a11y e2e pin both.

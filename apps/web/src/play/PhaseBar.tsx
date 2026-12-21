@@ -2,6 +2,8 @@ import { miniatureLimitText } from '@survival/content'
 import type { GameState } from '@survival/engine'
 import styles from './Play.module.css'
 
+const SETUP = { id: 'setup', label: 'Setup' } as const
+
 const PHASES = [
   { id: 'prepare', label: 'Prepare' },
   { id: 'combat', label: 'Combat' },
@@ -10,7 +12,9 @@ const PHASES = [
 type Props = Readonly<{ state: GameState }>
 
 /**
- * Round, the 2 phases (the current one filled and marked), and the board counters: tiles
+ * Round, the 2 phases (the current one filled and marked), with a Setup entry before them
+ * while the players place their figures, so the bar names the same step as the next-step
+ * banner, and the board counters: tiles
  * left and enemy miniatures on the map against the miniature limit (rule 10.5). The enemy
  * counter is a toggle that opens the limit's rule sentence, so touch, keyboard and screen
  * reader users can read it, not only mouse users through a tooltip. The arrow
@@ -27,7 +31,7 @@ export function PhaseBar({ state }: Props) {
         </strong>
       ) : null}
       <ol className={styles.phases} aria-label="Phases">
-        {PHASES.map((p) => {
+        {(state.phase === 'setup' ? [SETUP, ...PHASES] : PHASES).map((p) => {
           const current = state.phase === p.id
           return (
             <li

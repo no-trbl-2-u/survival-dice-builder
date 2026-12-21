@@ -205,6 +205,9 @@
   background: var(--color-surface);
 }
 
+.setup {
+  border-color: var(--color-border);
+}
 .prepare {
   border-color: var(--phase-prepare);
 }
@@ -212,6 +215,13 @@
   border-color: var(--phase-combat);
 }
 
+.current.setup {
+  background: var(--color-text);
+  color: var(--color-surface);
+  box-shadow:
+    var(--bevel),
+    0 2px 4px rgb(0 0 0 / 0.3);
+}
 .current.prepare {
   background: var(--phase-prepare);
   color: var(--on-phase);

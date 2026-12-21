@@ -21,6 +21,7 @@ test('/play: start hex, a reveal off the map edge, the Prepare hands, and 1 Comb
   const bar = page.getByTestId('phase-bar')
   const banner = page.getByTestId('next-step')
   await expect(banner).toContainText('Setup: Click a highlighted base hex')
+  await expect(bar.getByRole('listitem').first()).toHaveText('▶ Setup')
 
   // Setup: the base-centre hex on the map is a button.
   await page
