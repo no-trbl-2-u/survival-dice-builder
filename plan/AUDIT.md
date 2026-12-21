@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 699, cloud tick)
+
+Pass 698 pinned /credits register rows with spaces around them (0b3d15f). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 8 commits and about 17 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 12 commits and about 27 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/engine/src/movement/move.ts`, the Move step rules, which no pass had mutated. Of 19 mutations run against the engine, bot and sim suites and the /play tests, 4 survived. Three are equivalent: `nextToEnemy` also counting an enemy on the hex itself (its only caller, `moveCost`, is reached only for hexes `legalMoves` has already cleared of enemies), `blockedByFigure` also counting the mover's own figure (`legalMoves` asks only about neighbouring hexes, and a knocked-out player returning is not a placed player), and `stepsOutOfReach` listing its unlimited moves without the card's Blink flag (cost does not change which hexes an unlimited budget reaches). One is real: `legalMoves` dropping its `blockedByFigure` check passed every test, though rule 3.8 keeps a Move off another player's figure; the only 3.8 tests covered setup placement and knockout returns (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `world.test.ts` now pins a 2-player Move that is not offered the other figure's hex, and is with figuresPerHex 2, and the mutant dies.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: a Move could step onto another player's figure, and no test notices
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #755
+
 # Site audit — 2026-12-21 (pass 698, cloud tick)
 
 Pass 697 gave the /play Combat banner one line with the home page's Engage verb (bdf72e9). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 7 commits and about 14 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 11 commits and about 23 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/credits/credits.ts`, the ASSETS.md parser behind /credits, which no pass had mutated. Of 20 mutations run against the credits tests and the prerender test, 8 survived. Six are equivalent: the CRLF split (every cell is trimmed, so a `\r` never reaches one), the `text.trim()` in `parseAttribution` (its only caller passes a trimmed cell), dropping the regex's `$` (the optional tail takes the rest of a one-line cell either way), the icons group as "not textures" and the textures group as "contains textures" (the register has only `assets/icons/` and `assets/textures/` rows, and the "losing none" test catches a third folder), and `found` versus `top` in `commonLicense` (one exists iff the other does). Two are real: dropping the line trim before `startsWith('|')`, or the trim in `cells` before the outer pipes are cut, passed every test, though ASSETS.md is hand-formatted (prettier skips `*.md`), so an indented asset row or a font row with a trailing space would drop off /credits (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `credits.test.ts` now pins an asset row with spaces on both sides and a font row with trailing spaces, both still credited, and both mutants die.

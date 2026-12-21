@@ -329,6 +329,27 @@ describe('figures on the Base tile (3.8, row 16)', () => {
     expect(spots).toHaveLength(6)
     expect(spots).not.toContain('0,0')
   })
+
+  it("3.8 a Move cannot step onto another player's figure; with figuresPerHex 2 it can", () => {
+    const moving = (c: typeof config) => {
+      const s = createGame(c, 1, defaultContent, { players: 2 })
+      const first = applyAction(s, { type: 'placeFigure', q: 0, r: 0 }).state
+      const both = applyAction(first, { type: 'placeFigure', q: 0, r: 1 }).state
+      return noSpawns({
+        ...both,
+        enemies: [],
+        phase: 'prepare' as const,
+        current: 0,
+        active: { kind: 'move' as const, hexesLeft: 1, ignoreEnemyCost: false },
+      })
+    }
+    const crowded = moving(config)
+    expect(crowded.players[1]!.hex).toEqual({ q: 0, r: 1 })
+    expect(moves(crowded)).not.toContain('0,1')
+    expect(moves(crowded)).toContain('1,0')
+    const roomy = moving({ ...config, rulings: { ...config.rulings, figuresPerHex: 2 } })
+    expect(moves(roomy)).toContain('0,1')
+  })
 })
 
 describe('Gather (6.7, Table 1, core loop v2)', () => {
