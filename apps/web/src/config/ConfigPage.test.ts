@@ -85,4 +85,23 @@ describe('SundialDaysEditor', () => {
     expect(html).toContain('Day 7: Blood Moon (1 extra elite)')
     expect(html).toContain('Day 2: Raid<')
   })
+
+  it('labels each day field on screen and says grunts, not enemies (critique pass 86)', () => {
+    const days = defaultContent.config.calendar!.sundial.days
+    const html = renderToStaticMarkup(
+      createElement(SundialDaysEditor, { groupA11y: {}, value: days, onChange: () => {} }),
+    )
+    for (const text of [
+      '<label>Name<input',
+      '<label>Grunts at each spawn node<input',
+      '<label>Elites at each elite spawn node<input',
+      '<label>Extra elites<input',
+      '<label>Boon<select',
+    ]) {
+      expect(html).toContain(text)
+    }
+    expect(html).toContain('aria-label="Day 1: grunts at each spawn node"')
+    expect(html).toContain('aria-label="Day 8: extra elites"')
+    expect(html).not.toContain('enemies at each')
+  })
 })

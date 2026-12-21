@@ -1232,7 +1232,7 @@ describe('player copy drops the serial comma', () => {
     )
     expect(defaultConfigMeta['draft.everyNRounds']?.help).toContain('rounds 2, 4, 6 and so on.')
     expect(defaultConfigMeta['calendar.sundial.days']?.help).toContain(
-      'elite spawn node, extra elites and a boon (Respite or Harvest).',
+      'grunts at each spawn node, elites at each elite spawn node, extra elites and a boon (Respite or Harvest).',
     )
     const lists = Object.values(defaultConfigMeta)
       .map((e) => e.help ?? '')

@@ -598,8 +598,9 @@ const BOONS: readonly (readonly [SundialDay['boon'], string])[] = [
 ]
 
 /**
- * Sundial days, in order: each day's caption (its place, name and what sets it apart), name,
- * enemies per node, extra elites, and boon.
+ * Sundial days, in order: each day's caption (its place, name and what sets it apart), then its
+ * name, grunts at each spawn node, elites at each elite spawn node, extra elites and boon, each
+ * under a visible label (critique pass 86).
  */
 export function SundialDaysEditor(
   props: Readonly<{
@@ -612,9 +613,9 @@ export function SundialDaysEditor(
     props.onChange(props.value.map((day, i) => (i === d ? { ...day, ...next } : day)))
   const asCount = (raw: string) => (raw.trim() === '' ? (raw as unknown as number) : Number(raw))
   const counts = [
-    ['grunts', 'enemies at each spawn node'],
-    ['elites', 'elites at each elite spawn node'],
-    ['extraElites', 'extra elites'],
+    ['grunts', 'Grunts at each spawn node'],
+    ['elites', 'Elites at each elite spawn node'],
+    ['extraElites', 'Extra elites'],
   ] as const
   return (
     <ol {...props.groupA11y} className={styles.presets}>
@@ -623,33 +624,41 @@ export function SundialDaysEditor(
           <span className={styles.dayName}>
             Day {d + 1}: {sundialDayText(day)}
           </span>
-          <input
-            type="text"
-            aria-label={`Day ${d + 1}: name`}
-            value={day.name}
-            onChange={(e) => update(d, { name: e.target.value })}
-          />
-          {counts.map(([key, words]) => (
+          <label>
+            Name
             <input
-              key={key}
-              type="number"
-              min={0}
-              aria-label={`Day ${d + 1}: ${words}`}
-              value={String(day[key])}
-              onChange={(e) => update(d, { [key]: asCount(e.target.value) })}
+              type="text"
+              aria-label={`Day ${d + 1}: name`}
+              value={day.name}
+              onChange={(e) => update(d, { name: e.target.value })}
             />
+          </label>
+          {counts.map(([key, words]) => (
+            <label key={key}>
+              {words}
+              <input
+                type="number"
+                min={0}
+                aria-label={`Day ${d + 1}: ${words.toLowerCase()}`}
+                value={String(day[key])}
+                onChange={(e) => update(d, { [key]: asCount(e.target.value) })}
+              />
+            </label>
           ))}
-          <select
-            aria-label={`Day ${d + 1}: boon`}
-            value={day.boon}
-            onChange={(e) => update(d, { boon: e.target.value as SundialDay['boon'] })}
-          >
-            {BOONS.map(([id, words]) => (
-              <option key={id} value={id}>
-                {words}
-              </option>
-            ))}
-          </select>
+          <label>
+            Boon
+            <select
+              aria-label={`Day ${d + 1}: boon`}
+              value={day.boon}
+              onChange={(e) => update(d, { boon: e.target.value as SundialDay['boon'] })}
+            >
+              {BOONS.map(([id, words]) => (
+                <option key={id} value={id}>
+                  {words}
+                </option>
+              ))}
+            </select>
+          </label>
         </li>
       ))}
     </ol>

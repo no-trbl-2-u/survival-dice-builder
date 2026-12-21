@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the Sundial days number boxes have no visible labels, and their screen-reader labels call grunts "enemies"
-- pass: 86 (commit 3d9a452)
-- viewport: desktop
-- category: a11y
-- observation: Each Sundial day shows a caption, a name box, three bare number boxes and a boon select. Nothing on screen says what the three numbers are; only the aria-labels name them. Those labels and the field help say "enemies" for grunts, while the elite box and the rest of /config say grunt and elite.
-- evidence: `apps/web/src/config/ConfigPage.tsx:614-618` `['grunts', 'enemies at each spawn node'], ['elites', 'elites at each elite spawn node'], ['extraElites', 'extra elites']`, used only as `aria-label` (line 637); `packages/content/data/config.meta.json` "Sundial days" help "The days of the Sundial in order: enemies at each spawn node and elite spawn node, extra elites and a boon (Respite or Harvest)."
-- suggested fix: Give the three number boxes a visible label or column header ("Grunts at each spawn node", "Elites at each elite spawn node", "Extra elites") and say "grunts" instead of "enemies" in the labels and the help.
-- source: web-fetch
-
 ### [MED] /debug — Copy replay says to paste into a bug report, but nothing on the site loads that replay back
 - pass: 86 (commit 3d9a452)
 - viewport: desktop
@@ -163,6 +154,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the Sundial days number boxes have no visible labels, and their screen-reader labels call grunts "enemies"
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: a11y
+- observation: Each Sundial day shows a caption, a name box, three bare number boxes and a boon select. Nothing on screen says what the three numbers are; only the aria-labels name them. Those labels and the field help say "enemies" for grunts, while the elite box and the rest of /config say grunt and elite.
+- evidence: `apps/web/src/config/ConfigPage.tsx:614-618` `['grunts', 'enemies at each spawn node'], ['elites', 'elites at each elite spawn node'], ['extraElites', 'extra elites']`, used only as `aria-label` (line 637); `packages/content/data/config.meta.json` "Sundial days" help "The days of the Sundial in order: enemies at each spawn node and elite spawn node, extra elites and a boon (Respite or Harvest)."
+- suggested fix: Give the three number boxes a visible label or column header ("Grunts at each spawn node", "Elites at each elite spawn node", "Extra elites") and say "grunts" instead of "enemies" in the labels and the help.
+- source: web-fetch
+- issue: #758
+- fixed: (this commit); each Sundial day field now sits under a visible label (Name, Grunts at each spawn node, Elites at each elite spawn node, Extra elites, Boon), the screen-reader labels say grunts, and the Sundial days help reads "grunts at each spawn node, elites at each elite spawn node, extra elites and a boon". ConfigPage.test.ts pins the labels; ruleText.test.ts follows the help
 
 ### [x] [LOW] /play — the default Combat banner ends its first sentence with a full stop and its second without, and says Engage "rolls to attack"
 - pass: 85 (commit fc891db)

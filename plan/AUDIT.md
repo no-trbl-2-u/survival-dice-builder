@@ -5,6 +5,43 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 702, cloud tick)
+
+Critique pass 86 ran at 3d9a452 (e169d36) and filed 6 rows: 2 MED, 4 LOW. No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 1 commit ago). No build plan phase is pending (35 is blocked). Expand pass 54 ran 16 commits and about 24 hours ago, so its window is shut. The two MED rows score highest under the external-critique MED bias. The /config Sundial days row wins: its three number boxes had no visible label and their screen-reader labels and the help said "enemies" for grunts (impact 5, ease 8: 4.0, x1.5 bias: 6.0). The /debug Copy replay row follows (impact 5, ease 6: 3.0, x1.5: 4.5); it needs the replay in the run-file format.
+
+## Top 5 findings (scored)
+
+### [x] [6.0] external-critique: /config Sundial day number boxes have no visible labels and say "enemies" for grunts
+- category: external-critique
+- impact: 5
+- ease: 8
+- next: shipped this pass
+- issue: #758
+
+### [ ] [4.5] external-critique: /debug Copy replay cannot be loaded back anywhere on the site
+- category: external-critique
+- impact: 5
+- ease: 6
+- next: copy the replay in the /play run-file format and say it loads through Load a run file
+
+### [ ] [2.7] external-critique: /config Health on return help writes "one third"; the rule line writes "1/3"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "1/3" and "1/4" in the help
+
+### [ ] [2.7] external-critique: /config Sundial lap help does not say it counts rounds apart from the ring of days
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: one sentence in the Sundial lap help
+
+### [ ] [2.4] external-critique: /debug Autoplay stopped at the 5000-action limit looks like a finished step
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: add a limit-reached branch to the step status line
+
 # Site audit — 2026-12-21 (pass 701, cloud tick)
 
 Pass 700 pinned the config help check behind defaults, null options and id lists (2ad8224). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 10 commits and about 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 14 commits and about 34 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/play/run.ts`, the /play run reducer (start, step, replay, undo), which no pass had mutated. Of 13 mutations run against the /play tests, 6 survived. Three are equivalent: the `step` default time as 0 instead of the last time (a clock that goes backwards adds 0 and keeps the later time), dropping the "Prepare" check on a new round, and reading the base health before the action instead of after it (a probe of 40 seeds, first and last legal action, found that the round only ever advances into Prepare and that no action that closes a round changes the base health). Three are real: `recordGap` given the phase or round after the action, or a fixed decision name, passed every test, though the run export carries the time by the phase, decision and round the player was deciding in, and the sim playtest report reads it (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `run.test.ts` now steps the action that closes round 1 and pins its 250 ms on the phase before it, its action type and round 1, with nothing on round 2; all 3 mutants die.
