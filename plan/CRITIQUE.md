@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-20 at commit fc891db
-> Pass count: 85
+> Last pass: 2026-12-21 at commit 3d9a452
+> Pass count: 86
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the Sundial days number boxes have no visible labels, and their screen-reader labels call grunts "enemies"
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: a11y
+- observation: Each Sundial day shows a caption, a name box, three bare number boxes and a boon select. Nothing on screen says what the three numbers are; only the aria-labels name them. Those labels and the field help say "enemies" for grunts, while the elite box and the rest of /config say grunt and elite.
+- evidence: `apps/web/src/config/ConfigPage.tsx:614-618` `['grunts', 'enemies at each spawn node'], ['elites', 'elites at each elite spawn node'], ['extraElites', 'extra elites']`, used only as `aria-label` (line 637); `packages/content/data/config.meta.json` "Sundial days" help "The days of the Sundial in order: enemies at each spawn node and elite spawn node, extra elites and a boon (Respite or Harvest)."
+- suggested fix: Give the three number boxes a visible label or column header ("Grunts at each spawn node", "Elites at each elite spawn node", "Extra elites") and say "grunts" instead of "enemies" in the labels and the help.
+- source: web-fetch
+
+### [MED] /debug — Copy replay says to paste into a bug report, but nothing on the site loads that replay back
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: The Engine console copies `{ seed, actions }` for a bug report. The console has no load control, and /play's Load a run file rejects the copied JSON (no version, no config), so a reported replay cannot be reproduced on the site.
+- evidence: `apps/web/src/debug/DebugPage.tsx:114` `JSON.stringify({ seed: run.seed, actions: run.actions })`; intro "Copy replay copies the seed and every action, to paste into a bug report"; `apps/web/src/play/exportRun.ts:73` importRun accepts only `version` 3 or 4.
+- suggested fix: Copy the replay in the /play run-file format (version, config, seed, actions) and say in the intro that it loads through Load a run file on /play.
+- source: web-fetch
+
+### [LOW] /config — "Sundial lap" counts rounds apart from the 8-day ring the Event Calendar help describes
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: The Event Calendar help calls the Sundial "a ring of 8 days" where "each lap adds 1", so a lap reads as one trip round the ring. But "Sundial lap" is its own field (2 to 16 rounds) and the engine counts laps from it alone, so at any value other than 8 a lap ends partway round the ring.
+- evidence: `config.meta.json` Event Calendar help "Sundial: a ring of 8 days ... each lap adds 1 to every grunt or elite count above 0"; "Sundial lap" help "One lap of the Sundial lasts this many rounds.", range [2, 16]; `packages/engine/src/enemies/calendar.ts:62-63` two separate counters.
+- suggested fix: Say in the "Sundial lap" help that it counts rounds separately from the ring of days (8 by default: one trip round the ring).
+- source: web-fetch
+
+### [LOW] /config — Fewest and Most players go up to 6, but the help does not say the written rules stop at 4 or what spawns at 5-6
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: The player range sliders allow 1 to 6 and /play then offers 5 and 6 players. The help does not say rule 1.5 is 1 to 4 players, and "Spawns scale with players" gives counts only up to 4 players, though the engine spawns 3 at 5-6.
+- evidence: `config.meta.json` "players.max" help "The largest player count a new run allows.", range [1, 6]; `spec/01-spec-v2-rules.md` "1.5 The game is for 1 to 4 players."; "Spawns scale with players" help "(1 for 1-2 players, 2 for 3-4)"; `packages/engine/src/enemies/spawning.ts:79` `Math.ceil(state.players.length / 2)`.
+- suggested fix: Add "4 (default): as in the written rules." to the Most players help and "3 for 5-6" to both count lists in the spawn scaling help.
+- source: web-fetch
+
+### [LOW] /config — Health on return help writes "one third" and "one quarter"; the rule line writes "1/3" and "1/4"
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: voice
+- observation: The knockout return-health help spells the shares as words. With those values saved, the rule line under the field and the /play New run panel print "1/3" and "1/4", so one setting reads two ways.
+- evidence: `config.meta.json` "knockout.returnHealthDivisor" help "1: full health. 3: one third. 4: one quarter."; `packages/content/src/ruleText.ts:16` share() returns `` `1/${divisor}` ``.
+- suggested fix: Use one form in both places, for example "1/3" and "1/4" in the help.
+- source: web-fetch
+
+### [LOW] /debug — Autoplay that stops at the 5000-action limit looks the same as a finished step
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: Autoplay stops after 5000 actions, but the status line has no branch for the limit, so a stalled bot run gives no sign that it was cut off.
+- evidence: `apps/web/src/debug/DebugPage.tsx:33` `AUTOPLAY_LIMIT = 5000`; `apps/web/src/debug/stepStatus.ts:29` `Autoplay: ${plural(step.actions, 'action')}. ${where}` with no limit-reached branch.
+- suggested fix: When Autoplay applied the full limit and the run has not ended, add "Stopped at the 5000-action limit." to the status line.
+- source: web-fetch
 
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
