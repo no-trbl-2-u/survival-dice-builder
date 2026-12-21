@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 693, cloud tick)
+
+Pass 692 cut the /play hand heading to whose hand it is (cc5630f). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 1 commit and about 2 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 6 commits ago, so its window is shut. The top row is the pass 85 MED: the /play New run Combat select was described by a hint of about 270 words (the full Combat rules, the enemy move rule and the siege), which a screen reader read on each focus (impact 6, ease 5: 3.0, x1.5 = 4.5). The select is now described by one short sentence per choice, and the full rules sit under it in a details element, "How Combat plays with this choice". `StartPanel.test.tsx` and the a11y e2e pin both.
+
+## Top 5 findings (scored)
+
+### [x] [4.5] external-critique: the /play New run Combat select is described by a hint of about 270 words
+- category: external-critique
+- impact: 6
+- ease: 5
+- next: shipped this pass
+- issue: #749
+
+### [ ] [2.4] external-critique: the first /play banner says "Setup" but the phase bar names only Prepare and Combat
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: show a Setup entry in the phase bar during setup
+
 # Site audit — 2026-12-20 (pass 692, cloud tick)
 
 Pass 691 pinned `buildLevel` reading a Build card in play (fc891db). Critique pass 85 then ran (827477d) and filed 6 rows. No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 0 commits ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 5 commits ago, so its window is shut. Two of the new pass 85 rows are MED and take the oversight bias (external-critique MED x1.5). The /play hand heading held the whole status line (halves up, deck and discard counts) and changed on every card played; the phase bar's tile count kept a spoken middle dot (impact 6, ease 8: 4.8, x1.5 = 7.2). The Combat select's 270-word hint ranks second (impact 6, ease 5: 3.0, x1.5 = 4.5). The hand h2 now reads only "Your hand" / "Player 2's hand", the halves and counts sit in a paragraph under it, and the phase bar dot is aria-hidden. `Hand.test.tsx` and `PhaseBar.test.tsx` pin both.

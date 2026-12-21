@@ -24,18 +24,21 @@ export type CombatModel = 'exchange' | 'engage'
 /** The Combat choice names, shared with /config. */
 const COMBAT_LABEL = defaultConfigMeta['combat.model']?.options ?? {}
 
-/** The lead of each Combat choice's line. */
-const COMBAT_LEAD: Record<CombatModel, string> = {
-  engage: 'Engagements:',
+/**
+ * The one short sentence that describes the Combat select for each choice (critique pass 85).
+ * A screen reader reads it on each focus, so the full rules stay out of it.
+ */
+const COMBAT_SHORT: Record<CombatModel, string> = {
+  engage: "Engagements: a card's Engage option starts an engagement where you stand.",
   exchange: 'Exchanges: the older Combat, kept for playtests.',
 }
 
 /**
- * One line per Combat choice: how a Combat plays under it in this config, how far enemies move
- * at each Combat (both choices move them), and the siege, from `ruleText`.
+ * The full rules for each Combat choice: how a Combat plays under it in this config, how far
+ * enemies move at each Combat (both choices move them), and the siege, from `ruleText`.
  */
-function combatHint(config: GameConfig, combat: CombatModel): string {
-  return `${COMBAT_LEAD[combat]} ${combatText(config, combat, defaultContent)} ${enemyMoveText(config)} ${siegeText(defaultContent)}`
+function combatRules(config: GameConfig, combat: CombatModel): string {
+  return `${combatText(config, combat, defaultContent)} ${enemyMoveText(config)} ${siegeText(defaultContent)}`
 }
 
 /** Every player count the config allows, fewest first. */
@@ -150,8 +153,12 @@ export function StartPanel({
         The same seed and the same choices give the same game.
       </p>
       <p id="combat-hint" className={styles.muted}>
-        {combatHint(config, combat)}
+        {COMBAT_SHORT[combat]}
       </p>
+      <details className={styles.muted} data-testid="combat-rules">
+        <summary>How Combat plays with this choice</summary>
+        <p>{combatRules(config, combat)}</p>
+      </details>
       <div className={styles.muted}>
         <ConfigChanges config={config} changes={changes} updated={updated} reviewHref="/config" />
         {changes.length === 0 ? (

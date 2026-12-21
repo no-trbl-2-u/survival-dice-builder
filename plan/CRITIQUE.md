@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /play — the New run panel's Combat select is described by a hint of about 270 words
-- pass: 85 (commit fc891db)
-- viewport: desktop
-- category: a11y
-- observation: The Combat select's aria-describedby points at a hint that joins the full engagement rules, the enemy move rule and the siege rule. A screen reader reads all of it each time the select gets focus, and on screen it is one long grey block under the form.
-- evidence: `apps/web/src/play/StartPanel.tsx:38` `${COMBAT_LEAD[combat]} ${combatText(config, combat, defaultContent)} ${enemyMoveText(config)} ${siegeText(defaultContent)}`; the select has `aria-describedby="combat-hint"`, the paragraph `<p id="combat-hint">`.
-- suggested fix: Describe the select with one short sentence per choice, and put the full rules behind a details element or the home page link the panel already has.
-- source: web-fetch
-
 ### [LOW] /play — the first screen's banner says "Setup", but the phase bar names only Prepare and Combat
 - pass: 85 (commit fc891db)
 - viewport: desktop
@@ -154,6 +145,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /play — the New run panel's Combat select is described by a hint of about 270 words
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: a11y
+- observation: The Combat select's aria-describedby points at a hint that joins the full engagement rules, the enemy move rule and the siege rule. A screen reader reads all of it each time the select gets focus, and on screen it is one long grey block under the form.
+- evidence: `apps/web/src/play/StartPanel.tsx:38` `${COMBAT_LEAD[combat]} ${combatText(config, combat, defaultContent)} ${enemyMoveText(config)} ${siegeText(defaultContent)}`; the select has `aria-describedby="combat-hint"`, the paragraph `<p id="combat-hint">`.
+- suggested fix: Describe the select with one short sentence per choice, and put the full rules behind a details element or the home page link the panel already has.
+- source: web-fetch
+- issue: #749
+- fixed: (this commit)
 
 ### [x] [MED] /play — the hand panel's h2 holds the whole status line (halves up, deck and discard counts) and changes on every card played
 - pass: 85 (commit fc891db)

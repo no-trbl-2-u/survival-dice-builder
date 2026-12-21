@@ -93,12 +93,18 @@ test('/play: the start panel says what a run is and what the seed does', async (
   )
   const combat = panel.getByRole('combobox', { name: /Combat/ })
   await expect(combat).toHaveAccessibleDescription(
-    /Engagements: Play a card's Engage option \(on Move and Gather\) to start an engagement, even with no enemy near: roll your dice from where you stand, and each enemy next to you rolls its enemy dice/,
+    "Engagements: a card's Engage option starts an engagement where you stand.",
+  )
+  const rules = panel.getByTestId('combat-rules')
+  await rules.getByText('How Combat plays with this choice').click()
+  await expect(rules).toContainText(
+    "Play a card's Engage option (on Move and Gather) to start an engagement",
   )
   await combat.selectOption('exchange')
   await expect(combat).toHaveAccessibleDescription(
-    /In each exchange you draw a new hand, roll, play cards/,
+    'Exchanges: the older Combat, kept for playtests.',
   )
+  await expect(rules).toContainText('In each exchange you draw a new hand, roll, play cards')
   await expect(panel).not.toContainText('Spec v1')
 })
 

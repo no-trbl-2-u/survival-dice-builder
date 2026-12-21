@@ -30,19 +30,35 @@ describe('StartPanel', () => {
     // The select is labelled Combat, so the hint starts with the rule, not a second "Combat:".
     expect(hint()).toMatch(/^Engagements: /)
     fireEvent.change(screen.getByLabelText(/Combat/), { target: { value: 'exchange' } })
-    expect(hint()).toMatch(/^Exchanges: the older Combat, kept for playtests\./)
+    expect(hint()).toBe('Exchanges: the older Combat, kept for playtests.')
     expect(hint()).not.toMatch(/written rules/)
+  })
+
+  it('describes the Combat select with one short sentence and puts the full rules in a details element (critique pass 85)', () => {
+    const { container } = panel()
+    const select = within(container).getByLabelText(/Combat/)
+    expect(select.getAttribute('aria-describedby')).toBe('combat-hint')
+    const hint = () => container.querySelector('#combat-hint')?.textContent ?? ''
+    const rules = () => within(container).getByTestId('combat-rules')
+    for (const value of ['engage', 'exchange']) {
+      fireEvent.change(select, { target: { value } })
+      expect(hint().split(/\s+/).length).toBeLessThanOrEqual(20)
+      expect(rules().tagName).toBe('DETAILS')
+      expect(rules().contains(container.querySelector('#combat-hint'))).toBe(false)
+    }
+    expect(within(rules()).getByText('How Combat plays with this choice').tagName).toBe('SUMMARY')
+    expect(rules().textContent).toMatch(/In each exchange you draw a new hand/)
   })
 
   it('says how far enemies move at each Combat, from the saved config, under both choices (7.5, critique pass 43)', () => {
     const base = defaultContent.config
     const { container } = panel({ ...base, combat: { ...base.combat, enemyMoveHexes: 1 } })
-    const hint = () => container.querySelector('#combat-hint')?.textContent ?? ''
+    const rules = () => within(container).getByTestId('combat-rules').textContent ?? ''
     const move =
       'At each Combat, before the spawn nodes and elite spawn nodes spawn, each enemy, oldest first, moves up to 1 hex toward its target and stops next to it.'
-    expect(hint()).toContain(move)
+    expect(rules()).toContain(move)
     fireEvent.change(within(container).getByLabelText(/Combat/), { target: { value: 'exchange' } })
-    expect(hint()).toContain(move)
+    expect(rules()).toContain(move)
   })
 
   it('says how a round turns over before a run, so Prepare has an end too (5.1, critique pass 43)', () => {
