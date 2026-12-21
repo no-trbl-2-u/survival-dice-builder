@@ -59,6 +59,34 @@ describe('step', () => {
     expect(run.state.round).toBe(3)
     expect(run.baseCurve).toHaveLength(run.state.phase === 'prepare' ? 3 : 2)
   })
+
+  it('puts the time spent deciding on the phase, decision and round the player decided in', () => {
+    let run = newRun(config, 3, 1, 0)
+    let i = 0
+    while (legalActions(run.state)[0] && i++ < 2000) {
+      const action = legalActions(run.state)[0]!
+      const before = run.state
+      const after = applyAction(before, action).state
+      if (after.round > before.round) {
+        // The action that closes round 1: the next state is round 2's Prepare.
+        expect(before.phase).not.toBe(after.phase)
+        const at = run.timing.lastAt + 250
+        const next = step(run, action, at)
+        expect(next.timing.byPhase[before.phase]).toBe(
+          (run.timing.byPhase[before.phase] ?? 0) + 250,
+        )
+        expect(next.timing.byPhase[after.phase] ?? 0).toBe(run.timing.byPhase[after.phase] ?? 0)
+        expect(next.timing.byDecision[action.type]).toBe(
+          (run.timing.byDecision[action.type] ?? 0) + 250,
+        )
+        expect(next.timing.byRound['1']).toBe((run.timing.byRound['1'] ?? 0) + 250)
+        expect(next.timing.byRound['2']).toBeUndefined()
+        return
+      }
+      run = step(run, action, run.timing.lastAt + 10)
+    }
+    throw new Error('round 1 never closed')
+  })
 })
 
 describe('replay', () => {

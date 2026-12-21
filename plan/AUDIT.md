@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 701, cloud tick)
+
+Pass 700 pinned the config help check behind defaults, null options and id lists (2ad8224). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 10 commits and about 24 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 14 commits and about 34 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/play/run.ts`, the /play run reducer (start, step, replay, undo), which no pass had mutated. Of 13 mutations run against the /play tests, 6 survived. Three are equivalent: the `step` default time as 0 instead of the last time (a clock that goes backwards adds 0 and keeps the later time), dropping the "Prepare" check on a new round, and reading the base health before the action instead of after it (a probe of 40 seeds, first and last legal action, found that the round only ever advances into Prepare and that no action that closes a round changes the base health). Three are real: `recordGap` given the phase or round after the action, or a fixed decision name, passed every test, though the run export carries the time by the phase, decision and round the player was deciding in, and the sim playtest report reads it (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `run.test.ts` now steps the action that closes round 1 and pins its 250 ms on the phase before it, its action type and round 1, with nothing on round 2; all 3 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: /play run timing could book a decision on the wrong phase or round, and no test notices
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #757
+
 # Site audit — 2026-12-21 (pass 700, cloud tick)
 
 Pass 699 pinned a Move kept off another player's figure (c07a704). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 9 commits and about 22 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 13 commits and about 32 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/content/src/configMeta.ts`, the check behind `config.meta.json` (every config path has a label, help, rules section, slider range, choice source and option phrases), which no pass had mutated. Of 18 mutations run against the content tests and the /config and /decisions tests, 8 survived. One is equivalent: `loadMeta` not throwing on problems (the first test already asserts the default metadata has none). Seven are real: the check could stop unwrapping `.nullable()` fields (`clock.forcedRevealEvery`), `.default()` fields (`combat.model`) or `.default()` groups (`combat.engage`), treat a list of ids (`player.starterSkills`) as needing no source, drop either half of "no help or rule", and `metaFor` could skip a top-level path, and every test still passed; the only broken-entry test touched plain fields with both help and rule gone (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `configMeta.test.ts` now breaks one entry behind each wrapper, one field missing only its rule and one only its help, and looks up `metaFor('miniatureLimit')`; all 7 mutants die.
