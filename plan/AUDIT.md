@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 695, cloud tick)
+
+Pass 694 named Setup in the /play phase bar (cb24d4c). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 4 commits and about 5 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 8 commits and about 15 hours ago, so its window is shut. The MED critique rows left all wait for /oversight. The top open row is the pass 85 LOW: on / the Repair and Exchanges list after the round steps had no lead-in, so it read as more round steps (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). Repair stays in its own item, as critique passes 45 and 55 asked, and the list now has the lead-in "More on Combat:", named to it by aria-labelledby as the board list is. `HomePage.test.tsx` pins the named list and its two items.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: the / Repair and Exchanges list has no lead-in
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #751
+
+### [ ] [2.4] external-critique: the siege and first Engage sentences run to 44 and 42 words
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: split each in ruleText at the bracket and the colon
+
 # Site audit — 2026-12-21 (pass 694, cloud tick)
 
 Pass 693 described the /play Combat select with one short sentence (0e2d499). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 3 commits and about 3 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 7 commits and about 14 hours ago, so its window is shut. The top open row is the pass 85 LOW: the first /play banner says "Setup", but the phase bar names only Prepare and Combat and marks neither (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The phase bar now shows a Setup entry, filled and marked current, while the players place their figures; it leaves the bar once Prepare starts. `PhaseBar.test.tsx` and the /play e2e pin both.

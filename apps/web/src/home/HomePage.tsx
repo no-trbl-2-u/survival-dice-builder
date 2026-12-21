@@ -62,7 +62,8 @@ export function HomePage() {
             <a href={rulesUrl}>written rules</a> (on GitHub).
           </li>
         </ol>
-        <ul className={styles.board}>
+        <p id="home-combat-more">More on Combat:</p>
+        <ul className={styles.board} aria-labelledby="home-combat-more">
           <li>
             <strong>Repair:</strong> {repairText()}
           </li>

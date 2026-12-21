@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defaultContent, miniatureLimitText } from '@survival/content'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { rulesUrl } from '../decisions/Inline.tsx'
 import { headFor, OG_IMAGE } from '../head.ts'
@@ -135,6 +135,13 @@ describe('HomePage', () => {
     expect(items.find((text) => text.startsWith('Exchanges:'))).toBe(
       'Exchanges: The older Combat, kept for playtests. Choose it instead on the Play start panel (one run) or on the Config page (every new run). In each exchange you draw a new hand, roll, play cards and fire Skills. Then each enemy next to you that targets you rolls its enemy dice at you. The exchanges go on until every deck is empty. When the exchanges end, each enemy next to a Barricade, a Tower or the base hits one of them, as in the Combat step.',
     )
+  })
+
+  it('leads the Repair and Exchanges list in as more on Combat, not as more round steps (critique pass 85)', () => {
+    const { container } = render(<HomePage />)
+    const list = within(container).getByRole('list', { name: 'More on Combat:' })
+    const items = [...list.querySelectorAll('li')].map((li) => li.textContent ?? '')
+    expect(items.map((text) => text.split(':')[0])).toEqual(['Repair', 'Exchanges'])
   })
 
   it('says how the base and its defenses take damage when Combat ends', () => {

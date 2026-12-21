@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the Repair and Exchanges list after the round steps has no lead-in
-- pass: 85 (commit fc891db)
-- viewport: desktop
-- category: comprehension
-- observation: Right after the Prepare and Combat steps comes a two-item list ("Repair:", "Exchanges:") with no lead-in. Repair is a Combat card option and Exchanges is a second Combat model, but the list reads as more round steps or as the start of the next list, which has its own lead-in ("On the board, every round:").
-- evidence: `apps/web/src/home/HomePage.tsx:65-75` `<ul className={styles.board}>` with no label; `:76` `<p id="home-board">On the board, every round:</p>`.
-- suggested fix: Move the Repair sentence into the Combat step and give the Exchanges note its own lead-in (for example "Another Combat, for playtests:").
-- source: web-fetch
-
 ### [LOW] / and /play — the siege and first Engage sentences run to 44 and 42 words
 - pass: 85 (commit fc891db)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the Repair and Exchanges list after the round steps has no lead-in
+- pass: 85 (commit fc891db)
+- viewport: desktop
+- category: comprehension
+- observation: Right after the Prepare and Combat steps comes a two-item list ("Repair:", "Exchanges:") with no lead-in. Repair is a Combat card option and Exchanges is a second Combat model, but the list reads as more round steps or as the start of the next list, which has its own lead-in ("On the board, every round:").
+- evidence: `apps/web/src/home/HomePage.tsx:65-75` `<ul className={styles.board}>` with no label; `:76` `<p id="home-board">On the board, every round:</p>`.
+- suggested fix: Move the Repair sentence into the Combat step and give the Exchanges note its own lead-in (for example "Another Combat, for playtests:").
+- source: web-fetch
+- issue: #751
+- fixed: (this commit); Repair stays in its own item (critique pass 45, 55), so the list gets the lead-in "More on Combat:" instead of a move into the Combat step
 
 ### [x] [LOW] /play — the first screen's banner says "Setup", but the phase bar names only Prepare and Combat
 - pass: 85 (commit fc891db)
