@@ -69,6 +69,25 @@ describe('credits', () => {
     expect(assetCredits(text).map((c) => c.asset)).toEqual(['Sword'])
   })
 
+  it('credits register rows with spaces around them (ASSETS.md is hand-formatted)', () => {
+    const assets = [
+      '| Asset | Local path | Source | License | License URL | Attribution | Status | Checked |',
+      '|---|---|---|---|---|---|---|---|',
+      '  | Sword | `assets/icons/dice/sword.svg` | src | CC BY 3.0 | url | Sword by Lorc, game-icons.net | in use | 2026-10-01 |  ',
+    ].join('\n')
+    expect(assetCredits(assets).map((c) => [c.asset, c.path])).toEqual([
+      ['Sword', 'assets/icons/dice/sword.svg'],
+    ])
+    const fonts = [
+      '## Fonts',
+      '| Font | Role | Source | License | License URL |',
+      '|---|---|---|---|---|',
+      '| Bitter | body | src | SIL OFL 1.1 | url |   ',
+      '## Libraries',
+    ].join('\n')
+    expect(fontCredits(fonts).map((f) => [f.font, f.licenseUrl])).toEqual([['Bitter', 'url']])
+  })
+
   it('counts licenses to find the common one, whatever comes first', () => {
     const credit = (license: string) => ({
       asset: license,

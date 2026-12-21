@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-21 (pass 698, cloud tick)
+
+Pass 697 gave the /play Combat banner one line with the home page's Engage verb (bdf72e9). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 7 commits and about 14 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 11 commits and about 23 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `apps/web/src/credits/credits.ts`, the ASSETS.md parser behind /credits, which no pass had mutated. Of 20 mutations run against the credits tests and the prerender test, 8 survived. Six are equivalent: the CRLF split (every cell is trimmed, so a `\r` never reaches one), the `text.trim()` in `parseAttribution` (its only caller passes a trimmed cell), dropping the regex's `$` (the optional tail takes the rest of a one-line cell either way), the icons group as "not textures" and the textures group as "contains textures" (the register has only `assets/icons/` and `assets/textures/` rows, and the "losing none" test catches a third folder), and `found` versus `top` in `commonLicense` (one exists iff the other does). Two are real: dropping the line trim before `startsWith('|')`, or the trim in `cells` before the outer pipes are cut, passed every test, though ASSETS.md is hand-formatted (prettier skips `*.md`), so an indented asset row or a font row with a trailing space would drop off /credits (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `credits.test.ts` now pins an asset row with spaces on both sides and a font row with trailing spaces, both still credited, and both mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /credits parser could drop a register row with spaces around it, and no test notices
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #754
+
 # Site audit — 2026-12-21 (pass 697, cloud tick)
 
 Pass 696 split the siege and first Engage sentences at the bracket and the colon (68abbc3). No issues wait for triage and no issue carries loop:do. Critique pass 85 ran 6 commits and about 14 hours ago, so its window is shut. No build plan phase is pending (35 is blocked). Expand pass 54 ran 10 commits and about 24 hours ago, so its window is shut. The MED critique rows left all wait for /oversight. The top open row is the pass 85 LOW: the default /play engagement Combat banner stopped its first sentence but not its second, and said Engage "rolls to attack" where the home page says it starts an engagement (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `cardStepText` now gives one line with no full stop and the home page's verb: "Play or discard each card; Engage starts an engagement where you stand". `ruleText.test.ts` pins the line, no full stop and the shared verb; `nextStep.test.ts` follows. Every Pending critique row left waits for /oversight.
