@@ -23,6 +23,7 @@ import { PhaseBar } from './PhaseBar.tsx'
 import styles from './Play.module.css'
 import { PlayerPanel } from './PlayerPanel.tsx'
 import { PlayLog } from './PlayLog.tsx'
+import { NewRunButton } from './NewRunButton.tsx'
 import { NextStepBanner } from './NextStepBanner.tsx'
 import { PlayMap } from './PlayMap.tsx'
 import { loadPrefs, savePrefs, type Prefs } from './prefs.ts'
@@ -326,9 +327,10 @@ function Game({ run, dispatch, undoOn, setUndoOn, prefs, setPrefs }: GameProps) 
         <button type="button" onClick={() => downloadRun(run, Date.now())}>
           Save run file
         </button>
-        <button type="button" onClick={() => dispatch({ kind: 'reset' })}>
-          New run
-        </button>
+        <NewRunButton
+          inProgress={state.phase !== 'ended' && run.actions.length > 0}
+          onNewRun={() => dispatch({ kind: 'reset' })}
+        />
         <label>
           <input
             type="checkbox"

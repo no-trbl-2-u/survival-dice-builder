@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /play — the run footer's New run button drops the current run at once, with no confirm
-- pass: 87 (commit d79bd7b)
-- viewport: desktop
-- category: comprehension
-- observation: During a run, New run sits next to Save run file. One click resets to the start panel without asking. The run comes back only through Resume saved run, nothing at the button says so, and the first action of a new run overwrites that autosave. The config reset on the start panel does ask first.
-- evidence: `apps/web/src/play/PlayPage.tsx:329-331` `<button onClick={() => dispatch({ kind: 'reset' })}>New run</button>`; confirm pattern for the config reset in `apps/web/src/play/StartPanel.tsx:166-181`.
-- suggested fix: Ask before leaving a run in progress ("Leave this run? You can resume it from the start panel." with Yes / Keep playing), with the same pattern as the config reset.
-- source: web-fetch
-
 ### [LOW] / — the Exchanges item names the Play start panel and the Config page but links neither
 - pass: 87 (commit d79bd7b)
 - viewport: desktop
@@ -163,6 +154,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /play — the run footer's New run button drops the current run at once, with no confirm
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: comprehension
+- observation: During a run, New run sits next to Save run file. One click resets to the start panel without asking. The run comes back only through Resume saved run, nothing at the button says so, and the first action of a new run overwrites that autosave. The config reset on the start panel does ask first.
+- evidence: `apps/web/src/play/PlayPage.tsx:329-331` `<button onClick={() => dispatch({ kind: 'reset' })}>New run</button>`; confirm pattern for the config reset in `apps/web/src/play/StartPanel.tsx:166-181`.
+- suggested fix: Ask before leaving a run in progress ("Leave this run? You can resume it from the start panel." with Yes / Keep playing), with the same pattern as the config reset.
+- source: web-fetch
+- issue: #767
+- fixed: (this commit); during a run with at least one action, New run asks "Leave this run? You can resume it from the start panel." with Yes, leave this run / Keep playing, the pattern of the config reset. An ended run or a run with no actions still goes at once. NewRunButton.test.tsx pins the ask, Keep playing and the no-run case
 
 ### [x] [LOW] /config — Fewest and Most players go up to 6, but the help does not say the written rules stop at 4 or what spawns at 5-6
 - pass: 86 (commit 3d9a452)

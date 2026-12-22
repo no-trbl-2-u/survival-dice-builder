@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-22 (pass 711, cloud tick)
+
+Pass 710 pinned the Skills v1 odds values, tier dice and the committed odds.json (d79bd7b). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran at 42110d2, this tick's head). No build plan phase is pending (35 is blocked). Expand pass 55 ran 7 commits and about 12 hours ago, so its window is shut. Critique pass 87 filed a MED row: the /play footer's New run button drops a run in progress at once, and the first action of the next run overwrites its autosave (impact 6, ease 7: 4.2; the external-critique MED bias makes it 6.3). It tops the pass 87 LOW rows. New run now asks first during a run with at least one action, as the config reset on the start panel does.
+
+## Top 5 findings (scored)
+
+### [x] [6.3] external-critique: /play New run drops the current run at once, with no confirm
+- category: external-critique
+- impact: 6
+- ease: 7
+- next: shipped this pass
+- issue: #767
+
+### [ ] [1.8] external-critique: / Exchanges item names the Play start panel and the Config page but links neither
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: link both names (pass 87 LOW)
+
+### [ ] [1.8] external-critique: /tiles terrain and site legends have no visible label
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: add visible lead-ins, aria-labelledby at them (pass 87 LOW)
+
 # Site audit — 2026-12-22 (pass 710, cloud tick)
 
 Pass 709 pinned co-op deck shuffles, bought card ids and the minimum player count (44349ab). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 10 commits and about 23 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 5 commits and about 11 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. Every engine module has now had a mutation pass, so this fresh pass mutated `tools/sim/src/skillOdds.ts`, the Skills v1 odds calculator behind `pnpm sim -- odds` and the committed `docs/design/skills-v1/odds.md` and `odds.json`, which no pass had mutated. Of 25 mutations run against the sim suite, 10 died and 15 survived. One more is equivalent: `k <= 0` in place of `k <= 1` in the factorial (0! and 1! are both 1). Fifteen are real: every `skillValue` weight (range 2 and 3, 2 targets for "each", guard 0.6, heal 0.8, 1.0 for an ally and 1.6 for each player, ignored hits 0.8, status stacks, keyword values, the rounding to 1 decimal), the 5-dice rating of an Ultimate, the tier III dice, the expected value's dice index and rounding, and the default of 3 rolls. The tests checked only `fireChance` and the proposal schema, and the CLI test checked only that each row has 6 chances (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `skillOdds.test.ts` now pins `skillValue` for every effect, heal target, status count and keyword, and checks that `oddsTable` over the proposal gives the committed `odds.json` row for row. All 15 mutants die.
