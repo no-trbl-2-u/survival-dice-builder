@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-22 (pass 708, cloud tick)
+
+Pass 707 said on /config that the written rules stop at 4 players and what spawns at 5-6 (f105fec). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 8 commits and about 16 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 2 commits and about 9 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `packages/engine/src/progression/draft.ts`, the Skill draft (10.8, 11.6-11.9), which no pass had mutated. Of 32 mutations run against the engine, bot and sim suites and the /play and /debug tests, 9 survived. Five are equivalent: the `state.draft` guard in `draftDue` and the no-drafter guard in `startDraft` (`roundEndStep` returns first while a draft is open and calls `startDraft` only when `draftDue` holds), offering the pool when `draft.unpicked` is "supply" (only the pool setting fills a pool), checking full slots before the unkept Skills leave in `keepSkill` (that loop touches only the supply and the pool), and `indexOf` in place of `lastIndexOf` in `replaceSkill` (only drafted Skills can be replaced, so either match is a copy of the same Skill). Four are real: `round % everyNRounds === 1` passed every test, because they only used the default of 2, though /config lets the designer set 3; a pool-only draft could give its level as "1" in place of the open Training Ground level; and dropping the `skillToSupply` or `skillReplaced` event passed, though the /play log writes a line for each (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `progression.test.ts` now pins a draft every 3 rounds, the level of a pool-only draft, and the events of a keep and a replace. All 4 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: 4 mutants in the Skill draft (`progression/draft.ts`) survive the tests
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #764
+
 # Site audit — 2026-12-22 (pass 707, cloud tick)
 
 Pass 706 said on /debug when Autoplay stops at its action limit (9b5f29f). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 7 commits and about 14 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 1 commit and about 8 hours ago, so its window is shut. Every remaining row scores below 3.0; with expand's window shut, the cheapest top row ships. The /config Most players help did not say the written rules stop at 4, and the spawn scaling help gave no count for 5-6 players (impact 3, ease 5: 1.5); the help now names the written default and the engine's 3 for 5-6.

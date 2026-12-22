@@ -513,6 +513,12 @@ describe('Skill draft (10.8, 11.6-11.9)', () => {
     expect(draftDue(due({ draftedPlayers: ['p1'] }))).toBe(false)
   })
 
+  it('10.8 with draft.everyNRounds 3 the draft comes on rounds 3 and 6, not 2 or 4', () => {
+    const every3 = { ...config, draft: { ...config.draft, everyNRounds: 3 } }
+    const at = (round: number) => draftDue(due({ round, config: every3 }))
+    expect([2, 3, 4, 5, 6].map(at)).toEqual([false, true, false, false, true])
+  })
+
   it('11.6-11.7 (draft.unpicked "supply") reveal the top 2 Skills, keep 1 for free, the other goes to the bottom', () => {
     const supply = { ...config, draft: { ...config.draft, unpicked: 'supply' as const } }
     const [s] = startDraft({ ...due(), config: supply })
@@ -522,10 +528,14 @@ describe('Skill draft (10.8, 11.6-11.9)', () => {
       { type: 'draftSkill', skill: first },
       { type: 'draftSkill', skill: second },
     ])
-    const { state } = applyAction(s, { type: 'draftSkill', skill: first! })
+    const { state, events } = applyAction(s, { type: 'draftSkill', skill: first! })
     expect(state.players[0]!.skills.at(-1)).toBe(first)
     expect(state.supplies.skills['1']!.at(-1)).toBe(second)
     expect(state.draft).toBeNull()
+    expect(events.slice(0, 2)).toEqual([
+      { type: 'skillToSupply', rule: '11.7', skill: second, level: '1' },
+      { type: 'skillDrafted', rule: '11.7', player: 'p1', skill: first },
+    ])
   })
 
   it('draft pool (designer 2026-10-09): the unkept Skill goes to the pool; the next draft offers 2 new Skills plus the pool', () => {
@@ -588,6 +598,16 @@ describe('Skill draft (10.8, 11.6-11.9)', () => {
     expect(events[0]).toMatchObject({ type: 'draftStarted' })
   })
 
+  it('draft pool: a pool-only draft names the open Training Ground level', () => {
+    const base = withPlayer(due({ upgrades: ['training-1', 'training-2'] }), {
+      draftPool: ['cleave'],
+    })
+    const empty = { ...base.supplies.skills, '1': [], '2': [] }
+    const [after, events] = startDraft({ ...base, supplies: { ...base.supplies, skills: empty } })
+    expect(after.draft!.level).toBe('2')
+    expect(events[0]).toMatchObject({ type: 'draftStarted', level: '2', options: ['cleave'] })
+  })
+
   it('11.8 an empty supply falls back to the next lower level', () => {
     const base = due({ upgrades: ['training-1', 'training-2'] })
     const s = {
@@ -604,10 +624,15 @@ describe('Skill draft (10.8, 11.6-11.9)', () => {
     const kept = s.draft!.options[0]!
     const waiting = applyAction(s, { type: 'draftSkill', skill: kept }).state
     expect(legalActions(waiting).map((a) => a.type)).toEqual(Array(6).fill('replaceSkill'))
-    const { state } = applyAction(waiting, { type: 'replaceSkill', skill: 'dodge' })
+    const { state, events } = applyAction(waiting, { type: 'replaceSkill', skill: 'dodge' })
     expect(state.players[0]!.skills).toContain(kept)
     expect(state.players[0]!.skills).not.toContain('dodge')
     expect(state.supplies.skills['1']!.at(-1)).toBe('dodge')
+    expect(events.slice(0, 3)).toEqual([
+      { type: 'skillReplaced', rule: '11.9', player: 'p1', skill: 'dodge' },
+      { type: 'skillToSupply', rule: '11.7', skill: 'dodge', level: '1' },
+      { type: 'skillDrafted', rule: '11.9', player: 'p1', skill: kept },
+    ])
   })
 
   it('11.9 the replaced Skill goes to the bottom of its own level supply, not the drafted level', () => {
