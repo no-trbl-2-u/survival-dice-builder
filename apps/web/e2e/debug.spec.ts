@@ -68,9 +68,11 @@ test('/debug: Copy replay copies the run and says so only until the next action'
   await page.getByRole('button', { name: 'Copy replay' }).click()
   await expect(page.getByRole('button', { name: 'Replay copied' })).toBeVisible()
   const copied = JSON.parse(await page.evaluate(() => navigator.clipboard.readText())) as {
+    version: number
     seed: number
     actions: unknown[]
   }
+  expect(copied.version).toBe(4)
   expect(copied.seed).toBe(1)
   expect(copied.actions).toHaveLength(1)
 
@@ -101,8 +103,9 @@ test('/debug: the intro explains Bot step, Autoplay and Copy replay, and the hea
   await expect(intro).toContainText('Bot step lets the bot choose the next action.')
   await expect(intro).toContainText('Autoplay lets the bot play up to 5000 actions')
   await expect(intro).toContainText(
-    'Copy replay copies the seed and every action, to paste into a bug report: open an issue (on GitHub).',
+    'Copy replay copies the run as a run file, to paste into a bug report: open an issue (on GitHub). Saved as a .json file, it replays through Load a run file on the Play page.',
   )
+  await expect(intro.getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/play')
   await expect(intro.getByRole('link', { name: 'open an issue' })).toHaveAttribute(
     'href',
     'https://github.com/no-trbl-2-u/survival-dice-builder/issues',

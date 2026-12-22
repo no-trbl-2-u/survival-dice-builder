@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { issuesUrl } from '../decisions/Inline.tsx'
+import { importRun } from '../play/exportRun.ts'
 import { SEED_ERROR } from '../play/seed.ts'
 import { DebugPage } from './DebugPage.tsx'
 
@@ -85,7 +86,7 @@ describe('/debug Copy replay', () => {
     expect(screen.getByRole('button', { name: 'Copy replay' })).toBeTruthy()
   })
 
-  it('copies the seed and the actions taken as JSON', async () => {
+  it('copies a run file that Load a run file on /play replays to the same state', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     render(<DebugPage />)
@@ -93,12 +94,13 @@ describe('/debug Copy replay', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Copy replay' }))
     })
-    const replay = JSON.parse(writeText.mock.calls[0]![0] as string) as {
-      seed: number
-      actions: unknown[]
-    }
+    const text = writeText.mock.calls[0]![0] as string
+    const replay = JSON.parse(text) as { version: number; seed: number; actions: unknown[] }
+    expect(replay.version).toBe(4)
     expect(replay.seed).toBe(1)
     expect(replay.actions).toHaveLength(1)
+    const loaded = importRun(text)
+    expect('run' in loaded && loaded.run.actions).toHaveLength(1)
     expect(screen.getByRole('button', { name: 'Replay copied' })).toBeTruthy()
   })
 })

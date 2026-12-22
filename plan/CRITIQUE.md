@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /debug — Copy replay says to paste into a bug report, but nothing on the site loads that replay back
-- pass: 86 (commit 3d9a452)
-- viewport: desktop
-- category: comprehension
-- observation: The Engine console copies `{ seed, actions }` for a bug report. The console has no load control, and /play's Load a run file rejects the copied JSON (no version, no config), so a reported replay cannot be reproduced on the site.
-- evidence: `apps/web/src/debug/DebugPage.tsx:114` `JSON.stringify({ seed: run.seed, actions: run.actions })`; intro "Copy replay copies the seed and every action, to paste into a bug report"; `apps/web/src/play/exportRun.ts:73` importRun accepts only `version` 3 or 4.
-- suggested fix: Copy the replay in the /play run-file format (version, config, seed, actions) and say in the intro that it loads through Load a run file on /play.
-- source: web-fetch
-
 ### [LOW] /config — "Sundial lap" counts rounds apart from the 8-day ring the Event Calendar help describes
 - pass: 86 (commit 3d9a452)
 - viewport: desktop
@@ -154,6 +145,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /debug — Copy replay says to paste into a bug report, but nothing on the site loads that replay back
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: The Engine console copies `{ seed, actions }` for a bug report. The console has no load control, and /play's Load a run file rejects the copied JSON (no version, no config), so a reported replay cannot be reproduced on the site.
+- evidence: `apps/web/src/debug/DebugPage.tsx:114` `JSON.stringify({ seed: run.seed, actions: run.actions })`; intro "Copy replay copies the seed and every action, to paste into a bug report"; `apps/web/src/play/exportRun.ts:73` importRun accepts only `version` 3 or 4.
+- suggested fix: Copy the replay in the /play run-file format (version, config, seed, actions) and say in the intro that it loads through Load a run file on /play.
+- source: web-fetch
+- issue: #759
+- fixed: (this commit); Copy replay now copies a /play run file (version 4, the standard config, seed, 1 player and every action), and the intro says that saved as a .json file it replays through Load a run file on the Play page. DebugPage.test.tsx loads the copied text through importRun; debug.spec.ts pins the version and the intro
 
 ### [x] [MED] /config — the Sundial days number boxes have no visible labels, and their screen-reader labels call grunts "enemies"
 - pass: 86 (commit 3d9a452)

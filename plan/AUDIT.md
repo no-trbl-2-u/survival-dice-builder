@@ -5,6 +5,37 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-22 (pass 703, cloud tick)
+
+No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 54 ran 17 commits and about 35 hours ago, so its window is shut. The /debug Copy replay row now scores highest under the external-critique MED bias: the console copied only the seed and actions, which Load a run file on /play rejects (impact 5, ease 6: 3.0, x1.5 bias: 4.5).
+
+## Top 5 findings (scored)
+
+### [x] [4.5] external-critique: /debug Copy replay cannot be loaded back anywhere on the site
+- category: external-critique
+- impact: 5
+- ease: 6
+- next: shipped this pass
+- issue: #759
+
+### [ ] [2.7] external-critique: /config Health on return help writes "one third"; the rule line writes "1/3"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: write "1/3" and "1/4" in the help
+
+### [ ] [2.7] external-critique: /config Sundial lap help does not say it counts rounds apart from the ring of days
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: one sentence in the Sundial lap help
+
+### [ ] [2.4] external-critique: /debug Autoplay stopped at the 5000-action limit looks like a finished step
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: add a limit-reached branch to the step status line
+
 # Site audit — 2026-12-21 (pass 702, cloud tick)
 
 Critique pass 86 ran at 3d9a452 (e169d36) and filed 6 rows: 2 MED, 4 LOW. No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 1 commit ago). No build plan phase is pending (35 is blocked). Expand pass 54 ran 16 commits and about 24 hours ago, so its window is shut. The two MED rows score highest under the external-critique MED bias. The /config Sundial days row wins: its three number boxes had no visible label and their screen-reader labels and the help said "enemies" for grunts (impact 5, ease 8: 4.0, x1.5 bias: 6.0). The /debug Copy replay row follows (impact 5, ease 6: 3.0, x1.5: 4.5); it needs the replay in the run-file format.

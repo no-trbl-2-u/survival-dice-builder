@@ -14,6 +14,8 @@ import styles from './DebugPage.module.css'
 import { EventLog } from './EventLog.tsx'
 import { StateView } from './StateView.tsx'
 import { type StepResult, stepStatus } from './stepStatus.ts'
+import { exportRun } from '../play/exportRun.ts'
+import { replay } from '../play/run.ts'
 import { isSeedBlank, parseSeed, SEED_ERROR } from '../play/seed.ts'
 
 type Run = Readonly<{
@@ -109,9 +111,11 @@ export function DebugPage() {
     heading.current?.focus()
   }, [run])
 
+  // The replay is a /play run file (version, config, seed, actions), so Load a run file reads it.
   const copyReplay = async () => {
     try {
-      await navigator.clipboard.writeText(JSON.stringify({ seed: run.seed, actions: run.actions }))
+      const file = exportRun(replay(defaultContent.config, run.seed, CONSOLE_PLAYERS, run.actions))
+      await navigator.clipboard.writeText(JSON.stringify(file))
       setCopied('copied')
     } catch {
       setCopied('failed')
@@ -126,8 +130,9 @@ export function DebugPage() {
         always plays {consolePlayersText} under the standard rules, not a config saved on the{' '}
         <a href="/config">Config</a> page. Bot step lets the bot choose the next action. Autoplay
         lets the bot play up to {AUTOPLAY_LIMIT} actions, usually to the end of the run. Copy replay
-        copies the seed and every action, to paste into a bug report:{' '}
-        <a href={issuesUrl}>open an issue</a> (on GitHub).
+        copies the run as a run file, to paste into a bug report:{' '}
+        <a href={issuesUrl}>open an issue</a> (on GitHub). Saved as a .json file, it replays through
+        Load a run file on the <a href="/play">Play</a> page.
       </p>
       <form
         className={styles.controls}
