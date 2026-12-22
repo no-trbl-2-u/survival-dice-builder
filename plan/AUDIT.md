@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-22 (pass 707, cloud tick)
+
+Pass 706 said on /debug when Autoplay stops at its action limit (9b5f29f). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 7 commits and about 14 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 1 commit and about 8 hours ago, so its window is shut. Every remaining row scores below 3.0; with expand's window shut, the cheapest top row ships. The /config Most players help did not say the written rules stop at 4, and the spawn scaling help gave no count for 5-6 players (impact 3, ease 5: 1.5); the help now names the written default and the engine's 3 for 5-6.
+
+## Top 5 findings (scored)
+
+### [x] [1.5] external-critique: /config Most players help does not say the written rules stop at 4 or what spawns at 5-6
+- category: external-critique
+- impact: 3
+- ease: 5
+- next: shipped this pass
+- issue: #763
+
 # Site audit — 2026-12-22 (pass 706, cloud tick)
 
 Pass 705 said the Sundial lap counts rounds apart from the ring of days (71df3dd); expand pass 55 then ran (64f18cb). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 6 commits and about 8 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 0 commits ago, so its window is shut. Every remaining row scores below 3.0; with expand's window shut, the cheapest top row ships. /debug Autoplay stopped at the 5000-action limit looked like a finished step (impact 3, ease 8: 2.4); the status line now adds "Stopped at the 5000-action limit." when Autoplay used the whole limit and the run has not ended.

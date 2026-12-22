@@ -426,7 +426,7 @@ describe('config.meta.json placeholders and help read as player text (critique p
       'each spawn node and elite spawn node spawns 1 enemy per 2 players',
     )
     expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').toContain(
-      "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not.",
+      "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4, 3 for 5-6); the extra elite nearest the base is not.",
     )
     // critique pass 82: no "calendar day" (only the Sundial has days), no unnamed "that number"
     expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').not.toContain('calendar day')
@@ -526,6 +526,18 @@ describe('config.meta.json placeholders and help read as player text (critique p
     expect(defaultConfigMeta['player.startingDice']?.help).toBe(
       'Each player has this many action dice at level 1.',
     )
+  })
+})
+
+describe('Player counts past the written rules (rule 1.5, critique pass 86)', () => {
+  it('Most players names the written default, and the spawn scaling help counts 5-6 players', () => {
+    const max = defaultContent.config.players.max
+    expect(defaultConfigMeta['players.max']?.help).toContain(
+      `${max} (default): as in the written rules, which are for 1 to ${max}.`,
+    )
+    expect(defaultConfigMeta['players.max']?.range?.[1]).toBeGreaterThan(max)
+    const help = defaultConfigMeta['spawn.perSeat']?.help ?? ''
+    expect(help.split('(1 for 1-2 players, 2 for 3-4, 3 for 5-6)').length - 1).toBe(2)
   })
 })
 

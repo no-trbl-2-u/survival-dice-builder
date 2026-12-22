@@ -10,7 +10,7 @@
   },
   "players.max": {
     "label": "Most players",
-    "help": "The largest player count a new run allows.",
+    "help": "The largest player count a new run allows. 4 (default): as in the written rules, which are for 1 to 4. 5 and 6 go past the written rules, as an experiment.",
     "rule": "1.5",
     "range": [1, 6]
   },
@@ -205,7 +205,7 @@
   },
   "spawn.perSeat": {
     "label": "Spawns scale with players",
-    "help": "When ticked, each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4). With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4); the extra elite nearest the base is not. Not ticked (default): as in the written rules.",
+    "help": "When ticked, each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4, 3 for 5-6). With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4, 3 for 5-6); the extra elite nearest the base is not. Not ticked (default): as in the written rules.",
     "rule": "7.3, 16 (open question 68)"
   },
   "spawn.nodeRange": {

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — Fewest and Most players go up to 6, but the help does not say the written rules stop at 4 or what spawns at 5-6
-- pass: 86 (commit 3d9a452)
-- viewport: desktop
-- category: comprehension
-- observation: The player range sliders allow 1 to 6 and /play then offers 5 and 6 players. The help does not say rule 1.5 is 1 to 4 players, and "Spawns scale with players" gives counts only up to 4 players, though the engine spawns 3 at 5-6.
-- evidence: `config.meta.json` "players.max" help "The largest player count a new run allows.", range [1, 6]; `spec/01-spec-v2-rules.md` "1.5 The game is for 1 to 4 players."; "Spawns scale with players" help "(1 for 1-2 players, 2 for 3-4)"; `packages/engine/src/enemies/spawning.ts:79` `Math.ceil(state.players.length / 2)`.
-- suggested fix: Add "4 (default): as in the written rules." to the Most players help and "3 for 5-6" to both count lists in the spawn scaling help.
-- source: web-fetch
-
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — Fewest and Most players go up to 6, but the help does not say the written rules stop at 4 or what spawns at 5-6
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: The player range sliders allow 1 to 6 and /play then offers 5 and 6 players. The help does not say rule 1.5 is 1 to 4 players, and "Spawns scale with players" gives counts only up to 4 players, though the engine spawns 3 at 5-6.
+- evidence: `config.meta.json` "players.max" help "The largest player count a new run allows.", range [1, 6]; `spec/01-spec-v2-rules.md` "1.5 The game is for 1 to 4 players."; "Spawns scale with players" help "(1 for 1-2 players, 2 for 3-4)"; `packages/engine/src/enemies/spawning.ts:79` `Math.ceil(state.players.length / 2)`.
+- suggested fix: Add "4 (default): as in the written rules." to the Most players help and "3 for 5-6" to both count lists in the spawn scaling help.
+- source: web-fetch
+- issue: #763
+- fixed: (this commit); the Most players help adds "4 (default): as in the written rules, which are for 1 to 4. 5 and 6 go past the written rules, as an experiment.", and both count lists in the spawn scaling help add "3 for 5-6". configMetaText.test.ts pins both
 
 ### [x] [LOW] /debug — Autoplay that stops at the 5000-action limit looks the same as a finished step
 - pass: 86 (commit 3d9a452)
