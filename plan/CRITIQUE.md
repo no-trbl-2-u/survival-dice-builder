@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — "Sundial lap" counts rounds apart from the 8-day ring the Event Calendar help describes
-- pass: 86 (commit 3d9a452)
-- viewport: desktop
-- category: comprehension
-- observation: The Event Calendar help calls the Sundial "a ring of 8 days" where "each lap adds 1", so a lap reads as one trip round the ring. But "Sundial lap" is its own field (2 to 16 rounds) and the engine counts laps from it alone, so at any value other than 8 a lap ends partway round the ring.
-- evidence: `config.meta.json` Event Calendar help "Sundial: a ring of 8 days ... each lap adds 1 to every grunt or elite count above 0"; "Sundial lap" help "One lap of the Sundial lasts this many rounds.", range [2, 16]; `packages/engine/src/enemies/calendar.ts:62-63` two separate counters.
-- suggested fix: Say in the "Sundial lap" help that it counts rounds separately from the ring of days (8 by default: one trip round the ring).
-- source: web-fetch
-
 ### [LOW] /config — Fewest and Most players go up to 6, but the help does not say the written rules stop at 4 or what spawns at 5-6
 - pass: 86 (commit 3d9a452)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — "Sundial lap" counts rounds apart from the 8-day ring the Event Calendar help describes
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: The Event Calendar help calls the Sundial "a ring of 8 days" where "each lap adds 1", so a lap reads as one trip round the ring. But "Sundial lap" is its own field (2 to 16 rounds) and the engine counts laps from it alone, so at any value other than 8 a lap ends partway round the ring.
+- evidence: `config.meta.json` Event Calendar help "Sundial: a ring of 8 days ... each lap adds 1 to every grunt or elite count above 0"; "Sundial lap" help "One lap of the Sundial lasts this many rounds.", range [2, 16]; `packages/engine/src/enemies/calendar.ts:62-63` two separate counters.
+- suggested fix: Say in the "Sundial lap" help that it counts rounds separately from the ring of days (8 by default: one trip round the ring).
+- source: web-fetch
+- issue: #761
+- fixed: (this commit); the Sundial lap help now ends "The lap counts rounds on its own, apart from the ring of days: 8 (default) is one trip round the ring of 8 days, and any other value ends a lap partway round it." configMetaText.test.ts pins the sentence against the default lap and the number of days
 
 ### [x] [LOW] /config — Health on return help writes "one third" and "one quarter"; the rule line writes "1/3" and "1/4"
 - pass: 86 (commit 3d9a452)

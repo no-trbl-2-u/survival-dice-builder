@@ -401,7 +401,7 @@ describe('rule text from config', () => {
       'Sundial: 1 day each round, in a ring of 8 days: Dawn (no enemies, a Respite), Raid, Raid, Harvest, Raid, Feast (a Respite), Blood Moon (1 extra elite) and Raid. Not in play: the Event Calendar is off.',
     )
     expect(defaultConfigMeta['calendar.sundial.eraEvery']?.help).toBe(
-      'One lap of the Sundial lasts this many rounds. After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0.',
+      'One lap of the Sundial lasts this many rounds. After each lap, each number of grunts or elites a day spawns rises by 1, unless it is 0. The lap counts rounds on its own, apart from the ring of days: 8 (default) is one trip round the ring of 8 days, and any other value ends a lap partway round it.',
     )
     expect(calendarText(calendar, 'sundial')).toContain(
       'each number of grunts or elites a day spawns rises by 1, unless it is 0.',

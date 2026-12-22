@@ -357,6 +357,15 @@ describe('config.meta.json placeholders and help read as player text (critique p
     )
   })
 
+  it('the Sundial lap help says a lap counts rounds apart from the ring of days (critique pass 86)', () => {
+    const help = defaultConfigMeta['calendar.sundial.eraEvery']?.help ?? ''
+    const sundial = defaultContent.config.calendar?.sundial
+    expect(help).toContain('The lap counts rounds on its own, apart from the ring of days:')
+    expect(help).toContain(
+      `${sundial?.eraEvery} (default) is one trip round the ring of ${sundial?.days.length} days`,
+    )
+  })
+
   it('the Event Calendar help names Notoriety ladder and the fields that set each step (critique passes 47, 55)', () => {
     const help = defaultConfigMeta['calendar.system']?.help ?? ''
     expect(help).toContain('Notoriety ladder: Notoriety climbs 1 rung every so many rounds')

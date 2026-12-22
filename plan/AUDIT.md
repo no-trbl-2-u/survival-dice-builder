@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-22 (pass 705, cloud tick)
+
+Pass 704 wrote the return-health share in words on the rule line (bc48852). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 4 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 54 ran 18 commits and about 37 hours ago, so its window is shut. Every remaining row scores below 3.0; with expand's window shut, the cheapest top row ships. The Sundial lap help did not say a lap counts rounds apart from the ring of days (impact 3, ease 9: 2.7); one sentence names the default lap as one trip round the ring.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: /config Sundial lap help does not say it counts rounds apart from the ring of days
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #761
+
+### [ ] [2.4] external-critique: /debug Autoplay stopped at the 5000-action limit looks like a finished step
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: add a limit-reached branch to the step status line
+
+### [ ] [1.5] external-critique: /config Most players help does not say the written rules stop at 4 or what spawns at 5-6
+- category: external-critique
+- impact: 3
+- ease: 5
+- next: name the written 4 and the 5-6 spawn count in the help
+
 # Site audit — 2026-12-22 (pass 704, cloud tick)
 
 Pass 703 shipped the /debug Copy replay run file (ad022dd). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 3 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 54 ran 18 commits and about 36 hours ago, so its window is shut. Every remaining row scores below 3.0; with expand's window shut, the cheapest top row ships. The Health on return help writes "one third" while the rule line wrote "1/3" (impact 3, ease 9: 2.7). The critique suggested "1/3" in the help, but the pass 30 test bars "/" from help text, so the rule line moves to words instead: "one third" and "one quarter".
