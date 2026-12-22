@@ -12,8 +12,16 @@ import type { Site } from './schemas/tiles.ts'
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
-/** "half", or "1/3": the share of maximum health a knocked-out player comes back with. */
-const share = (divisor: number) => (divisor === 1 ? 'all' : divisor === 2 ? 'half' : `1/${divisor}`)
+/** Shares in words, as the Health on return help writes them (critique pass 86). */
+const SHARE_WORDS: Readonly<Record<number, string>> = {
+  1: 'all',
+  2: 'half',
+  3: 'one third',
+  4: 'one quarter',
+}
+
+/** "half", or "one third": the share of maximum health a knocked-out player comes back with. */
+const share = (divisor: number) => SHARE_WORDS[divisor] ?? `1/${divisor}`
 
 /**
  * What a run is for, and what ends it.

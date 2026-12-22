@@ -27,15 +27,6 @@
 - suggested fix: Add "4 (default): as in the written rules." to the Most players help and "3 for 5-6" to both count lists in the spawn scaling help.
 - source: web-fetch
 
-### [LOW] /config — Health on return help writes "one third" and "one quarter"; the rule line writes "1/3" and "1/4"
-- pass: 86 (commit 3d9a452)
-- viewport: desktop
-- category: voice
-- observation: The knockout return-health help spells the shares as words. With those values saved, the rule line under the field and the /play New run panel print "1/3" and "1/4", so one setting reads two ways.
-- evidence: `config.meta.json` "knockout.returnHealthDivisor" help "1: full health. 3: one third. 4: one quarter."; `packages/content/src/ruleText.ts:16` share() returns `` `1/${divisor}` ``.
-- suggested fix: Use one form in both places, for example "1/3" and "1/4" in the help.
-- source: web-fetch
-
 ### [LOW] /debug — Autoplay that stops at the 5000-action limit looks the same as a finished step
 - pass: 86 (commit 3d9a452)
 - viewport: desktop
@@ -145,6 +136,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — Health on return help writes "one third" and "one quarter"; the rule line writes "1/3" and "1/4"
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: voice
+- observation: The knockout return-health help spells the shares as words. With those values saved, the rule line under the field and the /play New run panel print "1/3" and "1/4", so one setting reads two ways.
+- evidence: `config.meta.json` "knockout.returnHealthDivisor" help "1: full health. 3: one third. 4: one quarter."; `packages/content/src/ruleText.ts:16` share() returns `` `1/${divisor}` ``.
+- suggested fix: Use one form in both places, for example "1/3" and "1/4" in the help.
+- source: web-fetch
+- issue: #760
+- fixed: (this commit); the help keeps "one third" and "one quarter" (help text writes no formula, critique pass 30), and the rule line now writes the same words: share() in ruleText.ts names 3 and 4 as "one third" and "one quarter", so /config's rule line and the /play New run panel match the help. configMetaText.test.ts pins help and rule line together
 
 ### [x] [MED] /debug — Copy replay says to paste into a bug report, but nothing on the site loads that replay back
 - pass: 86 (commit 3d9a452)

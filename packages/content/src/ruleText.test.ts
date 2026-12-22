@@ -209,7 +209,7 @@ describe('rule text from config', () => {
       knockout: { returnHealthDivisor: 3, loseMaterials: false, loseCurrency: false },
     }))
     expect(knockoutText(kept)).toBe(
-      'A player at 0 health is knocked out and comes back at the start of the next round on a free base hex of their choice, with 1/3 of their maximum health, rounded up. If no base hex is free, they stay out 1 more round.',
+      'A player at 0 health is knocked out and comes back at the start of the next round on a free base hex of their choice, with one third of their maximum health, rounded up. If no base hex is free, they stay out 1 more round.',
     )
   })
 

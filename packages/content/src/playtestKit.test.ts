@@ -24,7 +24,7 @@ describe('kitBlock', () => {
   it('follows a changed config', () => {
     const knockout = { ...config.knockout, returnHealthDivisor: 3 }
     expect(kitBlock('teach', { ...content, config: { ...config, knockout } })).toContain(
-      '1/3 of their maximum health',
+      'one third of their maximum health',
     )
     const exchange = { ...config, combat: { ...config.combat, model: 'exchange' as const } }
     expect(surveyQuestions(exchange).some((q) => q.label === 'Exchanges fair')).toBe(true)
