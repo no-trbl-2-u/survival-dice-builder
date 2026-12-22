@@ -49,6 +49,19 @@ describe('co-op setup (16.1, 4.6)', () => {
     expect(new Set(ids).size).toBe(30)
   })
 
+  it('16.1 each player shuffles their own deck, not a copy of another seat', () => {
+    const s = createGame(config, 1, defaultContent, { players: 3 })
+    const orders = s.players.map((p) => p.deck.map((c) => c.def).join())
+    expect(new Set(orders).size).toBe(3)
+  })
+
+  it('16.1 a bought card takes an id no starter card in any deck has', () => {
+    const s = createGame(config, 1, defaultContent, { players: 3 })
+    const ids = new Set(s.players.flatMap((p) => ownedCards(p).map((c) => c.id)))
+    expect(ids.has(`c${s.nextCardId}`)).toBe(false)
+    expect(s.nextCardId).toBe(ids.size + 1)
+  })
+
   it('4.6, 3.8 each player in seat order puts the figure on a free Base tile hex', () => {
     let s = createGame(config, 1, defaultContent, { players: 3 })
     const placers: string[] = []
@@ -62,6 +75,13 @@ describe('co-op setup (16.1, 4.6)', () => {
 
   it('rejects a player count outside config.players', () => {
     expect(() => createGame(config, 1, defaultContent, { players: 5 })).toThrow(/outside 1-4/)
+    expect(() => createGame(config, 1, defaultContent, { players: 0 })).toThrow(/outside 1-4/)
+  })
+
+  it('rejects a player count below a raised config.players.min', () => {
+    const pairs: GameConfig = { ...config, players: { ...config.players, min: 2 } }
+    expect(() => createGame(pairs, 1, defaultContent, { players: 1 })).toThrow(/outside 2-4/)
+    expect(createGame(pairs, 1, defaultContent, { players: 2 }).players).toHaveLength(2)
   })
 
   it('rejects a player count that is not a whole number, even inside config.players', () => {
