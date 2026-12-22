@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-21 at commit 3d9a452
-> Pass count: 86
+> Last pass: 2026-12-22 at commit d79bd7b
+> Pass count: 87
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /play — the run footer's New run button drops the current run at once, with no confirm
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: comprehension
+- observation: During a run, New run sits next to Save run file. One click resets to the start panel without asking. The run comes back only through Resume saved run, nothing at the button says so, and the first action of a new run overwrites that autosave. The config reset on the start panel does ask first.
+- evidence: `apps/web/src/play/PlayPage.tsx:329-331` `<button onClick={() => dispatch({ kind: 'reset' })}>New run</button>`; confirm pattern for the config reset in `apps/web/src/play/StartPanel.tsx:166-181`.
+- suggested fix: Ask before leaving a run in progress ("Leave this run? You can resume it from the start panel." with Yes / Keep playing), with the same pattern as the config reset.
+- source: web-fetch
+
+### [LOW] / — the Exchanges item names the Play start panel and the Config page but links neither
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: navigation
+- observation: Under More on Combat, the Exchanges item says where to choose the older Combat, but both places are plain text. The rest of the home page links the pages it names, and /tiles now links "the Play page".
+- evidence: `apps/web/src/home/HomePage.tsx:71-72` "Choose it instead on the Play start panel (one run) or on the Config page (every new run)."
+- suggested fix: Link "the Play start panel" to /play and "the Config page" to /config.
+- source: web-fetch
+
+### [LOW] /tiles — the terrain and site legends have no visible label
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: comprehension
+- observation: Two lists follow the lede before the Base tile heading: 6 terrains, then 4 sites with long rule text. Only screen readers get their names; a sighted reader sees no lead-in and cannot tell where one list ends and the next begins.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:85` `<ul aria-label="Terrain legend">`, `:94` `<ul aria-label="Site legend">`.
+- suggested fix: Add visible lead-ins ("Terrain" and "Sites") before each list and point aria-labelledby at them.
+- source: web-fetch
+
+### [LOW] /tiles — the whole Tile sheet region takes its accessible name from the 80-word lede
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: a11y
+- observation: The outer section is aria-labelledby the lede paragraph (5 sentences on tile counts, draw order, the reveal rule and the hex lists). A screen reader reads all of it as the region name on entry or in a landmark list.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:78-79` `<section aria-labelledby="tiles-intro"><p id="tiles-intro">`.
+- suggested fix: Drop aria-labelledby from the outer section, or point it at the page h1.
+- source: web-fetch
+
+### [LOW] /tiles, / and /credits — the reveal rule, the Tile sheet lede and the Credits lead join sentences with semicolons
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: voice
+- observation: The STE voice wants short separate sentences, and earlier passes removed semicolons elsewhere. Three sentences a first-time reader meets still join two statements with one; the reveal rule is shared, so it shows on /tiles and the home page.
+- evidence: `packages/content/src/ruleText.ts:60` "Step off the edge of the map to reveal a new tile; the step costs 1 movement."; `apps/web/src/tiles/TileSheet.tsx:81-82` "The Base tile starts in the center; the Countryside tiles are drawn before the Core tiles."; `apps/web/src/credits/CreditsPage.tsx:79-88` "Every icon by a named artist is under CC BY 3.0; the icons drawn for this game ..."
+- suggested fix: Split each into two sentences.
+- source: web-fetch
+
+### [LOW] /credits — the meta description is the lede word for word and starts "This page"
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: seo
+- observation: The search and share description repeats the lede. Out of context "This page" says nothing, and "asset" leaves out the fonts and libraries the page also credits. Other routes have descriptions written for search.
+- evidence: `apps/web/src/routes.tsx:95` description "This page lists every asset in the game and its license."
+- suggested fix: Set the description to "Every icon, texture, font and library in Survival Dice-Builder, with its author and license."
+- source: web-fetch
 
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
