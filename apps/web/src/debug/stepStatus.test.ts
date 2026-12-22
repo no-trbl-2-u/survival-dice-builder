@@ -28,4 +28,10 @@ describe('stepStatus', () => {
       'Action: 0 new events. Round 1, Setup.',
     )
   })
+
+  it('says when Autoplay was cut off at its action limit before the run ended', () => {
+    expect(
+      stepStatus({ by: 'autoplay', actions: 5000, events: 9000, limit: 5000 }, state(40, 'combat')),
+    ).toBe('Autoplay: 5000 actions. Stopped at the 5000-action limit. Round 40, Combat.')
+  })
 })

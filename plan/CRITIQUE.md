@@ -18,15 +18,6 @@
 - suggested fix: Add "4 (default): as in the written rules." to the Most players help and "3 for 5-6" to both count lists in the spawn scaling help.
 - source: web-fetch
 
-### [LOW] /debug — Autoplay that stops at the 5000-action limit looks the same as a finished step
-- pass: 86 (commit 3d9a452)
-- viewport: desktop
-- category: comprehension
-- observation: Autoplay stops after 5000 actions, but the status line has no branch for the limit, so a stalled bot run gives no sign that it was cut off.
-- evidence: `apps/web/src/debug/DebugPage.tsx:33` `AUTOPLAY_LIMIT = 5000`; `apps/web/src/debug/stepStatus.ts:29` `Autoplay: ${plural(step.actions, 'action')}. ${where}` with no limit-reached branch.
-- suggested fix: When Autoplay applied the full limit and the run has not ended, add "Stopped at the 5000-action limit." to the status line.
-- source: web-fetch
-
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /debug — Autoplay that stops at the 5000-action limit looks the same as a finished step
+- pass: 86 (commit 3d9a452)
+- viewport: desktop
+- category: comprehension
+- observation: Autoplay stops after 5000 actions, but the status line has no branch for the limit, so a stalled bot run gives no sign that it was cut off.
+- evidence: `apps/web/src/debug/DebugPage.tsx:33` `AUTOPLAY_LIMIT = 5000`; `apps/web/src/debug/stepStatus.ts:29` `Autoplay: ${plural(step.actions, 'action')}. ${where}` with no limit-reached branch.
+- suggested fix: When Autoplay applied the full limit and the run has not ended, add "Stopped at the 5000-action limit." to the status line.
+- source: web-fetch
+- issue: #762
+- fixed: (this commit); the status line adds "Stopped at the 5000-action limit." when Autoplay used the whole limit and the run has not ended. stepStatus.test.ts pins the sentence
 
 ### [x] [LOW] /config — "Sundial lap" counts rounds apart from the 8-day ring the Event Calendar help describes
 - pass: 86 (commit 3d9a452)

@@ -64,10 +64,13 @@ function reducer(run: Run, msg: Msg): Run {
       state = applyAction(state, action).state
       actions.push(action)
     }
+    const applied = actions.length - run.actions.length
+    const cutOff = msg.by === 'autoplay' && applied === msg.steps && state.phase !== 'ended'
     const last = {
       by: msg.by,
-      actions: actions.length - run.actions.length,
+      actions: applied,
       events: state.log.length - run.state.log.length,
+      ...(cutOff ? { limit: msg.steps } : {}),
     }
     return { ...run, state, actions, last }
   }

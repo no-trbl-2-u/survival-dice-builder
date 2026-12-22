@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-22 (pass 706, cloud tick)
+
+Pass 705 said the Sundial lap counts rounds apart from the ring of days (71df3dd); expand pass 55 then ran (64f18cb). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 6 commits and about 8 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 0 commits ago, so its window is shut. Every remaining row scores below 3.0; with expand's window shut, the cheapest top row ships. /debug Autoplay stopped at the 5000-action limit looked like a finished step (impact 3, ease 8: 2.4); the status line now adds "Stopped at the 5000-action limit." when Autoplay used the whole limit and the run has not ended.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: /debug Autoplay stopped at the 5000-action limit looks like a finished step
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #762
+
+### [ ] [1.5] external-critique: /config Most players help does not say the written rules stop at 4 or what spawns at 5-6
+- category: external-critique
+- impact: 3
+- ease: 5
+- next: name the written 4 and the 5-6 spawn count in the help
+
 # Site audit — 2026-12-22 (pass 705, cloud tick)
 
 Pass 704 wrote the return-health share in words on the rule line (bc48852). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 4 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 54 ran 18 commits and about 37 hours ago, so its window is shut. Every remaining row scores below 3.0; with expand's window shut, the cheapest top row ships. The Sundial lap help did not say a lap counts rounds apart from the ring of days (impact 3, ease 9: 2.7); one sentence names the default lap as one trip round the ring.
