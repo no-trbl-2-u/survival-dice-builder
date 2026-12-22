@@ -1,7 +1,13 @@
 import { defaultContent } from '@survival/content'
 import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { fireChance, oddsTable, SkillProposalSchema } from './skillOdds.ts'
+import {
+  fireChance,
+  oddsTable,
+  type SkillProposal,
+  SkillProposalSchema,
+  skillValue,
+} from './skillOdds.ts'
 
 describe('fireChance (2.3-2.5, 7.8)', () => {
   it('1 face, 1 die, 1 roll: the face or a Star, 2 in 6', () => {
@@ -46,5 +52,77 @@ describe('Skills v1 proposal (docs/design/skills-v1/skills.proposal.json)', () =
     const skills = file.skills.map((s) => SkillProposalSchema.parse(s))
     expect(skills.filter((s) => ids.has(s.id)).map((s) => s.id)).toEqual(['arcane-rain'])
     expect(oddsTable(skills).every((r) => r.chance.every((c) => c >= 0 && c <= 1))).toBe(true)
+  })
+})
+
+describe('skillValue: damage 1, guard 0.6, heal 0.8, ignored hit 0.8, plus statuses and keywords', () => {
+  const skill = (over: Partial<SkillProposal>): SkillProposal =>
+    SkillProposalSchema.parse({
+      id: 'probe',
+      name: 'Probe',
+      level: 1,
+      faces: ['Sword'],
+      effect: { kind: 'damage', amount: 2, range: 1, target: 'one' },
+      family: 'Probe',
+      tier: 'I',
+      keywords: [],
+      adds: [],
+      ...over,
+    })
+  const damage = (range: number, target: 'one' | 'each' = 'one') =>
+    skill({ effect: { kind: 'damage', amount: 2, range, target } })
+
+  it('range 2 adds 20%, range 3 35%, and "each" counts 2 targets', () => {
+    expect(skillValue(damage(1))).toBe(2)
+    expect(skillValue(damage(2))).toBe(2.4)
+    expect(skillValue(damage(3))).toBe(2.7)
+    expect(skillValue(damage(1, 'each'))).toBe(4)
+  })
+
+  it('guard, heal by target, and ignored hits, rounded to 1 decimal', () => {
+    expect(skillValue(skill({ effect: { kind: 'guard', amount: 3 } }))).toBe(1.8)
+    const heal = (who?: 'self' | 'self-or-ally' | 'each-player') =>
+      skillValue(
+        skill({
+          effect: { kind: 'heal', amount: 5 },
+          ...(who ? { healTarget: { who, within: 1 } } : {}),
+        }),
+      )
+    expect([heal(), heal('self'), heal('self-or-ally'), heal('each-player')]).toEqual([4, 4, 5, 8])
+    expect(skillValue(skill({ effect: { kind: 'ignoreHit', hits: 5 } }))).toBe(4)
+  })
+
+  it('a status counts its stacks, and 2 targets on "each" or "target-and-adjacent"; a keyword adds its value', () => {
+    const poison = (on: string) => skill({ adds: [{ status: 'Poison', stacks: 2, on }] })
+    expect(skillValue(poison('target'))).toBe(5)
+    expect(skillValue(poison('each'))).toBe(8)
+    expect(skillValue(poison('target-and-adjacent'))).toBe(8)
+    expect(skillValue(skill({ keywords: ['Overkill', 'Crit'] }))).toBe(4.5)
+  })
+})
+
+describe('docs/design/skills-v1/odds.json is what pnpm sim -- odds writes today', () => {
+  it('every row has the same fire chances (3 rolls), value and expected value at its tier dice', () => {
+    const read = (name: string): unknown =>
+      JSON.parse(
+        fs.readFileSync(
+          new URL(`../../../docs/design/skills-v1/${name}`, import.meta.url),
+          'utf-8',
+        ),
+      )
+    const proposal = read('skills.proposal.json') as { skills: unknown[] }
+    const committed = read('odds.json') as {
+      id: string
+      chance: number[]
+      value: number
+      expected: number
+    }[]
+    const rows = oddsTable(proposal.skills.map((s) => SkillProposalSchema.parse(s)))
+    expect(rows.map((r) => [r.skill.id, r.value, r.expected])).toEqual(
+      committed.map((c) => [c.id, c.value, c.expected]),
+    )
+    rows.forEach((r, i) => {
+      r.chance.forEach((c, d) => expect(c).toBeCloseTo(committed[i]?.chance[d] ?? -1, 12))
+    })
   })
 })

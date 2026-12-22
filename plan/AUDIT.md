@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-22 (pass 710, cloud tick)
+
+Pass 709 pinned co-op deck shuffles, bought card ids and the minimum player count (44349ab). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 10 commits and about 23 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 5 commits and about 11 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. Every engine module has now had a mutation pass, so this fresh pass mutated `tools/sim/src/skillOdds.ts`, the Skills v1 odds calculator behind `pnpm sim -- odds` and the committed `docs/design/skills-v1/odds.md` and `odds.json`, which no pass had mutated. Of 25 mutations run against the sim suite, 10 died and 15 survived. One more is equivalent: `k <= 0` in place of `k <= 1` in the factorial (0! and 1! are both 1). Fifteen are real: every `skillValue` weight (range 2 and 3, 2 targets for "each", guard 0.6, heal 0.8, 1.0 for an ally and 1.6 for each player, ignored hits 0.8, status stacks, keyword values, the rounding to 1 decimal), the 5-dice rating of an Ultimate, the tier III dice, the expected value's dice index and rounding, and the default of 3 rolls. The tests checked only `fireChance` and the proposal schema, and the CLI test checked only that each row has 6 chances (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `skillOdds.test.ts` now pins `skillValue` for every effect, heal target, status count and keyword, and checks that `oddsTable` over the proposal gives the committed `odds.json` row for row. All 15 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: 15 mutants in the Skills v1 odds calculator (`tools/sim/src/skillOdds.ts`) survive the tests
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #766
+
 # Site audit — 2026-12-22 (pass 709, cloud tick)
 
 Pass 708 pinned the Skill draft cadence, pool-only level and supply and replace events (fe60340). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 86 ran 9 commits and about 17 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 3 commits and about 10 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `progression/supplies.ts`, `skills/canFire.ts`, `api/serialize.ts` and `packages/engine/src/api/createGame.ts`, which no pass had mutated. Of 51 mutations run against the engine, bot and sim suites, 6 survived. Two are equivalent: `level >= 0` in `drawLevel` (no supply has a level 0 stack) and dropping the `typeof parsed !== 'object'` guard in `deserialize` (no primitive has a `version` of 4). Four are real, all in `createGame`: dropping the below-minimum player count check passed, as no test asked for fewer players than `config.players.min`; giving every extra co-op player the same shuffle seed passed in 2 forms, as no test compared the deck orders; and starting `nextCardId` after one deck passed, though in co-op the first bought card would then reuse a starter id (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `coop.test.ts` now pins 3 different deck orders for 3 players, a next card id no starter has, and 0 players or 1 under a raised minimum being rejected. All 4 mutants die.
