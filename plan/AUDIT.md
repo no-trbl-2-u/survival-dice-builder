@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 720, cloud tick)
+
+Pass 719 pinned the whole playtest report, the estimate, band edges and timed-run filter (c715826). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 10 commits and about 23 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 3 commits and about 16 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/run.ts`, the bot batch runner behind every `pnpm sim` report, which no pass had mutated. Of 28 mutations, 12 died and 16 survived: the Prepare-only curve recording, the enemy curve, the no-move stop, both error message branches, the end round, the seat-1 Skills, the `MAX_ACTIONS` bound (`<=` for `<`), the quantile clamp past 1, the min end round, the level and cap-round sorts and medians, the round counts and `runBatch`'s first seed (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `run.test.ts` now pins the seed 3 curves, actions and Skills, seat 1's Skills in a 2-seat run, a stalled defender run at exactly `MAX_ACTIONS`, consecutive seeds from `firstSeed`, the quantile ends and an unsorted hand-built summary. The new `run.bot.test.ts` mocks the bot to throw an Error or a string in Setup and to have no move. All 28 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: 16 mutants in the sim batch runner (`tools/sim/src/run.ts`) survive the tests
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #775
+
 # Site audit — 2026-12-23 (pass 719, cloud tick)
 
 Pass 718 pinned the Run Theater frames, the maxRounds bound, the seat cap and the error cause (cba6ffd). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 9 commits and about 24 hours ago, just under the window). No build plan phase is pending (35 is blocked). Expand pass 56 ran 2 commits and about 15 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/playtests.ts`, the playtest report behind `docs/playtests/REPORT.md`, which no pass had mutated. Of 23 mutations, 4 died and 19 survived: the timed-run filter (either half), the finite minutes-per-round filter, the 1-player default in the summary and the file rows, the estimate passed to the ratio and the report, the name order of player counts and causes, the upper band edge, the per-file minutes and minutes-per-round cells, the three median rows, the By player count and End cause rows, the timing report and the 1-decimal format (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `playtests.test.ts` now pins the whole report for the fixture runs, a 10-minute estimate, the 8 and 9 band edges, runs missing a session time or a timing block, a timed run with no rounds, a run with no player count and the name order. All 23 mutants die.

@@ -5,6 +5,7 @@ import {
   addEvents,
   EMPTY_TALLY,
   levelAt,
+  MAX_ACTIONS,
   playRun,
   quantile,
   runBatch,
@@ -26,17 +27,39 @@ describe('playRun', () => {
     expect(a.tally.combats).toBe(a.endRound)
     expect(a.tally.placements).toBeGreaterThan(0)
     expect(a.tally.spillOvers).toBeLessThanOrEqual(a.tally.placements)
+    // Each curve holds the value at the start of each round's Prepare.
+    expect([a.endRound, a.baseCurve, a.enemyCurve, a.levelCurve, a.actions]).toEqual([
+      5,
+      [20, 25, 29, 25, 13],
+      [0, 1, 3, 10, 20],
+      [1, 1, 1, 1, 1],
+      237,
+    ])
+    expect(a.skills).toEqual(['strike', 'shot', 'mend', 'guard', 'spark-burst', 'dodge'])
+  })
+
+  it('stops a stalled run at exactly MAX_ACTIONS per seat', () => {
+    const stalled = playRun(config, 8, { policy: 'defender' })
+    expect([stalled.cause, stalled.actions]).toEqual(['stalled', MAX_ACTIONS])
   })
 
   it('plays every seat with --seats', () => {
     const duo = playRun(config, 3, { seats: 2 })
     expect(duo.cause).toBe('base')
     expect(duo).not.toEqual(playRun(config, 3))
+    // The Skills reported are seat 1's (seat 2 drafted dodge and spellblade).
+    expect(duo.skills).toEqual(['strike', 'shot', 'mend', 'guard', 'spark-burst', 'cleave'])
   })
 
   it('the turtle policy never takes a figure off the Base tile and still plays to an end', () => {
     const turtle = playRun({ ...config, clock: { forcedRevealEvery: 3 } }, 5, { policy: 'turtle' })
     expect(turtle.cause).toBe('base')
+  })
+})
+
+describe('runBatch', () => {
+  it('plays consecutive seeds from firstSeed', () => {
+    expect(runBatch(config, 2, 5)).toEqual([playRun(config, 5), playRun(config, 6)])
   })
 })
 
@@ -105,6 +128,9 @@ describe('summary maths', () => {
     expect(quantile([1, 2, 3, 4, 5], 0.5)).toBe(3)
     expect(quantile([1, 2, 3, 4], 0.75)).toBe(3)
     expect(quantile([], 0.5)).toBeNaN()
+    expect(quantile([1, 2, 3], 0)).toBe(1)
+    // p past 1 clamps to the last value.
+    expect(quantile([1, 2, 3], 2)).toBe(3)
   })
 
   it('summarize counts causes and errors', () => {
@@ -136,6 +162,35 @@ describe('summary maths', () => {
     expect(levelAt([run(9, 'base')], 3)).toBe(2)
     expect(levelAt([run(9, 'base')], 6)).toBeNaN()
     expect(s.totals).toEqual({ ...EMPTY_TALLY, enemiesDefeated: 6 })
+  })
+
+  it('summarize sorts end rounds, levels and cap rounds before taking ranks', () => {
+    const run = (endRound: number, level: number, capReachedRound: number | null): RunResult => ({
+      seed: endRound,
+      endRound,
+      cause: 'base',
+      error: null,
+      baseHealth: 0,
+      baseCurve: [],
+      enemyCurve: [],
+      levelCurve: [],
+      capReachedRound,
+      level,
+      skills: [],
+      milestones: [],
+      actions: 1,
+      tally: EMPTY_TALLY,
+    })
+    const s = summarize([run(12, 3, 9), run(9, 1, null), run(15, 2, 4), run(12, 5, 7)])
+    expect([s.minEndRound, s.maxEndRound, s.medianEndRound, s.middleHalf]).toEqual([
+      9,
+      15,
+      12,
+      [9, 12],
+    ])
+    expect(s.medianLevel).toBe(2)
+    expect([s.capReached, s.medianCapRound]).toEqual([3, 7])
+    expect(s.rounds).toEqual({ '9': 1, '12': 2, '15': 1 })
   })
 
   it('addEvents counts hits, cancelled dice, health, defeats, defenses, repairs, upgrades', () => {
