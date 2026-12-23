@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-22 at commit 71df3dd
-> Pass count: 55
+> Last pass: 2026-12-23 at commit d5ecc41
+> Pass count: 56
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -234,7 +234,8 @@
 - re-evidence (expand pass 21): 7 of the 18 `fix:` commits since pass 20 named the seat on one more /play surface each (c98bce0 enemy-dice subheading, d0fc360 Base panel purse, 39716c8 Skill dice hint, 2814744 draft and return dialog, 8809bb7 Shop hint, a97bccc card chips' back button, 855d09c map figure's accessible name). Audit pass 202 read every "you" string in `apps/web/src/play` and found no more co-op gaps, so the wording drip looks drained. The seat logic it left is now in 12 files and 25 sites (`players.length === 1` or `solo(names)`), up from 6 sites at discovery. Score held at 4.5: the visible harm is fixed, but the 4-seat engine, bot and browser proof in scope is still missing.
 - re-evidence (expand pass 22): critique pass 33 [MED] found that the /config bar's Start run always started a solo run, and the engine refused it when the saved Fewest players was 2 or more (216c617 now opens the start panel). No browser test had started a co-op run from a saved config. That is the browser half of this scope. Score held at 4.5.
 - re-evidence (expand pass 49): three mutation probes since pass 48 found co-op seat order unpinned under the default rules: fe5c837 (a returning figure in seat 2 hands the round back to seat 1), 811849f (audit pass 606: under Combat v3, the default model, the only 16.4 test pinned the exchange model, so a player could draw the whole deck before the next seat with every test green) and 5dc651f (audit pass 608: the round end could drop its seat reset after a co-op Skill draft and all 1250 tests stayed green). Each was a 2-seat test written by hand; 3 and 4 seats and a co-op property test are still missing. Score 4.5 to 5.0.
-- last re-evidenced: 2026-12-12
+- re-evidence (expand pass 56): two of the 13 commits since pass 55 fixed co-op by hand. 44349ab (audit pass 709, a mutation probe of `createGame` and `supplies`) found 3-seat deck shuffles, bought card ids and the minimum player count unpinned: 4 real mutants lived. f105fec (critique pass 86) found the /config player help silent that the written rules stop at 4 players and the spawn help giving counts only to 4 seats. Neither a 4-seat run nor a 4-seat engagement is tested yet. Score held at 5.0.
+- last re-evidenced: 2026-12-23
 - ruling audit: rows 6, 52-54 (decided), 55, 68 (proposed) checked; tests pin today's readings and mark row 68 unsettled. No conflict. Loop scope: in for engine and bot tests; e2e and the helper are web (minor).
 
 ### [ ] [score 4.0] Keyboard and screen-reader proof: a full run by keyboard and an automated audit on every route
@@ -250,6 +251,8 @@
   - Keyboard pan for the map; focus trap and Escape for the decision dialog.
 - estimated phases: 1
 - conflicts: none. Gate time grows; one full keyboard run, not one per route.
+- re-evidence (expand pass 56): critique pass 87 (42110d2) filed two /tiles screen-reader rows, fixed by hand: 2208601 (the page region took its accessible name from the 80-word lede, so a screen reader read the whole lede as the region name) and a67c0ba (the terrain and site legends had only screen-reader names, with no visible heading). An automated audit on every route would flag an over-long accessible name and an unlabelled list before a stranger's pass does. Score held at 4.0.
+- last re-evidenced: 2026-12-23
 - ruling audit: no rule rows. Loop scope: outside (web); needs the designer's yes.
 
 ### [ ] [score 4.0] The first 60 seconds on a phone: the map in view when the game asks for it
@@ -492,7 +495,8 @@
 - re-evidence (expand pass 53): 10 of the 20 commits since pass 52 are `test: pin` commits from hand-run mutation probes (audit passes 658-662 and 667-672): 1d9709b (`play/nextStep.ts`, 6 alive), 9bf2994 (`content/src/load.ts`, 8 of 14 alive), 5a6faf4 (five /play helpers, 4 of 15 alive), 00311bb (`credits.ts`, 4 alive), ec354d5 (`head.ts`, 10 of 15 alive), 6b5e5f7 (`debug/describeAction.ts`, 28 of 39 alive), 2ff248f (`play/describeEvent.ts`, 14 of 53 alive), 235d309 (`state/helpers.ts`, 10 of 14 alive), 2f4c79a (`progression/experience.ts`, 5 of 25 alive; `levels.ts` and `enemies/targets.ts` the same pass) and 829630c (`packages/bot/src/defender.ts`, 12 of 35 alive, the first probe in the bot package). 84f085c removed a dead check a probe found in the Prepare banner. Equivalent survivors are still argued in `plan/AUDIT.md` prose only (pass 672: 5, pass 671: 1, pass 668: 2, pass 667: 2). Half of all commits for the tenth pass in a row. If promoted, scope `packages/bot` and `packages/content` as well. Score held at 6.5.
 - re-evidence (expand pass 54): 5 of the 15 commits since pass 53 came from hand-run mutation probes (cacff2e `rankTargets` base record, a37f464 Gather materials, b217bc6 `canBuildOn`, 53821b1 defense ids, 856a4a5 two dead tiles helpers). Audit pass 688 probed 5 engine files by hand (56 mutations, 51 killed). All 5 survivors were equivalent, and 2 of them (`damageBase` clearing `active`, the `towerAttacks` builder seat fallback) had been argued equivalent in passes 540 and 562 and were found again from scratch. One `assign.ts` mutant hung the bot suite: the hand runner had no timeout, and a 10-minute foreground call ran out before it was stopped. A tool with a per-mutant timeout and a ledger would have skipped both. Score held at 6.5.
 - re-evidence (expand pass 55): 7 of the 20 commits since pass 54 are `test: pin` commits from hand-run mutation probes (audit passes 689-691 and 698-701), now spread across four packages: bot (d7ad672 `policy.ts`, 49 mutations, 15 equivalent survivors; fc891db `goals.ts`, 48), engine (12a361e `combat/cardEffects.ts`, 3 equivalent of 4 alive; c07a704 `movement/move.ts`, rule 3.8), content (2ad8224 `configMeta.ts`, 7 real survivors) and web (0b3d15f `credits/credits.ts`, 6 equivalent of 8 alive; 3d9a452 `play/run.ts`, 3 equivalent of 6 alive). Every commit body re-argues its equivalent survivors in prose, and none leaves a ledger a later probe can read. Score held at 6.5.
-- last re-evidenced: 2026-12-22
+- re-evidence (expand pass 56): 3 of the 13 commits since pass 55 are `test: pin` commits from hand-run mutation probes (audit passes 708-710): fe60340 (`progression/draft.ts`, 32 mutations, 9 alive, 5 equivalent), 44349ab (four engine files, 51 mutations, 6 alive, 2 equivalent) and d79bd7b (`tools/sim/src/skillOdds.ts`, 25 mutations, 15 alive, 1 equivalent). Each commit body re-argues its equivalent survivors in prose again; a ledger would keep them. Score held at 6.5.
+- last re-evidenced: 2026-12-23
 
 ### [ ] [score 2.5] /decisions readings in one checked shape: a short question, a one-line ruling for decided rows, grouped by date
 - proposed: 2026-12-09, expand pass 47

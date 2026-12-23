@@ -5,6 +5,14 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 717, cloud tick)
+
+Pass 716 described /credits by what it credits (d5ecc41). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 7 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Every pass 87 row has shipped; the eleven Pending critique rows left all edit `[needs-user-call]` items or the locked URL contract, which only /oversight may change. A fresh read of the live home page text found no contradiction, undefined term or missing amount, and the route descriptions no longer repeat a lede or start "This page". Nothing scored 3.0 or more. No actionable iterate work, so the tick handed to /expand (iterate failure mode 6, bold posture): expand pass 56 filed no new candidate and re-evidenced 3 (mutation probes, keyboard and screen-reader proof, co-op at 2-4 seats).
+
+## Top 5 findings (scored)
+
+None at or above 3.0. The /oversight-owned /decisions rows are next in line; the critique gate opens after 12 commits or 24 hours.
+
 # Site audit — 2026-12-23 (pass 716, cloud tick)
 
 Pass 715 split the reveal rule, Tile sheet and Credits lead at their semicolons (be85cad). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 6 commits and about 9 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 12 commits and about 27 hours ago, so its window is shut. The last Pending critique row is the pass 87 LOW on the /credits meta description (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The description repeated the lede and started "This page". It now names the icons, textures, fonts and libraries the page credits. A routes test pins the new text.
