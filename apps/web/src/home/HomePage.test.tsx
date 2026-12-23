@@ -137,6 +137,21 @@ describe('HomePage', () => {
     )
   })
 
+  it('links the Play start panel and the Config page where the Exchanges item names them (critique pass 87)', () => {
+    const { container } = render(<HomePage />)
+    const item = [...container.querySelectorAll('li')].find((li) =>
+      (li.textContent ?? '').startsWith('Exchanges:'),
+    )
+    const links = [...(item?.querySelectorAll('a') ?? [])].map((a) => [
+      a.textContent,
+      a.getAttribute('href'),
+    ])
+    expect(links).toEqual([
+      ['Play start panel', '/play'],
+      ['Config page', '/config'],
+    ])
+  })
+
   it('leads the Repair and Exchanges list in as more on Combat, not as more round steps (critique pass 85)', () => {
     const { container } = render(<HomePage />)
     const list = within(container).getByRole('list', { name: 'More on Combat:' })

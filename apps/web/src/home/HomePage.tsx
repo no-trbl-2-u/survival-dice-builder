@@ -69,7 +69,8 @@ export function HomePage() {
           </li>
           <li>
             <strong>Exchanges:</strong> The older Combat, kept for playtests. Choose it instead on
-            the Play start panel (one run) or on the Config page (every new run).{' '}
+            the <a href="/play">Play start panel</a> (one run) or on the{' '}
+            <a href="/config">Config page</a> (every new run).{' '}
             {combatText(config, 'exchange', defaultContent)} When the exchanges end, each enemy next
             to a Barricade, a Tower or the base hits one of them, as in the Combat step.
           </li>

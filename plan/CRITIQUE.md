@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the Exchanges item names the Play start panel and the Config page but links neither
-- pass: 87 (commit d79bd7b)
-- viewport: desktop
-- category: navigation
-- observation: Under More on Combat, the Exchanges item says where to choose the older Combat, but both places are plain text. The rest of the home page links the pages it names, and /tiles now links "the Play page".
-- evidence: `apps/web/src/home/HomePage.tsx:71-72` "Choose it instead on the Play start panel (one run) or on the Config page (every new run)."
-- suggested fix: Link "the Play start panel" to /play and "the Config page" to /config.
-- source: web-fetch
-
 ### [LOW] /tiles — the terrain and site legends have no visible label
 - pass: 87 (commit d79bd7b)
 - viewport: desktop
@@ -154,6 +145,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the Exchanges item names the Play start panel and the Config page but links neither
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: navigation
+- observation: Under More on Combat, the Exchanges item says where to choose the older Combat, but both places are plain text. The rest of the home page links the pages it names, and /tiles now links "the Play page".
+- evidence: `apps/web/src/home/HomePage.tsx:71-72` "Choose it instead on the Play start panel (one run) or on the Config page (every new run)."
+- suggested fix: Link "the Play start panel" to /play and "the Config page" to /config.
+- source: web-fetch
+- issue: #768
+- fixed: (this commit); "Play start panel" links to /play and "Config page" links to /config in the Exchanges item. HomePage.test.tsx pins both links
 
 ### [x] [MED] /play — the run footer's New run button drops the current run at once, with no confirm
 - pass: 87 (commit d79bd7b)

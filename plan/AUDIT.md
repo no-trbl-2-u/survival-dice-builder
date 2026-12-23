@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 712, cloud tick)
+
+Pass 711 made the /play New run button ask before it leaves a run in progress (7695583). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 9 commits and about 20 hours ago, so its window is shut. The top Pending critique rows are the pass 87 LOWs. The home page Exchanges item names the Play start panel and the Config page in plain text, while the rest of the page links the pages it names (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). Both names are now links.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: / Exchanges item names the Play start panel and the Config page but links neither
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #768
+
+### [ ] [1.8] external-critique: /tiles terrain and site legends have no visible label
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: add visible lead-ins, aria-labelledby at them (pass 87 LOW)
+
 # Site audit — 2026-12-22 (pass 711, cloud tick)
 
 Pass 710 pinned the Skills v1 odds values, tier dice and the committed odds.json (d79bd7b). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran at 42110d2, this tick's head). No build plan phase is pending (35 is blocked). Expand pass 55 ran 7 commits and about 12 hours ago, so its window is shut. Critique pass 87 filed a MED row: the /play footer's New run button drops a run in progress at once, and the first action of the next run overwrites its autosave (impact 6, ease 7: 4.2; the external-critique MED bias makes it 6.3). It tops the pass 87 LOW rows. New run now asks first during a run with at least one action, as the config reset on the start panel does.
