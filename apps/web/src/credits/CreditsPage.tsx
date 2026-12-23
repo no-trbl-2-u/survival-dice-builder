@@ -85,7 +85,7 @@ function CreditList({
           {lead}
           <a href={shared.licenseUrl}>{shared.license}</a>
           {own && !all
-            ? `; the ${noun}s drawn for this game are owned by the project and need no credit`
+            ? `. The ${noun}s drawn for this game are owned by the project and need no credit`
             : ''}
           . Each title links to its source.
         </p>

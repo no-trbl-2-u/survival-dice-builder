@@ -81,7 +81,7 @@ export function TileSheet() {
     <section>
       <p id="tiles-intro">
         The game on <a href="/play">the Play page</a> builds its map from these {tiles.length}{' '}
-        tiles: {kindSummary(tiles)}. The Base tile starts in the center; the Countryside tiles are
+        tiles: {kindSummary(tiles)}. The Base tile starts in the center. The Countryside tiles are
         drawn before the Core tiles. {revealText(defaultContent.config)} Under each tile, its 7
         hexes are listed by position with their terrain and site.
       </p>

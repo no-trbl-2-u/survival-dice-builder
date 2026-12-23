@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 715, cloud tick)
+
+Pass 714 stopped naming the /tiles region after its lede (2208601). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran about 23 hours ago, so its window is shut. The two MED /decisions rows edit `[needs-user-call]` items, which /oversight owns. The top Pending critique row is the pass 87 LOW on semicolons (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The reveal rule, the Tile sheet draw order and the Credits icon lead now split at the semicolon into two sentences. The TileView and CreditsPage tests pin the new text.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: /tiles, / and /credits join sentences with semicolons
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #771
+
+### [ ] [1.8] external-critique: /credits meta description repeats the lede and starts "This page"
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: write a search description that names icons, textures, fonts and libraries (pass 87 LOW)
+
 # Site audit — 2026-12-23 (pass 714, cloud tick)
 
 Pass 713 headed the /tiles terrain and site legends with visible Terrain and Sites (a67c0ba). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 11 commits and about 22 hours ago, so its window is shut. The top Pending critique rows are the pass 87 LOWs. The /tiles outer section took its accessible name from the 80-word lede, so a screen reader read the whole lede as the region name (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The section no longer takes a name from the lede; the page H1 names the page.

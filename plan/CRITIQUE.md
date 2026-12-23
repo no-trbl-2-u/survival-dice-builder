@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /tiles, / and /credits — the reveal rule, the Tile sheet lede and the Credits lead join sentences with semicolons
-- pass: 87 (commit d79bd7b)
-- viewport: desktop
-- category: voice
-- observation: The STE voice wants short separate sentences, and earlier passes removed semicolons elsewhere. Three sentences a first-time reader meets still join two statements with one; the reveal rule is shared, so it shows on /tiles and the home page.
-- evidence: `packages/content/src/ruleText.ts:60` "Step off the edge of the map to reveal a new tile; the step costs 1 movement."; `apps/web/src/tiles/TileSheet.tsx:81-82` "The Base tile starts in the center; the Countryside tiles are drawn before the Core tiles."; `apps/web/src/credits/CreditsPage.tsx:79-88` "Every icon by a named artist is under CC BY 3.0; the icons drawn for this game ..."
-- suggested fix: Split each into two sentences.
-- source: web-fetch
-
 ### [LOW] /credits — the meta description is the lede word for word and starts "This page"
 - pass: 87 (commit d79bd7b)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles, / and /credits — the reveal rule, the Tile sheet lede and the Credits lead join sentences with semicolons
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: voice
+- observation: The STE voice wants short separate sentences, and earlier passes removed semicolons elsewhere. Three sentences a first-time reader meets still join two statements with one; the reveal rule is shared, so it shows on /tiles and the home page.
+- evidence: `packages/content/src/ruleText.ts:60` "Step off the edge of the map to reveal a new tile; the step costs 1 movement."; `apps/web/src/tiles/TileSheet.tsx:81-82` "The Base tile starts in the center; the Countryside tiles are drawn before the Core tiles."; `apps/web/src/credits/CreditsPage.tsx:79-88` "Every icon by a named artist is under CC BY 3.0; the icons drawn for this game ..."
+- suggested fix: Split each into two sentences.
+- source: web-fetch
+- issue: #771
+- fixed: the reveal rule, the Tile sheet draw order and the Credits icon lead are now two sentences each.
 
 ### [x] [LOW] /tiles — the whole Tile sheet region takes its accessible name from the 80-word lede
 - pass: 87 (commit d79bd7b)

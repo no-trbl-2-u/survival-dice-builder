@@ -43,7 +43,7 @@ describe('TileSheet', () => {
   it('says /play builds its map from these tiles, counted per kind with the heading capitals', () => {
     const { container } = render(<TileSheet />)
     expect(container.querySelector('#tiles-intro')!.textContent).toMatch(
-      /^The game on the Play page builds its map from these 9 tiles: 1 Base tile, 3 Countryside tiles and 5 Core tiles\. The Base tile starts in the center; the Countryside tiles are drawn before the Core tiles\./,
+      /^The game on the Play page builds its map from these 9 tiles: 1 Base tile, 3 Countryside tiles and 5 Core tiles\. The Base tile starts in the center\. The Countryside tiles are drawn before the Core tiles\./,
     )
   })
 
@@ -67,7 +67,9 @@ describe('TileSheet', () => {
     expect(lede).toContain(
       `drawn before the Core tiles. ${revealText(defaultContent.config)} Under each tile`,
     )
-    expect(lede).toContain(`the step costs ${defaultContent.config.tiles.revealMoveCost} movement.`)
+    expect(lede).toContain(
+      `new tile. The step costs ${defaultContent.config.tiles.revealMoveCost} movement.`,
+    )
   })
 
   it('heads the two legends, then groups the tiles under an H2 per kind, each tile name an H3', () => {

@@ -57,7 +57,7 @@ export function knockoutText(config: GameConfig): string {
  * @rule core loop v2 (exploring), 10.1, 10.3, 3.4, OPEN-QUESTIONS row 61
  */
 export function revealText(config: GameConfig): string {
-  return `Step off the edge of the map to reveal a new tile; the step costs ${config.tiles.revealMoveCost} movement. If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were. When the tile deck is empty, you cannot step off the edge.`
+  return `Step off the edge of the map to reveal a new tile. The step costs ${config.tiles.revealMoveCost} movement. If the new tile puts Lake or Mountain under that step, the tile is still placed and the movement spent, but you stay where you were. When the tile deck is empty, you cannot step off the edge.`
 }
 
 /**
