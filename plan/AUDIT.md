@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 721, cloud tick)
+
+Pass 720 pinned the sim run curves, stall bound, bot errors and summary sorts (318b231). Critique pass 88 then filed 6 rows (ad34100). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 0 commits ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 6 commits and about 17 hours ago, so its window is shut. The top row is the pass 88 MED: /config has 18 sections and no list of them, so a visitor who wants Shop or Knockout scrolls past every field above it (impact 6, ease 7: 4.2, x1.5 for the external-critique MED bias: 6.3). /config now shows an "On this page:" list between the proposals and the form. It links each section under the root, built from the schema in render order (`sectionLinks`), and each section fieldset carries the link's id. A unit test pins the list ends, its uniqueness and that the root-level miniature limit is not a section. An e2e test checks that the links match the h2 headings and that the Shop link lands on Shop. The five pass 88 LOW rows wait for later ticks.
+
+## Top 5 findings (scored)
+
+### [x] [6.3] external-critique: /config — the longest page has no list of its sections
+- category: external-critique
+- impact: 6
+- ease: 7
+- next: shipped this pass
+- issue: #776
+
+### [ ] [2.4] external-critique: /config and /play — the changes summary says "enemy" for grunts and names deck presets by raw id
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
+### [ ] [2.4] external-critique: /, /config and /play — the same actions have different button labels
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
 # Site audit — 2026-12-23 (pass 720, cloud tick)
 
 Pass 719 pinned the whole playtest report, the estimate, band edges and timed-run filter (c715826). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 10 commits and about 23 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 3 commits and about 16 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/run.ts`, the bot batch runner behind every `pnpm sim` report, which no pass had mutated. Of 28 mutations, 12 died and 16 survived: the Prepare-only curve recording, the enemy curve, the no-move stop, both error message branches, the end round, the seat-1 Skills, the `MAX_ACTIONS` bound (`<=` for `<`), the quantile clamp past 1, the min end round, the level and cap-round sorts and medians, the round counts and `runBatch`'s first seed (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `run.test.ts` now pins the seed 3 curves, actions and Skills, seat 1's Skills in a 2-seat run, a stalled defender run at exactly `MAX_ACTIONS`, consecutive seeds from `firstSeed`, the quantile ends and an unsorted hand-built summary. The new `run.bot.test.ts` mocks the bot to throw an Error or a string in Setup and to have no move. All 28 mutants die.

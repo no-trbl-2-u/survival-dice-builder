@@ -526,3 +526,22 @@ form > .group > .field {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
+
+/* "On this page": one link per section, wrapped in a row so the list stays short. */
+.sections p {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.sections ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group[id] {
+  scroll-margin-top: 16px;
+}

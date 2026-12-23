@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the longest page has no list of its sections
-- pass: 88 (commit 318b231)
-- viewport: desktop
-- category: navigation
-- observation: Config has 18 H2 sections (Players through Designer rulings) and more H3s, but no section list or jump links. A visitor who wants one setting, such as Knockout or Shop, must scroll past every field above it. The only in-page links are in the error box, which shows only after a failed save.
-- evidence: `apps/web/src/config/ConfigPage.tsx:886-919` renders the intro, ConfigChanges, ProposalList, then the form, with no section list; the only in-page links are at `:904`, inside the error box.
-- suggested fix: Add a short "On this page" list of links to each H2 section between the intro and the form; pin it with a test.
-- source: web-fetch
-
 ### [LOW] /config and /play — the changes summary says "enemy" for grunts and names deck presets by raw id
 - pass: 88 (commit 318b231)
 - viewport: desktop
@@ -163,6 +154,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the longest page has no list of its sections
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: navigation
+- observation: Config has 18 H2 sections (Players through Designer rulings) and more H3s, but no section list or jump links. A visitor who wants one setting, such as Knockout or Shop, must scroll past every field above it. The only in-page links are in the error box, which shows only after a failed save.
+- evidence: `apps/web/src/config/ConfigPage.tsx:886-919` renders the intro, ConfigChanges, ProposalList, then the form, with no section list; the only in-page links are at `:904`, inside the error box.
+- suggested fix: Add a short "On this page" list of links to each H2 section between the intro and the form; pin it with a test.
+- source: web-fetch
+- issue: #776
+- fixed: /config now opens with an "On this page:" list that links each of its sections, Players through Designer rulings, in page order; each section is the link target.
 
 ### [x] [LOW] /credits — the meta description is the lede word for word and starts "This page"
 - pass: 87 (commit d79bd7b)

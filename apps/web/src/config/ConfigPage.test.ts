@@ -7,6 +7,7 @@ import {
   draftCombatModel,
   fieldOrder,
   groupHeading,
+  sectionLinks,
   SundialDaysEditor,
 } from './ConfigPage.tsx'
 
@@ -71,6 +72,18 @@ describe('fieldOrder', () => {
       }
     }
     check(GameConfigSchema as unknown as Node, '')
+  })
+})
+
+describe('sectionLinks', () => {
+  it('lists each section under the root once, in render order, by its heading label (critique pass 88)', () => {
+    const links = sectionLinks(GameConfigSchema as unknown as Parameters<typeof sectionLinks>[0])
+    expect(links[0]).toEqual({ id: 'cfg-players', label: 'Players' })
+    expect(links.at(-1)).toEqual({ id: 'cfg-rulings', label: 'Designer rulings' })
+    expect(links.map((l) => l.label)).toContain('Shop')
+    expect(links.map((l) => l.label)).not.toContain('Miniature limit')
+    expect(new Set(links.map((l) => l.id)).size).toBe(links.length)
+    expect(links.length).toBeGreaterThan(10)
   })
 })
 

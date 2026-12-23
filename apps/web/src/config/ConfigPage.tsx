@@ -237,6 +237,16 @@ function isGroup(schema: SchemaNode): boolean {
 }
 
 /**
+ * The page's sections (each h2 group under the root) in render order, with the
+ * id of each section's fieldset, for the "On this page" list (critique pass 88).
+ */
+export function sectionLinks(root: SchemaNode): readonly Readonly<{ id: string; label: string }>[] {
+  return fieldOrder(root.shape ?? {})
+    .filter(([, child]) => isGroup(child))
+    .map(([key]) => ({ id: fieldId([key]), label: defaultConfigMeta[key]?.label ?? human(key) }))
+}
+
+/**
  * The order a group's children render in: its own fields first, then its
  * nested groups, each in schema order. A field after a group would sit under
  * that group's heading in the heading outline (the root-level miniature limit
@@ -271,7 +281,11 @@ function Field({ schema, value, path, draft, problems, onChange }: FieldProps): 
   }
   if (type === 'object' && schema.shape) {
     return (
-      <fieldset className={styles.group} aria-describedby={meta?.help ? `${id}-help` : undefined}>
+      <fieldset
+        id={path.length === 1 ? id : undefined}
+        className={styles.group}
+        aria-describedby={meta?.help ? `${id}-help` : undefined}
+      >
         <legend>{groupHeading(path.length, label)}</legend>
         {meta?.help ? (
           <p id={`${id}-help`} className={styles.groupHelp}>
@@ -895,6 +909,16 @@ function ConfigForm({ store }: Readonly<{ store: KeyValue | undefined }>) {
         updated={updatedNotice}
       />
       <ProposalList draft={draft} onApply={applyProposal} />
+      <nav aria-labelledby="cfg-sections" className={styles.sections}>
+        <p id="cfg-sections">On this page:</p>
+        <ul>
+          {sectionLinks(GameConfigSchema as unknown as SchemaNode).map(({ id, label }) => (
+            <li key={id}>
+              <a href={`#${id}`}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {problems.length > 0 ? (
         <div className={styles.problems} role="alert" aria-labelledby="cfg-problems">
           <p id="cfg-problems">These fields need a fix before the config can be saved:</p>

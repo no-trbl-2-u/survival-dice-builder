@@ -294,3 +294,16 @@ test('/config: each settings section is a heading, so a screen reader can jump b
   const headings = await form.locator('legend > h2, legend > h3').count()
   expect(headings).toBe(legends - 1)
 })
+
+test('/config: On this page links every section, and a link lands on it (critique pass 88)', async ({
+  page,
+}) => {
+  await page.goto('/config')
+  const nav = page.getByRole('navigation', { name: 'On this page:' })
+  const form = page.getByRole('group', { name: 'Rules', exact: true })
+  const headings = await form.getByRole('heading', { level: 2 }).allTextContents()
+  await expect(nav.getByRole('link')).toHaveText(headings)
+  await nav.getByRole('link', { name: 'Shop', exact: true }).click()
+  await expect(page).toHaveURL(/\/config#cfg-shop$/)
+  await expect(page.getByRole('heading', { level: 2, name: 'Shop', exact: true })).toBeInViewport()
+})
