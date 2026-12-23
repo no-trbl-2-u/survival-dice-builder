@@ -47,6 +47,12 @@ describe('TileSheet', () => {
     )
   })
 
+  it('does not name any region after the lede', () => {
+    const { container } = render(<TileSheet />)
+    expect(container.querySelector('[aria-labelledby="tiles-intro"]')).toBeNull()
+    expect(container.firstElementChild!.hasAttribute('aria-labelledby')).toBe(false)
+  })
+
   it('links the Play page it names in the lede', () => {
     const { container } = render(<TileSheet />)
     const links = [...container.querySelectorAll('#tiles-intro a')]

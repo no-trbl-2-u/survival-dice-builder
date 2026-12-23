@@ -68,7 +68,9 @@ function tileSummary(tile: TileDef): string {
 /**
  * The tile layouts (spec phase 1) the game on the Play page builds its map from: every tile
  * in `tiles.json`, grouped by kind, with a terrain and site legend. Each legend has a visible
- * heading ("Terrain", "Sites") that names its list, so a sighted reader sees where one ends. The lede links the Play page,
+ * heading ("Terrain", "Sites") that names its list, so a sighted reader sees where one ends. The outer
+ * section takes no name from the lede, so a screen reader does not read the whole lede as a region
+ * name; the page H1 already names the page. The lede links the Play page,
  * as the home page links every page it names. The lede says when a tile
  * joins the map (`revealText`, the step off the edge and its movement cost). Terrain only matters for
  * entering a hex (rule 3.4), so the legend says which terrains block moves and that the rest do not.
@@ -76,7 +78,7 @@ function tileSummary(tile: TileDef): string {
 export function TileSheet() {
   const { tiles } = defaultContent
   return (
-    <section aria-labelledby="tiles-intro">
+    <section>
       <p id="tiles-intro">
         The game on <a href="/play">the Play page</a> builds its map from these {tiles.length}{' '}
         tiles: {kindSummary(tiles)}. The Base tile starts in the center; the Countryside tiles are

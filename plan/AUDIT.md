@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 714, cloud tick)
+
+Pass 713 headed the /tiles terrain and site legends with visible Terrain and Sites (a67c0ba). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 11 commits and about 22 hours ago, so its window is shut. The top Pending critique rows are the pass 87 LOWs. The /tiles outer section took its accessible name from the 80-word lede, so a screen reader read the whole lede as the region name (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The section no longer takes a name from the lede; the page H1 names the page.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: /tiles section takes its accessible name from the 80-word lede
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #770
+
+### [ ] [1.8] external-critique: /tiles, / and /credits join sentences with semicolons
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: split each into two sentences (pass 87 LOW)
+
 # Site audit — 2026-12-23 (pass 713, cloud tick)
 
 Pass 712 linked the Play start panel and the Config page from the home Exchanges item (76cdf5d). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 3 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 10 commits and about 21 hours ago, so its window is shut. The top Pending critique rows are the pass 87 LOWs. The /tiles terrain and site legends had only screen-reader names, so a sighted reader could not tell where one list ends and the next begins (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). Each list now has a visible H2 ("Terrain", "Sites") that names it.

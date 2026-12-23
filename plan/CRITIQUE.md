@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /tiles — the whole Tile sheet region takes its accessible name from the 80-word lede
-- pass: 87 (commit d79bd7b)
-- viewport: desktop
-- category: a11y
-- observation: The outer section is aria-labelledby the lede paragraph (5 sentences on tile counts, draw order, the reveal rule and the hex lists). A screen reader reads all of it as the region name on entry or in a landmark list.
-- evidence: `apps/web/src/tiles/TileSheet.tsx:78-79` `<section aria-labelledby="tiles-intro"><p id="tiles-intro">`.
-- suggested fix: Drop aria-labelledby from the outer section, or point it at the page h1.
-- source: web-fetch
-
 ### [LOW] /tiles, / and /credits — the reveal rule, the Tile sheet lede and the Credits lead join sentences with semicolons
 - pass: 87 (commit d79bd7b)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles — the whole Tile sheet region takes its accessible name from the 80-word lede
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: a11y
+- observation: The outer section is aria-labelledby the lede paragraph (5 sentences on tile counts, draw order, the reveal rule and the hex lists). A screen reader reads all of it as the region name on entry or in a landmark list.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:78-79` `<section aria-labelledby="tiles-intro"><p id="tiles-intro">`.
+- suggested fix: Drop aria-labelledby from the outer section, or point it at the page h1.
+- source: web-fetch
+- issue: #770
+- fixed: the outer section no longer takes its name from the lede; the page H1 names the page.
 
 ### [x] [LOW] /tiles — the terrain and site legends have no visible label
 - pass: 87 (commit d79bd7b)
