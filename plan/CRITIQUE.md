@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-22 at commit d79bd7b
-> Pass count: 87
+> Last pass: 2026-12-23 at commit 318b231
+> Pass count: 88
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — the longest page has no list of its sections
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: navigation
+- observation: Config has 18 H2 sections (Players through Designer rulings) and more H3s, but no section list or jump links. A visitor who wants one setting, such as Knockout or Shop, must scroll past every field above it. The only in-page links are in the error box, which shows only after a failed save.
+- evidence: `apps/web/src/config/ConfigPage.tsx:886-919` renders the intro, ConfigChanges, ProposalList, then the form, with no section list; the only in-page links are at `:904`, inside the error box.
+- suggested fix: Add a short "On this page" list of links to each H2 section between the intro and the form; pin it with a test.
+- source: web-fetch
+
+### [LOW] /config and /play — the changes summary says "enemy" for grunts and names deck presets by raw id
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: voice
+- observation: The "Playing with N changes" list shows a changed Sundial day as "Raid: 1 enemy, 1 elite", but every Config help says grunt. It shows a changed deck preset by its id, for example "deck-10-hand-5: hand of 5, 4 Move, 4 Gather", though the Config input labels no longer show the raw id.
+- evidence: `apps/web/src/config/ConfigChanges.tsx:71` count(d.grunts, 'enemy', 'enemies'); `:80-84` presetText returns `${p.id}: hand of ...`; shown at `ConfigPage.tsx:892` and `play/StartPanel.tsx:163`.
+- suggested fix: Write "grunt"/"grunts" in dayText and name presets the way the input labels do, not by id.
+- source: web-fetch
+
+### [LOW] /, /config and /play — the same actions have different button labels
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: voice
+- observation: / and /config say "Start a run"; the /play start panel says "Start run". Resume reads "Resume run (round N)" on /config and "Resume saved run (round N, P players)" on /play.
+- evidence: `apps/web/src/home/HomePage.tsx:47` "Start a run"; `apps/web/src/config/ConfigPage.tsx:942` "Resume run (round {round})", `:948` "Start a run"; `apps/web/src/play/StartPanel.tsx:139` "Start run", `:191` "Resume saved run (...)".
+- suggested fix: Use one label per action on every page (for example "Start a run" and "Resume saved run (round N)"); update the e2e and unit selectors with it.
+- source: web-fetch
+
+### [LOW] /play — the "Load a run file" label also wraps its help text
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: a11y
+- observation: The label wraps the file input and the help span, so the input's accessible name is "Load a run file Use Save run file during a run, or on its summary, to make one." The help also runs the button name into the sentence, which is hard to read.
+- evidence: `apps/web/src/play/StartPanel.tsx:197-202` `<label>Load a run file <input type="file" .../> <span>Use Save run file during a run, or on its summary, to make one.</span></label>`.
+- suggested fix: Move the hint out of the label into a `<p id>` referenced by aria-describedby, and reword it: "To make one, choose Save run file during a run or on its summary."
+- source: web-fetch
+
+### [LOW] /tiles — each tile figure takes a 40-50 word accessible name from its figcaption
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: a11y
+- observation: Each tile `<figure>` has a figcaption that holds the H3 name, the site summary and the 7-row hex list, so each of the 9 figures gets a long name. The SVG already has a short name. This is not the Tile sheet region-name row in Done.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:114-130` figcaption holds `<h3>`, tileSummary and the hex `<ul>`; `apps/web/src/tiles/TileView.tsx:87` svg aria-label "{name}, {Kind} tile".
+- suggested fix: Keep only the name and summary in the figcaption and move the hex list after it inside the figure, or give each figure aria-labelledby the H3 id.
+- source: web-fetch
+
+### [LOW] /config — "Playing with the standard rules." on a page where nothing is played
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: comprehension
+- observation: With no saved changes, Config's second line reads "Playing with the standard rules." The line describes the saved config that new runs will use, and the intro just above says "A run keeps the config it started with", so a visitor may think a run is in progress.
+- evidence: `apps/web/src/config/ConfigChanges.tsx:139` `<p>Playing with the standard rules.</p>`, shown at `apps/web/src/config/ConfigPage.tsx:892`.
+- suggested fix: On /config, say "New runs use the standard rules." (and "New runs use N changes from the standard rules:"); keep "Playing with" on the /play start panel.
+- source: web-fetch
 
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
