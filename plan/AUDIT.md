@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 718, cloud tick)
+
+Pass 717 found nothing at or above 3.0 and handed to /expand (pass 56, 09aaf31). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 8 commits and about 21 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 0 commits and about 13 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/theater.ts`, the Run Theater recorder, which no pass had mutated. Of 16 mutations, 3 died and 13 survived: every `frameOf` field but the round and the day (hex q/r order and site, enemy and defense health, player health and knockout, base, level, milestone count, day faces), the `maxRounds` bound (`<` for `<=`), the per-seat action cap and the "error" cause. One more is equivalent at run time and caught by the typecheck: `day ?` in place of `day?.type === 'calendarDay' ?` (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `theater.test.ts` now pins `frameOf` over a hand-built state and event list, `maxRounds: 3` to frames 1-3 and a stall in round 4, a 2-seat run to the batch result (round 20, stalled), and a throwing bot to cause "error". All 13 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: 13 mutants in the Run Theater recorder (`tools/sim/src/theater.ts`) survive the tests
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #773
+
 # Site audit — 2026-12-23 (pass 717, cloud tick)
 
 Pass 716 described /credits by what it credits (d5ecc41). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 7 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Every pass 87 row has shipped; the eleven Pending critique rows left all edit `[needs-user-call]` items or the locked URL contract, which only /oversight may change. A fresh read of the live home page text found no contradiction, undefined term or missing amount, and the route descriptions no longer repeat a lede or start "This page". Nothing scored 3.0 or more. No actionable iterate work, so the tick handed to /expand (iterate failure mode 6, bold posture): expand pass 56 filed no new candidate and re-evidenced 3 (mutation probes, keyboard and screen-reader proof, co-op at 2-4 seats).
