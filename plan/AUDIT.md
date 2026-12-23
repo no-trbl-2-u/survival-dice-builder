@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 719, cloud tick)
+
+Pass 718 pinned the Run Theater frames, the maxRounds bound, the seat cap and the error cause (cba6ffd). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 9 commits and about 24 hours ago, just under the window). No build plan phase is pending (35 is blocked). Expand pass 56 ran 2 commits and about 15 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/playtests.ts`, the playtest report behind `docs/playtests/REPORT.md`, which no pass had mutated. Of 23 mutations, 4 died and 19 survived: the timed-run filter (either half), the finite minutes-per-round filter, the 1-player default in the summary and the file rows, the estimate passed to the ratio and the report, the name order of player counts and causes, the upper band edge, the per-file minutes and minutes-per-round cells, the three median rows, the By player count and End cause rows, the timing report and the 1-decimal format (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `playtests.test.ts` now pins the whole report for the fixture runs, a 10-minute estimate, the 8 and 9 band edges, runs missing a session time or a timing block, a timed run with no rounds, a run with no player count and the name order. All 23 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: 19 mutants in the playtest report (`tools/sim/src/playtests.ts`) survive the tests
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #774
+
 # Site audit — 2026-12-23 (pass 718, cloud tick)
 
 Pass 717 found nothing at or above 3.0 and handed to /expand (pass 56, 09aaf31). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 8 commits and about 21 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 0 commits and about 13 hours ago, so its window is shut. Every Pending critique row edits a `[needs-user-call]` item or the locked URL contract and waits for /oversight. This fresh pass mutated `tools/sim/src/theater.ts`, the Run Theater recorder, which no pass had mutated. Of 16 mutations, 3 died and 13 survived: every `frameOf` field but the round and the day (hex q/r order and site, enemy and defense health, player health and knockout, base, level, milestone count, day faces), the `maxRounds` bound (`<` for `<=`), the per-seat action cap and the "error" cause. One more is equivalent at run time and caught by the typecheck: `day ?` in place of `day?.type === 'calendarDay' ?` (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `theater.test.ts` now pins `frameOf` over a hand-built state and event list, `maxRounds: 3` to frames 1-3 and a stall in round 4, a 2-seat run to the batch result (round 20, stalled), and a throwing bot to cause "error". All 13 mutants die.
