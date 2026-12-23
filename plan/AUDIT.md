@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 716, cloud tick)
+
+Pass 715 split the reveal rule, Tile sheet and Credits lead at their semicolons (be85cad). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 6 commits and about 9 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 12 commits and about 27 hours ago, so its window is shut. The last Pending critique row is the pass 87 LOW on the /credits meta description (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The description repeated the lede and started "This page". It now names the icons, textures, fonts and libraries the page credits. A routes test pins the new text.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: /credits meta description repeats the lede and starts "This page"
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #772
+
 # Site audit — 2026-12-23 (pass 715, cloud tick)
 
 Pass 714 stopped naming the /tiles region after its lede (2208601). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran about 23 hours ago, so its window is shut. The two MED /decisions rows edit `[needs-user-call]` items, which /oversight owns. The top Pending critique row is the pass 87 LOW on semicolons (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The reveal rule, the Tile sheet draw order and the Credits icon lead now split at the semicolon into two sentences. The TileView and CreditsPage tests pin the new text.

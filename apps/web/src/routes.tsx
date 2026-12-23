@@ -92,7 +92,8 @@ export const routes: readonly Route[] = [
   {
     path: '/credits',
     title: 'Credits',
-    description: 'This page lists every asset in the game and its license.',
+    description:
+      'Every icon, texture, font and library in Survival Dice-Builder, with its author and license.',
     served: 'page',
     load: credits.load,
     render: () => <credits.Page />,

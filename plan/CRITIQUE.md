@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /credits — the meta description is the lede word for word and starts "This page"
-- pass: 87 (commit d79bd7b)
-- viewport: desktop
-- category: seo
-- observation: The search and share description repeats the lede. Out of context "This page" says nothing, and "asset" leaves out the fonts and libraries the page also credits. Other routes have descriptions written for search.
-- evidence: `apps/web/src/routes.tsx:95` description "This page lists every asset in the game and its license."
-- suggested fix: Set the description to "Every icon, texture, font and library in Survival Dice-Builder, with its author and license."
-- source: web-fetch
-
 ### [LOW] /credits — no page says who made the game (waits for /oversight)
 - pass: 84 (commit 53821b1)
 - viewport: desktop
@@ -118,6 +109,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /credits — the meta description is the lede word for word and starts "This page"
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: seo
+- observation: The search and share description repeats the lede. Out of context "This page" says nothing, and "asset" leaves out the fonts and libraries the page also credits. Other routes have descriptions written for search.
+- evidence: `apps/web/src/routes.tsx:95` description "This page lists every asset in the game and its license."
+- suggested fix: Set the description to "Every icon, texture, font and library in Survival Dice-Builder, with its author and license."
+- source: web-fetch
+- issue: #772
+- fixed: the /credits description now reads "Every icon, texture, font and library in Survival Dice-Builder, with its author and license."
 
 ### [x] [LOW] /tiles, / and /credits — the reveal rule, the Tile sheet lede and the Credits lead join sentences with semicolons
 - pass: 87 (commit d79bd7b)

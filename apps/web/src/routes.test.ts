@@ -32,6 +32,12 @@ describe('routes', () => {
     )
   })
 
+  it('describes /credits with what it credits, not with the words of its lede', () => {
+    expect(routeFor('/credits').description).toBe(
+      'Every icon, texture, font and library in Survival Dice-Builder, with its author and license.',
+    )
+  })
+
   it('finds a route by path and the not-found page for any other path', () => {
     expect(routeFor('/tiles/').path).toBe('/tiles')
     expect(routeFor('/tile')).toBe(notFound)
