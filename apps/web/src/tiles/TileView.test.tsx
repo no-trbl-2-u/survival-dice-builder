@@ -64,10 +64,10 @@ describe('TileSheet', () => {
     expect(lede).toContain(`the step costs ${defaultContent.config.tiles.revealMoveCost} movement.`)
   })
 
-  it('groups the tiles under an H2 per kind, each tile name an H3', () => {
+  it('heads the two legends, then groups the tiles under an H2 per kind, each tile name an H3', () => {
     const { container } = render(<TileSheet />)
     const h2s = [...container.querySelectorAll('h2')].map((h) => h.textContent)
-    expect(h2s).toEqual(['Base tile', 'Countryside tiles', 'Core tiles'])
+    expect(h2s).toEqual(['Terrain', 'Sites', 'Base tile', 'Countryside tiles', 'Core tiles'])
     for (const kind of ['base', 'countryside', 'core'] as const) {
       const names = [...container.querySelectorAll(`[data-tile-kind="${kind}"] h3`)].map(
         (h) => h.textContent,
@@ -169,9 +169,17 @@ describe('TileSheet hex list', () => {
 })
 
 describe('TileSheet terrain legend', () => {
+  it('names the terrain and site lists with visible headings', () => {
+    const { container } = render(<TileSheet />)
+    expect(container.querySelector('#tiles-terrain')!.textContent).toBe('Terrain')
+    expect(container.querySelector('#tiles-sites')!.textContent).toBe('Sites')
+    expect(container.querySelector('#tiles-terrain')!.tagName).toBe('H2')
+    expect(container.querySelector('#tiles-sites')!.tagName).toBe('H2')
+  })
+
   it("3.4 names each terrain with the hex lists' capitals and says what it does to moves", () => {
     const { container } = render(<TileSheet />)
-    const legend = container.querySelector('[aria-label="Terrain legend"]')!
+    const legend = container.querySelector('[aria-labelledby="tiles-terrain"]')!
     const names = [...legend.querySelectorAll('li')].map((li) => li.textContent)
     expect(names).toEqual([
       'Plains (no effect on movement)',
@@ -196,7 +204,7 @@ describe('TileSheet terrain legend', () => {
 describe('TileSheet site legend', () => {
   it('Table 1: shows each of the 4 site icons with its name and what it does', () => {
     const { container } = render(<TileSheet />)
-    const legend = container.querySelector('[aria-label="Site legend"]')!
+    const legend = container.querySelector('[aria-labelledby="tiles-sites"]')!
     expect(legend.querySelectorAll('li')).toHaveLength(4)
     expect(legend.querySelectorAll('svg[data-icon]')).toHaveLength(4)
     expect([...legend.querySelectorAll('li')].map((li) => li.textContent)).toEqual([

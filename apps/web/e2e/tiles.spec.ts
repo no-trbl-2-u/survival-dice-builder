@@ -14,8 +14,10 @@ test('/tiles shows the 9 proposed tiles with no console errors', async ({ page }
   await expect(page.locator('[data-tile="broken-village"] [data-site="base"]')).toHaveCount(1)
   // Every hex is also listed as text (touch, keyboard, and screen-reader users).
   await expect(page.locator('[data-hex-row]')).toHaveCount(63)
-  // Screen-reader users can jump by heading: one H2 per kind, one H3 per tile.
+  // Screen-reader users can jump by heading: one H2 per legend and per kind, one H3 per tile.
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'Terrain',
+    'Sites',
     'Base tile',
     'Countryside tiles',
     'Core tiles',
@@ -31,7 +33,11 @@ test('/tiles shows the 9 proposed tiles with no console errors', async ({ page }
   )
   await expect(page.locator('#tiles-intro')).not.toContainText('Hover')
   // The site icons have a legend, each with its icon, name, and what it does.
-  const sites = page.getByRole('list', { name: 'Site legend' })
+  await expect(page.getByRole('heading', { level: 2, name: 'Terrain', exact: true })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Terrain', exact: true })).toContainText(
+    'Lake (impassable)',
+  )
+  const sites = page.getByRole('list', { name: 'Sites', exact: true })
   await expect(sites.getByRole('listitem')).toHaveCount(4)
   await expect(sites).toContainText('Elite spawn node: It gets 1 elite at each Combat.')
   await expect(sites.locator('svg[data-icon]')).toHaveCount(4)

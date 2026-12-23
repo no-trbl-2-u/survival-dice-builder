@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-23 (pass 713, cloud tick)
+
+Pass 712 linked the Play start panel and the Config page from the home Exchanges item (76cdf5d). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 3 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 10 commits and about 21 hours ago, so its window is shut. The top Pending critique rows are the pass 87 LOWs. The /tiles terrain and site legends had only screen-reader names, so a sighted reader could not tell where one list ends and the next begins (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). Each list now has a visible H2 ("Terrain", "Sites") that names it.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] external-critique: /tiles terrain and site legends have no visible label
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #769
+
+### [ ] [1.8] external-critique: /tiles section takes its accessible name from the 80-word lede
+- category: external-critique
+- impact: 2
+- ease: 9
+- next: drop aria-labelledby from the outer section or point it at the h1 (pass 87 LOW)
+
 # Site audit — 2026-12-23 (pass 712, cloud tick)
 
 Pass 711 made the /play New run button ask before it leaves a run in progress (7695583). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 87 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 55 ran 9 commits and about 20 hours ago, so its window is shut. The top Pending critique rows are the pass 87 LOWs. The home page Exchanges item names the Play start panel and the Config page in plain text, while the rest of the page links the pages it names (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). Both names are now links.

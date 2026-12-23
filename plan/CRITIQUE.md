@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /tiles — the terrain and site legends have no visible label
-- pass: 87 (commit d79bd7b)
-- viewport: desktop
-- category: comprehension
-- observation: Two lists follow the lede before the Base tile heading: 6 terrains, then 4 sites with long rule text. Only screen readers get their names; a sighted reader sees no lead-in and cannot tell where one list ends and the next begins.
-- evidence: `apps/web/src/tiles/TileSheet.tsx:85` `<ul aria-label="Terrain legend">`, `:94` `<ul aria-label="Site legend">`.
-- suggested fix: Add visible lead-ins ("Terrain" and "Sites") before each list and point aria-labelledby at them.
-- source: web-fetch
-
 ### [LOW] /tiles — the whole Tile sheet region takes its accessible name from the 80-word lede
 - pass: 87 (commit d79bd7b)
 - viewport: desktop
@@ -145,6 +136,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles — the terrain and site legends have no visible label
+- pass: 87 (commit d79bd7b)
+- viewport: desktop
+- category: comprehension
+- observation: Two lists follow the lede before the Base tile heading: 6 terrains, then 4 sites with long rule text. Only screen readers get their names; a sighted reader sees no lead-in and cannot tell where one list ends and the next begins.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:85` `<ul aria-label="Terrain legend">`, `:94` `<ul aria-label="Site legend">`.
+- suggested fix: Add visible lead-ins ("Terrain" and "Sites") before each list and point aria-labelledby at them.
+- source: web-fetch
+- issue: #769
+- fixed: visible "Terrain" and "Sites" H2s now name the two legend lists (aria-labelledby).
 
 ### [x] [LOW] / — the Exchanges item names the Play start panel and the Config page but links neither
 - pass: 87 (commit d79bd7b)
