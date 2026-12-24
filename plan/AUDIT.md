@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 729, cloud tick)
+
+Pass 728 pinned the playtest kit edges that survived mutation (8640217). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 9 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 13 commits and about 26 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/proposals.ts`, which checks the /config proposals and writes their Apply, measured and advice lines, and which no pass had mutated. Of 24 mutations run against the content, config, play and sim suites, 7 died and 17 survived. None are equivalent, and one survivor exposed a bug: `valueAt` and `hasPath` used `in`, which also finds inherited names, so `proposalProblems` accepted `clock.toString` and `clock.constructor` as config keys. Both now use `Object.hasOwn`. The other survivors were untested edges. Checking the problems one proposal at a time: an unknown path skips the schema check, an array member is not a field, a top-level field and an array-valued field are fields, an array equal to the default counts as the default, and a proposal for the other Combat model needs no measured effect but one for the default model does. Also: the startup throw on a broken file, the " and " join of two options, a repeated rule line said once, the path fallback and plain "Apply sets ..." when there is no label or rule line, the playtest and keep-off advice, and a batch exactly half stopped (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `proposals.test.ts` pins each one, and all 17 mutants die (plus two re-checks of the fix).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] fix: proposals accepted inherited names as config keys; 17 of 24 mutants survived
+- category: tests
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #784
+
 # Site audit — 2026-12-24 (pass 728, cloud tick)
 
 Pass 727 pinned the rules-as-played edges that survived mutation (71c8913). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 8 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 12 commits and about 26 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/playtestKit.ts`, the generator behind the rule blocks of `docs/playtests/PROTOCOL.md`, `SURVEY.md` and `REPORT.md`, which no pass had mutated. Of 29 mutations run against the content kit tests and the sim doc check, 17 died and 12 survived. Three are equivalent: the deck size and hand size fallbacks for a missing preset (`configRefs` rejects a `deck.preset` with no matching preset), and dropping `b === -1` (with the open marker found, `b < a` already throws). Nine are real. The only default preset is `deck-10-hand-5`, so the deck count and the starter Gather amount could read the first preset listed, the hand could be a fixed 5, and the 0 Gather fallback for a preset with no Gather card could be 1. In `fillKit`, the Windows line ending fix, the close-before-open check, the close-marker-alone check, the unknown block throw and filling every block of a file (not just the first) were all untested (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `playtestKit.test.ts` now lists a 12-card, hand-6 preset with no Gather card before the default one and pins both choices, and pins each `fillKit` edge. All 9 real mutants die.

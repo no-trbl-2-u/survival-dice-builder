@@ -12,26 +12,29 @@ import {
   type Proposal,
 } from './schemas/proposals.ts'
 
-/** The value at a dotted path, or undefined when the path is not there. */
+/**
+ * The value at a dotted path, or undefined when the path is not there. Only own keys count, so
+ * an inherited name such as `toString` is not a path.
+ */
 function valueAt(config: unknown, path: string): unknown {
   return path
     .split('.')
     .reduce<unknown>(
       (node, key) =>
-        node !== null && typeof node === 'object' && key in node
+        node !== null && typeof node === 'object' && Object.hasOwn(node, key)
           ? (node as Record<string, unknown>)[key]
           : undefined,
       config,
     )
 }
 
-/** True when the path names a field the config has (not a group). */
+/** True when the path names a field the config has (not a group, not an inherited name). */
 function hasPath(config: unknown, path: string): boolean {
   const keys = path.split('.')
   const last = keys.pop() ?? ''
   const parent = keys.length > 0 ? valueAt(config, keys.join('.')) : config
   if (parent === null || typeof parent !== 'object' || Array.isArray(parent)) return false
-  if (!(last in parent)) return false
+  if (!Object.hasOwn(parent, last)) return false
   const value = (parent as Record<string, unknown>)[last]
   return value === null || typeof value !== 'object' || Array.isArray(value)
 }

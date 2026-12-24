@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import raw from '../data/proposals.json' with { type: 'json' }
 import { metaFor } from './configMeta.ts'
 import { defaultContent } from './content.ts'
@@ -70,6 +70,51 @@ describe('proposals (rule 18.1)', () => {
       expect(problems).toContain(text)
   })
 
+  it('rule 18.1: each problem is reported alone, and only for a real config field', () => {
+    const base = byId('forced-reveal')
+    const only = (options: Proposal['options'], extra: Partial<Proposal> = {}) =>
+      proposalProblems([{ ...base, id: 'x', options, ...extra }])
+    // An unknown path is only "not a config key": the schema check waits for known paths.
+    expect(only([{ path: 'clock.nope', value: 3 }])).toEqual(['x: clock.nope is not a config key'])
+    expect(only([{ path: 'clock', value: 3 }])).toEqual(['x: clock is not a config key'])
+    // Inherited names and array members are not fields.
+    for (const path of [
+      'clock.toString',
+      'clock.constructor',
+      '__proto__.toString',
+      'deck.presets.length',
+    ])
+      expect(only([{ path, value: 3 }]), path).toEqual([`x: ${path} is not a config key`])
+    // A top-level field and an array-valued field are fields.
+    expect(only([{ path: 'miniatureLimit', value: config.miniatureLimit + 1 }])).toEqual([])
+    // An array value equal to the default is caught by value, not by reference.
+    expect(only([{ path: 'deck.presets', value: structuredClone(config.deck.presets) }])).toEqual([
+      'x: deck.presets equals the default',
+    ])
+    // A proposal that acts only under the other Combat model needs no measured effect.
+    expect(only(base.options, { combatModel: 'exchange', measured: undefined })).toEqual([])
+    expect(only(base.options, { combatModel: config.combat.model, measured: undefined })).toEqual([
+      'x: no measured effect under the default Combat model',
+    ])
+  })
+
+  it('rule 18.1: a broken proposals file stops the content from loading', async () => {
+    const load = async (file: unknown) => {
+      vi.resetModules()
+      vi.doMock('../data/proposals.json', () => ({ default: file }))
+      try {
+        return await import('./proposals.ts')
+      } finally {
+        vi.doUnmock('../data/proposals.json')
+      }
+    }
+    await expect(load([{ id: 'x' }])).rejects.toThrow(/^Invalid proposals\.json: /)
+    await expect(load([raw[0], raw[0]])).rejects.toThrow(
+      'Invalid proposals.json:\n  - forced-reveal: repeated id\n  - forced-reveal: repeated row 63',
+    )
+    expect((await load(raw)).defaultProposals).toHaveLength(raw.length)
+  })
+
   it('rule 18.1: each proposal is named by the start of the field it sets', () => {
     for (const p of defaultProposals) {
       const path = p.options[0]?.path ?? ''
@@ -118,6 +163,39 @@ describe('proposals (rule 18.1)', () => {
         const value = typeof o.value === 'boolean' ? (o.value ? 'on' : 'off') : String(o.value)
         expect(proposalSetsText(p), p.id).toContain(` to ${value}`)
       }
+  })
+
+  it('rule 18.1: proposalSetsText joins options, says each rule line once, and falls back to the path', () => {
+    const range = byId('spawn-range')
+    const twice: Proposal = { ...range, options: [...range.options, ...range.options] }
+    const text = proposalSetsText(twice)
+    expect(text).toMatch(/^Apply sets Spawn range to 4 and Spawn range to 4\. With it: /)
+    expect(text.split('within 4 hexes; an elite').length, text).toBe(2)
+    expect(proposalSetsText({ ...range, options: [{ path: 'clock.nope', value: 3 }] })).toBe(
+      'Apply sets clock.nope to 3.',
+    )
+  })
+
+  it('rule 18.1: each advice reads in plain words', () => {
+    expect(adviceText(byId('spawn-ramp'))).toBe(
+      'Recommendation from the bot batches: it needs a playtest.',
+    )
+    expect(adviceText(byId('seat-scaling'))).toBe(
+      'Recommendation from the bot batches: keep it off.',
+    )
+  })
+
+  it('rule 18.1: a batch with exactly half its runs stopped still reads as a median end round', () => {
+    const p = byId('forced-reveal')
+    const m = p.measured
+    if (!m) throw new Error('forced-reveal is measured')
+    const half = { ...m.bots.defender.standard, stalled: m.runs / 2 }
+    const text = measuredText(p, {
+      ...m,
+      bots: { ...m.bots, defender: { standard: half, proposal: half } },
+    })
+    expect(text).toContain('Defender bot, median end round:')
+    expect(text).not.toContain('More than half')
   })
 
   it('rule 18.1: the measured and advice lines are plain words', () => {
