@@ -65,10 +65,10 @@ type Preset = Readonly<{
   cards: readonly { card: string; quantity: number }[]
 }>
 
-/** "Raid: 1 enemy, 1 elite": a Sundial day by its name, spawns and boon, as /config edits it. */
+/** "Raid: 1 grunt, 1 elite": a Sundial day by its name, spawns and boon, as /config edits it. */
 function dayText(d: Day): string {
   const parts = [
-    d.grunts > 0 ? count(d.grunts, 'enemy', 'enemies') : null,
+    d.grunts > 0 ? count(d.grunts, 'grunt', 'grunts') : null,
     d.elites > 0 ? count(d.elites, 'elite', 'elites') : null,
     d.extraElites > 0 ? count(d.extraElites, 'extra elite', 'extra elites') : null,
   ].filter((p): p is string => p !== null)
@@ -77,11 +77,14 @@ function dayText(d: Day): string {
   return `${d.name}: ${parts.join(', ')}`
 }
 
-/** "deck-10-hand-5: hand of 5, 4 Move, 4 Gather": a deck preset by its hand size and cards. */
-function presetText(p: Preset): string {
+/**
+ * "Preset 1: hand of 5, 4 Move, 4 Gather": a deck preset by its place in the list, as the
+ * /config editor names it, then its hand size and cards (not by its stored id).
+ */
+function presetText(p: Preset, index: number): string {
   const names = new Map(defaultContent.cards.map((c) => [c.id, c.name]))
   const cards = p.cards.map((c) => `${c.quantity} ${names.get(c.card) ?? c.card}`)
-  return `${p.id}: hand of ${p.handSize}, ${cards.join(', ')}`
+  return `Preset ${index + 1}: hand of ${p.handSize}, ${cards.join(', ')}`
 }
 
 /**
@@ -91,7 +94,8 @@ function presetText(p: Preset): string {
 export function fieldValue(path: string, value: unknown): string {
   if (Array.isArray(value) && value.length > 0) {
     if (path === 'calendar.sundial.days') return (value as Day[]).map(dayText).join('; ')
-    if (path === 'deck.presets') return (value as Preset[]).map(presetText).join('; ')
+    if (path === 'deck.presets')
+      return (value as Preset[]).map((p, i) => presetText(p, i)).join('; ')
   }
   if (Array.isArray(value) && value.length === 0) return 'none'
   return shortValue(value, phrasesFor(path))

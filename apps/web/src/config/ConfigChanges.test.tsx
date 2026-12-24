@@ -120,15 +120,20 @@ describe('ConfigChanges', () => {
               { card: 'starter-gather', quantity: 1 },
             ],
           },
+          { id: 'solo', handSize: 1, cards: [{ card: 'starter-move', quantity: 1 }] },
         ],
       },
     }
     render(<ConfigChanges config={changed} changes={['calendar.sundial.days', 'deck.presets']} />)
     const items = screen.getAllByRole('listitem').map((li) => li.textContent)
     expect(items).toEqual([
-      'Sundial days: Dawn: no spawns, Respite; Blood Moon: 2 enemies, 1 elite, 1 extra elite',
-      'Deck and hand presets: tiny: hand of 3, 2 Move, 1 Gather',
+      'Sundial days: Dawn: no spawns, Respite; Blood Moon: 2 grunts, 1 elite, 1 extra elite',
+      'Deck and hand presets: Preset 1: hand of 3, 2 Move, 1 Gather; Preset 2: hand of 1, 1 Move',
     ])
+    // A single grunt reads in the singular, as every Config help names it (critique pass 88).
+    expect(fieldValue('calendar.sundial.days', [{ ...days[1], grunts: 1 }])).toBe(
+      'Blood Moon: 1 grunt, 1 elite, 1 extra elite',
+    )
     expect(fieldValue('player.starterSkills', [])).toBe('none')
   })
 })

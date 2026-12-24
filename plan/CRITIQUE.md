@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config and /play — the changes summary says "enemy" for grunts and names deck presets by raw id
-- pass: 88 (commit 318b231)
-- viewport: desktop
-- category: voice
-- observation: The "Playing with N changes" list shows a changed Sundial day as "Raid: 1 enemy, 1 elite", but every Config help says grunt. It shows a changed deck preset by its id, for example "deck-10-hand-5: hand of 5, 4 Move, 4 Gather", though the Config input labels no longer show the raw id.
-- evidence: `apps/web/src/config/ConfigChanges.tsx:71` count(d.grunts, 'enemy', 'enemies'); `:80-84` presetText returns `${p.id}: hand of ...`; shown at `ConfigPage.tsx:892` and `play/StartPanel.tsx:163`.
-- suggested fix: Write "grunt"/"grunts" in dayText and name presets the way the input labels do, not by id.
-- source: web-fetch
-
 ### [LOW] /, /config and /play — the same actions have different button labels
 - pass: 88 (commit 318b231)
 - viewport: desktop
@@ -154,6 +145,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config and /play — the changes summary says "enemy" for grunts and names deck presets by raw id
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: voice
+- observation: The "Playing with N changes" list shows a changed Sundial day as "Raid: 1 enemy, 1 elite", but every Config help says grunt. It shows a changed deck preset by its id, for example "deck-10-hand-5: hand of 5, 4 Move, 4 Gather", though the Config input labels no longer show the raw id.
+- evidence: `apps/web/src/config/ConfigChanges.tsx:71` count(d.grunts, 'enemy', 'enemies'); `:80-84` presetText returns `${p.id}: hand of ...`; shown at `ConfigPage.tsx:892` and `play/StartPanel.tsx:163`.
+- suggested fix: Write "grunt"/"grunts" in dayText and name presets the way the input labels do, not by id.
+- source: web-fetch
+- issue: #777
+- fixed: the changes list now says grunt/grunts for a Sundial day's grunts and names each deck preset "Preset N" as the /config editor does, not by its stored id.
 
 ### [x] [MED] /config — the longest page has no list of its sections
 - pass: 88 (commit 318b231)

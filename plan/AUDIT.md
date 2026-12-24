@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 722, cloud tick)
+
+Pass 721 listed the /config sections at the top of the page (86d284c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 10 commits and about 25 hours ago, so its window is shut. The top rows are the five pass 88 LOWs (2.4 each; below 3.0, but expand's window is shut), and the oldest-filed tie-break picks the changes summary. A changed Sundial day read "Raid: 1 enemy, 1 elite" though every Config help says grunt, and a changed deck preset read by its stored id ("deck-10-hand-5: hand of 5, ..."), which the editor no longer shows. `dayText` now writes grunt/grunts and `presetText` names each preset "Preset N" by its place in the list, as the editor's sections do. `ConfigChanges.test.tsx` pins the plural and singular grunt and two presets by number. The other four pass 88 LOW rows wait for later ticks.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: /config and /play — the changes summary says "enemy" for grunts and names deck presets by raw id
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #777
+
+### [ ] [2.4] external-critique: /, /config and /play — the same actions have different button labels
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
+### [ ] [2.4] external-critique: /play — the "Load a run file" label also wraps its help text
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
 # Site audit — 2026-12-23 (pass 721, cloud tick)
 
 Pass 720 pinned the sim run curves, stall bound, bot errors and summary sorts (318b231). Critique pass 88 then filed 6 rows (ad34100). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 0 commits ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 6 commits and about 17 hours ago, so its window is shut. The top row is the pass 88 MED: /config has 18 sections and no list of them, so a visitor who wants Shop or Knockout scrolls past every field above it (impact 6, ease 7: 4.2, x1.5 for the external-critique MED bias: 6.3). /config now shows an "On this page:" list between the proposals and the form. It links each section under the root, built from the schema in render order (`sectionLinks`), and each section fieldset carries the link's id. A unit test pins the list ends, its uniqueness and that the root-level miniature limit is not a section. An e2e test checks that the links match the h2 headings and that the Shop link lands on Shop. The five pass 88 LOW rows wait for later ticks.
