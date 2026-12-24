@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Proposals intro and the Apply message say "save to play with it"; the button is "Save config" and nothing is played on /config
-- pass: 89 (commit 96a575d)
-- viewport: desktop
-- category: voice
-- observation: Pass 88 moved the /config changes line to "New runs use". The Proposals intro (prerendered) and the message after Apply still say "save to play with it", in lower case, and do not name the real button, "Save config".
-- evidence: `apps/web/src/config/ProposalList.tsx:34` "Apply sets its values below; save to play with it."; `apps/web/src/config/ConfigPage.tsx:896` "Applied the proposal ${proposal.label}. Save to play with it."; button label at `ConfigPage.tsx:959` "Save config".
-- suggested fix: "Apply sets its values below. Choose Save config, and new runs use them." and "Applied the proposal X. Choose Save config to use it in new runs."
-- source: web-fetch
-
 ### [LOW] /, /tiles, /credits and /config — shared rule lines still join two statements with a semicolon
 - pass: 89 (commit 96a575d)
 - viewport: desktop
@@ -46,6 +37,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Proposals intro and the Apply message say "save to play with it"; the button is "Save config" and nothing is played on /config
+- pass: 89 (commit 96a575d)
+- viewport: desktop
+- category: voice
+- observation: Pass 88 moved the /config changes line to "New runs use". The Proposals intro (prerendered) and the message after Apply still say "save to play with it", in lower case, and do not name the real button, "Save config".
+- evidence: `apps/web/src/config/ProposalList.tsx:34` "Apply sets its values below; save to play with it."; `apps/web/src/config/ConfigPage.tsx:896` "Applied the proposal ${proposal.label}. Save to play with it."; button label at `ConfigPage.tsx:959` "Save config".
+- suggested fix: "Apply sets its values below. Choose Save config, and new runs use them." and "Applied the proposal X. Choose Save config to use it in new runs."
+- source: web-fetch
+- issue: #786
+- fixed: the Proposals intro now reads "Apply sets its values below. Choose Save config, and new runs use them." and the Apply message "Applied the proposal X. Choose Save config to use it in new runs."; ProposalList.test.tsx and the /config e2e pin both.
 
 ### [x] [LOW] /config — "Playing with the standard rules." on a page where nothing is played
 - pass: 88 (commit 318b231)

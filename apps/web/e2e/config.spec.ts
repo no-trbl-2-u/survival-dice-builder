@@ -268,7 +268,9 @@ test('/config: Apply sets a proposal in the draft, and Save marks it (phase 39)'
     'The defender bot stays near the base',
   )
   await page.getByRole('button', { name: 'Apply Spawn range' }).click()
-  await expect(page.getByRole('status')).toContainText('Applied the proposal Spawn range.')
+  await expect(page.getByRole('status')).toContainText(
+    'Applied the proposal Spawn range. Choose Save config to use it in new runs.',
+  )
   await page.getByRole('button', { name: 'Save config' }).click()
   await expect(page.getByTestId('config-proposals')).toHaveText(
     'New runs use the proposal: Spawn range.',

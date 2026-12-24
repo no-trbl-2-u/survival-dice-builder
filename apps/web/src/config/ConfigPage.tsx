@@ -893,7 +893,7 @@ function ConfigForm({ store }: Readonly<{ store: KeyValue | undefined }>) {
   const applyProposal = (proposal: Proposal) => {
     setDraft((d: unknown) => withProposal(d, proposal))
     setVersion((v) => v + 1)
-    setMessage(`Applied the proposal ${proposal.label}. Save to play with it.`)
+    setMessage(`Applied the proposal ${proposal.label}. Choose Save config to use it in new runs.`)
   }
   const fields = byField(problems)
   return (

@@ -31,7 +31,7 @@ export function ProposalList({ draft, onApply }: Props) {
       <summary>Proposals to try ({shown.length})</summary>
       <p>
         Each proposal is an option the designer has not decided yet, with its measured effect from
-        the bot runs. Apply sets its values below; save to play with it. The{' '}
+        the bot runs. Apply sets its values below. Choose Save config, and new runs use them. The{' '}
         <a href="/decisions">Decisions page</a> has the recommendation for each one.
       </p>
       <p>{BOTS_TEXT}</p>

@@ -33,4 +33,13 @@ describe('ProposalList', () => {
     const range = shown.find((p) => p.id === 'spawn-range')
     expect(range && proposalSetsText(range)).toContain('within 4 hexes')
   })
+
+  it('names the Save config button and says new runs use the values (critique pass 89)', () => {
+    render(<ProposalList draft={{}} onApply={() => undefined} />)
+    const list = screen.getByTestId('config-proposal-list')
+    expect(list.textContent).toContain(
+      'Apply sets its values below. Choose Save config, and new runs use them.',
+    )
+    expect(list.textContent).not.toContain('play with it')
+  })
 })

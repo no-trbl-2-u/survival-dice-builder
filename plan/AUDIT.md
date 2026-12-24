@@ -5,6 +5,37 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 731, cloud tick)
+
+Pass 730 pinned the decisions edges that survived mutation (96a575d), and critique pass 89 filed 4 LOW rows (87f8c6e). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran at the last commit). No build plan phase is pending (35 is blocked). Expand pass 56 ran 16 commits and about 46 hours ago, so its window is shut. Critique Pending holds the 4 pass 89 rows. The top is the /config Proposals copy: the intro said "Apply sets its values below; save to play with it." and the Apply message "Save to play with it.", in lower case, not naming the "Save config" button, on a page where nothing is played (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The intro now reads "Apply sets its values below. Choose Save config, and new runs use them." and the message "Applied the proposal X. Choose Save config to use it in new runs." `ProposalList.test.tsx` and the /config Apply e2e pin both. Next: the semicolon rule lines (2.4), the /config meta description (2.4) and the How you grow Training Ground line (2.7 tie, cheaper but newer in the list).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: /config Proposals copy says "save to play with it", not Save config
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #786
+
+### [ ] [2.7] external-critique: / How you grow says "more Skills from Training", not the Training Ground
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: /iterate, one-line copy fix in HomePage.tsx
+
+### [ ] [2.4] external-critique: /config meta description has no subject and a semicolon
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate, routes.tsx description copy
+
+### [ ] [2.4] external-critique: shared rule lines join two statements with a semicolon
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: /iterate, split ruleText lines and add a no-"; " test
+
 # Site audit — 2026-12-24 (pass 730, cloud tick)
 
 Pass 729 made /config proposals check own keys only (2710643). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 10 commits and about 24 hours ago, just under the window). No build plan phase is pending (35 is blocked). Expand pass 56 ran 14 commits and about 40 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/decisions.ts`, the generator behind /decisions and `docs/DECISIONS.md`, which no pass had mutated. Of 72 mutations run against the content, sim, /decisions and /config suites, 38 died and 34 survived. Two are equivalent: dropping the trailing pipe strip in `cells` (the extra empty cell is a seventh, or falls on a cell that already defaults to empty) and dropping the body trim in `parseUserCalls` (the line is trimmed and the pattern eats the spaces before the body). Thirty-two are real, all untested edges with no bug behind them. In the table: a line with no leading pipe, row 0 and a row with only a number. Also: two Spec v2 notes in one reading, the open-row sort, the start anchor on a decided date, a partly open decided row and the number order within one date, and the experiment, structural, engine and phase status notes. In the Flag column: an array field, an exact path that also ends a longer one, a suffix that is not a whole key or not unique, a future note, a code span that is not a key and a colon in a value. Then the value words for an empty field with no placeholder, text that is not JSON, false and an unknown option; the Combat model of the first setting; a token and an [OPS] tag as housekeeping; indented and untitled checks; and the Combat model tag, the Spec v2 line and the long-value text in the markdown (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `decisions.test.ts` pins each one with hand-built rows, config and metadata. All 32 real mutants die.
