@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-23 at commit 318b231
-> Pass count: 88
+> Last pass: 2026-12-24 at commit 96a575d
+> Pass count: 89
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [LOW] /config — the Proposals intro and the Apply message say "save to play with it"; the button is "Save config" and nothing is played on /config
+- pass: 89 (commit 96a575d)
+- viewport: desktop
+- category: voice
+- observation: Pass 88 moved the /config changes line to "New runs use". The Proposals intro (prerendered) and the message after Apply still say "save to play with it", in lower case, and do not name the real button, "Save config".
+- evidence: `apps/web/src/config/ProposalList.tsx:34` "Apply sets its values below; save to play with it."; `apps/web/src/config/ConfigPage.tsx:896` "Applied the proposal ${proposal.label}. Save to play with it."; button label at `ConfigPage.tsx:959` "Save config".
+- suggested fix: "Apply sets its values below. Choose Save config, and new runs use them." and "Applied the proposal X. Choose Save config to use it in new runs."
+- source: web-fetch
+
+### [LOW] /, /tiles, /credits and /config — shared rule lines still join two statements with a semicolon
+- pass: 89 (commit 96a575d)
+- viewport: desktop
+- category: voice
+- observation: Pass 87 split the reveal rule, the Tile sheet lede and the Credits lead into separate sentences. Other lines a first-time reader meets still join two statements with "; ", against the short-sentence voice: the map, Enemies, Shop, Materials, Repair and step-block rule lines on / (Materials also in the /tiles Gathering node legend), the Credits Sound line, and the /config enemy-move help.
+- evidence: `packages/content/src/ruleText.ts:90` "...brings ...; each Core tile, drawn after them, brings ..."; `:101` "A spawn node ...; an elite spawn node ..."; `:211` "...(a grunt 1, an elite 4); buy ..."; `:390` "...to get its materials...; each node gives its materials once..."; `:452` "...when you stand on the Base tile; anywhere else it goes to..."; `:750` "...(on the base too); you can step onto a Barricade or a Tower."; `apps/web/src/credits/CreditsPage.tsx:149` "Every sound is synthesized in the browser; there are no sound files."; `packages/content/data/config.meta.json:98` "...elite spawn nodes spawn; it stops next to its target."
+- suggested fix: Split each into two sentences as pass 87 did for revealText ("Every sound is made in the browser. There are no sound files."), and add a ruleText test that bans "; " in the sentence-joining helpers.
+- source: web-fetch
+
+### [LOW] /config — the meta description "Saved in this browser only; new runs use it." has no subject
+- pass: 89 (commit 96a575d)
+- viewport: desktop
+- category: seo
+- observation: A link preview shows the description alone. "Saved in this browser only; new runs use it." has no subject, "it" has no referent, and the semicolon goes against the voice. The description says "for a playtest"; the on-page lede says "for playtests".
+- evidence: `apps/web/src/routes.tsx:62` "Change most rule values and options for a playtest. Saved in this browser only; new runs use it."; lede at `apps/web/src/config/ConfigPage.tsx:902` "Change most rule values and options for playtests."
+- suggested fix: "Change most rule values and options for playtests. Your config is saved in this browser only, and new runs use it."
+- source: web-fetch
+
+### [LOW] / — "How you grow" says "more Skills from Training"; every other line names the Training Ground
+- pass: 89 (commit 96a575d)
+- viewport: desktop
+- category: comprehension
+- observation: The How you grow lead names the Skill source as "Training". The Skills item under it, the /tiles Base legend and /config call it "the Training Ground", and the upgrade is "Training I". A stranger cannot tell if "Training" is the upgrade or a third place.
+- evidence: `apps/web/src/home/HomePage.tsx:101` "more cards from the Shop and more Skills from Training"; `packages/content/src/ruleText.ts:262` "... to open the Training Ground"; `ruleText.ts:153` "Training I opens the Training Ground's Skill draft."
+- suggested fix: Change the line to "more Skills from the Training Ground".
+- source: web-fetch
 
 ## Done
 
