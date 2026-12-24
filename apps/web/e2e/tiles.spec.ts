@@ -24,6 +24,8 @@ test('/tiles shows the 9 proposed tiles with no console errors', async ({ page }
   ])
   await expect(page.getByRole('heading', { level: 3 })).toHaveCount(9)
   await expect(page.getByRole('heading', { level: 3, name: 'Broken Village' })).toBeVisible()
+  // Each tile figure is named by its H3 alone, not the summary and hex list in its caption.
+  await expect(page.locator('[data-tile="broken-village"]')).toHaveAccessibleName('Broken Village')
   await expect(page.getByRole('list', { name: 'Broken Village hexes' })).toContainText(
     'Center: Plains, base',
   )

@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /tiles — each tile figure takes a 40-50 word accessible name from its figcaption
-- pass: 88 (commit 318b231)
-- viewport: desktop
-- category: a11y
-- observation: Each tile `<figure>` has a figcaption that holds the H3 name, the site summary and the 7-row hex list, so each of the 9 figures gets a long name. The SVG already has a short name. This is not the Tile sheet region-name row in Done.
-- evidence: `apps/web/src/tiles/TileSheet.tsx:114-130` figcaption holds `<h3>`, tileSummary and the hex `<ul>`; `apps/web/src/tiles/TileView.tsx:87` svg aria-label "{name}, {Kind} tile".
-- suggested fix: Keep only the name and summary in the figcaption and move the hex list after it inside the figure, or give each figure aria-labelledby the H3 id.
-- source: web-fetch
-
 ### [LOW] /config — "Playing with the standard rules." on a page where nothing is played
 - pass: 88 (commit 318b231)
 - viewport: desktop
@@ -127,6 +118,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles — each tile figure takes a 40-50 word accessible name from its figcaption
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: a11y
+- observation: Each tile `<figure>` has a figcaption that holds the H3 name, the site summary and the 7-row hex list, so each of the 9 figures gets a long name. The SVG already has a short name. This is not the Tile sheet region-name row in Done.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:114-130` figcaption holds `<h3>`, tileSummary and the hex `<ul>`; `apps/web/src/tiles/TileView.tsx:87` svg aria-label "{name}, {Kind} tile".
+- suggested fix: Keep only the name and summary in the figcaption and move the hex list after it inside the figure, or give each figure aria-labelledby the H3 id.
+- source: web-fetch
+- issue: #780
+- fixed: each tile figure now takes aria-labelledby its H3 id, so its name is the tile name alone; the summary and hex list stay in the caption as visible text.
 
 ### [x] [LOW] /play — the "Load a run file" label also wraps its help text
 - pass: 88 (commit 318b231)

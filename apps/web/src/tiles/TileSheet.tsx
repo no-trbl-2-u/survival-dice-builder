@@ -111,10 +111,17 @@ export function TileSheet() {
             {tiles
               .filter((tile) => tile.kind === kind)
               .map((tile) => (
-                <figure key={tile.id} className={styles.card} data-tile={tile.id}>
+                <figure
+                  key={tile.id}
+                  className={styles.card}
+                  data-tile={tile.id}
+                  aria-labelledby={`tile-${tile.id}-name`}
+                >
                   <TileView tile={tile} />
                   <figcaption>
-                    <h3 className={styles.name}>{tile.name}</h3>
+                    <h3 id={`tile-${tile.id}-name`} className={styles.name}>
+                      {tile.name}
+                    </h3>
                     {tileSummary(tile)}
                     <ul className={styles.hexList} aria-label={`${tile.name} hexes`}>
                       {HEX_LIST_ORDER.map((i) => {

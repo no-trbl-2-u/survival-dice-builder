@@ -84,6 +84,19 @@ describe('TileSheet', () => {
     }
   })
 
+  it('names each tile figure after its H3 alone, not the summary and hex list', () => {
+    const { container } = render(<TileSheet />)
+    const figures = [...container.querySelectorAll<HTMLElement>('figure[data-tile]')]
+    expect(figures).toHaveLength(defaultContent.tiles.length)
+    for (const figure of figures) {
+      const name = figure.querySelector('h3')!
+      expect(figure.getAttribute('aria-labelledby')).toBe(name.id)
+      expect(name.textContent).toBe(
+        defaultContent.tiles.find((t) => t.id === figure.dataset.tile)?.name,
+      )
+    }
+  })
+
   it("counts each tile's sites under its name, in lower case as the / rule lines write them", () => {
     const { container } = render(<TileSheet />)
     const summaries = defaultContent.tiles.map((tile) => {
