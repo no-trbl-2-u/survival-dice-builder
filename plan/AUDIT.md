@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 728, cloud tick)
+
+Pass 727 pinned the rules-as-played edges that survived mutation (71c8913). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 8 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 12 commits and about 26 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/playtestKit.ts`, the generator behind the rule blocks of `docs/playtests/PROTOCOL.md`, `SURVEY.md` and `REPORT.md`, which no pass had mutated. Of 29 mutations run against the content kit tests and the sim doc check, 17 died and 12 survived. Three are equivalent: the deck size and hand size fallbacks for a missing preset (`configRefs` rejects a `deck.preset` with no matching preset), and dropping `b === -1` (with the open marker found, `b < a` already throws). Nine are real. The only default preset is `deck-10-hand-5`, so the deck count and the starter Gather amount could read the first preset listed, the hand could be a fixed 5, and the 0 Gather fallback for a preset with no Gather card could be 1. In `fillKit`, the Windows line ending fix, the close-before-open check, the close-marker-alone check, the unknown block throw and filling every block of a file (not just the first) were all untested (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `playtestKit.test.ts` now lists a 12-card, hand-6 preset with no Gather card before the default one and pins both choices, and pins each `fillKit` edge. All 9 real mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: playtestKit edges survive mutation (9 real of 29 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #783
+
 # Site audit — 2026-12-24 (pass 727, cloud tick)
 
 Pass 726 said "New runs use" on /config where nothing is played (fed399a). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 7 commits and about 9 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 11 commits and about 25 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/rulesAsPlayed.ts`, the generator behind `docs/RULES-AS-PLAYED.md`, which no pass had mutated. Of 41 mutations run against the content suite and the sim doc check, 17 died and 24 survived. Three are equivalent: dropping `Array.isArray` in `show` (an array is an object), dropping the object guard in `valueAt` (every changed path leads to a leaf), and `entry` in place of `entry?.rule` (the config meta check gives every field a rule). Twenty-one are real: the heading and rule text trims, rule lines before any heading, a heading with no title, Windows line endings, the cross-section range guard, the inclusive range end, spaced dashes, semicolons and bracket notes in a rule reference, pending-spec rows, rows filed on the sign-off day, the open note trim, the whitespace collapse in rule text and in cells, the start anchor on "Deleted in Spec v2", the joins of two changed fields and of two open rows, and the pipe escape in cells (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `rulesAsPlayed.test.ts` now pins each edge. All 21 mutants die.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { defaultContent } from './content.ts'
 import { fillKit, kitBlock, surveyQuestions } from './playtestKit.ts'
+import { gatherText } from './ruleText.ts'
 
 const content = defaultContent
 const config = content.config
@@ -41,6 +42,45 @@ describe('kitBlock', () => {
   })
 })
 
+describe('kitBlock with a second deck preset', () => {
+  // A 12-card, hand-6 preset with no Gather card, listed before the default one.
+  const big = {
+    id: 'deck-12-hand-6',
+    handSize: 6,
+    cards: [
+      { card: 'starter-move', quantity: 6 },
+      { card: 'starter-rest', quantity: 6 },
+    ],
+  }
+  const withPreset = (preset: string) => ({
+    ...content,
+    config: { ...config, deck: { ...config.deck, preset, presets: [big, ...config.deck.presets] } },
+  })
+
+  it('reads the chosen preset, not the first one listed', () => {
+    const kit = withPreset(config.deck.preset)
+    const teach = kitBlock('teach', kit)
+    expect(teach).toContain('Your 10-card deck')
+    expect(teach).toContain('Draw 5 at a time.')
+    expect(teach).toContain(`- ${gatherText(2, kit.config)}. Each node gives materials once.`)
+  })
+
+  it("counts the chosen preset's cards and hand, and gathers 0 when it has no Gather card", () => {
+    const kit = withPreset(big.id)
+    const teach = kitBlock('teach', kit)
+    expect(teach).toContain('Your 12-card deck')
+    expect(teach).toContain('Draw 6 at a time.')
+    expect(teach).toContain(`- ${gatherText(0, kit.config)}. Each node gives materials once.`)
+    expect(surveyQuestions(kit.config)[1]?.text).toBe(
+      'The 12-card deck with a hand of 6 gave a good number of turns in each phase.',
+    )
+  })
+
+  it('throws on an unknown block name', () => {
+    expect(() => kitBlock('nope', content)).toThrow('unknown kit block: nope')
+  })
+})
+
 describe('fillKit', () => {
   it('replaces the block between its markers and keeps the prose', () => {
     const text =
@@ -53,5 +93,24 @@ describe('fillKit', () => {
 
   it('throws when a marker pair is missing', () => {
     expect(() => fillKit('PROTOCOL.md', '# Protocol\n', content)).toThrow(/kit:teach/)
+  })
+
+  it('throws when only the closing marker is there, or it comes first', () => {
+    expect(() => fillKit('PROTOCOL.md', 'a\n<!-- /kit:teach -->\n', content)).toThrow(
+      'PROTOCOL.md: missing the <!-- kit:teach --> block',
+    )
+    expect(() =>
+      fillKit('PROTOCOL.md', '<!-- /kit:teach -->\nold\n<!-- kit:teach -->\n', content),
+    ).toThrow(/kit:teach/)
+  })
+
+  it('fills every block of a file and turns Windows line endings into \\n', () => {
+    const text =
+      '# Survey\r\n\r\n<!-- kit:questions -->\r\n<!-- /kit:questions -->\r\n<!-- kit:answers -->\r\nold\r\n<!-- /kit:answers -->\r\n'
+    const out = fillKit('SURVEY.md', text, content)
+    expect(out).not.toContain('\r')
+    expect(out).toBe(
+      `# Survey\n\n<!-- kit:questions -->\n${kitBlock('questions', content)}\n<!-- /kit:questions -->\n<!-- kit:answers -->\n${kitBlock('answers', content)}\n<!-- /kit:answers -->\n`,
+    )
   })
 })
