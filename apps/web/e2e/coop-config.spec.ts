@@ -6,7 +6,7 @@ test('/play: a 3-player run starts and passes the turn in seat order', async ({ 
   await page.goto('/play')
   await page.getByLabel('Players').selectOption('3')
   await page.getByLabel('Seed').fill('5')
-  await page.getByRole('button', { name: 'Start run' }).click()
+  await page.getByRole('button', { name: 'Start a run' }).click()
   const turn = page.getByTestId('turn')
   // Setup: each player in seat order puts their figure on a free base hex.
   for (let seat = 1; seat <= 3; seat++) {
@@ -42,7 +42,7 @@ test('/config: a changed value is used by the next run', async ({ page }) => {
     'Playing with 1 change from the standard rules',
   )
   await expect(page.getByTestId('config-changes')).toContainText('Maximum health: 21')
-  await page.getByRole('button', { name: 'Start run' }).click()
+  await page.getByRole('button', { name: 'Start a run' }).click()
   await expect(page.getByTestId('player-panel')).toContainText('21 / 21')
   // Reset for other tests in this browser context.
   await page.goto('/config')

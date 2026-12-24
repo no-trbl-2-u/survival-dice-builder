@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /, /config and /play — the same actions have different button labels
-- pass: 88 (commit 318b231)
-- viewport: desktop
-- category: voice
-- observation: / and /config say "Start a run"; the /play start panel says "Start run". Resume reads "Resume run (round N)" on /config and "Resume saved run (round N, P players)" on /play.
-- evidence: `apps/web/src/home/HomePage.tsx:47` "Start a run"; `apps/web/src/config/ConfigPage.tsx:942` "Resume run (round {round})", `:948` "Start a run"; `apps/web/src/play/StartPanel.tsx:139` "Start run", `:191` "Resume saved run (...)".
-- suggested fix: Use one label per action on every page (for example "Start a run" and "Resume saved run (round N)"); update the e2e and unit selectors with it.
-- source: web-fetch
-
 ### [LOW] /play — the "Load a run file" label also wraps its help text
 - pass: 88 (commit 318b231)
 - viewport: desktop
@@ -145,6 +136,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /, /config and /play — the same actions have different button labels
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: voice
+- observation: / and /config say "Start a run"; the /play start panel says "Start run". Resume reads "Resume run (round N)" on /config and "Resume saved run (round N, P players)" on /play.
+- evidence: `apps/web/src/home/HomePage.tsx:47` "Start a run"; `apps/web/src/config/ConfigPage.tsx:942` "Resume run (round {round})", `:948` "Start a run"; `apps/web/src/play/StartPanel.tsx:139` "Start run", `:191` "Resume saved run (...)".
+- suggested fix: Use one label per action on every page (for example "Start a run" and "Resume saved run (round N)"); update the e2e and unit selectors with it.
+- source: web-fetch
+- issue: #778
+- fixed: the /play start panel now says "Start a run" like / and /config, and /config's resume button says "Resume saved run (round N)" like /play.
 
 ### [x] [LOW] /config and /play — the changes summary says "enemy" for grunts and names deck presets by raw id
 - pass: 88 (commit 318b231)

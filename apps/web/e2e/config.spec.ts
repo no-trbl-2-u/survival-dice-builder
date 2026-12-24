@@ -190,7 +190,7 @@ test('/config: sliders, toggles, and pick lists; a name can only come from the c
   )
   // The saved config starts a run.
   await page.goto('/play')
-  await page.getByRole('button', { name: 'Start run' }).click()
+  await page.getByRole('button', { name: 'Start a run' }).click()
   await expect(page.getByTestId('player-panel')).toContainText('16 / 16')
 })
 
@@ -207,7 +207,7 @@ test('/config: Start a run saves the edits first and opens the start panel with 
   await page.getByTestId('config-bar').getByRole('button', { name: 'Start a run' }).click()
   await page.waitForURL(/\/play$/)
   await expect(page.getByTestId('start-panel')).toContainText('Maximum health: 17')
-  await page.getByRole('button', { name: 'Start run' }).click()
+  await page.getByRole('button', { name: 'Start a run' }).click()
   await expect(page.getByTestId('player-panel')).toContainText('17 / 17')
   expect(dialogs).toEqual([])
   await page.goto('/config')
@@ -216,18 +216,18 @@ test('/config: Start a run saves the edits first and opens the start panel with 
   await page.getByRole('button', { name: 'Yes, reset every value' }).click()
 })
 
-test('/config: Resume run shows only with an autosave, and carries on with it', async ({
+test('/config: Resume saved run shows only with an autosave, and carries on with it', async ({
   page,
 }) => {
   await page.goto('/config')
-  await expect(page.getByRole('button', { name: /^Resume run/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^Resume saved run/ })).toHaveCount(0)
   // Take 1 action so the run autosaves, then come back.
   await page.goto('/play?seed=3')
   await page
     .getByRole('button', { name: 'Place your figure on Plains, base, the base center' })
     .click()
   await page.goto('/config')
-  await page.getByRole('button', { name: /^Resume run \(round 1\)$/ }).click()
+  await page.getByRole('button', { name: /^Resume saved run \(round 1\)$/ }).click()
   await page.waitForURL(/\/play\?resume/)
   await expect(page.getByTestId('play-map')).toBeVisible()
   await expect(page.getByTestId('start-panel')).toHaveCount(0)

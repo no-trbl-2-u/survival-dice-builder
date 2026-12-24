@@ -136,7 +136,7 @@ export function StartPanel({
           </select>
         </label>
         <button type="submit" className={styles.primary} disabled={seedValue === null}>
-          Start run
+          Start a run
         </button>
       </form>
       {seedValue === null &&

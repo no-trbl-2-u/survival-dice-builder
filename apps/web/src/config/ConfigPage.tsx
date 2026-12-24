@@ -963,7 +963,7 @@ function ConfigForm({ store }: Readonly<{ store: KeyValue | undefined }>) {
             <span className={styles.playActions} role="group" aria-label="Play">
               {resumable ? (
                 <button type="button" onClick={() => play('/play?resume')}>
-                  Resume run (round {resumable.state.round})
+                  Resume saved run (round {resumable.state.round})
                 </button>
               ) : null}
               {/* The Play page's start panel picks the player count and seed, so co-op and a raised

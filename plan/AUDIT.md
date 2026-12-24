@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 723, cloud tick)
+
+Pass 722 fixed the changes summary's grunt wording and preset names (e94ce29). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 3 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 7 commits and about 20 hours ago, so its window is shut. The top rows are the four remaining pass 88 LOWs (2.4 each; below 3.0, but expand's window is shut), and file order picks the button labels. The /play start panel said "Start run" while / and /config say "Start a run", and /config's resume button said "Resume run (round N)" while /play says "Resume saved run (round N, P players)". The start panel now says "Start a run" and /config says "Resume saved run (round N)"; the unit and e2e selectors follow. The other three pass 88 LOW rows wait for later ticks.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: /, /config and /play — the same actions have different button labels
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #778
+
+### [ ] [2.4] external-critique: /play — the "Load a run file" label also wraps its help text
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
+### [ ] [2.4] external-critique: /tiles — each tile figure takes a 40-50 word accessible name from its figcaption
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
 # Site audit — 2026-12-24 (pass 722, cloud tick)
 
 Pass 721 listed the /config sections at the top of the page (86d284c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 10 commits and about 25 hours ago, so its window is shut. The top rows are the five pass 88 LOWs (2.4 each; below 3.0, but expand's window is shut), and the oldest-filed tie-break picks the changes summary. A changed Sundial day read "Raid: 1 enemy, 1 elite" though every Config help says grunt, and a changed deck preset read by its stored id ("deck-10-hand-5: hand of 5, ..."), which the editor no longer shows. `dayText` now writes grunt/grunts and `presetText` names each preset "Preset N" by its place in the list, as the editor's sections do. `ConfigChanges.test.tsx` pins the plural and singular grunt and two presets by number. The other four pass 88 LOW rows wait for later ticks.

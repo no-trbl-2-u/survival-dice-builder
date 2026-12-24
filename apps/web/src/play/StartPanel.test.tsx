@@ -144,7 +144,7 @@ describe('StartPanel', () => {
       ).container,
     )
     const input = view.getByLabelText(/Seed/)
-    const start = view.getByRole('button', { name: 'Start run' }) as HTMLButtonElement
+    const start = view.getByRole('button', { name: 'Start a run' }) as HTMLButtonElement
     fireEvent.change(input, { target: { value: '' } })
     expect(start.disabled).toBe(true)
     expect(view.queryByRole('alert')).toBeNull()
