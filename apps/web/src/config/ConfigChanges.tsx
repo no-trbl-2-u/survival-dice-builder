@@ -110,15 +110,20 @@ type Props = Readonly<{
   updated?: readonly string[]
   /** Where the list links to review the changes (none on /config itself). */
   reviewHref?: string
+  /**
+   * How each line opens: "Playing with" where a run starts or ends, "New runs use" on /config,
+   * where the saved config only applies to the next run.
+   */
+  lead?: 'Playing with' | 'New runs use'
 }>
 
 /** "Playing with proposals: Forced reveal, Spawn range.", each linked to its /decisions row. */
-function ProposalsLine({ config }: Readonly<{ config: unknown }>) {
+function ProposalsLine({ config, lead }: Readonly<{ config: unknown; lead: string }>) {
   const found = proposalsIn(config)
   if (found.length === 0) return null
   return (
     <p data-testid="config-proposals">
-      Playing with {found.length === 1 ? 'the proposal' : 'proposals'}:{' '}
+      {lead} {found.length === 1 ? 'the proposal' : 'proposals'}:{' '}
       {found.map((p, i) => (
         <span key={p.id}>
           {i > 0 ? ', ' : null}
@@ -133,19 +138,26 @@ function ProposalsLine({ config }: Readonly<{ config: unknown }>) {
 /**
  * "Playing with N changes from the standard rules", with each changed field and its value, so a
  * playtest on a saved config says which game it is. Names the proposals the config carries,
- * and says which saved fields took a new default after a rule change.
+ * and says which saved fields took a new default after a rule change. On /config the lines
+ * open "New runs use" instead, since nothing is played there.
  */
-export function ConfigChanges({ config, changes, updated = [], reviewHref }: Props) {
+export function ConfigChanges({
+  config,
+  changes,
+  updated = [],
+  reviewHref,
+  lead = 'Playing with',
+}: Props) {
   return (
     <div data-testid="config-changes">
-      <ProposalsLine config={config} />
+      <ProposalsLine config={config} lead={lead} />
       {changes.length === 0 ? (
-        <p>Playing with the standard rules.</p>
+        <p>{`${lead} the standard rules.`}</p>
       ) : (
         <>
           <p>
-            Playing with {changes.length} {changes.length === 1 ? 'change' : 'changes'} from the
-            standard rules
+            {lead} {changes.length} {changes.length === 1 ? 'change' : 'changes'} from the standard
+            rules
             {reviewHref ? (
               <>
                 {' '}

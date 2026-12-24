@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 726, cloud tick)
+
+Pass 725 named each /tiles figure after its tile name alone (e1fc769). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 6 commits and about 6 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 10 commits and about 22 hours ago, so its window is shut. The top row is the last pass 88 LOW row (2.4; below 3.0, but expand's window is shut). With no saved changes, /config said "Playing with the standard rules." on a page where nothing is played. ConfigChanges now takes a lead, and /config passes "New runs use", so it says "New runs use the standard rules.", "New runs use N changes from the standard rules:" and "New runs use the proposal: ...". The /play start panel and run summary keep "Playing with". The ConfigChanges unit test pins the /config wording; the SSR test and the /config e2e tests follow. Critique Pending is now empty.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: /config — "Playing with the standard rules." on a page where nothing is played
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #781
+
 # Site audit — 2026-12-24 (pass 725, cloud tick)
 
 Pass 724 named the /play run file input "Load a run file" and described it with the hint (e4d4b78). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 9 commits and about 22 hours ago, so its window is shut. The top rows are the two remaining pass 88 LOW rows (2.4 each; below 3.0, but expand's window is shut), and file order picks the /tiles figure names. Each tile figure took its accessible name from the whole figcaption: the H3, the site summary and the 7-row hex list. Each figure now takes aria-labelledby its H3 id, so its name is the tile name alone. The TileSheet unit test pins the label on all 9 figures, and the /tiles e2e test pins "Broken Village" as the figure name. The /config "Playing with" row waits for a later tick.

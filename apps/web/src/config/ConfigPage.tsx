@@ -907,6 +907,7 @@ function ConfigForm({ store }: Readonly<{ store: KeyValue | undefined }>) {
         config={saved}
         changes={changedFields(saved, defaultContent.config)}
         updated={updatedNotice}
+        lead="New runs use"
       />
       <ProposalList draft={draft} onApply={applyProposal} />
       <nav aria-labelledby="cfg-sections" className={styles.sections}>

@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /config — "Playing with the standard rules." on a page where nothing is played
+## Done
+
+### [x] [LOW] /config — "Playing with the standard rules." on a page where nothing is played
 - pass: 88 (commit 318b231)
 - viewport: desktop
 - category: comprehension
@@ -116,8 +118,8 @@
 - evidence: `plan/AUDIT.md` "[needs-user-call] **Spec v2 design work (2026-10-04).**" item (rendered via `apps/web/src/decisions/DecisionsPage.tsx:93`); `OPEN-QUESTIONS.md` rows 7, 30, 49, 55 "decided 2026-10-11"
 - suggested fix: Drop the decided rows from that `[needs-user-call]` item in `plan/AUDIT.md` so it names only open rows.
 - source: web-fetch
-
-## Done
+- issue: #781
+- fixed: /config now opens its changes lines with "New runs use" ("New runs use the standard rules.", "New runs use N changes from the standard rules:", "New runs use the proposal: ..."); the /play start panel and run summary keep "Playing with".
 
 ### [x] [LOW] /tiles — each tile figure takes a 40-50 word accessible name from its figcaption
 - pass: 88 (commit 318b231)

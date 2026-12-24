@@ -16,7 +16,7 @@ const ROUTES: readonly (readonly [path: string, title: string, copy: string | nu
     'Credits - Survival Dice-Builder',
     'This page lists every asset in the game and its license.',
   ],
-  ['/config', 'Config - Survival Dice-Builder', 'Playing with the standard rules.'],
+  ['/config', 'Config - Survival Dice-Builder', 'New runs use the standard rules.'],
   ['/play', 'Play - Survival Dice-Builder', null],
   ['/debug', 'Engine console - Survival Dice-Builder', null],
 ]
@@ -104,7 +104,7 @@ test("the prerendered /decisions and /config read this browser's config once hyd
   await expect(page.locator('main')).toContainText('Your config plays with this proposal now.')
   await page.goto('/config')
   await expect(page.getByTestId('config-changes')).toContainText(
-    'Playing with the proposal: Forced reveal.',
+    'New runs use the proposal: Forced reveal.',
   )
 })
 

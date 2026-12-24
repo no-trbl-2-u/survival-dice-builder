@@ -15,7 +15,7 @@ describe('renderPage', () => {
   })
 
   it('renders /config with the defaults', () => {
-    expect(renderPage('/config')).toContain('Playing with the standard rules.')
+    expect(renderPage('/config')).toContain('New runs use the standard rules.')
   })
 
   it('renders the not-found page without naming a path it cannot know', () => {

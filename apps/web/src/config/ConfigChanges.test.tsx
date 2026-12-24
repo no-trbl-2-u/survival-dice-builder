@@ -13,6 +13,29 @@ describe('ConfigChanges', () => {
     expect(screen.getByText('Playing with the standard rules.')).toBeTruthy()
   })
 
+  it('opens each line with "New runs use" on /config, where nothing is played (critique pass 88)', () => {
+    const [reveal] = defaultProposals
+    if (!reveal) throw new Error('no proposals')
+    render(<ConfigChanges config={config} changes={[]} lead="New runs use" />)
+    expect(screen.getByText('New runs use the standard rules.')).toBeTruthy()
+    expect(screen.getByTestId('config-changes').textContent).not.toContain('Playing with')
+    cleanup()
+    const changed = applyProposal(config, reveal)
+    render(
+      <ConfigChanges
+        config={changed}
+        changes={['clock.forcedRevealEvery', 'miniatureLimit']}
+        lead="New runs use"
+      />,
+    )
+    expect(screen.getByTestId('config-proposals').textContent).toBe(
+      `New runs use the proposal: ${reveal.label}.`,
+    )
+    expect(screen.getByTestId('config-changes').textContent).toContain(
+      'New runs use 2 changes from the standard rules:',
+    )
+  })
+
   it('lists each changed field by label and value, with a review link', () => {
     const changed = { ...config, miniatureLimit: 12 }
     render(<ConfigChanges config={changed} changes={['miniatureLimit']} reviewHref="/config" />)
