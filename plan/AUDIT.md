@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 727, cloud tick)
+
+Pass 726 said "New runs use" on /config where nothing is played (fed399a). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 7 commits and about 9 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 11 commits and about 25 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/rulesAsPlayed.ts`, the generator behind `docs/RULES-AS-PLAYED.md`, which no pass had mutated. Of 41 mutations run against the content suite and the sim doc check, 17 died and 24 survived. Three are equivalent: dropping `Array.isArray` in `show` (an array is an object), dropping the object guard in `valueAt` (every changed path leads to a leaf), and `entry` in place of `entry?.rule` (the config meta check gives every field a rule). Twenty-one are real: the heading and rule text trims, rule lines before any heading, a heading with no title, Windows line endings, the cross-section range guard, the inclusive range end, spaced dashes, semicolons and bracket notes in a rule reference, pending-spec rows, rows filed on the sign-off day, the open note trim, the whitespace collapse in rule text and in cells, the start anchor on "Deleted in Spec v2", the joins of two changed fields and of two open rows, and the pipe escape in cells (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `rulesAsPlayed.test.ts` now pins each edge. All 21 mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: rulesAsPlayed edges survive mutation (21 of 41 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #782
+
 # Site audit — 2026-12-24 (pass 726, cloud tick)
 
 Pass 725 named each /tiles figure after its tile name alone (e1fc769). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 6 commits and about 6 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 10 commits and about 22 hours ago, so its window is shut. The top row is the last pass 88 LOW row (2.4; below 3.0, but expand's window is shut). With no saved changes, /config said "Playing with the standard rules." on a page where nothing is played. ConfigChanges now takes a lead, and /config passes "New runs use", so it says "New runs use the standard rules.", "New runs use N changes from the standard rules:" and "New runs use the proposal: ...". The /play start panel and run summary keep "Playing with". The ConfigChanges unit test pins the /config wording; the SSR test and the /config e2e tests follow. Critique Pending is now empty.
