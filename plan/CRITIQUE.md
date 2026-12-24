@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /play — the "Load a run file" label also wraps its help text
-- pass: 88 (commit 318b231)
-- viewport: desktop
-- category: a11y
-- observation: The label wraps the file input and the help span, so the input's accessible name is "Load a run file Use Save run file during a run, or on its summary, to make one." The help also runs the button name into the sentence, which is hard to read.
-- evidence: `apps/web/src/play/StartPanel.tsx:197-202` `<label>Load a run file <input type="file" .../> <span>Use Save run file during a run, or on its summary, to make one.</span></label>`.
-- suggested fix: Move the hint out of the label into a `<p id>` referenced by aria-describedby, and reword it: "To make one, choose Save run file during a run or on its summary."
-- source: web-fetch
-
 ### [LOW] /tiles — each tile figure takes a 40-50 word accessible name from its figcaption
 - pass: 88 (commit 318b231)
 - viewport: desktop
@@ -136,6 +127,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — the "Load a run file" label also wraps its help text
+- pass: 88 (commit 318b231)
+- viewport: desktop
+- category: a11y
+- observation: The label wraps the file input and the help span, so the input's accessible name is "Load a run file Use Save run file during a run, or on its summary, to make one." The help also runs the button name into the sentence, which is hard to read.
+- evidence: `apps/web/src/play/StartPanel.tsx:197-202` `<label>Load a run file <input type="file" .../> <span>Use Save run file during a run, or on its summary, to make one.</span></label>`.
+- suggested fix: Move the hint out of the label into a `<p id>` referenced by aria-describedby, and reword it: "To make one, choose Save run file during a run or on its summary."
+- source: web-fetch
+- issue: #779
+- fixed: the label now holds only "Load a run file" and the input; the hint is a separate paragraph the input names with aria-describedby, reworded to "To make one, choose Save run file during a run or on its summary."
 
 ### [x] [LOW] /, /config and /play — the same actions have different button labels
 - pass: 88 (commit 318b231)

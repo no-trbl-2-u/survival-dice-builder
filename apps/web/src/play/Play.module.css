@@ -917,6 +917,10 @@
   font-size: var(--text-sm);
 }
 
+.fileLabel p {
+  margin: 0;
+}
+
 .turn {
   font-family: var(--font-display);
   padding: 2px 12px;

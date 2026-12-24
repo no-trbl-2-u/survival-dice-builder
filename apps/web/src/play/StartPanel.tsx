@@ -194,12 +194,20 @@ export function StartPanel({
           <span className={styles.muted}>Saved in this browser only.</span>
         </p>
       ) : null}
-      <label className={styles.fileLabel}>
-        Load a run file <input type="file" accept="application/json,.json" onChange={load} />
-        <span className={styles.muted}>
-          Use Save run file during a run, or on its summary, to make one.
-        </span>
-      </label>
+      <div className={styles.fileLabel}>
+        <label>
+          Load a run file{' '}
+          <input
+            type="file"
+            accept="application/json,.json"
+            aria-describedby="load-hint"
+            onChange={load}
+          />
+        </label>
+        <p id="load-hint" className={styles.muted}>
+          To make one, choose Save run file during a run or on its summary.
+        </p>
+      </div>
       {error ? (
         <p role="alert" className={styles.health}>
           {error}

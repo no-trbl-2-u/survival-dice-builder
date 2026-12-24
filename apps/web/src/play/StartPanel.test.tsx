@@ -19,8 +19,12 @@ const panel = (config: GameConfig = defaultContent.config) =>
 describe('StartPanel', () => {
   it('says where a run file comes from, with the one button name /play uses (critique pass 51)', () => {
     const view = panel()
-    const label = view.getByLabelText(/Load a run file/).closest('label')?.textContent ?? ''
-    expect(label).toContain('Use Save run file during a run, or on its summary, to make one.')
+    const input = view.getByLabelText('Load a run file')
+    expect(input.closest('label')?.textContent?.trim()).toBe('Load a run file')
+    expect(input.getAttribute('aria-describedby')).toBe('load-hint')
+    expect(document.getElementById('load-hint')?.textContent).toBe(
+      'To make one, choose Save run file during a run or on its summary.',
+    )
     view.unmount()
   })
 
