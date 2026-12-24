@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-24 (pass 730, cloud tick)
+
+Pass 729 made /config proposals check own keys only (2710643). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 10 commits and about 24 hours ago, just under the window). No build plan phase is pending (35 is blocked). Expand pass 56 ran 14 commits and about 40 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/decisions.ts`, the generator behind /decisions and `docs/DECISIONS.md`, which no pass had mutated. Of 72 mutations run against the content, sim, /decisions and /config suites, 38 died and 34 survived. Two are equivalent: dropping the trailing pipe strip in `cells` (the extra empty cell is a seventh, or falls on a cell that already defaults to empty) and dropping the body trim in `parseUserCalls` (the line is trimmed and the pattern eats the spaces before the body). Thirty-two are real, all untested edges with no bug behind them. In the table: a line with no leading pipe, row 0 and a row with only a number. Also: two Spec v2 notes in one reading, the open-row sort, the start anchor on a decided date, a partly open decided row and the number order within one date, and the experiment, structural, engine and phase status notes. In the Flag column: an array field, an exact path that also ends a longer one, a suffix that is not a whole key or not unique, a future note, a code span that is not a key and a colon in a value. Then the value words for an empty field with no placeholder, text that is not JSON, false and an unknown option; the Combat model of the first setting; a token and an [OPS] tag as housekeeping; indented and untitled checks; and the Combat model tag, the Spec v2 line and the long-value text in the markdown (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `decisions.test.ts` pins each one with hand-built rows, config and metadata. All 32 real mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: decisions edges survive mutation (32 real of 72 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #785
+
 # Site audit — 2026-12-24 (pass 729, cloud tick)
 
 Pass 728 pinned the playtest kit edges that survived mutation (8640217). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 88 ran 9 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 13 commits and about 26 hours ago, so its window is shut. Critique Pending is empty. This fresh pass mutated `packages/content/src/proposals.ts`, which checks the /config proposals and writes their Apply, measured and advice lines, and which no pass had mutated. Of 24 mutations run against the content, config, play and sim suites, 7 died and 17 survived. None are equivalent, and one survivor exposed a bug: `valueAt` and `hasPath` used `in`, which also finds inherited names, so `proposalProblems` accepted `clock.toString` and `clock.constructor` as config keys. Both now use `Object.hasOwn`. The other survivors were untested edges. Checking the problems one proposal at a time: an unknown path skips the schema check, an array member is not a field, a top-level field and an array-valued field are fields, an array equal to the default counts as the default, and a proposal for the other Combat model needs no measured effect but one for the default model does. Also: the startup throw on a broken file, the " and " join of two options, a repeated rule line said once, the path fallback and plain "Apply sets ..." when there is no label or rule line, the playtest and keep-off advice, and a batch exactly half stopped (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). `proposals.test.ts` pins each one, and all 17 mutants die (plus two re-checks of the fix).

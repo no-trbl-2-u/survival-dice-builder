@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { defaultConfigMeta } from './configMeta.ts'
+import type { ConfigMeta } from './schemas/configMeta.ts'
+import type { GameConfig } from './schemas/config.ts'
 import { defaultContent } from './content.ts'
 import {
   citedRows,
@@ -13,11 +15,13 @@ import {
   openQuestions,
   parseQuestions,
   parseUserCalls,
+  type QuestionRow,
   readingRuleText,
   recentDecisionGroups,
   recentDecisions,
   settingsCombatModel,
   settingValueText,
+  SPEC_V2_LINE,
   splitReading,
   statusLabel,
   unlistedSettingText,
@@ -521,5 +525,146 @@ describe('decisions', () => {
     const row4 = open.find((r) => r.number === 4)?.question ?? ''
     expect(row4).toBe(`"${label}" is ${reason}.`)
     expect(row4).not.toMatch(/unreachable|non-base/)
+  })
+})
+
+describe('decisions edges that survived mutation (audit pass 730)', () => {
+  const row = (number: number, status: string, extra: Partial<QuestionRow> = {}): QuestionRow => ({
+    number,
+    rule: '1.1',
+    question: `Q${number}.`,
+    reading: '',
+    flag: '',
+    status,
+    ...extra,
+  })
+  // A hand-built config: an exact path that is also a longer path's suffix, a name that only
+  // ends a key, an array field, a string field and a long value.
+  const cfg = {
+    a: { b: 1 },
+    c: { a: { b: 2 } },
+    x: { perHex: 1 },
+    list: [1, 2],
+    s: 'v',
+    long: { v: 'x'.repeat(50) },
+    combat: { model: 'engage' },
+  } as unknown as GameConfig
+  const meta: ConfigMeta = {
+    f: { label: 'F' },
+    sel: { label: 'S', options: { a: 'Alpha (default)' } },
+    p1: { label: 'P1', combatModel: 'engage' },
+    p2: { label: 'P2', combatModel: 'exchange' },
+    'long.v': { label: 'L', combatModel: 'exchange' },
+  }
+
+  it('reads table lines only, numbered from 1, with missing cells empty', () => {
+    const md = [
+      '3 | 1.1 | Q | R | F | proposed',
+      '| 0 | 1.1 | Q | R | F | proposed |',
+      '| 6 |',
+    ].join('\n')
+    expect(parseQuestions(md)).toEqual([
+      { number: 6, rule: '', question: '', reading: '', flag: '', status: '' },
+    ])
+  })
+
+  it('keeps every Spec v2 note when a reading has two', () => {
+    expect(splitReading('A **Spec v2:** B **Spec v2:** C')).toEqual({ reading: 'A', specV2: 'B C' })
+  })
+
+  it('sorts open rows by number whatever the file order', () => {
+    const open = openQuestions([row(3, 'proposed'), row(1, 'pending-spec')])
+    expect(open.map((r) => r.number)).toEqual([1, 3])
+  })
+
+  it('reads a decision date only at the start of the status', () => {
+    expect(decidedDate('superseded; decided 2026-10-01')).toBeNull()
+  })
+
+  it('leaves a partly open row out of recent decisions and orders a date by number', () => {
+    const rows = [
+      row(2, 'decided 2026-10-09'),
+      row(1, 'decided 2026-10-09'),
+      row(3, 'decided 2026-10-09; part pending-spec'),
+    ]
+    expect(recentDecisions(rows).map((r) => r.number)).toEqual([1, 2])
+  })
+
+  it('drops build notes from a status and says when the reading plays', () => {
+    const asks = "Proposed, waiting for the designer's answer."
+    expect(statusLabel('proposed (experiment: threat dice)')).toBe(asks)
+    expect(statusLabel('proposed (structural)')).toBe(`${asks} It is an option, off by default.`)
+    expect(statusLabel('proposed (engine)')).toBe(`${asks} The game plays this reading now.`)
+    expect(statusLabel('proposed (phase 21)')).toBe(`${asks} The game plays this reading now.`)
+  })
+
+  it('resolves an array field, an exact path, and only a unique whole-key suffix', () => {
+    expect(flagSettings('`list: [1,2]`', cfg)[0]).toMatchObject({
+      path: 'list',
+      named: '[1,2]',
+      current: '[1,2]',
+      differs: false,
+    })
+    expect(flagSettings('`a.b`', cfg)[0]?.path).toBe('a.b')
+    expect(flagSettings('`b`', cfg)[0]?.path).toBeNull()
+    expect(flagSettings('`Hex`', cfg)[0]?.path).toBeNull()
+  })
+
+  it('skips a future note and a code span that is not a key, and keeps a colon in a value', () => {
+    expect(flagSettings('`a.b: 1` (future `x.perHex: 2`)', cfg).map((s) => s.key)).toEqual(['a.b'])
+    expect(flagSettings('`pnpm sim`, `a.b`', cfg).map((s) => s.key)).toEqual(['a.b'])
+    expect(flagSettings('`s: "x:y"`', cfg)[0]?.named).toBe('"x:y"')
+  })
+
+  it('words an empty field with no placeholder, text that is not JSON, false and an unknown option', () => {
+    expect(settingValueText('f', 'empty', meta)).toBe('off')
+    expect(settingValueText('f', 'not json', meta)).toBe('not json')
+    expect(settingValueText('f', 'false', meta)).toBe('off')
+    expect(settingValueText('sel', '"zzz"', meta)).toBe('zzz')
+  })
+
+  it("takes the Combat model from a row's first setting", () => {
+    const setting = (path: string) => ({
+      key: path,
+      path,
+      named: null,
+      current: '1',
+      differs: false,
+    })
+    expect(settingsCombatModel([setting('p1'), setting('p2')], meta)).toBe('engage')
+  })
+
+  it('leaves a token and an [OPS] tag off the checks, and reads an indented or untitled line', () => {
+    const md = [
+      '- [needs-user-call] **Rotate the Token.** It expired.',
+      '- [needs-user-call] **Tidy.** [OPS] Move the files.',
+      '  - [needs-user-call] **Indented.** Body.',
+      '- [needs-user-call] No title here.',
+    ].join('\n')
+    expect(parseUserCalls(md)).toEqual([
+      { title: 'Indented.', body: 'Body.' },
+      { title: '', body: 'No title here.' },
+    ])
+  })
+
+  it('writes the Combat model tag, the Spec v2 line, a long value and an untitled check', () => {
+    const q = row(1, 'proposed', {
+      rule: '7.8',
+      question: 'Q one.',
+      reading: 'R **Spec v2:** Now N',
+      flag: '`long.v`',
+    })
+    const md = decisionsMarkdown([q], [{ title: '', body: 'Plain check.' }], cfg, meta, new Map())
+    expect(md).toContain(
+      [
+        '### 1. Q one (rule 7.8) [Exchanges only]',
+        '',
+        '- Status: proposed',
+        '- Reading: R',
+        `- ${SPEC_V2_LINE}: Now N`,
+        '- Setting: `long.v` = a list or table; see /config',
+      ].join('\n'),
+    )
+    expect(md).toContain('\n- Plain check.\n')
   })
 })
