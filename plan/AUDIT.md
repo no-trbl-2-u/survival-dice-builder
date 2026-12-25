@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 738, cloud tick)
+
+Pass 737 pinned the `pnpm sim` flags and edges (9644b44). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 8 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 3 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated the content schemas, which no pass had mutated: `packages/content/src/schemas/cards.ts`, `rulings.ts`, `structures.ts`, `primitives.ts`, `skills.ts` and `enemies.ts`. Of 23 mutations run against the content, engine and tools suites, 4 died and 19 survived. All 19 are real, untested edges with no bug behind them. The card refine (starter cards cost 0, supply cards cost currency) could be dropped or loosened, and its `cost` path could be lost. A card could have no Combat effect, a deck entry could have 0 copies, and the cards and enemies files could be empty. A ruling could be empty, could carry other keys, or could sit on row 0 or 1.5. The Training track check and the "found none" message could both go. A defense with no level could lose its default of 1, and the tier sort could go. The kebab-case id regex could lose its anchors or its single-hyphen rule, and the whole-number primitives could accept 0 or a negative (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/schemas.test.ts` pins each edge with hand-built records and copies of the shipped content. All 19 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: content schema checks survive mutation (19 of 23 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #792
+
 # Site audit — 2026-12-25 (pass 737, cloud tick)
 
 Pass 736 pinned the /play helper edges that survived mutation (1bd6465). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 7 commits and about 9 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 2 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `tools/sim/src/cli.ts`, the `pnpm sim` wiring, which no pass had mutated. Of 29 mutations run against `cli.test.ts`, 4 died and 25 survived. One is equivalent: the playtests `.sort()`, because libuv's scandir already returns names in strcmp order. One sits on a path no seeded run reaches: the batch's error exit code. Twenty-three are real, untested flags and edges with no bug behind them: `--seed`, the 200-run default, `--rec` and `--exp`, a leading `--` before a command, compare's `--policy` for both sides and a bad side policy naming its own flag, seat counts of 0 and 1.5 in the batch and the sweep, a sweep `--policy` list, `--base` and its name in the table, a trailing `--set` with no value, timing reading the export but not the `--out` file, playtests skipping a file that is not JSON and reading `--estimate`, odds `--file` and `--out`, decisions `--out`, and a flag value read as a flag (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `cli.test.ts` pins each one with tiny batches and hand-built exports. All 23 real mutants die.
