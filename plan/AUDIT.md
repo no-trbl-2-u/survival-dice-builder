@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 732, cloud tick)
+
+Pass 731 named Save config in the /config proposal copy (b6d05c3). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 2 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 17 commits and about 43 hours ago, so its window is shut. Critique Pending holds 3 pass 89 rows. The top is the How you grow lead on /: it said "more Skills from Training", while the Skills item, the /tiles Base legend and /config say "the Training Ground" and the upgrade is "Training I" (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The line now reads "more Skills from the Training Ground". `HomePage.test.tsx` pins the whole line. Next: the /config meta description (2.4) and the semicolon rule lines (2.4).
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: / How you grow says "more Skills from Training", not the Training Ground
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #787
+
+### [ ] [2.4] external-critique: /config meta description has no subject and a semicolon
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate, routes.tsx description copy
+
+### [ ] [2.4] external-critique: shared rule lines join two statements with a semicolon
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: /iterate, split ruleText lines and add a no-"; " test
+
 # Site audit — 2026-12-24 (pass 731, cloud tick)
 
 Pass 730 pinned the decisions edges that survived mutation (96a575d), and critique pass 89 filed 4 LOW rows (87f8c6e). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran at the last commit). No build plan phase is pending (35 is blocked). Expand pass 56 ran 16 commits and about 46 hours ago, so its window is shut. Critique Pending holds the 4 pass 89 rows. The top is the /config Proposals copy: the intro said "Apply sets its values below; save to play with it." and the Apply message "Save to play with it.", in lower case, not naming the "Save config" button, on a page where nothing is played (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The intro now reads "Apply sets its values below. Choose Save config, and new runs use them." and the message "Applied the proposal X. Choose Save config to use it in new runs." `ProposalList.test.tsx` and the /config Apply e2e pin both. Next: the semicolon rule lines (2.4), the /config meta description (2.4) and the How you grow Training Ground line (2.7 tie, cheaper but newer in the list).

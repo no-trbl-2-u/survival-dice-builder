@@ -27,7 +27,9 @@
 - suggested fix: "Change most rule values and options for playtests. Your config is saved in this browser only, and new runs use it."
 - source: web-fetch
 
-### [LOW] / — "How you grow" says "more Skills from Training"; every other line names the Training Ground
+## Done
+
+### [x] [LOW] / — "How you grow" says "more Skills from Training"; every other line names the Training Ground
 - pass: 89 (commit 96a575d)
 - viewport: desktop
 - category: comprehension
@@ -35,8 +37,8 @@
 - evidence: `apps/web/src/home/HomePage.tsx:101` "more cards from the Shop and more Skills from Training"; `packages/content/src/ruleText.ts:262` "... to open the Training Ground"; `ruleText.ts:153` "Training I opens the Training Ground's Skill draft."
 - suggested fix: Change the line to "more Skills from the Training Ground".
 - source: web-fetch
-
-## Done
+- issue: #787
+- fixed: the How you grow lead now reads "more Skills from the Training Ground"; HomePage.test.tsx pins the whole line.
 
 ### [x] [LOW] /config — the Proposals intro and the Apply message say "save to play with it"; the button is "Save config" and nothing is played on /config
 - pass: 89 (commit 96a575d)
