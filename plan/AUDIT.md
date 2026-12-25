@@ -5,6 +5,14 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 735, cloud tick)
+
+Pass 734 split the shared rule lines at their semicolons (f548a47). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Critique Pending is empty and no audit row is open. Expand pass 56 ran 20 commits ago, so its window opened, but /march's signal check found no Pending audit or critique row and no spec or design change. Nothing scored 3.0 or more. No actionable iterate work, so the tick handed to /expand (iterate failure mode 6, bold posture): expand pass 57 filed no new candidate and re-evidenced 3 (mutation probes, keyboard and screen-reader proof, one word per game term). It also noted the semicolon passes on the Considered voice-check row.
+
+## Top 5 findings (scored)
+
+(none scored; no actionable iterate work)
+
 # Site audit — 2026-12-25 (pass 734, cloud tick)
 
 Pass 733 gave the /config meta description a subject (2782a6a). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 19 commits and about 45 hours ago, so its window is shut. Critique Pending holds 1 pass 89 row: shared rule lines joined two statements with "; " (impact 4, ease 6: 2.4; below 3.0, but expand's window is shut). The map, Enemies, Shop, Materials, Repair and step-block lines in `ruleText.ts`, the Credits Sound line and the /config enemy-move help now split into two sentences. A ruleText test bans "; " in those helpers, and CreditsPage.test.tsx and a configMeta check pin the rest. Critique Pending is now empty. Next: the critique window opens at 12 commits or 24 hours; expand's at 20 commits or 48 hours.
