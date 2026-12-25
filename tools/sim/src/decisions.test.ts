@@ -33,6 +33,17 @@ describe('docs/DECISIONS.md', () => {
     expect(questions).not.toContain('(the written 11.7)')
     expect(defaultConfigMeta['draft.unpicked']?.options?.supply).toContain('older rule')
   })
+
+  it('row 72 offers Exchanges where the home page and the Play start panel do', () => {
+    const questions = read('OPEN-QUESTIONS.md')
+    const row = questions.split('\n').find((line) => line.startsWith('| 72 |')) ?? ''
+    expect(row).toContain(
+      'Exchanges stay as a playtest option on the Play start panel and the Config page.',
+    )
+    expect(questions).not.toContain('only as a playtest option on the Config page')
+    expect(read('apps/web/src/home/HomePage.tsx')).toContain('Play start panel')
+    expect(read('apps/web/src/play/StartPanel.tsx')).toContain('<option value="exchange">')
+  })
 })
 
 describe('docs/playtests kit', () => {

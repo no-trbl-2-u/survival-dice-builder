@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — ruling 72 says Exchanges are only on the Config page, but / and the /decisions intro offer them on the Play start panel too
-- pass: 90 (commit 76deccf)
-- viewport: desktop
-- category: comprehension
-- observation: Row 72 ends "Exchanges stay only as a playtest option on the Config page." The home page Exchanges item says "Choose it instead on the Play start panel (one run) or on the Config page (every new run)", the /decisions intro says the same, and the Play start panel does offer Exchanges. A first-time player gets two answers on where Exchanges can be picked.
-- evidence: `docs/DECISIONS.md:158` (from `OPEN-QUESTIONS.md` row 72); `apps/web/src/home/HomePage.tsx:71-74`; `apps/web/src/play/StartPanel.tsx`.
-- suggested fix: Change the row 72 line to "Exchanges stay as a playtest option on the Play start panel and the Config page." and regenerate `docs/DECISIONS.md` (`pnpm sim -- decisions --out docs/DECISIONS.md`).
-- source: web-fetch
-
 ### [LOW] /decisions — ruling 74 answers "No, exchanges only" and then says both options are removed
 - pass: 90 (commit 76deccf)
 - viewport: desktop
@@ -64,6 +55,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — ruling 72 says Exchanges are only on the Config page, but / and the /decisions intro offer them on the Play start panel too
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: comprehension
+- observation: Row 72 ends "Exchanges stay only as a playtest option on the Config page." The home page Exchanges item says "Choose it instead on the Play start panel (one run) or on the Config page (every new run)", the /decisions intro says the same, and the Play start panel does offer Exchanges. A first-time player gets two answers on where Exchanges can be picked.
+- evidence: `docs/DECISIONS.md:158` (from `OPEN-QUESTIONS.md` row 72); `apps/web/src/home/HomePage.tsx:71-74`; `apps/web/src/play/StartPanel.tsx`.
+- suggested fix: Change the row 72 line to "Exchanges stay as a playtest option on the Play start panel and the Config page." and regenerate `docs/DECISIONS.md` (`pnpm sim -- decisions --out docs/DECISIONS.md`).
+- source: web-fetch
+- issue: #795
+- fixed: row 72 now says "Exchanges stay as a playtest option on the Play start panel and the Config page.", matching the home page, the /decisions intro and the start panel. docs/DECISIONS.md is regenerated, and decisions.test.ts pins the line.
+
 
 ### [x] [LOW] /, /tiles, /credits and /config — shared rule lines still join two statements with a semicolon
 - pass: 89 (commit 96a575d)

@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 741, cloud tick)
+
+Pass 740 pinned the card and Skill effect schema edges (76deccf), and critique pass 90 (8297f8d) filed 6 findings. No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran at the last commit). No build plan phase is pending (35 is blocked). Expand pass 57 ran 7 commits ago, so its window is shut. Critique Pending holds 1 MED and 5 LOW rows. The MED row wins: OPEN-QUESTIONS row 72, and so /decisions, said Exchanges stay only on the Config page, while the home page, the /decisions intro and the Play start panel all offer them for one run too (impact 5, ease 9: 4.5, times 1.5 for the external-critique MED bias: 6.75). Row 72 now says Exchanges stay on the Play start panel and the Config page, `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins the line against the home page and the start panel.
+
+## Top 5 findings (scored)
+
+### [x] [6.75] external-critique: /decisions ruling 72 says Exchanges are only on the Config page
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: shipped this pass
+- issue: #795
+
+### [ ] [3.6] external-critique: /decisions ruling 74 answers "No, exchanges only" then says both options are removed
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: next tick
+
 # Site audit — 2026-12-25 (pass 740, cloud tick)
 
 Pass 739 pinned the /play phase bar, banner, milestone and icon edges (88c95c9). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 10 commits and about 24 hours ago, just under the window). No build plan phase is pending (35 is blocked). Expand pass 57 ran 5 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/effects.ts`, the card and Skill effect schemas, which no pass had mutated. Of 17 mutations run against the content, engine, bot and sim suites, 4 died and 13 survived. All 13 are real, untested edges with no bug behind them. A 0 count could pass on a Prepare move, gather, build times or rest, on a Combat damage or extra die, on a Combat option move or repair, and on a Skill ignore hit or damage range. A build could reject an explicit cost reduction of 0, and a Skill damage target could take another value or any string (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `schemas.test.ts` pins each edge with hand-built effects. All 13 die.

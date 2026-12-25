@@ -155,7 +155,7 @@ Readings the designer decided on the last 2 decision dates, newest first. The ga
 
 - **72. Combat is engagements, not exchanges** (rule 7.7-7.13, Combat v3)
   - Question: Combat as engagements instead of exchanges (designer playtest).
-  - Now in the written rules: Combat is engagements (7.7-7.13). Each Engage card option starts an engagement from anywhere; every adjacent enemy rolls enemy dice; each fired Skill picks its own target in range; enemy dice (2 Hit, 3 Miss, 1 Special) are never rerolled; a siege step at the end of Combat. Exchanges stay only as a playtest option on the Config page.
+  - Now in the written rules: Combat is engagements (7.7-7.13). Each Engage card option starts an engagement from anywhere; every adjacent enemy rolls enemy dice; each fired Skill picks its own target in range; enemy dice (2 Hit, 3 Miss, 1 Special) are never rerolled; a siege step at the end of Combat. Exchanges stay as a playtest option on the Play start panel and the Config page.
 - **75. A Skill fires again each time dice fill it again** (rule 18.1, 7.8 step 5) **Any number of times** (designer 2026-10-09), as long as the dice fill it again.
   - Question: How many times may a Skill fire in one exchange or engagement?
   - Now in the written rules: a Skill fires again each time dice fill it again (7.8 step 5); the once-per-exchange option is removed.
