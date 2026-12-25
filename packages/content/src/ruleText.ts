@@ -87,7 +87,7 @@ export function tileSitesText(content: Pick<Content, 'tiles'>): string {
     const last = parts.pop()
     return parts.length > 0 ? `${parts.join(', ')} and ${last}` : `${last}`
   }
-  return `The run starts with the Base tile alone, which has no gathering node or spawn node. Each Countryside tile brings ${brings('countryside')}; each Core tile, drawn after them, brings ${brings('core')}.`
+  return `The run starts with the Base tile alone, which has no gathering node or spawn node. Each Countryside tile brings ${brings('countryside')}. Each Core tile, drawn after them, brings ${brings('core')}.`
 }
 
 /**
@@ -98,7 +98,7 @@ export function tileSitesText(content: Pick<Content, 'tiles'>): string {
  * @rule core loop v2 (spawning), 6.7, OPEN-QUESTIONS rows 64, 66, 68, 70
  */
 export function spawnText(config: GameConfig): string {
-  return `A spawn node ${spawnSiteText('grunt', config)}; an elite spawn node ${spawnSiteText('elite', config)}.`
+  return `A spawn node ${spawnSiteText('grunt', config)}. An elite spawn node ${spawnSiteText('elite', config)}.`
 }
 
 /** What one kind of spawn node gets: "gets 1 grunt at each Combat", with the spawn options named. */
@@ -208,7 +208,7 @@ export function shopText(
       ? 'while you stand on the Base tile in the Prepare phase'
       : 'at any time you stand on the Base tile'
   const pay = cardPriceText(config, content) ?? 'Pay for cards with currency'
-  return `${open} with ${plural(config.shop.offers, 'card offer', 'card offers')}. ${pay}, which you get for each enemy you defeat (${currencyGains(content)}); buy ${when}.`
+  return `${open} with ${plural(config.shop.offers, 'card offer', 'card offers')}. ${pay}, which you get for each enemy you defeat (${currencyGains(content)}). Buy ${when}.`
 }
 
 /**
@@ -381,13 +381,13 @@ export function materialsText(config: GameConfig, content: Pick<Content, 'cards'
       ? ` (${plural(only.amount, 'material', 'materials')} for the starter ${only.name} card)`
       : ''
   if (!config.rulings.gatherNeedsNode)
-    return `Play a card's Gather option on any hex with no enemy on it to get its materials${example}; a gathering node it is played on gives materials once.`
+    return `Play a card's Gather option on any hex with no enemy on it to get its materials${example}. A gathering node it is played on gives materials once.`
   const off = config.gather.offNodeAmount
   const elsewhere =
     off > 0
       ? ` On any other hex with no enemy on it, a Gather option gets ${plural(off, 'material', 'materials')}.`
       : ''
-  return `Play a card's Gather option on a gathering node with no enemy on it to get its materials${example}; each node gives its materials once, then it is spent for the rest of the run.${elsewhere}`
+  return `Play a card's Gather option on a gathering node with no enemy on it to get its materials${example}. Each node gives its materials once, then it is spent for the rest of the run.${elsewhere}`
 }
 
 /** "a grunt rolls 1, an elite 2": each enemy's enemy dice, from the enemy content. */
@@ -449,7 +449,7 @@ export function combatOpenText(content: Pick<Content, 'defenses'>): string {
  * @rule 12.5, 7.7 (Spec v2)
  */
 export function repairText(): string {
-  return "A card's Repair option gives the base that much health when you stand on the Base tile; anywhere else it goes to the most damaged defense on or next to your hex. Nothing heals above full health."
+  return "A card's Repair option gives the base that much health when you stand on the Base tile. Anywhere else it goes to the most damaged defense on or next to your hex. Nothing heals above full health."
 }
 
 /**
@@ -739,7 +739,7 @@ export function figuresPerHexText(config: GameConfig): string {
 
 /**
  * Where a player figure cannot step: "You cannot step onto a Lake or Mountain hex, a hex with an
- * enemy, or a hex where another player stands (on the base too); you can step onto a Barricade or
+ * enemy, or a hex where another player stands (on the base too). You can step onto a Barricade or
  * a Tower." Above 1 figure per hex it names the limit, as `legalMoves` plays it.
  *
  * @rule Spec v2 3.4, 3.8, 6.9, OPEN-QUESTIONS row 16
@@ -747,7 +747,7 @@ export function figuresPerHexText(config: GameConfig): string {
 export function moveBlockText(config: GameConfig): string {
   const limit = config.rulings.figuresPerHex
   const figures = limit === 1 ? 'another player stands' : `${limit} other players stand`
-  return `You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where ${figures} (on the base too); you can step onto a Barricade or a Tower.`
+  return `You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where ${figures} (on the base too). You can step onto a Barricade or a Tower.`
 }
 
 /**

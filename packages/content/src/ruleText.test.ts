@@ -96,7 +96,7 @@ describe('rule text from config', () => {
 
   it('shop: the opening upgrade, offers and timing follow content and config (6.8, Table 6)', () => {
     expect(shopText(base, defaultContent)).toBe(
-      'Stand on the Base tile and buy Shop I (play a Build card and pay 4 materials) to open the Shop with 3 card offers. A card costs 3 currency, which you get for each enemy you defeat (a grunt 1, an elite 4); buy at any time you stand on the Base tile.',
+      'Stand on the Base tile and buy Shop I (play a Build card and pay 4 materials) to open the Shop with 3 card offers. A card costs 3 currency, which you get for each enemy you defeat (a grunt 1, an elite 4). Buy at any time you stand on the Base tile.',
     )
     const any = With((c) => ({ ...c, rulings: { ...c.rulings, buildLevels: 'any' } }))
     expect(cardPriceText(any, defaultContent)).toBe(
@@ -337,7 +337,7 @@ describe('rule text from config', () => {
 
   it('tile sites: the Base tile starts alone and each revealed tile brings its nodes (3.5, Table 1)', () => {
     expect(tileSitesText(defaultContent)).toBe(
-      'The run starts with the Base tile alone, which has no gathering node or spawn node. Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node; each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node.',
+      'The run starts with the Base tile alone, which has no gathering node or spawn node. Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node. Each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node.',
     )
     const noCoreElite = {
       tiles: defaultContent.tiles.map((t) =>
@@ -350,7 +350,7 @@ describe('rule text from config', () => {
       ),
     }
     expect(tileSitesText(noCoreElite)).toMatch(
-      /each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and up to 1 elite spawn node\.$/,
+      /Each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and up to 1 elite spawn node\.$/,
     )
   })
 
@@ -445,12 +445,12 @@ describe('rule text from config', () => {
 
   it('spawning: the counts the /tiles legend gives, with a new tile delay named (rows 64, 66)', () => {
     expect(spawnText(base)).toBe(
-      'A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat.',
+      'A spawn node gets 1 grunt at each Combat. An elite spawn node gets 1 elite at each Combat.',
     )
     expect(siteText('spawn-node', base, defaultContent)).toBe('It gets 1 grunt at each Combat.')
     const late = With((c) => ({ ...c, spawn: { ...c.spawn, newTileDelay: 2 } }))
     expect(spawnText(late)).toMatch(
-      /grunt at each Combat, from 2 rounds after its tile is revealed;/,
+      /grunt at each Combat, from 2 rounds after its tile is revealed\. An elite/,
     )
   })
 
@@ -494,10 +494,10 @@ describe('rule text from config', () => {
       'spawn.newTileDelay',
     ])
       expect(ruleLineFor(path, base, defaultContent)).toBe(
-        'A spawn node gets 1 grunt at each Combat; an elite spawn node gets 1 elite at each Combat.',
+        'A spawn node gets 1 grunt at each Combat. An elite spawn node gets 1 elite at each Combat.',
       )
     expect(ruleLineFor('spawn.nodeRange', varied, defaultContent)).toMatch(
-      /^A spawn node gets 1 grunt for each 2 players, rounded up, at each Combat, .* within 3 hexes; an elite spawn node gets 1 elite for each 2 players, /,
+      /^A spawn node gets 1 grunt for each 2 players, rounded up, at each Combat, .* within 3 hexes. An elite spawn node gets 1 elite for each 2 players, /,
     )
   })
 
@@ -661,7 +661,7 @@ describe('rule text from config', () => {
 
   it('materials: any card gathers, the starter Gather amount as the example, where Gather works, and a node giving its materials once (6.7, rows 59, 67)', () => {
     expect(materialsText(base, defaultContent)).toBe(
-      "Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card); each node gives its materials once, then it is spent for the rest of the run.",
+      "Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card). Each node gives its materials once, then it is spent for the rest of the run.",
     )
     expect(
       materialsText(
@@ -669,7 +669,7 @@ describe('rule text from config', () => {
         defaultContent,
       ),
     ).toBe(
-      "Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card); each node gives its materials once, then it is spent for the rest of the run. On any other hex with no enemy on it, a Gather option gets 1 material.",
+      "Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card). Each node gives its materials once, then it is spent for the rest of the run. On any other hex with no enemy on it, a Gather option gets 1 material.",
     )
     expect(
       materialsText(
@@ -677,14 +677,14 @@ describe('rule text from config', () => {
         defaultContent,
       ),
     ).toBe(
-      "Play a card's Gather option on any hex with no enemy on it to get its materials (2 materials for the starter Gather card); a gathering node it is played on gives materials once.",
+      "Play a card's Gather option on any hex with no enemy on it to get its materials (2 materials for the starter Gather card). A gathering node it is played on gives materials once.",
     )
     const one = {
       cards: defaultContent.cards.map((c) =>
         c.top.kind === 'gather' ? { ...c, top: { ...c.top, amount: 1 } } : c,
       ),
     }
-    expect(materialsText(base, one)).toMatch(/\(1 material for the starter Gather card\);/)
+    expect(materialsText(base, one)).toMatch(/\(1 material for the starter Gather card\)\. Each/)
   })
 
   it('the /config Gather fields read the / Materials sentence, with the starter amount from the cards (6.7)', () => {
@@ -700,7 +700,7 @@ describe('rule text from config', () => {
       ),
     }
     expect(ruleLineFor('gather.offNodeAmount', base, one)).toMatch(
-      /\(1 material for the starter Gather card\);/,
+      /\(1 material for the starter Gather card\)\. Each/,
     )
   })
 
@@ -843,10 +843,12 @@ describe('rule text from config', () => {
 
   it('move blocks: Lake, Mountain, an enemy and the figure limit block a step; defenses do not (3.4, 3.8, 6.9)', () => {
     expect(moveBlockText(base)).toBe(
-      'You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too); you can step onto a Barricade or a Tower.',
+      'You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands (on the base too). You can step onto a Barricade or a Tower.',
     )
     const two = With((c) => ({ ...c, rulings: { ...c.rulings, figuresPerHex: 2 } }))
-    expect(moveBlockText(two)).toMatch(/a hex where 2 other players stand \(on the base too\);/)
+    expect(moveBlockText(two)).toMatch(
+      /a hex where 2 other players stand \(on the base too\)\. You can/,
+    )
   })
 
   it('blocked enemy: the line names the blockers and what a blocked enemy does (9.7)', () => {
@@ -1265,7 +1267,29 @@ describe('player copy speaks of the screen, not a tabletop', () => {
 describe('repairText', () => {
   it('says what a Repair option heals, as `repair` plays it (critique pass 45)', () => {
     expect(repairText()).toBe(
-      "A card's Repair option gives the base that much health when you stand on the Base tile; anywhere else it goes to the most damaged defense on or next to your hex. Nothing heals above full health.",
+      "A card's Repair option gives the base that much health when you stand on the Base tile. Anywhere else it goes to the most damaged defense on or next to your hex. Nothing heals above full health.",
+    )
+  })
+})
+
+describe('shared rule lines', () => {
+  it('say each statement in its own sentence, with no "; " join (critique pass 89)', () => {
+    const anyHex = With((c) => ({ ...c, rulings: { ...c.rulings, gatherNeedsNode: false } }))
+    const lines = [
+      tileSitesText(defaultContent),
+      spawnText(base),
+      shopText(base, defaultContent),
+      materialsText(base, defaultContent),
+      materialsText(anyHex, defaultContent),
+      repairText(),
+      moveBlockText(base),
+    ]
+    for (const line of lines) expect(line).not.toContain('; ')
+  })
+
+  it('give the enemy-move help on /config as two sentences (critique pass 89)', () => {
+    expect(defaultConfigMeta['combat.enemyMoveHexes']?.help).toMatch(
+      /spawn\. It stops next to its target\.$/,
     )
   })
 })

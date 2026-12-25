@@ -13,8 +13,8 @@ import { HomePage } from './HomePage.tsx'
 describe('HomePage', () => {
   it('says how many enemies each spawn node gets at every Combat, as /tiles does, and whom enemies head for (critique pass 49)', () => {
     render(<HomePage />)
-    const enemies = screen.getByText(/an elite spawn node gets 1 elite at each Combat\./)
-    expect(enemies.textContent).toMatch(/^Enemies: A spawn node gets 1 grunt at each Combat; /)
+    const enemies = screen.getByText(/An elite spawn node gets 1 elite at each Combat\./)
+    expect(enemies.textContent).toMatch(/^Enemies: A spawn node gets 1 grunt at each Combat\. /)
     expect(enemies.textContent).toMatch(
       /Enemies head for the nearest Barricade, Tower or base hex and turn to a player only when the player is at least 2 hexes nearer\./,
     )
@@ -25,7 +25,7 @@ describe('HomePage', () => {
     const items = [...container.querySelectorAll('li')].map((li) => li.textContent ?? '')
     const enemies = items.find((text) => text.startsWith('Enemies:')) ?? ''
     expect(enemies).toContain(
-      `an elite spawn node gets 1 elite at each Combat. ${miniatureLimitText(defaultContent.config)} Enemies head for`,
+      `An elite spawn node gets 1 elite at each Combat. ${miniatureLimitText(defaultContent.config)} Enemies head for`,
     )
     expect(enemies).toMatch(
       /At most 20 enemies stand on the map\. Past that, a new grunt or elite turns the grunt nearest the base into an elite instead\./,
@@ -52,7 +52,7 @@ describe('HomePage', () => {
     expect(
       items.find((text) => text.startsWith('The map: The run starts with the Base tile alone')),
     ).toMatch(
-      /Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node; each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node\. You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands \(on the base too\); you can step onto a Barricade or a Tower\. Step off the edge/,
+      /Each Countryside tile brings 1 or 2 gathering nodes and 1 spawn node. Each Core tile, drawn after them, brings 1 gathering node, 1 spawn node and 1 elite spawn node\. You cannot step onto a Lake or Mountain hex, a hex with an enemy or a hex where another player stands \(on the base too\)\. You can step onto a Barricade or a Tower\. Step off the edge/,
     )
     expect(items.find((text) => text.startsWith('Enemies: A spawn node gets'))).toBeTruthy()
   })
@@ -61,7 +61,7 @@ describe('HomePage', () => {
     render(<HomePage />)
     const items = screen.getAllByRole('listitem').map((li) => li.textContent ?? '')
     expect(items).toContain(
-      "Materials: Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card); each node gives its materials once, then it is spent for the rest of the run.",
+      "Materials: Play a card's Gather option on a gathering node with no enemy on it to get its materials (2 materials for the starter Gather card). Each node gives its materials once, then it is spent for the rest of the run.",
     )
   })
 
@@ -99,7 +99,7 @@ describe('HomePage', () => {
     const { container } = render(<HomePage />)
     const items = [...container.querySelectorAll('li')].map((li) => li.textContent ?? '')
     expect(items.find((text) => text.startsWith('Repair:'))).toMatch(
-      /^Repair: A card's Repair option gives the base that much health when you stand on the Base tile; anywhere else it goes to the most damaged defense on or next to your hex\. Nothing heals above full health\.$/,
+      /^Repair: A card's Repair option gives the base that much health when you stand on the Base tile. Anywhere else it goes to the most damaged defense on or next to your hex\. Nothing heals above full health\.$/,
     )
     expect(items.find((text) => text.startsWith('Combat:'))).not.toMatch(/Repair option/)
   })

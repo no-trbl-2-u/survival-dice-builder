@@ -95,7 +95,7 @@
   },
   "combat.enemyMoveHexes": {
     "label": "Enemy move",
-    "help": "The most hexes each enemy, oldest first, moves toward its target at each Combat, before the spawn nodes and elite spawn nodes spawn; it stops next to its target.",
+    "help": "The most hexes each enemy, oldest first, moves toward its target at each Combat, before the spawn nodes and elite spawn nodes spawn. It stops next to its target.",
     "rule": "7.5",
     "range": [1, 6]
   },

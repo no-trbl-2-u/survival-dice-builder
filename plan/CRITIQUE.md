@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /, /tiles, /credits and /config — shared rule lines still join two statements with a semicolon
+## Done
+
+### [x] [LOW] /, /tiles, /credits and /config — shared rule lines still join two statements with a semicolon
 - pass: 89 (commit 96a575d)
 - viewport: desktop
 - category: voice
@@ -17,8 +19,8 @@
 - evidence: `packages/content/src/ruleText.ts:90` "...brings ...; each Core tile, drawn after them, brings ..."; `:101` "A spawn node ...; an elite spawn node ..."; `:211` "...(a grunt 1, an elite 4); buy ..."; `:390` "...to get its materials...; each node gives its materials once..."; `:452` "...when you stand on the Base tile; anywhere else it goes to..."; `:750` "...(on the base too); you can step onto a Barricade or a Tower."; `apps/web/src/credits/CreditsPage.tsx:149` "Every sound is synthesized in the browser; there are no sound files."; `packages/content/data/config.meta.json:98` "...elite spawn nodes spawn; it stops next to its target."
 - suggested fix: Split each into two sentences as pass 87 did for revealText ("Every sound is made in the browser. There are no sound files."), and add a ruleText test that bans "; " in the sentence-joining helpers.
 - source: web-fetch
-
-## Done
+- issue: #789
+- fixed: the map, Enemies, Shop, Materials, Repair and step-block rule lines, the Credits Sound line and the /config enemy-move help now say each statement in its own sentence ("Every sound is made in the browser. There are no sound files."). A ruleText test bans "; " in those helpers; CreditsPage.test.tsx and a configMeta check pin the other two.
 
 ### [x] [LOW] /config — the meta description "Saved in this browser only; new runs use it." has no subject
 - pass: 89 (commit 96a575d)

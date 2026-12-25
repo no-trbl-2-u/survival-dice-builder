@@ -152,7 +152,7 @@ describe('proposals (rule 18.1)', () => {
 
   it('rule 18.1: proposalSetsText names each value Apply sets and the rule it plays', () => {
     expect(proposalSetsText(byId('spawn-range'))).toBe(
-      'Apply sets Spawn range to 4. With it: A spawn node gets 1 grunt at each Combat, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 4 hexes; an elite spawn node gets 1 elite at each Combat, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 4 hexes.',
+      'Apply sets Spawn range to 4. With it: A spawn node gets 1 grunt at each Combat, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 4 hexes. An elite spawn node gets 1 elite at each Combat, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 4 hexes.',
     )
     expect(proposalSetsText(byId('seat-scaling'))).toMatch(
       /^Apply sets Spawns scale with players to on\. With it: .*for each 2 players, rounded up/,
@@ -170,7 +170,7 @@ describe('proposals (rule 18.1)', () => {
     const twice: Proposal = { ...range, options: [...range.options, ...range.options] }
     const text = proposalSetsText(twice)
     expect(text).toMatch(/^Apply sets Spawn range to 4 and Spawn range to 4\. With it: /)
-    expect(text.split('within 4 hexes; an elite').length, text).toBe(2)
+    expect(text.split('within 4 hexes. An elite').length, text).toBe(2)
     expect(proposalSetsText({ ...range, options: [{ path: 'clock.nope', value: 3 }] })).toBe(
       'Apply sets clock.nope to 3.',
     )

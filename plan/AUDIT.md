@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 734, cloud tick)
+
+Pass 733 gave the /config meta description a subject (2782a6a). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 19 commits and about 45 hours ago, so its window is shut. Critique Pending holds 1 pass 89 row: shared rule lines joined two statements with "; " (impact 4, ease 6: 2.4; below 3.0, but expand's window is shut). The map, Enemies, Shop, Materials, Repair and step-block lines in `ruleText.ts`, the Credits Sound line and the /config enemy-move help now split into two sentences. A ruleText test bans "; " in those helpers, and CreditsPage.test.tsx and a configMeta check pin the rest. Critique Pending is now empty. Next: the critique window opens at 12 commits or 24 hours; expand's at 20 commits or 48 hours.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: shared rule lines join two statements with a semicolon
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: shipped this pass
+- issue: #789
+
 # Site audit — 2026-12-25 (pass 733, cloud tick)
 
 Pass 732 named the Training Ground in the home How you grow lead (3e549bc). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 4 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 18 commits and about 43 hours ago, so its window is shut. Critique Pending holds 2 pass 89 rows. The top is the /config meta description: "Change most rule values and options for a playtest. Saved in this browser only; new runs use it." had no subject, an "it" with no referent, a semicolon, and "a playtest" where the lede says "playtests" (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut; cheaper than the 2.4 tie). The description now reads "Change most rule values and options for playtests. Your config is saved in this browser only, and new runs use it." `routes.test.ts` pins it. Next: the semicolon rule lines (2.4).

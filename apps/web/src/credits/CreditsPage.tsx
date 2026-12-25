@@ -146,7 +146,7 @@ export function CreditsPage() {
         ))}
       </ul>
       <h2>Sound</h2>
-      <p>Every sound is synthesized in the browser; there are no sound files.</p>
+      <p>Every sound is made in the browser. There are no sound files.</p>
     </div>
   )
 }

@@ -12,6 +12,13 @@ describe('CreditsPage', () => {
     )
   })
 
+  it('says the Sound line in two sentences (critique pass 89)', () => {
+    render(<CreditsPage />)
+    expect(screen.getByText(/no sound files/).textContent).toBe(
+      'Every sound is made in the browser. There are no sound files.',
+    )
+  })
+
   it('ends an in-house line at "drawn for this game", with no gloss or license note', () => {
     render(<CreditsPage />)
     const list = screen.getByTestId('credits-assets').textContent
