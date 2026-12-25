@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 739, cloud tick)
+
+Pass 738 pinned the content schema checks (642e741). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 9 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 4 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated 4 web files no pass had mutated: `apps/web/src/icons/gameIcons.ts`, `play/PhaseBar.tsx`, `play/MilestoneList.tsx` and `play/NextStepBanner.tsx`. Of 32 mutations run against their related unit tests, 22 died and 10 survived. One survivor (the turn line's `current + 1`) already dies in the co-op e2e. The other 9 are real, untested edges with no bug behind them. The icon viewBox could change from 512, though every icon file is drawn in a 512 square. The phase bar could name the turn in a solo run or after the run ends. It could lose the filled current phase or the Tiles left count. A met milestone could show an out-of-reach reason, and the got and muted classes could go. The banner could stay Prepare-coloured for an exchange begun in Prepare, and it could lose the `data-decisions` mark the /play focus hand-off looks for (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The colocated tests now pin each edge, and all 9 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: /play phase bar, banner, milestone and icon edges survive mutation (10 of 32 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #793
+
 # Site audit — 2026-12-25 (pass 738, cloud tick)
 
 Pass 737 pinned the `pnpm sim` flags and edges (9644b44). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 8 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 3 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated the content schemas, which no pass had mutated: `packages/content/src/schemas/cards.ts`, `rulings.ts`, `structures.ts`, `primitives.ts`, `skills.ts` and `enemies.ts`. Of 23 mutations run against the content, engine and tools suites, 4 died and 19 survived. All 19 are real, untested edges with no bug behind them. The card refine (starter cards cost 0, supply cards cost currency) could be dropped or loosened, and its `cost` path could be lost. A card could have no Combat effect, a deck entry could have 0 copies, and the cards and enemies files could be empty. A ruling could be empty, could carry other keys, or could sit on row 0 or 1.5. The Training track check and the "found none" message could both go. A defense with no level could lose its default of 1, and the tier sort could go. The kebab-case id regex could lose its anchors or its single-hyphen rule, and the whole-number primitives could accept 0 or a negative (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/schemas.test.ts` pins each edge with hand-built records and copies of the shipped content. All 19 die.

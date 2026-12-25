@@ -1,8 +1,11 @@
 import { defaultContent, miniatureLimitText } from '@survival/content'
 import { createGame } from '@survival/engine'
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import styles from './Play.module.css'
 import { PhaseBar } from './PhaseBar.tsx'
+
+afterEach(cleanup)
 
 describe('PhaseBar', () => {
   it('hides the current-phase arrow from screen readers and opens the miniature limit rule from the enemy counter (10.5)', () => {
@@ -34,5 +37,38 @@ describe('PhaseBar', () => {
     const second = render(<PhaseBar state={{ ...setup, phase: 'prepare' as const }} />)
     const later = second.container.querySelectorAll('li')
     expect([...later].map((li) => li.textContent)).toEqual(['▶ Prepare', 'Combat'])
+  })
+
+  it('fills only the current phase', () => {
+    const state = { ...createGame(defaultContent.config, 1), phase: 'combat' as const }
+    render(<PhaseBar state={state} />)
+    expect(screen.getByText('Combat').closest('li')!.className).toContain(styles.current)
+    expect(screen.getByText('Prepare').closest('li')!.className).not.toContain(styles.current)
+  })
+
+  it('counts the tiles left in the tile deck', () => {
+    const start = createGame(defaultContent.config, 1)
+    expect(start.tileDeck.length).toBeGreaterThan(1)
+    render(<PhaseBar state={{ ...start, tileDeck: start.tileDeck.slice(1) }} />)
+    expect(screen.getByText(/^Tiles left/).textContent).toBe(
+      `Tiles left ${start.tileDeck.length - 1} ·`,
+    )
+  })
+
+  it('names whose turn it is in co-op only, and not once the run is over', () => {
+    const solo = { ...createGame(defaultContent.config, 1), phase: 'prepare' as const }
+    render(<PhaseBar state={solo} />)
+    expect(screen.queryByTestId('turn')).toBeNull()
+    cleanup()
+    const coop = {
+      ...createGame(defaultContent.config, 1, defaultContent, { players: 2 }),
+      phase: 'prepare' as const,
+      current: 1,
+    }
+    render(<PhaseBar state={coop} />)
+    expect(screen.getByTestId('turn').textContent).toBe("Player 2's turn")
+    cleanup()
+    render(<PhaseBar state={{ ...coop, phase: 'ended' as const }} />)
+    expect(screen.queryByTestId('turn')).toBeNull()
   })
 })

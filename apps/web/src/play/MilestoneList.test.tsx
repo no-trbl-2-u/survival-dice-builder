@@ -3,6 +3,8 @@ import { createGame } from '@survival/engine'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { BasePanel } from './BasePanel.tsx'
+import { MilestoneList } from './MilestoneList.tsx'
+import styles from './Play.module.css'
 
 const config = defaultContent.config
 
@@ -48,5 +50,21 @@ describe('milestones during a run (rules 1.4, 17)', () => {
     render(<BasePanel state={{ ...base, milestones: out }} legal={[]} act={() => {}} />)
     const summary = screen.getByTestId('milestone-progress').querySelector('summary')
     expect(summary?.textContent).toBe(`Milestones: ${out.length} of ${ids.length} met`)
+  })
+
+  it('a met milestone reads met with no out-of-reach reason, and only the unmet ones are muted', () => {
+    const base = createGame(config, 1)
+    const ids = milestoneIds(config.milestones)
+    const out = ids.filter((id) => milestoneOutOfReach(id, config, base.content))
+    expect(out.length).toBeGreaterThan(0)
+    // A hand-built state that has met the out-of-reach ones: each reads met, with no reason.
+    const { container } = render(<MilestoneList state={{ ...base, milestones: out }} />)
+    const items = [...container.querySelectorAll('li')]
+    expect(items).toHaveLength(ids.length)
+    items.forEach((li, i) => {
+      const met = out.includes(ids[i]!)
+      expect(li.className).toBe(met ? styles.got : styles.muted)
+      if (met) expect(li.textContent).not.toContain('out of reach')
+    })
   })
 })

@@ -60,4 +60,28 @@ describe('NextStepBanner', () => {
     fireEvent.click(button)
     expect(act).toHaveBeenCalledWith(shoot)
   })
+
+  it('turns the banner to combat for an exchange begun in Prepare, and marks it as a decision', () => {
+    const s = {
+      ...placed(),
+      phase: 'prepare' as const,
+      exchange: {
+        step: 'roll',
+        dice: [],
+        rollsUsed: 0,
+        rerollsLeft: 0,
+        rerolled: [],
+        bonusDamage: 0,
+        ignoreHits: 0,
+        assignments: [],
+        queue: [],
+      },
+    } as GameState
+    const { container } = render(<NextStepBanner state={s} legal={[]} act={() => {}} />)
+    const banner = within(container).getByTestId('next-step')
+    expect(banner.className).toContain(styles.bannerCombat)
+    expect(banner.className).not.toContain(styles.bannerPrepare)
+    // The /play focus hand-off looks for the first button inside a [data-decisions] block.
+    expect(banner.hasAttribute('data-decisions')).toBe(true)
+  })
 })
