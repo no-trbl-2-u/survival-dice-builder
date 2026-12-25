@@ -18,7 +18,9 @@
 - suggested fix: Split each into two sentences as pass 87 did for revealText ("Every sound is made in the browser. There are no sound files."), and add a ruleText test that bans "; " in the sentence-joining helpers.
 - source: web-fetch
 
-### [LOW] /config — the meta description "Saved in this browser only; new runs use it." has no subject
+## Done
+
+### [x] [LOW] /config — the meta description "Saved in this browser only; new runs use it." has no subject
 - pass: 89 (commit 96a575d)
 - viewport: desktop
 - category: seo
@@ -26,8 +28,8 @@
 - evidence: `apps/web/src/routes.tsx:62` "Change most rule values and options for a playtest. Saved in this browser only; new runs use it."; lede at `apps/web/src/config/ConfigPage.tsx:902` "Change most rule values and options for playtests."
 - suggested fix: "Change most rule values and options for playtests. Your config is saved in this browser only, and new runs use it."
 - source: web-fetch
-
-## Done
+- issue: #788
+- fixed: the description now reads "Change most rule values and options for playtests. Your config is saved in this browser only, and new runs use it."; routes.test.ts pins it.
 
 ### [x] [LOW] / — "How you grow" says "more Skills from Training"; every other line names the Training Ground
 - pass: 89 (commit 96a575d)

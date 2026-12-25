@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 733, cloud tick)
+
+Pass 732 named the Training Ground in the home How you grow lead (3e549bc). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 4 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 18 commits and about 43 hours ago, so its window is shut. Critique Pending holds 2 pass 89 rows. The top is the /config meta description: "Change most rule values and options for a playtest. Saved in this browser only; new runs use it." had no subject, an "it" with no referent, a semicolon, and "a playtest" where the lede says "playtests" (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut; cheaper than the 2.4 tie). The description now reads "Change most rule values and options for playtests. Your config is saved in this browser only, and new runs use it." `routes.test.ts` pins it. Next: the semicolon rule lines (2.4).
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: /config meta description has no subject and a semicolon
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #788
+
+### [ ] [2.4] external-critique: shared rule lines join two statements with a semicolon
+- category: external-critique
+- impact: 4
+- ease: 6
+- next: /iterate, split ruleText lines and add a no-"; " test
+
 # Site audit — 2026-12-25 (pass 732, cloud tick)
 
 Pass 731 named Save config in the /config proposal copy (b6d05c3). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 2 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 56 ran 17 commits and about 43 hours ago, so its window is shut. Critique Pending holds 3 pass 89 rows. The top is the How you grow lead on /: it said "more Skills from Training", while the Skills item, the /tiles Base legend and /config say "the Training Ground" and the upgrade is "Training I" (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The line now reads "more Skills from the Training Ground". `HomePage.test.tsx` pins the whole line. Next: the /config meta description (2.4) and the semicolon rule lines (2.4).

@@ -38,6 +38,12 @@ describe('routes', () => {
     )
   })
 
+  it('describes /config in whole sentences with the words of its lede', () => {
+    expect(routeFor('/config').description).toBe(
+      'Change most rule values and options for playtests. Your config is saved in this browser only, and new runs use it.',
+    )
+  })
+
   it('finds a route by path and the not-found page for any other path', () => {
     expect(routeFor('/tiles/').path).toBe('/tiles')
     expect(routeFor('/tile')).toBe(notFound)
