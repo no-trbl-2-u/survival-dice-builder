@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-24 at commit 96a575d
-> Pass count: 89
+> Last pass: 2026-12-25 at commit 76deccf
+> Pass count: 90
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /decisions — ruling 72 says Exchanges are only on the Config page, but / and the /decisions intro offer them on the Play start panel too
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: comprehension
+- observation: Row 72 ends "Exchanges stay only as a playtest option on the Config page." The home page Exchanges item says "Choose it instead on the Play start panel (one run) or on the Config page (every new run)", the /decisions intro says the same, and the Play start panel does offer Exchanges. A first-time player gets two answers on where Exchanges can be picked.
+- evidence: `docs/DECISIONS.md:158` (from `OPEN-QUESTIONS.md` row 72); `apps/web/src/home/HomePage.tsx:71-74`; `apps/web/src/play/StartPanel.tsx`.
+- suggested fix: Change the row 72 line to "Exchanges stay as a playtest option on the Play start panel and the Config page." and regenerate `docs/DECISIONS.md` (`pnpm sim -- decisions --out docs/DECISIONS.md`).
+- source: web-fetch
+
+### [LOW] /decisions — ruling 74 answers "No, exchanges only" and then says both options are removed
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: comprehension
+- observation: Row 74's answer reads "No, exchanges only (as shipped)", which says rows 65 and 69 still apply under Exchanges. The next line says "both options are removed (rows 65 and 69)". A reader cannot tell whether Exchanges still uses them.
+- evidence: `docs/DECISIONS.md:150-152`.
+- suggested fix: Keep one answer: "Both options are removed (rows 65 and 69)." and drop "exchanges only".
+- source: web-fetch
+
+### [LOW] /decisions — rulings 65 and 69 cite one rule section in the heading and another in the "Now in the written rules" line
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: comprehension
+- observation: Row 65 is tagged "(rule 7.8 step 8)" but its body cites "(9.5)"; row 69 is tagged "(rule 9.3)" but its body cites "(7.8 step 2)". A reader who checks the rules finds two places for one statement.
+- evidence: `docs/DECISIONS.md:142-147`.
+- suggested fix: Make the heading tag and the body line cite the same section, and add a decisions test that the cited sections agree.
+- source: web-fetch
+
+### [LOW] /decisions — the headings of rulings 69 and 74 start "The option is gone" and "Neither applies" without naming the option
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: voice
+- observation: A reader who scans the ruling headings cannot tell which option is gone or which two things do not apply; only the question line underneath says.
+- evidence: `packages/content/data/rulings.json:30` "The option is gone: in an engagement every enemy next to the player rolls its enemy dice"; `:39` "Neither applies to engagements: ...".
+- suggested fix: Name the subject: "The only-the-target-attacks option is gone: ..." and "Rows 65 and 69 do not apply to engagements: ...".
+- source: web-fetch
+
+### [LOW] /decisions — ruling 72's body joins five clauses with semicolons and ends on a fragment
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: voice
+- observation: "Each Engage card option starts an engagement from anywhere; every adjacent enemy rolls enemy dice; each fired Skill picks its own target in range; enemy dice (2 Hit, 3 Miss, 1 Special) are never rerolled; a siege step at the end of Combat." Pass 89 split the semicolon lines elsewhere; this one is left.
+- evidence: `docs/DECISIONS.md:158`, from `OPEN-QUESTIONS.md` row 72.
+- suggested fix: Split into full sentences, ending "Combat ends with a siege step."
+- source: web-fetch
+
+### [LOW] /config — the proposal Apply line reads "Apply sets Forced reveal every to 3."
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: voice
+- observation: `proposalSetsText` drops the field label straight into "<label> to <value>". Labels that end in "every" read wrong and lose the unit; the Spawn ramp proposal has the same problem.
+- evidence: `packages/content/src/proposals.ts:150`; labels "Forced reveal every" and "Spawn ramp every" at `packages/content/data/config.meta.json:183` and `:194`.
+- suggested fix: Give these fields a sentence form for the Apply line, e.g. "Apply sets Forced reveal to every 3 rounds.", and pin it in the proposals test.
+- source: web-fetch
 
 ## Done
 
