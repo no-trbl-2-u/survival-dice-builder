@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 737, cloud tick)
+
+Pass 736 pinned the /play helper edges that survived mutation (1bd6465). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 7 commits and about 9 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 2 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `tools/sim/src/cli.ts`, the `pnpm sim` wiring, which no pass had mutated. Of 29 mutations run against `cli.test.ts`, 4 died and 25 survived. One is equivalent: the playtests `.sort()`, because libuv's scandir already returns names in strcmp order. One sits on a path no seeded run reaches: the batch's error exit code. Twenty-three are real, untested flags and edges with no bug behind them: `--seed`, the 200-run default, `--rec` and `--exp`, a leading `--` before a command, compare's `--policy` for both sides and a bad side policy naming its own flag, seat counts of 0 and 1.5 in the batch and the sweep, a sweep `--policy` list, `--base` and its name in the table, a trailing `--set` with no value, timing reading the export but not the `--out` file, playtests skipping a file that is not JSON and reading `--estimate`, odds `--file` and `--out`, decisions `--out`, and a flag value read as a flag (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `cli.test.ts` pins each one with tiny batches and hand-built exports. All 23 real mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: pnpm sim CLI flags survive mutation (23 real of 29 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #791
+
 # Site audit — 2026-12-25 (pass 736, cloud tick)
 
 Pass 735 handed to /expand, and expand pass 57 filed no new candidate (ad293eb). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 6 commits and about 7 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran at the last commit, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated six /play helpers that no pass had mutated: `apps/web/src/play/effectText.ts`, `damageFloats.ts`, `prefs.ts`, `seed.ts`, `starterChoices.ts` and `devEngage.ts`. Of 47 mutations run against the /play suite, 32 died and 15 survived. Three are equivalent. `face !== 'miss'` can stand in for `face === 'special'`, because a hit already returned. Dropping the ended check in `forceEngagement` changes nothing, because an ended run has no legal action and the bot returns none. `kind !== 'grunt'` can stand in for `kind === 'elite'`, because the content has only those two kinds. Three sit on paths no seeded run reaches. One is the elite check after the dev elite's Engage, which the first Engage always passes. The other two are both halves of `atTarget`: no bot run of seeds 1-15 offers a Skill resolve with no enemy. Nine are real, untested edges with no bug behind them. The dev elite placement could skip none of the lake, mountain, enemy, defense and player hexes, and it could also come in at 1 health. `forceEngagement` could take one more step on a run that is already engaged. A starter return for a card the player does not own could stop the loop (`break` for `continue`). `damageFloats` could draw a float for an `enemyMoved` event (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `devEngage.ts` now exports `withElite`. `devEngage.test.ts` tests it over a hand-built ring of neighbours (one free plains hex, then none). It also pins the seed 15 run, where the dev elite is placed, and an engaged run returned as it is. `starterChoices.test.ts` and `damageFloats.test.ts` pin the other two edges. All 9 real mutants die, and so do 2 more placement mutants (the off-map guard and the no-hex null).
