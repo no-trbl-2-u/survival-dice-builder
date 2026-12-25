@@ -45,6 +45,18 @@ describe('damageFloats (the board damage number after a target pick)', () => {
       { type: 'healed', rule: '5.1', player: 'p1', amount: 1, health: 5 },
     ]
     expect(damageFloats(before, events)).toEqual([])
+    const enemy = before.enemies[0]!
+    const moved: GameEvent[] = [
+      {
+        type: 'enemyMoved',
+        rule: '7.5',
+        enemy: enemy.id,
+        from: enemy.hex,
+        to: enemy.hex,
+        target: null,
+      },
+    ]
+    expect(damageFloats(before, moved)).toEqual([])
   })
 
   it('only marks the defeated enemy when one action damages two', () => {

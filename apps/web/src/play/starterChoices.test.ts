@@ -37,4 +37,13 @@ describe('starterChoices', () => {
     const state = withCards([])
     expect(starterChoices(state, [{ type: 'returnStarter', card: 'nope' }])).toEqual([])
   })
+
+  it('keeps going past a card id the player does not own', () => {
+    const a = defaultContent.cards.find((c) => c.level === 0)!
+    const state = withCards([['c1', a.id]])
+    const returns = ['nope', 'c1'].map((card) => ({ type: 'returnStarter' as const, card }))
+    expect(starterChoices(state, returns).map((c) => [c.def.id, c.action.card])).toEqual([
+      [a.id, 'c1'],
+    ])
+  })
 })

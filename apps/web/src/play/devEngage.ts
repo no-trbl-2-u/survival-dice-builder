@@ -63,7 +63,7 @@ export const DEV_ELITE = 'dev-elite'
  * player, or null when no hex is free. DEV ONLY: it edits state outside the engine on purpose,
  * like `?dice=N`.
  */
-function withElite(state: GameState): GameState | null {
+export function withElite(state: GameState): GameState | null {
   const def = state.content.enemies.enemies.find((d) => d.id === 'elite')
   const player = state.players[state.current]
   if (!def || !player) return null
