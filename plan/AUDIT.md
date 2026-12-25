@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-25 (pass 740, cloud tick)
+
+Pass 739 pinned the /play phase bar, banner, milestone and icon edges (88c95c9). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 10 commits and about 24 hours ago, just under the window). No build plan phase is pending (35 is blocked). Expand pass 57 ran 5 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/effects.ts`, the card and Skill effect schemas, which no pass had mutated. Of 17 mutations run against the content, engine, bot and sim suites, 4 died and 13 survived. All 13 are real, untested edges with no bug behind them. A 0 count could pass on a Prepare move, gather, build times or rest, on a Combat damage or extra die, on a Combat option move or repair, and on a Skill ignore hit or damage range. A build could reject an explicit cost reduction of 0, and a Skill damage target could take another value or any string (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `schemas.test.ts` pins each edge with hand-built effects. All 13 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: card and Skill effect schema edges survive mutation (13 of 17 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #794
+
 # Site audit — 2026-12-25 (pass 739, cloud tick)
 
 Pass 738 pinned the content schema checks (642e741). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 89 ran 9 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 4 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated 4 web files no pass had mutated: `apps/web/src/icons/gameIcons.ts`, `play/PhaseBar.tsx`, `play/MilestoneList.tsx` and `play/NextStepBanner.tsx`. Of 32 mutations run against their related unit tests, 22 died and 10 survived. One survivor (the turn line's `current + 1`) already dies in the co-op e2e. The other 9 are real, untested edges with no bug behind them. The icon viewBox could change from 512, though every icon file is drawn in a 512 square. The phase bar could name the turn in a solo run or after the run ends. It could lose the filled current phase or the Tiles left count. A met milestone could show an out-of-reach reason, and the got and muted classes could go. The banner could stay Prepare-coloured for an exchange begun in Prepare, and it could lose the `data-decisions` mark the /play focus hand-off looks for (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The colocated tests now pin each edge, and all 9 die.

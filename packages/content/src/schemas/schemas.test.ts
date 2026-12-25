@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest'
 import rulings from '../../data/rulings.json' with { type: 'json' }
 import { defaultRawContent } from '../content.ts'
 import { CardDefSchema, CardsFileSchema, DeckEntrySchema } from './cards.ts'
+import {
+  CombatEffectSchema,
+  CombatOptionSchema,
+  PrepareEffectSchema,
+  SkillEffectSchema,
+} from './effects.ts'
 import { EnemiesFileSchema } from './enemies.ts'
 import { IdSchema, NonNegativeInt, PositiveInt } from './primitives.ts'
 import { RulingSchema, RulingsFileSchema } from './rulings.ts'
@@ -125,5 +131,41 @@ describe('rulings', () => {
 
   it('the shipped rulings pass', () => {
     expect(RulingsFileSchema.safeParse(rulings).success).toBe(true)
+  })
+})
+
+describe('card and Skill effects (6.7, 7.8, Table 2, Table 3)', () => {
+  const counts: [string, { safeParse: (v: unknown) => { success: boolean } }, object, string][] = [
+    ['Prepare move', PrepareEffectSchema, { kind: 'move' }, 'hexes'],
+    ['Prepare gather', PrepareEffectSchema, { kind: 'gather' }, 'amount'],
+    ['Prepare build', PrepareEffectSchema, { kind: 'build' }, 'times'],
+    ['Prepare rest', PrepareEffectSchema, { kind: 'rest' }, 'amount'],
+    ['Combat damage', CombatEffectSchema, { kind: 'damage' }, 'amount'],
+    ['Combat extra die', CombatEffectSchema, { kind: 'extraDie' }, 'dice'],
+    ['Combat option move', CombatOptionSchema, { kind: 'move' }, 'hexes'],
+    ['Combat option repair', CombatOptionSchema, { kind: 'repair' }, 'amount'],
+    ['Skill ignore hit', SkillEffectSchema, { kind: 'ignoreHit' }, 'hits'],
+  ]
+
+  it.each(counts)('%s takes a count of 1 but not 0', (_name, schema, base, field) => {
+    expect(schema.safeParse({ ...base, [field]: 1 }).success).toBe(true)
+    expect(schema.safeParse({ ...base, [field]: 0 }).success).toBe(false)
+  })
+
+  it('a build effect may write a cost reduction of 0', () => {
+    expect(PrepareEffectSchema.parse({ kind: 'build', costReduction: 0 })).toEqual({
+      kind: 'build',
+      level: 1,
+      costReduction: 0,
+      times: 1,
+    })
+  })
+
+  it('a Skill damage effect needs a range of 1 or more and targets one or each enemy', () => {
+    const ok = { kind: 'damage', amount: 2, range: 1, target: 'one' }
+    expect(SkillEffectSchema.safeParse(ok).success).toBe(true)
+    expect(SkillEffectSchema.safeParse({ ...ok, target: 'each' }).success).toBe(true)
+    expect(SkillEffectSchema.safeParse({ ...ok, range: 0 }).success).toBe(false)
+    expect(SkillEffectSchema.safeParse({ ...ok, target: 'all' }).success).toBe(false)
   })
 })
