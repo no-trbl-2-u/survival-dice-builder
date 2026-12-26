@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 750, cloud tick)
+
+Pass 749 pinned the defense and upgrade schema edges that survive mutation (c473808). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 10 commits and about 12 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 16 commits and about 31 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/enemies.ts`, the enemy schema behind Table 5, which no pass had mutated. Of 22 mutations run against the content suite, 2 died and 20 survived. The survivors then all survived the engine, bot and sim suites. All 20 are real, untested edges with no bug behind them. An enemy id need not be kebab-case and its name could be blank. Health and dice could take 0 or a fraction. Siege, experience and currency could take -1 or a fraction. Any of the seven fields could become optional, which the typecheck catches but no test did. An enemies file with one enemy could be rejected (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/enemies.test.ts` pins each edge with copies of the shipped Grunt. All 20 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: enemy schema edges survive mutation (20 of 22 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #804
+
 # Site audit — 2026-12-26 (pass 749, cloud tick)
 
 Pass 748 pinned the game config schema edges that survive mutation (66970a9). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 9 commits and about 11 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 15 commits and about 30 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/structures.ts`, the defense and upgrade schemas behind Table 6 and Table 7, which no pass had mutated. Of 28 mutations run against the content suite, 7 died and 21 survived; the survivors then all survived the engine, bot, sim and /config suites. Two are not counted: a level capped at 9 is stricter than the spec, and an empty upgrades list is already rejected by the tier check. The other 19 are real, untested edges with no bug behind them. A defense or upgrade id need not be kebab-case and its name could be blank. A defense level, cost or health, a Tower attack damage or range, and an upgrade cost could take 0, and a defense cost could be a fraction. Blocks enemies and attack could become optional, and the defenses file could be empty. An upgrade track could be any string, and an upgrade tier or opens level could take 0 or 4 (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/structures.test.ts` pins each edge with copies of the shipped defenses and upgrades. All 19 die.
