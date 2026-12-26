@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 747, cloud tick)
+
+Pass 746 read the Forced reveal and Spawn ramp Apply lines as "to every N rounds" (dfe64fc). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 7 commits and about 9 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 13 commits and about a day ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/tiles.ts`, the tile schema behind Table 1, which no pass had mutated. Of 33 mutations run against the content, engine, bot and sim suites, 18 died and 15 survived. All 15 are real, untested edges with no bug behind them. A hex with no site could lose its default of null, and a tile could have 8 hexes. A countryside tile could print 3 gathering nodes or an elite spawn node, and a core tile 2 gathering nodes. The Base tile could lose its base site or print gathering nodes, and the over-count check could go. The tiles file could be empty and a tile name could be blank. The issue paths for a site on an impassable hex, an impassable centre, a misplaced centre site and the site counts could all change (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `schemas/tiles.test.ts` pins each edge with hand-built tiles. All 15 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: tile schema edges survive mutation (15 of 33 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #801
+
 # Site audit — 2026-12-26 (pass 746, cloud tick)
 
 Pass 745 split ruling 72's body into full sentences (33676f9). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 6 commits and about 7 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 12 commits and about a day ago, so its window is shut. Critique Pending holds 1 LOW row: the /config proposal Apply line read "Apply sets Forced reveal every to 3." because it put the field label straight before "to <value>" (impact 4, ease 8: 3.2). Config meta entries may now carry a `sets` phrase with `{value}` (validated by Zod), and "Forced reveal every" and "Spawn ramp every" read "Apply sets Forced reveal to every 3 rounds." and "Apply sets Spawn ramp to every 4 rounds." `proposals.test.ts` pins both lines and that no Apply line reads "every to"; `configMeta.test.ts` pins that a phrase without `{value}` is rejected.
