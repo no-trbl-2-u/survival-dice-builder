@@ -11,6 +11,15 @@ export const ConfigMetaEntrySchema = z.strictObject({
   rule: z.string().min(1).optional(),
   /** A plain phrase for each value of a select field. */
   options: z.record(z.string(), z.string().min(1)).optional(),
+  /**
+   * How a proposal's Apply line names this field set to a value, with `{value}` where the value
+   * goes ("Forced reveal to every {value} rounds"), for a label that does not read before
+   * "to <value>". Without it the line reads "<label> to <value>".
+   */
+  sets: z
+    .string()
+    .regex(/\{value\}/, 'must hold {value}')
+    .optional(),
   /** The placeholder of an empty optional number field (default "no maximum"). */
   empty: z.string().min(1).optional(),
   /**

@@ -9,7 +9,11 @@
 
 ## Pending
 
-### [LOW] /config — the proposal Apply line reads "Apply sets Forced reveal every to 3."
+(none)
+
+## Done
+
+### [x] [LOW] /config — the proposal Apply line reads "Apply sets Forced reveal every to 3."
 - pass: 90 (commit 76deccf)
 - viewport: desktop
 - category: voice
@@ -17,8 +21,7 @@
 - evidence: `packages/content/src/proposals.ts:150`; labels "Forced reveal every" and "Spawn ramp every" at `packages/content/data/config.meta.json:183` and `:194`.
 - suggested fix: Give these fields a sentence form for the Apply line, e.g. "Apply sets Forced reveal to every 3 rounds.", and pin it in the proposals test.
 - source: web-fetch
-
-## Done
+- issue: #800
 
 ### [x] [LOW] /decisions — ruling 72's body joins five clauses with semicolons and ends on a fragment
 - pass: 90 (commit 76deccf)

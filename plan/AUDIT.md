@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 746, cloud tick)
+
+Pass 745 split ruling 72's body into full sentences (33676f9). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 6 commits and about 7 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 12 commits and about a day ago, so its window is shut. Critique Pending holds 1 LOW row: the /config proposal Apply line read "Apply sets Forced reveal every to 3." because it put the field label straight before "to <value>" (impact 4, ease 8: 3.2). Config meta entries may now carry a `sets` phrase with `{value}` (validated by Zod), and "Forced reveal every" and "Spawn ramp every" read "Apply sets Forced reveal to every 3 rounds." and "Apply sets Spawn ramp to every 4 rounds." `proposals.test.ts` pins both lines and that no Apply line reads "every to"; `configMeta.test.ts` pins that a phrase without `{value}` is rejected.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] external-critique: /config proposal Apply line reads "Apply sets Forced reveal every to 3."
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: shipped this pass
+- issue: #800
+
 # Site audit — 2026-12-26 (pass 745, cloud tick)
 
 Pass 744 named the option in the headings of rulings 69 and 74 (ea69198). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 5 commits and about 6 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 11 commits and about a day ago, so its window is shut. Critique Pending holds 2 LOW rows. The oldest wins the tie: ruling 72's body joined five clauses with semicolons and ended on the fragment "a siege step at the end of Combat" (impact 4, ease 9: 3.6). Row 72 now reads in full sentences and ends "Combat ends with a siege step." `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins that row 72 has no semicolon.

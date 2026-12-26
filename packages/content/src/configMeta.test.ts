@@ -3,11 +3,24 @@ import { describe, expect, it } from 'vitest'
 import { defaultContent } from './content.ts'
 import { configMetaPaths, configMetaProblems, defaultConfigMeta, metaFor } from './configMeta.ts'
 import { parseSpec } from './rulesAsPlayed.ts'
+import { ConfigMetaEntrySchema } from './schemas/configMeta.ts'
 import { milestoneIds, milestoneLabel, ruleLineFor } from './ruleText.ts'
 
 describe('config metadata (rule 18.1)', () => {
   it('every config path has an entry, every field has help and a rule, every option a phrase', () => {
     expect(configMetaProblems(defaultConfigMeta, defaultContent.config)).toEqual([])
+  })
+
+  it('an Apply line phrase must hold {value} (critique pass 90)', () => {
+    const entry = { label: 'Forced reveal every' }
+    expect(
+      ConfigMetaEntrySchema.safeParse({ ...entry, sets: 'Forced reveal to every {value} rounds' })
+        .success,
+    ).toBe(true)
+    expect(
+      ConfigMetaEntrySchema.safeParse({ ...entry, sets: 'Forced reveal to every 3 rounds' })
+        .success,
+    ).toBe(false)
   })
 
   it('reports a missing entry, an unknown path, a field without help, and a missing phrase', () => {

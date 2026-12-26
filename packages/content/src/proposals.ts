@@ -131,7 +131,8 @@ export function proposalsIn(
 
 /**
  * What Apply sets, in plain words generated from the proposal's options: each option's /config
- * label and value, then the rule as the game plays it with them ("Apply sets Spawn range to 4.
+ * label and value (or its `sets` phrase, "Forced reveal to every 3 rounds"), then the rule as
+ * the game plays it with them ("Apply sets Spawn range to 4.
  * With it: ... within 4 hexes ..."), so the exact values the bot runs used are on the page.
  *
  * @rule 18.1
@@ -145,10 +146,13 @@ export function proposalSetsText(
   meta: ConfigMeta = defaultConfigMeta,
 ): string {
   const sets = proposal.options
-    .map(
-      (o) =>
-        `${meta[o.path]?.label ?? o.path} to ${settingValueText(o.path, JSON.stringify(o.value), meta)}`,
-    )
+    .map((o) => {
+      const value = settingValueText(o.path, JSON.stringify(o.value), meta)
+      const entry = meta[o.path]
+      return entry?.sets
+        ? entry.sets.replace('{value}', value)
+        : `${entry?.label ?? o.path} to ${value}`
+    })
     .join(' and ')
   const applied = withProposal(config, proposal)
   const lines = [

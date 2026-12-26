@@ -181,6 +181,7 @@
   },
   "clock.forcedRevealEvery": {
     "label": "Forced reveal every",
+    "sets": "Forced reveal to every {value} rounds",
     "help": "At round end, if no tile was revealed in this many rounds and the tile deck is not empty, the top tile of the tile deck is placed next to the map, in the free tile space nearest the base. Off (default): as in the written rules.",
     "rule": "6.7 (open question 63)",
     "empty": "Off",
@@ -192,6 +193,7 @@
   },
   "spawn.rampEvery": {
     "label": "Spawn ramp every",
+    "sets": "Spawn ramp to every {value} rounds",
     "help": "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds. Not used while an Event Calendar is on; the calendar's own settings set how spawns grow. Off (default): as in the written rules.",
     "rule": "7.3 (open question 64)",
     "empty": "Off",

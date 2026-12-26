@@ -161,8 +161,18 @@ describe('proposals (rule 18.1)', () => {
     for (const p of defaultProposals)
       for (const o of p.options) {
         const value = typeof o.value === 'boolean' ? (o.value ? 'on' : 'off') : String(o.value)
-        expect(proposalSetsText(p), p.id).toContain(` to ${value}`)
+        expect(proposalSetsText(p), p.id).toMatch(new RegExp(` to (every )?${value}\\b`))
       }
+  })
+
+  it('rule 18.1: an "every" field reads as a sentence on the Apply line (critique pass 90)', () => {
+    expect(proposalSetsText(byId('forced-reveal'))).toMatch(
+      /^Apply sets Forced reveal to every 3 rounds\. With it: /,
+    )
+    expect(proposalSetsText(byId('spawn-ramp'))).toMatch(
+      /^Apply sets Spawn ramp to every 4 rounds\. With it: /,
+    )
+    for (const p of defaultProposals) expect(proposalSetsText(p), p.id).not.toMatch(/ every to /)
   })
 
   it('rule 18.1: proposalSetsText joins options, says each rule line once, and falls back to the path', () => {
