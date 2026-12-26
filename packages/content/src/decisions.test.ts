@@ -252,6 +252,23 @@ describe('decisions', () => {
     expect(row74).not.toMatch(/exchanges only/i)
   })
 
+  it('Spec v2: rows 65 and 69 cite in their Rule column each section their written-rules line cites (critique pass 90)', () => {
+    const rows = parseQuestions(questionsMd)
+    for (const [n, section] of [
+      [65, '9.5'],
+      [69, '7.8 step 2'],
+    ] as const) {
+      const { rule, reading } = rows.find((r) => r.number === n)!
+      const spec = reading.split('**Spec v2:**')[1]!
+      const cited = [...spec.matchAll(/\((\d+(?:\.\d+)?(?: step \d+)?)\)/g)].map((m) => m[1]!)
+      expect(cited, `row ${n}`).toEqual([section])
+      expect(readingRuleText(rule), `row ${n}`).toMatch(
+        new RegExp(`^rule ${section.replace('.', '\\.')}\\b`),
+      )
+    }
+    expect(rows.find((r) => r.number === 65)!.rule).not.toMatch(/7\.8 step 8/)
+  })
+
   it('names a page by its name, never by its URL path, in every question and reading (audit 2026-12-01)', () => {
     const path = /(^|[\s("])\/(config|play|tiles|decisions|debug|credits|summary)\b/
     for (const { number, question, reading } of parseQuestions(questionsMd)) {

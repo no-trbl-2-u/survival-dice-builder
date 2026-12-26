@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 743, cloud tick)
+
+Pass 742 gave ruling 74 one answer (fa99a1b). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 3 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 9 commits and about a day ago, so its window is shut. Critique Pending holds 4 LOW rows. The oldest wins the tie: rulings 65 and 69 cited one rule section in the heading and another in the "Now in the written rules" line (impact 4, ease 9: 3.6). Row 65 now carries rule 9.5 (an enemy rolls its enemy dice only in an engagement), and row 69 carries rule 7.8 step 2 ahead of 9.3 (every enemy next to the player rolls its enemy dice), so each heading names the section its body cites. `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins that each row's Rule column starts with the section its written-rules line cites.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /decisions rulings 65 and 69 cite one rule section in the heading and another in the body
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: shipped this pass
+- issue: #797
+
+### [ ] [3.6] external-critique: /decisions headings of rulings 69 and 74 do not name the option
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: next tick
+
 # Site audit — 2026-12-26 (pass 742, cloud tick)
 
 Pass 741 fixed ruling 72's Exchanges line (29bda3b). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 9 commits and about a day ago, so its window is shut. Critique Pending holds 5 LOW rows. The oldest wins the tie: ruling 74 answered "No, exchanges only (as shipped)" and then said both options are removed, so a reader could not tell whether Exchanges kept rows 65 and 69 (impact 4, ease 9: 3.6). Spec v2 removed both options outright, so row 74 now gives one answer: "both options are removed (rows 65 and 69). In an engagement every adjacent enemy rolls its enemy dice once per engagement, whatever its target." `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins that row 74 carries no pre-Spec v2 answer and no "exchanges only".
@@ -18,11 +37,11 @@ Pass 741 fixed ruling 72's Exchanges line (29bda3b). No issues wait for triage a
 - next: shipped this pass
 - issue: #796
 
-### [ ] [3.6] external-critique: /decisions rulings 65 and 69 cite one rule section in the heading and another in the body
+### [x] [3.6] external-critique: /decisions rulings 65 and 69 cite one rule section in the heading and another in the body
 - category: external-critique
 - impact: 4
 - ease: 9
-- next: next tick
+- next: shipped in pass 743
 
 # Site audit — 2026-12-25 (pass 741, cloud tick)
 

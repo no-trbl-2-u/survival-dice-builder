@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — rulings 65 and 69 cite one rule section in the heading and another in the "Now in the written rules" line
-- pass: 90 (commit 76deccf)
-- viewport: desktop
-- category: comprehension
-- observation: Row 65 is tagged "(rule 7.8 step 8)" but its body cites "(9.5)"; row 69 is tagged "(rule 9.3)" but its body cites "(7.8 step 2)". A reader who checks the rules finds two places for one statement.
-- evidence: `docs/DECISIONS.md:142-147`.
-- suggested fix: Make the heading tag and the body line cite the same section, and add a decisions test that the cited sections agree.
-- source: web-fetch
-
 ### [LOW] /decisions — the headings of rulings 69 and 74 start "The option is gone" and "Neither applies" without naming the option
 - pass: 90 (commit 76deccf)
 - viewport: desktop
@@ -46,6 +37,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — rulings 65 and 69 cite one rule section in the heading and another in the "Now in the written rules" line
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: comprehension
+- observation: Row 65 is tagged "(rule 7.8 step 8)" but its body cites "(9.5)"; row 69 is tagged "(rule 9.3)" but its body cites "(7.8 step 2)". A reader who checks the rules finds two places for one statement.
+- evidence: `docs/DECISIONS.md:142-147`.
+- suggested fix: Make the heading tag and the body line cite the same section, and add a decisions test that the cited sections agree.
+- source: web-fetch
+- issue: #797
+- fixed: pass 743 (see git log)
 
 ### [x] [LOW] /decisions — ruling 74 answers "No, exchanges only" and then says both options are removed
 - pass: 90 (commit 76deccf)
