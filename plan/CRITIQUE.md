@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — ruling 72's body joins five clauses with semicolons and ends on a fragment
-- pass: 90 (commit 76deccf)
-- viewport: desktop
-- category: voice
-- observation: "Each Engage card option starts an engagement from anywhere; every adjacent enemy rolls enemy dice; each fired Skill picks its own target in range; enemy dice (2 Hit, 3 Miss, 1 Special) are never rerolled; a siege step at the end of Combat." Pass 89 split the semicolon lines elsewhere; this one is left.
-- evidence: `docs/DECISIONS.md:158`, from `OPEN-QUESTIONS.md` row 72.
-- suggested fix: Split into full sentences, ending "Combat ends with a siege step."
-- source: web-fetch
-
 ### [LOW] /config — the proposal Apply line reads "Apply sets Forced reveal every to 3."
 - pass: 90 (commit 76deccf)
 - viewport: desktop
@@ -28,6 +19,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — ruling 72's body joins five clauses with semicolons and ends on a fragment
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: voice
+- observation: "Each Engage card option starts an engagement from anywhere; every adjacent enemy rolls enemy dice; each fired Skill picks its own target in range; enemy dice (2 Hit, 3 Miss, 1 Special) are never rerolled; a siege step at the end of Combat." Pass 89 split the semicolon lines elsewhere; this one is left.
+- evidence: `docs/DECISIONS.md:158`, from `OPEN-QUESTIONS.md` row 72.
+- suggested fix: Split into full sentences, ending "Combat ends with a siege step."
+- source: web-fetch
+- issue: #799
+- fixed: pass 745 (see git log); row 72 now reads in full sentences and ends "Combat ends with a siege step."
 
 ### [x] [LOW] /decisions — the headings of rulings 69 and 74 start "The option is gone" and "Neither applies" without naming the option
 - pass: 90 (commit 76deccf)

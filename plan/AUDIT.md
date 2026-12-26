@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 745, cloud tick)
+
+Pass 744 named the option in the headings of rulings 69 and 74 (ea69198). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 5 commits and about 6 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 11 commits and about a day ago, so its window is shut. Critique Pending holds 2 LOW rows. The oldest wins the tie: ruling 72's body joined five clauses with semicolons and ended on the fragment "a siege step at the end of Combat" (impact 4, ease 9: 3.6). Row 72 now reads in full sentences and ends "Combat ends with a siege step." `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins that row 72 has no semicolon.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /decisions ruling 72's body joins five clauses with semicolons
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: shipped this pass
+- issue: #799
+
+### [ ] [3.6] external-critique: /config proposal Apply line reads "Apply sets Forced reveal every to 3."
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: next tick
+
 # Site audit — 2026-12-26 (pass 744, cloud tick)
 
 Pass 743 aligned the rule sections of rulings 65 and 69 (e71b5b5). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 4 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 10 commits and about a day ago, so its window is shut. Critique Pending holds 3 LOW rows. The oldest wins the tie: the /decisions headings of rulings 69 and 74 began "The option is gone" and "Neither applies" without naming the option or the rows (impact 4, ease 9: 3.6). Row 69 now reads "The every-adjacent-enemy option is gone: ..." (the option row 74 calls "every adjacent enemy attacks") and row 74 reads "Rows 65 and 69 do not apply to engagements: ...". `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins that rows 65, 69 and 74 name their subject.
@@ -18,11 +37,11 @@ Pass 743 aligned the rule sections of rulings 65 and 69 (e71b5b5). No issues wai
 - next: shipped this pass
 - issue: #798
 
-### [ ] [3.6] external-critique: /decisions ruling 72's body joins five clauses with semicolons
+### [x] [3.6] external-critique: /decisions ruling 72's body joins five clauses with semicolons
 - category: external-critique
 - impact: 4
 - ease: 9
-- next: next tick
+- next: shipped in pass 745
 
 ### [ ] [3.6] external-critique: /config proposal Apply line reads "Apply sets Forced reveal every to 3."
 - category: external-critique

@@ -463,6 +463,9 @@ describe('decisions', () => {
     const row72 = rows.find((r) => r.number === 72)!
     expect(splitReading(row72.reading).reading).toBe('')
     expect(row72.reading).not.toMatch(/Playtest build|docs\/design|enemy attack phase/)
+    // Row 72 is written in full sentences, not clauses joined by semicolons (critique pass 90).
+    expect(row72.reading).not.toContain(';')
+    expect(row72.reading).toContain('Combat ends with a siege step.')
     // Row 12 says which heals are Skills and gives no undefined N (critique pass 59).
     const row12 = rows.find((r) => r.number === 12)!
     expect(row12.question).toContain('the Mend, Renewal and Purify Skills and the Rest card')
