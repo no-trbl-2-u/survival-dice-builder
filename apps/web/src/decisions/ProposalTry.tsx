@@ -6,9 +6,11 @@ import styles from './DecisionsPage.module.css'
 
 /**
  * A reading's proposal on /decisions: its measured effect under engagements, the recommendation,
- * and "Try this on the Play page", which sets it in this browser's config (the other changes stay)
- * and opens /play. An option that acts only under exchanges has no button. The reading's own
- * "Proposed:" line says what the proposal does, so the block does not restate it (critique pass 59).
+ * and "Try <label> on the Play page", which sets it in this browser's config (the other changes
+ * stay) and opens /play. The label in the button tells the six buttons apart in a screen reader's
+ * button list (critique pass 91). An option that acts only under exchanges has no button. The
+ * reading's own "Proposed:" line says what the proposal does, so the block does not restate it
+ * (critique pass 59).
  */
 export function ProposalTry({ proposal }: Readonly<{ proposal: Proposal }>) {
   const [error, setError] = useState<string | null>(null)
@@ -37,7 +39,7 @@ export function ProposalTry({ proposal }: Readonly<{ proposal: Proposal }>) {
         ) : (
           <p>
             <button type="button" className="brass" onClick={tryIt}>
-              Try this on the Play page
+              Try {proposal.label} on the Play page
             </button>{' '}
             <span className={styles.muted}>Saved in this browser only; no default changes.</span>
           </p>

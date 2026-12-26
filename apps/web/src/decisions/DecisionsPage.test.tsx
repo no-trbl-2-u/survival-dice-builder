@@ -73,8 +73,17 @@ describe('DecisionsPage', () => {
     const row63 = container.querySelector('[data-question="63"] [data-proposal]')
     expect(row63?.textContent).toContain('Measured with Engagements Combat')
     expect(row63?.textContent).toContain('Recommendation from the bot batches')
-    expect(row63?.querySelector('button')?.textContent).toBe('Try this on the Play page')
+    expect(row63?.querySelector('button')?.textContent).toBe('Try Forced reveal on the Play page')
     expect(container.querySelectorAll('[data-proposal]').length).toBe(6)
+  })
+
+  it('names the proposal in each Try button, so no two buttons share a name (critique pass 91)', () => {
+    const { container } = render(<DecisionsPage />)
+    const names = [...container.querySelectorAll('[data-proposal] button')].map(
+      (b) => b.textContent,
+    )
+    expect(names).toEqual(defaultProposals.map((p) => `Try ${p.label} on the Play page`))
+    expect(new Set(names).size).toBe(names.length)
   })
 
   it('states each proposal once: its reading says "Proposed:" and the block does not restate it (critique pass 59)', () => {

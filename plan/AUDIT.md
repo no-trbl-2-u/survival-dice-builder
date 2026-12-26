@@ -5,6 +5,43 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 751, cloud tick)
+
+Pass 750 pinned the enemy schema edges that survive mutation (3215c83), and critique pass 91 then filed five findings (3a3957c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran at the previous commit). No build plan phase is pending (35 is blocked). Expand pass 57 ran 18 commits and about 44 hours ago, so its window is shut. Critique Pending holds one MED and four LOW rows. The MED row wins under the external-critique MED bias: on /decisions the six "Try this on the Play page" buttons share one accessible name, so a screen-reader button list cannot tell them apart (impact 6, ease 9: 5.4, times 1.5 bias: 8.1). Each button now names its proposal, "Try Forced reveal on the Play page", using the proposal's label from proposals.json. A new DecisionsPage test pins the six names and that no two match.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] external-critique: the six Try buttons on /decisions share one accessible name
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: shipped this pass
+- issue: #805
+
+### [ ] [3.2] external-critique: the note by each Try button, "no default changes", is a noun stack joined by a semicolon
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: /iterate next tick
+
+### [ ] [2.7] external-critique: the Base tile on /tiles lists "Plains, base" seven times after "All 7 hexes are the base"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: /iterate
+
+### [ ] [2.4] external-critique: ruling 72 casing of "engagements" and "exchanges" differs from the /decisions intro
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
+### [ ] [2.4] external-critique: reading 61 says "(not in the written rules)" then cites 3.4
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
 # Site audit — 2026-12-26 (pass 750, cloud tick)
 
 Pass 749 pinned the defense and upgrade schema edges that survive mutation (c473808). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 10 commits and about 12 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 16 commits and about 31 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/enemies.ts`, the enemy schema behind Table 5, which no pass had mutated. Of 22 mutations run against the content suite, 2 died and 20 survived. The survivors then all survived the engine, bot and sim suites. All 20 are real, untested edges with no bug behind them. An enemy id need not be kebab-case and its name could be blank. Health and dice could take 0 or a fraction. Siege, experience and currency could take -1 or a fraction. Any of the seven fields could become optional, which the typecheck catches but no test did. An enemies file with one enemy could be rejected (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/enemies.test.ts` pins each edge with copies of the shipped Grunt. All 20 die.

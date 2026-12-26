@@ -15,7 +15,9 @@ afterEach(() => {
 describe('ProposalTry', () => {
   it('offers the Try button while this browser plays the standard rules', () => {
     const { container } = render(<ProposalTry proposal={forcedReveal} />)
-    expect(container.querySelector('button')?.textContent).toBe('Try this on the Play page')
+    expect(container.querySelector('button')?.textContent).toBe(
+      'Try Forced reveal on the Play page',
+    )
     expect(container.textContent).toContain('Saved in this browser only; no default changes.')
     expect(container.querySelector('[role="alert"]')).toBeNull()
   })
@@ -43,7 +45,7 @@ describe('ProposalTry', () => {
       throw new Error('QuotaExceededError')
     })
     const { container, getByRole } = render(<ProposalTry proposal={forcedReveal} />)
-    fireEvent.click(getByRole('button', { name: 'Try this on the Play page' }))
+    fireEvent.click(getByRole('button', { name: 'Try Forced reveal on the Play page' }))
     expect(getByRole('alert').textContent).toBe('Not saved: This browser does not allow saving.')
     expect(assign).not.toHaveBeenCalled()
     expect(window.localStorage.getItem(CONFIG_KEY)).toBeNull()
@@ -54,7 +56,7 @@ describe('ProposalTry', () => {
     const assign = vi.fn()
     vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, assign })
     const { getByRole, queryByRole } = render(<ProposalTry proposal={forcedReveal} />)
-    fireEvent.click(getByRole('button', { name: 'Try this on the Play page' }))
+    fireEvent.click(getByRole('button', { name: 'Try Forced reveal on the Play page' }))
     expect(assign).toHaveBeenCalledWith('/play')
     expect(queryByRole('alert')).toBeNull()
     expect(window.localStorage.getItem(CONFIG_KEY)).not.toBeNull()

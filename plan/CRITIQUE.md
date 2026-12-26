@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — the six "Try this on the Play page" buttons have the same accessible name
-- pass: 91 (commit 3215c83)
-- viewport: desktop
-- category: a11y
-- observation: Each measured proposal ends with the same button, "Try this on the Play page". In a screen-reader button list the six cannot be told apart, and no button says which proposal it saves.
-- evidence: `apps/web/src/decisions/ProposalTry.tsx:39-41` renders the same text for every proposal; rows 63 and 70 both end "Try this on the Play page Saved in this browser only; no default changes."
-- suggested fix: Put the proposal name in each button's accessible name (visible text or aria-label, e.g. "Try Forced reveal on the Play page"); add a test that the names are unique.
-- source: web-fetch
-
 ### [LOW] /decisions — the note by each Try button, "no default changes", is a noun stack joined by a semicolon
 - pass: 91 (commit 3215c83)
 - viewport: desktop
@@ -55,6 +46,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — the six "Try this on the Play page" buttons have the same accessible name
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: a11y
+- observation: Each measured proposal ends with the same button, "Try this on the Play page". In a screen-reader button list the six cannot be told apart, and no button says which proposal it saves.
+- evidence: `apps/web/src/decisions/ProposalTry.tsx:39-41` renders the same text for every proposal; rows 63 and 70 both end "Try this on the Play page Saved in this browser only; no default changes."
+- suggested fix: Put the proposal name in each button's accessible name (visible text or aria-label, e.g. "Try Forced reveal on the Play page"); add a test that the names are unique.
+- source: web-fetch
+- issue: #805
+- fixed: each button reads "Try <label> on the Play page"; DecisionsPage.test.tsx pins the six names unique (commit pending)
 
 ### [x] [LOW] /config — the proposal Apply line reads "Apply sets Forced reveal every to 3."
 - pass: 90 (commit 76deccf)
