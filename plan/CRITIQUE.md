@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-25 at commit 76deccf
-> Pass count: 90
+> Last pass: 2026-12-26 at commit 3215c83
+> Pass count: 91
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
@@ -9,7 +9,50 @@
 
 ## Pending
 
-(none)
+### [MED] /decisions — the six "Try this on the Play page" buttons have the same accessible name
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: a11y
+- observation: Each measured proposal ends with the same button, "Try this on the Play page". In a screen-reader button list the six cannot be told apart, and no button says which proposal it saves.
+- evidence: `apps/web/src/decisions/ProposalTry.tsx:39-41` renders the same text for every proposal; rows 63 and 70 both end "Try this on the Play page Saved in this browser only; no default changes."
+- suggested fix: Put the proposal name in each button's accessible name (visible text or aria-label, e.g. "Try Forced reveal on the Play page"); add a test that the names are unique.
+- source: web-fetch
+
+### [LOW] /decisions — the note by each Try button, "no default changes", is a noun stack joined by a semicolon
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: voice
+- observation: "no default changes" reads as "no changes to the defaults" or "there are no default changes". The semicolon join is the pattern earlier passes removed from shared rule lines.
+- evidence: "Saved in this browser only; no default changes." (`apps/web/src/decisions/ProposalTry.tsx:42`)
+- suggested fix: "Saved in this browser only. The default rules do not change."
+- source: web-fetch
+
+### [LOW] /decisions — ruling 72 writes "engagements" and "exchanges" in lower case; the intro writes "Engagements"
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: voice
+- observation: The intro says "Combat uses Engagements by default." Row 72's heading and note write "engagements" and "exchanges", and its last sentence writes "Exchanges". One page, two casings for the same term.
+- evidence: `packages/content/data/rulings.json:32` "Combat is engagements, not exchanges"; the intro "Combat uses Engagements by default."
+- suggested fix: Use one casing on the page. The written rules write "engagement" in running text (9 of 12 uses in spec/01-spec-v2-rules.md), so prefer lower case in the intro and the row's last sentence; pin it in DecisionsPage.test.tsx.
+- source: web-fetch
+
+### [LOW] /decisions — reading 61 says "(not in the written rules)" and then cites rule 3.4
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: comprehension
+- observation: The question is marked not in the written rules, then the reading cites (3.4). A stranger cannot tell whether 3.4 covers this case.
+- evidence: "61. A step off the map edge reveals a tile whose hex under the step is Lake or Mountain. (not in the written rules)" then "The tile is placed and the step's cost is paid; the figure stays where it was (3.4) and may keep moving." (OPEN-QUESTIONS.md:76)
+- suggested fix: Say what 3.4 covers, e.g. "(3.4 covers the reveal, not this case)", or drop the citation from the reading.
+- source: web-fetch
+
+### [LOW] /tiles — the Base tile says all 7 hexes are the base, then lists the same line 7 times
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: a11y
+- observation: Broken Village's hex list repeats "Plains, base" for Center and all six directions right after the summary "All 7 hexes are the base". A screen-reader user hears seven identical rows.
+- evidence: "All 7 hexes are the base" then "Center: Plains, base", "North: Plains, base", ... "North-west: Plains, base". Summary pinned at `apps/web/src/tiles/TileView.test.tsx:107`.
+- suggested fix: When all 7 hexes are the same, print one line ("All 7 hexes: Plains, base") instead of the 7-row list.
+- source: web-fetch
 
 ## Done
 
