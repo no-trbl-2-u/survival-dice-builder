@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — ruling 74 answers "No, exchanges only" and then says both options are removed
-- pass: 90 (commit 76deccf)
-- viewport: desktop
-- category: comprehension
-- observation: Row 74's answer reads "No, exchanges only (as shipped)", which says rows 65 and 69 still apply under Exchanges. The next line says "both options are removed (rows 65 and 69)". A reader cannot tell whether Exchanges still uses them.
-- evidence: `docs/DECISIONS.md:150-152`.
-- suggested fix: Keep one answer: "Both options are removed (rows 65 and 69)." and drop "exchanges only".
-- source: web-fetch
-
 ### [LOW] /decisions — rulings 65 and 69 cite one rule section in the heading and another in the "Now in the written rules" line
 - pass: 90 (commit 76deccf)
 - viewport: desktop
@@ -55,6 +46,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — ruling 74 answers "No, exchanges only" and then says both options are removed
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: comprehension
+- observation: Row 74's answer reads "No, exchanges only (as shipped)", which says rows 65 and 69 still apply under Exchanges. The next line says "both options are removed (rows 65 and 69)". A reader cannot tell whether Exchanges still uses them.
+- evidence: `docs/DECISIONS.md:150-152`.
+- suggested fix: Keep one answer: "Both options are removed (rows 65 and 69)." and drop "exchanges only".
+- source: web-fetch
+- issue: #796
+- fixed: pass 742 (see git log)
 
 ### [x] [MED] /decisions — ruling 72 says Exchanges are only on the Config page, but / and the /decisions intro offer them on the Play start panel too
 - pass: 90 (commit 76deccf)

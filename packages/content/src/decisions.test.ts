@@ -245,9 +245,11 @@ describe('decisions', () => {
       const { reading } = rows.find((r) => r.number === n)!
       expect(reading, `row ${n}`).not.toMatch(/`rulings\.|docs\/|enemy attack phase|7\.11 check/)
     }
-    expect(rows.find((r) => r.number === 74)!.reading).toContain(
-      '**Spec v2:** both options are removed (rows 65 and 69).',
-    )
+    const row74 = rows.find((r) => r.number === 74)!.reading
+    expect(row74).toContain('**Spec v2:** both options are removed (rows 65 and 69).')
+    // One answer (critique pass 90): "exchanges only" read as if Exchanges kept both options.
+    expect(splitReading(row74).reading).toBe('')
+    expect(row74).not.toMatch(/exchanges only/i)
   })
 
   it('names a page by its name, never by its URL path, in every question and reading (audit 2026-12-01)', () => {
