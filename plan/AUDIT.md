@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 744, cloud tick)
+
+Pass 743 aligned the rule sections of rulings 65 and 69 (e71b5b5). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 4 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 10 commits and about a day ago, so its window is shut. Critique Pending holds 3 LOW rows. The oldest wins the tie: the /decisions headings of rulings 69 and 74 began "The option is gone" and "Neither applies" without naming the option or the rows (impact 4, ease 9: 3.6). Row 69 now reads "The every-adjacent-enemy option is gone: ..." (the option row 74 calls "every adjacent enemy attacks") and row 74 reads "Rows 65 and 69 do not apply to engagements: ...". `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins that rows 65, 69 and 74 name their subject.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: /decisions headings of rulings 69 and 74 do not name the option
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: shipped this pass
+- issue: #798
+
+### [ ] [3.6] external-critique: /decisions ruling 72's body joins five clauses with semicolons
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: next tick
+
+### [ ] [3.6] external-critique: /config proposal Apply line reads "Apply sets Forced reveal every to 3."
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: queued
+
 # Site audit — 2026-12-26 (pass 743, cloud tick)
 
 Pass 742 gave ruling 74 one answer (fa99a1b). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 3 commits and about 3 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 9 commits and about a day ago, so its window is shut. Critique Pending holds 4 LOW rows. The oldest wins the tie: rulings 65 and 69 cited one rule section in the heading and another in the "Now in the written rules" line (impact 4, ease 9: 3.6). Row 65 now carries rule 9.5 (an enemy rolls its enemy dice only in an engagement), and row 69 carries rule 7.8 step 2 ahead of 9.3 (every enemy next to the player rolls its enemy dice), so each heading names the section its body cites. `docs/DECISIONS.md` is regenerated, and `decisions.test.ts` pins that each row's Rule column starts with the section its written-rules line cites.
@@ -18,11 +43,11 @@ Pass 742 gave ruling 74 one answer (fa99a1b). No issues wait for triage and no i
 - next: shipped this pass
 - issue: #797
 
-### [ ] [3.6] external-critique: /decisions headings of rulings 69 and 74 do not name the option
+### [x] [3.6] external-critique: /decisions headings of rulings 69 and 74 do not name the option
 - category: external-critique
 - impact: 4
 - ease: 9
-- next: next tick
+- next: shipped in pass 744
 
 # Site audit — 2026-12-26 (pass 742, cloud tick)
 

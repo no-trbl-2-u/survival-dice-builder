@@ -397,6 +397,12 @@ describe('decisions', () => {
     for (const n of [7, 30, 49, 50, 55, 59, 60, 65, 69, 72, 73, 74, 75, 76, 77])
       expect(decidedRulings.has(n), `row ${n}`).toBe(true)
     expect(decidedRulings.get(76)).toBe('A step next to an enemy costs 1, like any step')
+    // Each "option is gone" heading names the option, and row 74 names the rows it rules on
+    // (critique pass 90).
+    for (const n of [65, 69, 74])
+      expect(decidedRulings.get(n), `row ${n}`).not.toMatch(/^(The option|Neither)\b/)
+    expect(decidedRulings.get(69)).toMatch(/^The every-adjacent-enemy option is gone: /)
+    expect(decidedRulings.get(74)).toMatch(/^Rows 65 and 69 do not apply to engagements: /)
     expect(RulingsFileSchema.safeParse([{ row: 1, ruling: 'Ends with a stop.' }]).success).toBe(
       false,
     )

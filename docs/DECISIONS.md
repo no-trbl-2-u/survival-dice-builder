@@ -142,12 +142,12 @@ Readings the designer decided on the last 2 decision dates, newest first. The ga
 - **65. The once-per-Combat option is gone: an enemy rolls its enemy dice only in an engagement** (rule 9.5, core loop v2)
   - Question: Under Spec v1, exchange count was coupled to deck size: deck 10 with hand 3 gave 4 exchanges per Combat (deck 6 gave 2), and enemies attacked once per exchange. One adjacent grunt dealt 8 per round against 15 health, and every bought card added an exchange. The Spec v1 question: should each enemy attack only once per Combat?
   - Now in the written rules: the option is removed. Combat is engagements (row 72), and an enemy rolls its enemy dice only in an engagement (9.5).
-- **69. The option is gone: in an engagement every enemy next to the player rolls its enemy dice** (rule 7.8 step 2, 9.3, core loop v2)
+- **69. The every-adjacent-enemy option is gone: in an engagement every enemy next to the player rolls its enemy dice** (rule 7.8 step 2, 9.3, core loop v2)
   - Question: Enemies head for a Barricade, a Tower or the base first, which makes the Base tile a safe firing position: enemies next to the base target the base rather than the player beside them, and a player on the Base tile can never be 2 hexes nearer than the base (row 56). The player hits them every exchange and is never attacked. Turtling plus row 63 is the dominant line. Should every enemy next to a player attack it?
   - Now in the written rules: the option is removed. In an engagement every enemy next to the player rolls its enemy dice, whatever its target (7.8 step 2).
 - **73. Siege hits a Barricade, then a Tower, then the base, whether or not a player stands next to the enemy** (rule 7.11, 7.12, Combat v3 (siege)) The older rules are the ruling on damage to a Barricade, a Tower or the base (row 7), and the Spec v1 rule (old 7.11) where an enemy next to a player does not attack a Barricade, a Tower or the base. **No to both** (as shipped): at the end of Combat every enemy next to a Barricade, a Tower or the base, oldest first, deals its siege damage (a grunt 1, an elite 3) to a Barricade first, then a Tower, then the base, whether or not a player stands next to it (Spec v2 rule 7.11). Both older rules apply to exchanges only.
   - Question: Under engagements, does siege follow the 2 older rules on attacking defenses?
-- **74. Neither applies to engagements: every adjacent enemy rolls its enemy dice once per engagement** (rule 7.8 step 8, 9.3, Combat v3)
+- **74. Rows 65 and 69 do not apply to engagements: every adjacent enemy rolls its enemy dice once per engagement** (rule 7.8 step 8, 9.3, Combat v3)
   - Question: Do rows 65 (enemies attack once per Combat) and 69 (every adjacent enemy attacks) apply under engagements?
   - Now in the written rules: both options are removed (rows 65 and 69). In an engagement every adjacent enemy rolls its enemy dice once per engagement, whatever its target.
 

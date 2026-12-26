@@ -27,7 +27,7 @@
   },
   {
     "row": 69,
-    "ruling": "The option is gone: in an engagement every enemy next to the player rolls its enemy dice"
+    "ruling": "The every-adjacent-enemy option is gone: in an engagement every enemy next to the player rolls its enemy dice"
   },
   { "row": 72, "ruling": "Combat is engagements, not exchanges" },
   {
@@ -36,7 +36,7 @@
   },
   {
     "row": 74,
-    "ruling": "Neither applies to engagements: every adjacent enemy rolls its enemy dice once per engagement"
+    "ruling": "Rows 65 and 69 do not apply to engagements: every adjacent enemy rolls its enemy dice once per engagement"
   },
   { "row": 75, "ruling": "A Skill fires again each time dice fill it again" },
   { "row": 76, "ruling": "A step next to an enemy costs 1, like any step" },

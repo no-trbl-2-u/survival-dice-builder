@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — the headings of rulings 69 and 74 start "The option is gone" and "Neither applies" without naming the option
-- pass: 90 (commit 76deccf)
-- viewport: desktop
-- category: voice
-- observation: A reader who scans the ruling headings cannot tell which option is gone or which two things do not apply; only the question line underneath says.
-- evidence: `packages/content/data/rulings.json:30` "The option is gone: in an engagement every enemy next to the player rolls its enemy dice"; `:39` "Neither applies to engagements: ...".
-- suggested fix: Name the subject: "The only-the-target-attacks option is gone: ..." and "Rows 65 and 69 do not apply to engagements: ...".
-- source: web-fetch
-
 ### [LOW] /decisions — ruling 72's body joins five clauses with semicolons and ends on a fragment
 - pass: 90 (commit 76deccf)
 - viewport: desktop
@@ -37,6 +28,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — the headings of rulings 69 and 74 start "The option is gone" and "Neither applies" without naming the option
+- pass: 90 (commit 76deccf)
+- viewport: desktop
+- category: voice
+- observation: A reader who scans the ruling headings cannot tell which option is gone or which two things do not apply; only the question line underneath says.
+- evidence: `packages/content/data/rulings.json:30` "The option is gone: in an engagement every enemy next to the player rolls its enemy dice"; `:39` "Neither applies to engagements: ...".
+- suggested fix: Name the subject: "The only-the-target-attacks option is gone: ..." and "Rows 65 and 69 do not apply to engagements: ...".
+- source: web-fetch
+- issue: #798
+- fixed: pass 744 (see git log); row 69 names its option as "every-adjacent-enemy" (row 74's own wording), not the suggested "only-the-target-attacks", which was the rule before the option
 
 ### [x] [LOW] /decisions — rulings 65 and 69 cite one rule section in the heading and another in the "Now in the written rules" line
 - pass: 90 (commit 76deccf)
