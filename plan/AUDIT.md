@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-26 (pass 749, cloud tick)
+
+Pass 748 pinned the game config schema edges that survive mutation (66970a9). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 9 commits and about 11 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 15 commits and about 30 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/structures.ts`, the defense and upgrade schemas behind Table 6 and Table 7, which no pass had mutated. Of 28 mutations run against the content suite, 7 died and 21 survived; the survivors then all survived the engine, bot, sim and /config suites. Two are not counted: a level capped at 9 is stricter than the spec, and an empty upgrades list is already rejected by the tier check. The other 19 are real, untested edges with no bug behind them. A defense or upgrade id need not be kebab-case and its name could be blank. A defense level, cost or health, a Tower attack damage or range, and an upgrade cost could take 0, and a defense cost could be a fraction. Blocks enemies and attack could become optional, and the defenses file could be empty. An upgrade track could be any string, and an upgrade tier or opens level could take 0 or 4 (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/structures.test.ts` pins each edge with copies of the shipped defenses and upgrades. All 19 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: defense and upgrade schema edges survive mutation (19 of 28 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #803
+
 # Site audit — 2026-12-26 (pass 748, cloud tick)
 
 Pass 747 pinned the tile schema edges that survive mutation (c8c7cd9). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 90 ran 8 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 14 commits and about 29 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/config.ts`, the game config schema, which no pass had mutated. Of 39 mutations run against the content, engine, bot, sim and /config suites, 6 died and 33 survived. All 33 are real, untested edges with no bug behind them. The defaults for the enemy die and its damage, loseCurrency, unpicked and buildLevels could change or go, and the calendar could become required. The starter Skills, a deck preset's cards, the deck presets and the Sundial days could be empty. The enemy die and the threat die could lose their 6-face length. Forced reveal every, Spawn ramp every, node range, max level and a survive-rounds milestone could take 0. The experience step increase, draft slots, Hit and Special damage and the Respite heal and repair could stop taking 0. A Sundial day could have a blank name or an unknown boon, and the deck preset and the Skill milestone could stop being ids (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/config.test.ts` pins each edge with copies of the shipped config. All 33 die.
