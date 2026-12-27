@@ -1190,6 +1190,53 @@ describe('rule text from config', () => {
   })
 })
 
+describe('rule text edges that survive mutation', () => {
+  const noUpgrades = { ...defaultContent, upgrades: [] }
+
+  it('knockout: a return share past one quarter reads as a fraction (14.2)', () => {
+    const fifth = With((c) => ({ ...c, knockout: { ...c.knockout, returnHealthDivisor: 5 } }))
+    expect(knockoutText(fifth)).toContain('with 1/5 of their maximum health, rounded up.')
+  })
+
+  it('tile sites: a tile kind with no node says so (3.5, Table 1)', () => {
+    const bare = {
+      tiles: defaultContent.tiles.map((t) =>
+        t.kind === 'countryside' ? { ...t, hexes: t.hexes.map((h) => ({ ...h, site: null })) } : t,
+      ),
+    }
+    expect(tileSitesText(bare)).toContain(
+      'Each Countryside tile brings no gathering node or spawn node.',
+    )
+  })
+
+  it('spawning: a node range of 1 reads "1 hex" (row 70)', () => {
+    const near = With((c) => ({ ...c, spawn: { ...c.spawn, nodeRange: 1 } }))
+    expect(siteText('spawn-node', near, defaultContent)).toBe(
+      'It gets 1 grunt at each Combat, if a player figure, a Barricade, a Tower or any hex of the Base tile is within 1 hex.',
+    )
+  })
+
+  it('base site: with no Shop or Training upgrade, each sentence names the place plainly (Table 1, 6.8)', () => {
+    expect(siteText('base', base, noUpgrades)).toBe(
+      "The players defend it. Stand on the Base tile and play a Build card to buy upgrades. Once the Shop opens, buy cards there with currency, without playing a card. A Training upgrade opens the Training Ground's Skill draft.",
+    )
+  })
+
+  it('base site: Shop I and Training I are found by tier, not by their place in the list', () => {
+    const reversed = { ...defaultContent, upgrades: [...defaultContent.upgrades].reverse() }
+    expect(siteText('base', base, reversed)).toBe(siteText('base', base, defaultContent))
+    expect(siteText('base', base, reversed)).toContain('Shop I costs 4 materials.')
+  })
+
+  it('shop: with no Shop upgrade the Shop opens from the Base tile, and 1 offer reads "1 card offer" (6.8)', () => {
+    expect(shopText(base, noUpgrades)).toMatch(
+      /^Open the Shop from the Base tile with 3 card offers\. Pay for cards with currency, which /,
+    )
+    const one = With((c) => ({ ...c, shop: { offers: 1 } }))
+    expect(shopText(one, defaultContent)).toContain('to open the Shop with 1 card offer. ')
+  })
+})
+
 describe('Skill effect text', () => {
   it('names what each effect changes: damage, guard, health, enemy hits (Table 3)', () => {
     expect(skillEffectText({ kind: 'heal', amount: 1 }, 'engage')).toBe('Heal 1 health')

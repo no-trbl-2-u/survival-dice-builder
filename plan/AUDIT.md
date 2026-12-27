@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 759, cloud tick)
+
+Pass 758 pinned the config meta schema edges that survive mutation (ac181a2). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 10 commits and about 11 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 7 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated the first 260 lines of `packages/content/src/ruleText.ts` (knockout, reveal, tile sites, spawning, sites, level, Shop and card price), the source of every rule phrase the site shows, which no pass had mutated. Of 40 mutations run against the content and sim suites, 30 died and 10 survived, and the full suite killed none of the 10. One survivor is equivalent: `plural` taking `n <= 1` for its singular changes only a count of 0, and no line the site shows passes 0. The other 9 are real, untested edges with no bug behind them. A return share past one quarter could lose its "1/5" form, and a tile kind with no node could lose its "no gathering node or spawn node". A node range of 1 could read "1 hexes", and a Shop of 1 offer could read "1 card offers". With no Shop or Training upgrade, the Base site and Shop fallback sentences could change unseen, and Shop I could be found by its place in the list, not by its tier (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new "rule text edges that survive mutation" block in `ruleText.test.ts` pins each edge. All 9 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: rule text edges survive mutation (9 of 40 mutants real)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #813
+
 # Site audit — 2026-12-27 (pass 758, cloud tick)
 
 Pass 757 pinned the card and Skill schema edges that survive mutation (68ec3c5). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 9 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 6 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/configMeta.ts` and `rulings.ts`, the schemas behind config.meta.json and rulings.json, which no pass had mutated. Of 21 mutations run against the content and sim suites, 7 died and 14 survived. All 6 rulings mutants died. The 14 survivors, all in configMeta.ts, are real, untested edges with no bug behind them. An entry's label, help, rule, empty placeholder or option phrase could be blank, and an entry could carry other keys. Its `unused` mark could be false or any word. A slider range could have a negative or fractional low, a high of 0 or a fraction, or any length. Its `source` and `combatModel` could be any string (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/configMeta.test.ts` pins each edge with copies of shipped entries. All 14 die.
