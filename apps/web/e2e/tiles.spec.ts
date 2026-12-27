@@ -13,7 +13,8 @@ test('/tiles shows the 9 proposed tiles with no console errors', async ({ page }
   await expect(page.locator('[data-tile] [data-hex]')).toHaveCount(63)
   await expect(page.locator('[data-tile="broken-village"] [data-site="base"]')).toHaveCount(1)
   // Every hex is also listed as text (touch, keyboard, and screen-reader users).
-  await expect(page.locator('[data-hex-row]')).toHaveCount(63)
+  // The Base tile's 7 hexes are alike, so they share one row: 8 x 7 + 1.
+  await expect(page.locator('[data-hex-row]')).toHaveCount(57)
   // Screen-reader users can jump by heading: one H2 per legend and per kind, one H3 per tile.
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
     'Terrain',
@@ -26,12 +27,10 @@ test('/tiles shows the 9 proposed tiles with no console errors', async ({ page }
   await expect(page.getByRole('heading', { level: 3, name: 'Broken Village' })).toBeVisible()
   // Each tile figure is named by its H3 alone, not the summary and hex list in its caption.
   await expect(page.locator('[data-tile="broken-village"]')).toHaveAccessibleName('Broken Village')
-  await expect(page.getByRole('list', { name: 'Broken Village hexes' })).toContainText(
-    'Center: Plains, base',
-  )
-  // Rule 3.6: every hex of the Base tile is the base, not only the printed center.
-  await expect(page.getByRole('list', { name: 'Broken Village hexes' })).toContainText(
-    'North: Plains, base',
+  // Rule 3.6: every hex of the Base tile is the base, not only the printed center, so its
+  // list says so in one row rather than reading "Plains, base" 7 times.
+  await expect(page.getByRole('list', { name: 'Broken Village hexes' })).toHaveText(
+    'All 7 hexes: Plains, base',
   )
   await expect(page.locator('#tiles-intro')).not.toContainText('Hover')
   // The site icons have a legend, each with its icon, name, and what it does.

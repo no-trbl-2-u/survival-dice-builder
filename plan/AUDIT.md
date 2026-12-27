@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 753, cloud tick)
+
+Pass 752 changed the note by each Try button on /decisions (06121c1), and expand pass 58 filed no new candidate (2ae3114). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran at the last commit, so its window is shut. Critique Pending holds three LOW rows. The top row wins: the Base tile on /tiles listed "Plains, base" for all 7 hexes right after "All 7 hexes are the base", so a screen reader heard the same row 7 times (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A tile whose 7 hexes read the same now lists them in one row, "All 7 hexes: Plains, base", and the lede says so. `TileView.test.tsx` and `tiles.spec.ts` pin the one row and the 57 rows on the page.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the Base tile on /tiles lists "Plains, base" seven times after "All 7 hexes are the base"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #807
+
+### [ ] [2.4] external-critique: ruling 72 casing of "engagements" and "exchanges" differs from the /decisions intro
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate next tick
+
+### [ ] [2.4] external-critique: reading 61 says "(not in the written rules)" then cites 3.4
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
 # Site audit — 2026-12-27 (pass 752, cloud tick)
 
 Pass 751 named the proposal in each Try button on /decisions (df22df0). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 19 commits and about 46 hours ago, so its window is shut. Critique Pending holds four LOW rows. The top row wins: the note by each Try button on /decisions read "Saved in this browser only; no default changes.", a noun stack joined by a semicolon (impact 4, ease 8: 3.2). It now reads "Saved in this browser only. The default rules do not change." `ProposalTry.test.tsx` pins the new note and that the proposal block has no semicolon.

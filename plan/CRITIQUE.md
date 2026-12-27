@@ -27,7 +27,9 @@
 - suggested fix: Say what 3.4 covers, e.g. "(3.4 covers the reveal, not this case)", or drop the citation from the reading.
 - source: web-fetch
 
-### [LOW] /tiles — the Base tile says all 7 hexes are the base, then lists the same line 7 times
+## Done
+
+### [x] [LOW] /tiles — the Base tile says all 7 hexes are the base, then lists the same line 7 times
 - pass: 91 (commit 3215c83)
 - viewport: desktop
 - category: a11y
@@ -35,8 +37,8 @@
 - evidence: "All 7 hexes are the base" then "Center: Plains, base", "North: Plains, base", ... "North-west: Plains, base". Summary pinned at `apps/web/src/tiles/TileView.test.tsx:107`.
 - suggested fix: When all 7 hexes are the same, print one line ("All 7 hexes: Plains, base") instead of the 7-row list.
 - source: web-fetch
-
-## Done
+- issue: #807
+- fixed: a tile whose 7 hexes read the same lists them in one row, "All 7 hexes: Plains, base"; TileView.test.tsx and tiles.spec.ts pin the one row
 
 ### [x] [LOW] /decisions — the note by each Try button, "no default changes", is a noun stack joined by a semicolon
 - pass: 91 (commit 3215c83)

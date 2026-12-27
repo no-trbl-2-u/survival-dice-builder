@@ -66,6 +66,16 @@ function tileSummary(tile: TileDef): string {
 }
 
 /**
+ * The one label every hex of a tile shares ("Plains, base" on the Base tile, rule 3.6), or null
+ * when its hexes differ. A tile whose 7 hexes read the same lists them in one line, so a screen
+ * reader does not hear the same row 7 times.
+ */
+function sharedHexLabel(tile: TileDef): string | null {
+  const labels = new Set(tile.hexes.map((hex) => tileHexLabel(tile, hex)))
+  return labels.size === 1 ? ([...labels][0] ?? null) : null
+}
+
+/**
  * The tile layouts (spec phase 1) the game on the Play page builds its map from: every tile
  * in `tiles.json`, grouped by kind, with a terrain and site legend. Each legend has a visible
  * heading ("Terrain", "Sites") that names its list, so a sighted reader sees where one ends. The outer
@@ -83,7 +93,8 @@ export function TileSheet() {
         The game on <a href="/play">the Play page</a> builds its map from these {tiles.length}{' '}
         tiles: {kindSummary(tiles)}. The Base tile starts in the center. The Countryside tiles are
         drawn before the Core tiles. {revealText(defaultContent.config)} Under each tile, its 7
-        hexes are listed by position with their terrain and site.
+        hexes are listed by position with their terrain and site. When all 7 are the same, one line
+        names them.
       </p>
       <h2 id="tiles-terrain">Terrain</h2>
       <ul className={styles.legend} aria-labelledby="tiles-terrain">
@@ -124,15 +135,22 @@ export function TileSheet() {
                     </h3>
                     {tileSummary(tile)}
                     <ul className={styles.hexList} aria-label={`${tile.name} hexes`}>
-                      {HEX_LIST_ORDER.map((i) => {
-                        const hex = tile.hexes[i]
-                        return hex ? (
-                          <li key={i} data-hex-row={i}>
-                            <span className={styles.position}>{HEX_POSITION[i]}:</span>{' '}
-                            {tileHexLabel(tile, hex)}
-                          </li>
-                        ) : null
-                      })}
+                      {sharedHexLabel(tile) !== null ? (
+                        <li data-hex-row="all">
+                          <span className={styles.position}>All {tile.hexes.length} hexes:</span>{' '}
+                          {sharedHexLabel(tile)}
+                        </li>
+                      ) : (
+                        HEX_LIST_ORDER.map((i) => {
+                          const hex = tile.hexes[i]
+                          return hex ? (
+                            <li key={i} data-hex-row={i}>
+                              <span className={styles.position}>{HEX_POSITION[i]}:</span>{' '}
+                              {tileHexLabel(tile, hex)}
+                            </li>
+                          ) : null
+                        })
+                      )}
                     </ul>
                   </figcaption>
                 </figure>

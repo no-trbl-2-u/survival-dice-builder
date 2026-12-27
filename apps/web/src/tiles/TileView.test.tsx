@@ -127,8 +127,9 @@ describe('TileSheet', () => {
 describe('TileSheet hex list', () => {
   it('lists every hex of every tile as text, by position', () => {
     const { container } = render(<TileSheet />)
-    expect(container.querySelectorAll('[data-hex-row]')).toHaveLength(63)
-    const tile = defaultContent.tiles[0]!
+    // 8 tiles list 7 rows each; the Base tile, all 7 hexes alike, lists one.
+    expect(container.querySelectorAll('[data-hex-row]')).toHaveLength(57)
+    const tile = defaultContent.tiles.find((t) => t.kind !== 'base')!
     const rows = container.querySelectorAll(`[data-tile="${tile.id}"] [data-hex-row]`)
     rows.forEach((row, n) => {
       const i = HEX_LIST_ORDER[n]!
@@ -138,7 +139,7 @@ describe('TileSheet hex list', () => {
 
   it('reads the center, then North and clockwise', () => {
     const { container } = render(<TileSheet />)
-    const tile = defaultContent.tiles[0]!
+    const tile = defaultContent.tiles.find((t) => t.kind !== 'base')!
     const rows = container.querySelectorAll(`[data-tile="${tile.id}"] [data-hex-row]`)
     expect([...rows].map((row) => row.textContent?.split(':')[0])).toEqual([
       'Center',
@@ -163,8 +164,7 @@ describe('TileSheet hex list', () => {
     const { container } = render(<TileSheet />)
     const tile = defaultContent.tiles.find((t) => t.kind === 'base')!
     const rows = container.querySelectorAll(`[data-tile="${tile.id}"] [data-hex-row]`)
-    expect(rows).toHaveLength(7)
-    rows.forEach((row) => expect(row.textContent).toMatch(/, base$/))
+    expect([...rows].map((row) => row.textContent)).toEqual(['All 7 hexes: Plains, base'])
     const titles = container.querySelectorAll(`[data-tile="${tile.id}"] [data-hex] title`)
     expect(titles).toHaveLength(7)
     titles.forEach((t) => expect(t.textContent).toMatch(/, base$/))
