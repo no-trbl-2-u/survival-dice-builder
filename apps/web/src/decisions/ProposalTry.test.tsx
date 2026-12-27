@@ -18,7 +18,10 @@ describe('ProposalTry', () => {
     expect(container.querySelector('button')?.textContent).toBe(
       'Try Forced reveal on the Play page',
     )
-    expect(container.textContent).toContain('Saved in this browser only; no default changes.')
+    expect(container.textContent).toContain(
+      'Saved in this browser only. The default rules do not change.',
+    )
+    expect(container.textContent).not.toContain(';')
     expect(container.querySelector('[role="alert"]')).toBeNull()
   })
 

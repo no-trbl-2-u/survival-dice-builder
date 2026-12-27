@@ -41,7 +41,9 @@ export function ProposalTry({ proposal }: Readonly<{ proposal: Proposal }>) {
             <button type="button" className="brass" onClick={tryIt}>
               Try {proposal.label} on the Play page
             </button>{' '}
-            <span className={styles.muted}>Saved in this browser only; no default changes.</span>
+            <span className={styles.muted}>
+              Saved in this browser only. The default rules do not change.
+            </span>
           </p>
         )
       ) : null}

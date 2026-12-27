@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — the note by each Try button, "no default changes", is a noun stack joined by a semicolon
-- pass: 91 (commit 3215c83)
-- viewport: desktop
-- category: voice
-- observation: "no default changes" reads as "no changes to the defaults" or "there are no default changes". The semicolon join is the pattern earlier passes removed from shared rule lines.
-- evidence: "Saved in this browser only; no default changes." (`apps/web/src/decisions/ProposalTry.tsx:42`)
-- suggested fix: "Saved in this browser only. The default rules do not change."
-- source: web-fetch
-
 ### [LOW] /decisions — ruling 72 writes "engagements" and "exchanges" in lower case; the intro writes "Engagements"
 - pass: 91 (commit 3215c83)
 - viewport: desktop
@@ -46,6 +37,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — the note by each Try button, "no default changes", is a noun stack joined by a semicolon
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: voice
+- observation: "no default changes" reads as "no changes to the defaults" or "there are no default changes". The semicolon join is the pattern earlier passes removed from shared rule lines.
+- evidence: "Saved in this browser only; no default changes." (`apps/web/src/decisions/ProposalTry.tsx:42`)
+- suggested fix: "Saved in this browser only. The default rules do not change."
+- source: web-fetch
+- issue: #806
+- fixed: the note reads "Saved in this browser only. The default rules do not change."; ProposalTry.test.tsx pins it and that the block has no semicolon
 
 ### [x] [MED] /decisions — the six "Try this on the Play page" buttons have the same accessible name
 - pass: 91 (commit 3215c83)

@@ -5,6 +5,37 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 752, cloud tick)
+
+Pass 751 named the proposal in each Try button on /decisions (df22df0). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 2 commits and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 57 ran 19 commits and about 46 hours ago, so its window is shut. Critique Pending holds four LOW rows. The top row wins: the note by each Try button on /decisions read "Saved in this browser only; no default changes.", a noun stack joined by a semicolon (impact 4, ease 8: 3.2). It now reads "Saved in this browser only. The default rules do not change." `ProposalTry.test.tsx` pins the new note and that the proposal block has no semicolon.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] external-critique: the note by each Try button, "no default changes", is a noun stack joined by a semicolon
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: shipped this pass
+- issue: #806
+
+### [ ] [2.7] external-critique: the Base tile on /tiles lists "Plains, base" seven times after "All 7 hexes are the base"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: /iterate next tick
+
+### [ ] [2.4] external-critique: ruling 72 casing of "engagements" and "exchanges" differs from the /decisions intro
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
+### [ ] [2.4] external-critique: reading 61 says "(not in the written rules)" then cites 3.4
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate
+
 # Site audit — 2026-12-26 (pass 751, cloud tick)
 
 Pass 750 pinned the enemy schema edges that survive mutation (3215c83), and critique pass 91 then filed five findings (3a3957c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran at the previous commit). No build plan phase is pending (35 is blocked). Expand pass 57 ran 18 commits and about 44 hours ago, so its window is shut. Critique Pending holds one MED and four LOW rows. The MED row wins under the external-critique MED bias: on /decisions the six "Try this on the Play page" buttons share one accessible name, so a screen-reader button list cannot tell them apart (impact 6, ease 9: 5.4, times 1.5 bias: 8.1). Each button now names its proposal, "Try Forced reveal on the Play page", using the proposal's label from proposals.json. A new DecisionsPage test pins the six names and that no two match.
