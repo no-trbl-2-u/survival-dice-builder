@@ -1,13 +1,40 @@
 # Critique log
 
-> Last pass: 2026-12-26 at commit 3215c83
-> Pass count: 91
+> Last pass: 2026-12-27 at commit c72342e
+> Pass count: 92
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — every Experience and Knockout field repeats the whole section's "With these values:" paragraph
+- pass: 92 (commit c72342e)
+- viewport: desktop
+- category: a11y
+- observation: Each field's help under Experience (4 fields) and Knockout (3 fields) ends with the same multi-sentence section line, so a screen reader reading each field's description hears the same block 4 times, then 3 times. Pass 83 fixed this for the Event Calendar fields only; `ruleLineFor` still returns one shared section line per field for the experience, knockout, base, spawn and player-start groups and the 3 enemy-die fields.
+- evidence: Under "Experience for level 2", "Step increase", "Extra experience for an elite" and "Level up when an elite spawns", each help ends "With these values: The players share one level. Each defeated enemy gives experience to all players (a grunt 1, an elite 4). ..." (`packages/content/src/ruleText.ts:1604`, `levelText`); the 3 Knockout fields each end "With these values: A player at 0 health is knocked out ..." (`ruleText.ts:1605`, `knockoutText`).
+- suggested fix: Do what `calendarFieldText` does: show the section line once (first field of the section) and give each other field only the sentence about its own value.
+- source: web-fetch
+
+### [LOW] / and /config — the Skills draft line, the base-upgrade line and the Build levels help still join two statements with a semicolon
+- pass: 92 (commit c72342e)
+- viewport: desktop
+- category: voice
+- observation: Pass 89 split the shared rule lines that joined two statements with a semicolon; these three were not covered and still break the short-sentence STE voice.
+- evidence: "With all 6 full, it replaces one of your drafted Skills, your choice; the replaced Skill goes to the bottom of its supply, not to your pool." (`ruleText.ts:284`); "The base upgrades are the Shop and Training tiers; each adds 5 to the base's maximum health and to its health." (/config Base); "(the numeral after Build on the card in play, not the card level; the starter Build card is Build I)" (`ruleText.ts:1429`).
+- suggested fix: Split each into two sentences ("... one of your drafted Skills. You choose which. The replaced Skill goes to the bottom of its supply.") and extend the pass-89 no-semicolon test to these three texts.
+- source: web-fetch
+
+### [LOW] /decisions — readings 70 and 67 say an enemy "spills" and starter Gather cards go "dead"
+- pass: 92 (commit c72342e)
+- viewport: desktop
+- category: voice
+- observation: The project glossary maps "spill, spill-over, spills to" to "is placed on the nearest empty hex", and nothing on /decisions defines "spill" for a first-time reader. Reading 67 uses the metaphor "dead" where a plain statement would do.
+- evidence: Reading 70: "each spills to the nearest empty hex" (`OPEN-QUESTIONS.md:85`); reading 67: "Spent nodes leave the 4 starter Gather cards dead in Prepare" (`OPEN-QUESTIONS.md:82`); glossary `design/one-pagers/v2/FACTS.md:34`.
+- suggested fix: Reading 70: "each is placed on the nearest empty hex"; reading 67: "When every node is spent, the 4 starter Gather cards do nothing in Prepare." Regenerate docs/DECISIONS.md.
+- source: web-fetch
 
 ## Done
 
