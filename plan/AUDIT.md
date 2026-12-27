@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 760, cloud tick)
+
+Pass 759 pinned the rule text edges that survive mutation (d693c7e). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 11 commits and about 12 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 8 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated lines 259 to 520 of `packages/content/src/ruleText.ts` (Training Ground, next draft, Gather, materials, Combat, enemy dice and hits), which no pass had mutated. Of 47 mutations run against the content and sim suites, 29 died and 18 survived. Five survivors are equivalent: draft slots are never negative, a count of 0 returns before the slot phrase, there is always at least 1 starter Skill, a draft comes every 1 or more rounds, and the next draft round is never before this one. The other 13 are real, untested edges with no bug behind them. With no Training upgrade, both Training Ground fallback sentences could change unseen, and 1 starter Skill could lose its line. A drafted flag off a draft round could skip the due round. The materials example could show for two Gather cards that share a name or an amount. An enemy with 0 dice could join the dice line, and with no enemy dice the line could read " .". Two shooting defenses could read "each Tower and Cannon", a starter card listed twice could be named twice on the Engage line, and a defense named with a capital vowel could read "a Outpost" (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). Ten new tests in the "rule text edges that survive mutation" block of `ruleText.test.ts` pin each edge. All 13 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: rule text edges past line 260 survive mutation (13 of 47 mutants real)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #814
+
 # Site audit — 2026-12-27 (pass 759, cloud tick)
 
 Pass 758 pinned the config meta schema edges that survive mutation (ac181a2). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 10 commits and about 11 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 7 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated the first 260 lines of `packages/content/src/ruleText.ts` (knockout, reveal, tile sites, spawning, sites, level, Shop and card price), the source of every rule phrase the site shows, which no pass had mutated. Of 40 mutations run against the content and sim suites, 30 died and 10 survived, and the full suite killed none of the 10. One survivor is equivalent: `plural` taking `n <= 1` for its singular changes only a count of 0, and no line the site shows passes 0. The other 9 are real, untested edges with no bug behind them. A return share past one quarter could lose its "1/5" form, and a tile kind with no node could lose its "no gathering node or spawn node". A node range of 1 could read "1 hexes", and a Shop of 1 offer could read "1 card offers". With no Shop or Training upgrade, the Base site and Shop fallback sentences could change unseen, and Shop I could be found by its place in the list, not by its tier (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new "rule text edges that survive mutation" block in `ruleText.test.ts` pins each edge. All 9 die.

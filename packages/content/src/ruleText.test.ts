@@ -1235,6 +1235,106 @@ describe('rule text edges that survive mutation', () => {
     const one = With((c) => ({ ...c, shop: { offers: 1 } }))
     expect(shopText(one, defaultContent)).toContain('to open the Shop with 1 card offer. ')
   })
+
+  it('training: with no Training upgrade the Training Ground opens from the Base tile (10.8)', () => {
+    expect(trainingText(base, noUpgrades)).toMatch(
+      /^Open the Training Ground from the Base tile: at the end of rounds 2, 4, 6 and so on,/,
+    )
+    expect(trainingClosedText(base, noUpgrades)).toMatch(
+      /^The Training Ground opens from the Base tile\. Then, at the end of rounds 2, 4, 6 and so on,/,
+    )
+  })
+
+  it('training: 1 starter Skill reads "1 starter Skill" (11.7)', () => {
+    const lone = With((c) => ({ ...c, player: { ...c.player, starterSkills: ['strike'] } }))
+    expect(trainingText(lone, defaultContent)).toContain(
+      'goes in one of your 6 draft slots, beside your 1 starter Skill. With all 6 full,',
+    )
+  })
+
+  it('next draft: a drafted flag off a draft round does not skip the due round (10.8, 11.6)', () => {
+    expect(nextDraftText(base, 3, true)).toBe('Next Skill draft: at the end of round 4.')
+  })
+
+  describe('materials: the starter Gather example shows only when the deck has one Gather card', () => {
+    const gather = defaultContent.cards.find((c) => c.id === 'starter-gather')!
+    const withDeck = (extra: string) =>
+      With((c) => ({
+        ...c,
+        deck: {
+          ...c.deck,
+          presets: c.deck.presets.map((p) => ({
+            ...p,
+            cards: [...p.cards, { card: extra, quantity: 1 }],
+          })),
+        },
+      }))
+    const noExample = 'to get its materials. Each node gives its materials once'
+
+    it('two Gather cards with the same amount and other names: no example (6.7)', () => {
+      expect(materialsText(withDeck('forage'), defaultContent)).toContain(noExample)
+    })
+
+    it('two Gather cards with the same name and other amounts: no example (6.7)', () => {
+      const big = { ...gather, id: 'big-gather', top: { kind: 'gather' as const, amount: 3 } }
+      const content = { ...defaultContent, cards: [...defaultContent.cards, big] }
+      expect(materialsText(withDeck('big-gather'), content)).toContain(noExample)
+    })
+
+    it('the same Gather card listed twice still gives the example (6.7)', () => {
+      expect(materialsText(withDeck('starter-gather'), defaultContent)).toContain(
+        '(2 materials for the starter Gather card)',
+      )
+    })
+  })
+
+  it('Combat: an enemy with no enemy dice is left out of the dice line (Spec v2 9.6)', () => {
+    const [grunt, elite] = defaultContent.enemies.enemies
+    const still = {
+      ...defaultContent,
+      enemies: { enemies: [grunt!, { ...elite!, dice: 0 }] },
+    }
+    expect(combatText(base, 'engage', still)).toContain(
+      'rolls its enemy dice. A grunt rolls 1. A Skill can hit',
+    )
+    const silent = {
+      ...defaultContent,
+      enemies: { enemies: [{ ...grunt!, dice: 0 }] },
+    }
+    expect(combatText(base, 'engage', silent)).toContain('rolls its enemy dice. A Skill can hit')
+  })
+
+  it('Combat: a starter card listed twice is named once on the Engage line (7.8)', () => {
+    const twice = With((c) => ({
+      ...c,
+      deck: {
+        ...c.deck,
+        presets: c.deck.presets.map((p) => ({
+          ...p,
+          cards: [...p.cards, { card: 'starter-move', quantity: 1 }],
+        })),
+      },
+    }))
+    expect(combatText(twice, 'engage', defaultContent)).toMatch(
+      /^Play a card's Engage option \(on Move and Gather\) to start/,
+    )
+  })
+
+  describe('defenses that shoot', () => {
+    const tower = defaultContent.defenses.find((d) => d.attack)!
+
+    it('combat open: two shooters read "each Tower and each Cannon shoots" (7.6)', () => {
+      const two = { defenses: [...defaultContent.defenses, { ...tower, name: 'Cannon' }] }
+      expect(combatOpenText(two)).toBe(
+        'First the enemies move, then the spawn nodes and elite spawn nodes spawn and each Tower and each Cannon shoots.',
+      )
+    })
+
+    it('a shooter whose name starts with a capital vowel reads "an" (12.3)', () => {
+      const content = { ...defaultContent, defenses: [{ ...tower, name: 'Outpost' }] }
+      expect(defenseText(base, content)).toContain('When an Outpost defeats an enemy,')
+    })
+  })
 })
 
 describe('Skill effect text', () => {
