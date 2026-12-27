@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 755, cloud tick)
+
+Pass 754 wrote "engagements" in lower case in the /decisions intro (a620e4c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 6 commits and about 19 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 3 commits ago, so its window is shut. Critique Pending holds one LOW row: reading 61 on /decisions is marked "not in the written rules" and then cited rule 3.4, so a stranger could not tell whether 3.4 covers the case (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The reading drops the bare "(3.4)" and now says "Rule 3.4 covers only why the figure stays: a figure cannot enter a lake hex or a mountain hex." `decisions.test.ts` pins the sentence and the absence of the bare cite; docs/DECISIONS.md is regenerated. Critique Pending is now empty.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: reading 61 says "(not in the written rules)" then cites 3.4
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #809
+
 # Site audit — 2026-12-27 (pass 754, cloud tick)
 
 Pass 753 listed the Base tile's 7 alike hexes in one row on /tiles (bfd40d0). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 2 commits ago, so its window is shut. Critique Pending holds two LOW rows. The older row wins: the /decisions intro wrote "Combat uses Engagements by default." while ruling 72 writes "engagements" (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The intro now writes "Combat uses engagements by default."; the option names "Exchanges" and "Engagements only" keep their capital as labels. `DecisionsPage.test.tsx` and `decisions.test.ts` pin the lower case, and docs/DECISIONS.md is regenerated.

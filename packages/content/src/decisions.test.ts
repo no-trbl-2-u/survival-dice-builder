@@ -297,6 +297,16 @@ describe('decisions', () => {
     expect(reading).not.toMatch(/nearest grunt|Base tile hex/)
   })
 
+  it('row 61, not in the written rules, says what rule 3.4 covers instead of citing it bare (critique pass 91)', () => {
+    const reading =
+      openQuestions(parseQuestions(questionsMd)).find((r) => r.number === 61)?.reading ?? ''
+    expect(reading).toContain('the figure stays where it was')
+    expect(reading).toContain(
+      'Rule 3.4 covers only why the figure stays: a figure cannot enter a lake hex or a mountain hex.',
+    )
+    expect(reading).not.toContain('(3.4)')
+  })
+
   it('row 67 states the problem under the default rules: 2 upgrades in reach, no starter card leaves (critique pass 65)', () => {
     const { question } = parseQuestions(questionsMd).find((r) => r.number === 67)!
     expect(question).not.toMatch(/10-card minimum|6 upgrades|cost 33/)

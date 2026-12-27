@@ -63,7 +63,7 @@ Combat uses engagements by default. A reading marked "Exchanges only" changes no
 ### 61. A step off the map edge reveals a tile whose hex under the step is Lake or Mountain (rule Core loop v2)
 
 - Status: proposed 2026-10-04 (phase 20)
-- Reading: **The tile is placed and the step's cost is paid; the figure stays where it was** (3.4) and may keep moving.
+- Reading: **The tile is placed and the step's cost is paid; the figure stays where it was** and may keep moving. Rule 3.4 covers only why the figure stays: a figure cannot enter a lake hex or a mountain hex.
 - Setting: engine code `moveTo`
 
 ### 63. Enemies spawn only on revealed tiles, and only players reveal tiles. The score is rounds survived. So a run where nobody steps off the Base tile meets no enemies and never ends. What makes a run end if nobody steps off the Base tile? (rule Core loop v2)

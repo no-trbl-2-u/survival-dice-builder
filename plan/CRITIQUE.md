@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 61 says "(not in the written rules)" and then cites rule 3.4
+## Done
+
+### [x] [LOW] /decisions — reading 61 says "(not in the written rules)" and then cites rule 3.4
 - pass: 91 (commit 3215c83)
 - viewport: desktop
 - category: comprehension
@@ -17,8 +19,8 @@
 - evidence: "61. A step off the map edge reveals a tile whose hex under the step is Lake or Mountain. (not in the written rules)" then "The tile is placed and the step's cost is paid; the figure stays where it was (3.4) and may keep moving." (OPEN-QUESTIONS.md:76)
 - suggested fix: Say what 3.4 covers, e.g. "(3.4 covers the reveal, not this case)", or drop the citation from the reading.
 - source: web-fetch
-
-## Done
+- issue: #809
+- fixed: this commit (reading 61 says what 3.4 covers)
 
 ### [x] [LOW] /decisions — ruling 72 writes "engagements" and "exchanges" in lower case; the intro writes "Engagements"
 - pass: 91 (commit 3215c83)
