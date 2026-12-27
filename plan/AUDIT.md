@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 758, cloud tick)
+
+Pass 757 pinned the card and Skill schema edges that survive mutation (68ec3c5). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 9 commits and about 10 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 6 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/configMeta.ts` and `rulings.ts`, the schemas behind config.meta.json and rulings.json, which no pass had mutated. Of 21 mutations run against the content and sim suites, 7 died and 14 survived. All 6 rulings mutants died. The 14 survivors, all in configMeta.ts, are real, untested edges with no bug behind them. An entry's label, help, rule, empty placeholder or option phrase could be blank, and an entry could carry other keys. Its `unused` mark could be false or any word. A slider range could have a negative or fractional low, a high of 0 or a fraction, or any length. Its `source` and `combatModel` could be any string (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/configMeta.test.ts` pins each edge with copies of shipped entries. All 14 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: config meta schema edges survive mutation (14 of 21 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #812
+
 # Site audit — 2026-12-27 (pass 757, cloud tick)
 
 Pass 756 pinned the proposal schema edges that survive mutation (1b4b28c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 8 commits and about 22 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 5 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/cards.ts`, `skills.ts` and `primitives.ts`, the schemas behind cards.json and skills.json, which no pass had mutated. Of 22 mutations run against the content and sim suites, 8 died and 14 survived. Three survivors are equivalent: `z.object` to `z.looseObject` on a card, a Skill and the cards file changes only the parsed output, not what passes. The other 11 are real, untested edges with no bug behind them. A card or Skill name could be blank, a card or Skill level could be any number, and a supply level could be 4. A card cost could be negative or a fraction, and its Combat options could be an empty list or become required. A starter deck entry could name a card id that is not kebab-case, a Skill id could be any string, and a Skill could need a Star face (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/cards.test.ts` pins each edge with copies of the shipped Sprint card and Strike Skill. All 11 die.
