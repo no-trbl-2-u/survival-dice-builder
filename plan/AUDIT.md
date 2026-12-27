@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 756, cloud tick)
+
+Pass 755 said what rule 3.4 covers in reading 61 on /decisions (18108a0). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 7 commits and about 7 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 4 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/proposals.ts`, the schema behind proposals.json and the Try buttons on /decisions and /config, which no pass had mutated. Of 32 mutations run against the content and sim suites, 2 died and 30 survived. All 30 are real, untested edges with no bug behind them. A proposal id need not be kebab-case or could be matched in part, its row could take 0 or a fraction, and its label, about and option path could be blank. Its options list could be empty, an option could carry other keys, its advice could be any string or go missing, and its Combat model could be any string. The proposal, its measured effect, the bots and each batch could carry other keys, and a bot or a batch could go missing. Seats and runs could take 0 or a fraction. A batch median and stalled count could take -1 or a fraction, and the middle half could have any length (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/proposals.test.ts` pins each edge with copies of the shipped Forced reveal proposal. All 32 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: proposal schema edges survive mutation (30 of 32 mutants)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #810
+
 # Site audit — 2026-12-27 (pass 755, cloud tick)
 
 Pass 754 wrote "engagements" in lower case in the /decisions intro (a620e4c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 6 commits and about 19 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 3 commits ago, so its window is shut. Critique Pending holds one LOW row: reading 61 on /decisions is marked "not in the written rules" and then cited rule 3.4, so a stranger could not tell whether 3.4 covers the case (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The reading drops the bare "(3.4)" and now says "Rule 3.4 covers only why the figure stays: a figure cannot enter a lake hex or a mountain hex." `decisions.test.ts` pins the sentence and the absence of the bare cite; docs/DECISIONS.md is regenerated. Critique Pending is now empty.
