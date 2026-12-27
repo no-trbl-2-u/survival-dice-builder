@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — ruling 72 writes "engagements" and "exchanges" in lower case; the intro writes "Engagements"
-- pass: 91 (commit 3215c83)
-- viewport: desktop
-- category: voice
-- observation: The intro says "Combat uses Engagements by default." Row 72's heading and note write "engagements" and "exchanges", and its last sentence writes "Exchanges". One page, two casings for the same term.
-- evidence: `packages/content/data/rulings.json:32` "Combat is engagements, not exchanges"; the intro "Combat uses Engagements by default."
-- suggested fix: Use one casing on the page. The written rules write "engagement" in running text (9 of 12 uses in spec/01-spec-v2-rules.md), so prefer lower case in the intro and the row's last sentence; pin it in DecisionsPage.test.tsx.
-- source: web-fetch
-
 ### [LOW] /decisions — reading 61 says "(not in the written rules)" and then cites rule 3.4
 - pass: 91 (commit 3215c83)
 - viewport: desktop
@@ -28,6 +19,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — ruling 72 writes "engagements" and "exchanges" in lower case; the intro writes "Engagements"
+- pass: 91 (commit 3215c83)
+- viewport: desktop
+- category: voice
+- observation: The intro says "Combat uses Engagements by default." Row 72's heading and note write "engagements" and "exchanges", and its last sentence writes "Exchanges". One page, two casings for the same term.
+- evidence: `packages/content/data/rulings.json:32` "Combat is engagements, not exchanges"; the intro "Combat uses Engagements by default."
+- suggested fix: Use one casing on the page. The written rules write "engagement" in running text (9 of 12 uses in spec/01-spec-v2-rules.md), so prefer lower case in the intro and the row's last sentence; pin it in DecisionsPage.test.tsx.
+- source: web-fetch
+- issue: #808
+- fixed: the /decisions intro reads "Combat uses engagements by default.", lower case as ruling 72 writes it; DecisionsPage.test.tsx and decisions.test.ts pin it
 
 ### [x] [LOW] /tiles — the Base tile says all 7 hexes are the base, then lists the same line 7 times
 - pass: 91 (commit 3215c83)

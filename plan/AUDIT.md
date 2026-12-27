@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 754, cloud tick)
+
+Pass 753 listed the Base tile's 7 alike hexes in one row on /tiles (bfd40d0). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 2 commits ago, so its window is shut. Critique Pending holds two LOW rows. The older row wins: the /decisions intro wrote "Combat uses Engagements by default." while ruling 72 writes "engagements" (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The intro now writes "Combat uses engagements by default."; the option names "Exchanges" and "Engagements only" keep their capital as labels. `DecisionsPage.test.tsx` and `decisions.test.ts` pin the lower case, and docs/DECISIONS.md is regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] external-critique: ruling 72 casing of "engagements" and "exchanges" differs from the /decisions intro
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #808
+
+### [ ] [2.4] external-critique: reading 61 says "(not in the written rules)" then cites 3.4
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: /iterate next tick
+
 # Site audit — 2026-12-27 (pass 753, cloud tick)
 
 Pass 752 changed the note by each Try button on /decisions (06121c1), and expand pass 58 filed no new candidate (2ae3114). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran at the last commit, so its window is shut. Critique Pending holds three LOW rows. The top row wins: the Base tile on /tiles listed "Plains, base" for all 7 hexes right after "All 7 hexes are the base", so a screen reader heard the same row 7 times (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A tile whose 7 hexes read the same now lists them in one row, "All 7 hexes: Plains, base", and the lede says so. `TileView.test.tsx` and `tiles.spec.ts` pin the one row and the 57 rows on the page.

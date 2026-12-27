@@ -61,7 +61,10 @@ describe('DecisionsPage', () => {
 
   it('says the default Combat model; no open reading is for one model only (Spec v2)', () => {
     const { container } = render(<DecisionsPage />)
-    expect(container.textContent).toContain('Combat uses Engagements by default.')
+    // Critique pass 91: running text writes "engagements" in lower case, as ruling 72 does.
+    expect(container.textContent).toContain('Combat uses engagements by default.')
+    expect(container.textContent).not.toContain('Engagements by default')
+    expect(container.textContent).toContain('Combat is engagements, not exchanges')
     // Spec v2 (ruling 18) removed the exchange-only options of rows 65 and 69.
     expect(container.querySelector('[data-question="65"]')).toBeNull()
     expect(container.querySelector('[data-question="69"]')).toBeNull()
