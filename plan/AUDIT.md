@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-27 (pass 757, cloud tick)
+
+Pass 756 pinned the proposal schema edges that survive mutation (1b4b28c). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 8 commits and about 22 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 5 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/cards.ts`, `skills.ts` and `primitives.ts`, the schemas behind cards.json and skills.json, which no pass had mutated. Of 22 mutations run against the content and sim suites, 8 died and 14 survived. Three survivors are equivalent: `z.object` to `z.looseObject` on a card, a Skill and the cards file changes only the parsed output, not what passes. The other 11 are real, untested edges with no bug behind them. A card or Skill name could be blank, a card or Skill level could be any number, and a supply level could be 4. A card cost could be negative or a fraction, and its Combat options could be an empty list or become required. A starter deck entry could name a card id that is not kebab-case, a Skill id could be any string, and a Skill could need a Star face (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/cards.test.ts` pins each edge with copies of the shipped Sprint card and Strike Skill. All 11 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: card and Skill schema edges survive mutation (11 of 22 mutants real)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #811
+
 # Site audit — 2026-12-27 (pass 756, cloud tick)
 
 Pass 755 said what rule 3.4 covers in reading 61 on /decisions (18108a0). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 91 ran 7 commits and about 7 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 4 commits ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `packages/content/src/schemas/proposals.ts`, the schema behind proposals.json and the Try buttons on /decisions and /config, which no pass had mutated. Of 32 mutations run against the content and sim suites, 2 died and 30 survived. All 30 are real, untested edges with no bug behind them. A proposal id need not be kebab-case or could be matched in part, its row could take 0 or a fraction, and its label, about and option path could be blank. Its options list could be empty, an option could carry other keys, its advice could be any string or go missing, and its Combat model could be any string. The proposal, its measured effect, the bots and each batch could carry other keys, and a bot or a batch could go missing. Seats and runs could take 0 or a fraction. A batch median and stalled count could take -1 or a fraction, and the middle half could have any length (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new `schemas/proposals.test.ts` pins each edge with copies of the shipped Forced reveal proposal. All 32 die.
