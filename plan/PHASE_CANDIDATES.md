@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-25 at commit f548a47
-> Pass count: 57
+> Last pass: 2026-12-27 at commit 06121c1
+> Pass count: 58
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -447,7 +447,8 @@
 - re-evidence (expand pass 53): two more fixes of the "spawn node and elite spawn node" term, each on a surface the last fix did not reach: 3d58260 (/decisions readings 64 and 68 said "Each node spawns" and "enemy" where the /config helps say both node kinds and grunt and elite) and 736a2c3 (the Combat step on /, the enemy-move line on / and /play, and the /config Enemy move help said only "the spawn nodes spawn"). A term check across `ruleText`, `config.meta.json` and `OPEN-QUESTIONS.md` readings would have flagged all four lines in pass 79's first fix. Score held at 4.0.
 - re-evidence (expand pass 55): critique passes 85 (827477d) and 86 (e169d36) filed two more rows of one term told two ways, both fixed by hand: d4cffba (MED: the /config Sundial day fields' screen-reader labels said "enemies" where the help and the Notoriety fields say grunts) and bdf72e9 (the /play Combat banner said Engage "rolls to attack" where the home page says it starts an engagement). Each pins its own phrase; nothing compares two pages. Score held at 4.0.
 - re-evidence (expand pass 57): critique passes 88 and 89 filed four more rows of one thing said two ways, each fixed by hand: 4766dcb ("Start a run" and "Resume saved run" on every page), e94ce29 (grunts and numbered deck presets in the /config changes list), fed399a ("New runs use" on /config) and 3e549bc (the Training Ground named in the home How you grow lead).
-- last re-evidenced: 2026-12-25
+- re-evidence (expand pass 58): critique pass 91 (3a3957c) filed one more row of one term told two ways on one page, still pending: the /decisions intro writes "Engagements" and ruling 72 writes "engagements" and "Exchanges" (`packages/content/data/rulings.json:32`). Score held at 4.0.
+- last re-evidenced: 2026-12-27
 
 ### [ ] [score 4.0] What a player reads before round 1: a checked list of the rules a first round uses, each tied to the line that says it
 - proposed: 2026-11-18, expand pass 35
@@ -499,7 +500,8 @@
 - re-evidence (expand pass 55): 7 of the 20 commits since pass 54 are `test: pin` commits from hand-run mutation probes (audit passes 689-691 and 698-701), now spread across four packages: bot (d7ad672 `policy.ts`, 49 mutations, 15 equivalent survivors; fc891db `goals.ts`, 48), engine (12a361e `combat/cardEffects.ts`, 3 equivalent of 4 alive; c07a704 `movement/move.ts`, rule 3.8), content (2ad8224 `configMeta.ts`, 7 real survivors) and web (0b3d15f `credits/credits.ts`, 6 equivalent of 8 alive; 3d9a452 `play/run.ts`, 3 equivalent of 6 alive). Every commit body re-argues its equivalent survivors in prose, and none leaves a ledger a later probe can read. Score held at 6.5.
 - re-evidence (expand pass 56): 3 of the 13 commits since pass 55 are `test: pin` commits from hand-run mutation probes (audit passes 708-710): fe60340 (`progression/draft.ts`, 32 mutations, 9 alive, 5 equivalent), 44349ab (four engine files, 51 mutations, 6 alive, 2 equivalent) and d79bd7b (`tools/sim/src/skillOdds.ts`, 25 mutations, 15 alive, 1 equivalent). Each commit body re-argues its equivalent survivors in prose again; a ledger would keep them. Score held at 6.5.
 - re-evidence (expand pass 57): 7 of the 20 commits since pass 56 came from hand-run mutation probes (audit passes 718-720 and 727-730), each in a module no pass had mutated: cba6ffd (Run Theater frames), c715826 (playtest report), 318b231 (sim run curves), 71c8913 (rules as played), 8640217 (playtest kit), 96a575d (`decisions.ts`, 32 real of 72 mutants alive) and 2710643, where a survivor exposed a real bug: `proposalProblems` accepted inherited names such as `clock.toString` as config keys. Every pass again argued its equivalent survivors in prose.
-- last re-evidenced: 2026-12-25
+- re-evidence (expand pass 58): 9 of the 20 commits since pass 57 are `test: pin` commits from hand-run mutation probes, now reaching content schemas and the sim CLI: 1bd6465 (six /play helpers), 9644b44 (`tools/sim/src/cli`), 642e741 (content schema card, ruling, upgrade and id checks), 88c95c9 (phase bar and banner), 76deccf (card and Skill effects), c8c7cd9, 66970a9, c473808 and 3215c83 (tile, game config, defense and upgrade, and enemy schemas). Each commit body re-argues its equivalent survivors by hand; a ledger would hold them once.
+- last re-evidenced: 2026-12-27
 
 ### [ ] [score 2.5] /decisions readings in one checked shape: a short question, a one-line ruling for decided rows, grouped by date
 - proposed: 2026-12-09, expand pass 47
@@ -516,7 +518,8 @@
 - conflicts: none with spec (readings change wording, never a ruling; `spec/` untouched). Overlaps "/decisions checks that stay true" (that one covers `[needs-user-call]` checks from `plan/AUDIT.md`, this one the `OPEN-QUESTIONS.md` readings) and "One word per game term across pages" (the term half could reuse that table if promoted first).
 - re-evidence (expand pass 48): two of the three scope items shipped through `/iterate`, from critique pass 73 rows: 3d29692 groups "Decided recently" under one subheading per decision date (`recentDecisionGroups`, `docs/DECISIONS.md` regenerated), and c63d607 leads each decided item with a one-line ruling from the new Zod-validated `packages/content/data/rulings.json`, the question on a line below. What is left is the content test over every row (ruling present and capped for decided rows, rule tags from the written-rules sections only, one term per concept). Score lowered from 4.0 to 2.5: the remaining item is one test and fits `/iterate`, or folds into "One word per game term across pages" if that is promoted.
 - re-evidence (expand pass 50): critique pass 78 (b410b5e) filed two more readings rows, both fixed by hand in `OPEN-QUESTIONS.md`: 2abf86a (MED: readings 63, 64 and 70 proposed "every N rounds" and "within N hexes" with no value; it added a shape check barring placeholder N in open readings) and f7d1e41 (reading 70 said "the nearest grunt" and "a Base tile hex" where rule 10.5 and /config name the grunt nearest the base). The term half of the scope (one term per concept, checked over every row) is still open. Score held at 2.5.
-- last re-evidenced: 2026-12-14
+- re-evidence (expand pass 58): critique pass 90 (8297f8d) filed rows on the rulings /decisions shows, and 6 of the 20 commits since pass 57 fixed them by hand in `packages/content/data/rulings.json` or the proposal lines: 29bda3b and 33676f9 (ruling 72 body), fa99a1b (ruling 74 one answer), e71b5b5 (rulings 65 and 69 cite the written-rules section), ea69198 (rulings 69 and 74 headings name the option), dfe64fc (Apply lines "to every N rounds"). Critique pass 91 (3a3957c) filed 2 more LOW rows of this shape, still pending: reading 61 says "(not in the written rules)" then cites 3.4, and ruling 72 cases "engagements" differently from the intro. A ruling-row check (citation present only when the written rules cover the case, one casing per term) would have caught both.
+- last re-evidenced: 2026-12-27
 
 ## Considered (below threshold)
 
