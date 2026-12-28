@@ -283,22 +283,29 @@ describe('rule text from config', () => {
       /The Guard Skill and your cards' bottom halves give you guard: points that take enemy damage before your health and are lost at the end of each exchange, after the enemy attack\./,
     )
     expect(startText(exchange, defaultContent)).not.toMatch(/In Combat,/)
-    for (const path of [
-      'player.maxHealth',
-      'player.startingDice',
-      'player.starterSkills',
-      'deck.preset',
-    ])
+    for (const path of ['player.maxHealth', 'deck.preset'])
       expect(ruleLineFor(path, base, defaultContent)).toBe(startText(base, defaultContent))
-    expect(ruleLineFor('player.startingDice', two, defaultContent)).toMatch(/2 action dice/)
+    expect(ruleLineFor('player.startingDice', base, defaultContent)).toBe(
+      'You start with 1 action die. An action die has 6 faces: Sword, Wand, Bow, Shield, Star (fits any Skill slot) and Blank (no effect).',
+    )
+    expect(ruleLineFor('player.startingDice', two, defaultContent)).toMatch(
+      /^You start with 2 action dice\. /,
+    )
+    expect(ruleLineFor('player.starterSkills', base, defaultContent)).toBe(
+      'You start with 4 Skills your dice can fire: Strike (Sword: 2 damage to 1 enemy within 1 hex), Shot (Bow: 1 damage to 1 enemy within 2 hexes), Mend (Wand: heal 1 health) and Guard (Shield: gain 2 guard). The Guard Skill gives you guard: points that take enemy damage before your health and are lost when the engagement ends.',
+    )
+    expect(ruleLineFor('player.unknown', base, defaultContent)).toBeNull()
     expect(ruleLineFor('base.startingHealth', base, defaultContent)).toBe(
       "The base starts with 20 health. The base upgrades are the Shop and Training tiers; each adds 5 to the base's maximum health and to its health. Build cards can buy only Shop I and Training I.",
     )
     const weak = With((c) => ({ ...c, base: { startingHealth: 9, healthPerUpgrade: 3 } }))
-    for (const path of ['base.startingHealth', 'base.healthPerUpgrade'])
-      expect(ruleLineFor(path, weak, defaultContent)).toBe(
-        "The base starts with 9 health. The base upgrades are the Shop and Training tiers; each adds 3 to the base's maximum health and to its health. Build cards can buy only Shop I and Training I.",
-      )
+    expect(ruleLineFor('base.startingHealth', weak, defaultContent)).toBe(
+      "The base starts with 9 health. The base upgrades are the Shop and Training tiers; each adds 3 to the base's maximum health and to its health. Build cards can buy only Shop I and Training I.",
+    )
+    expect(ruleLineFor('base.healthPerUpgrade', weak, defaultContent)).toBe(
+      "Each base upgrade adds 3 to the base's maximum health and to its health.",
+    )
+    expect(ruleLineFor('base.unknown', weak, defaultContent)).toBeNull()
   })
 
   it('round: Prepare then Combat, and the co-op turn order follows rulings (5.1, 16.4, 16.8)', () => {
@@ -487,18 +494,32 @@ describe('rule text from config', () => {
     expect(siteText('spawn-node', both, defaultContent)).toBe(
       'It gets 1 grunt for each 2 players, rounded up, at each Combat, and 1 more each round after round 1.',
     )
-    for (const path of [
-      'spawn.rampEvery',
-      'spawn.perSeat',
-      'spawn.nodeRange',
-      'spawn.newTileDelay',
-    ])
-      expect(ruleLineFor(path, base, defaultContent)).toBe(
-        'A spawn node gets 1 grunt at each Combat. An elite spawn node gets 1 elite at each Combat.',
-      )
-    expect(ruleLineFor('spawn.nodeRange', varied, defaultContent)).toMatch(
+    const line = (path: string, config: GameConfig) => ruleLineFor(path, config, defaultContent)
+    expect(line('spawn.rampEvery', base)).toBe(
+      'A spawn node gets 1 grunt at each Combat. An elite spawn node gets 1 elite at each Combat.',
+    )
+    expect(line('spawn.rampEvery', varied)).toMatch(
       /^A spawn node gets 1 grunt for each 2 players, rounded up, at each Combat, .* within 3 hexes. An elite spawn node gets 1 elite for each 2 players, /,
     )
+    expect(line('spawn.newTileDelay', base)).toBe(
+      'The spawn nodes and elite spawn nodes of a new tile spawn from the first Combat after the tile is revealed.',
+    )
+    expect(line('spawn.newTileDelay', varied)).toBe(
+      'The spawn nodes and elite spawn nodes of a new tile spawn from 1 round after the tile is revealed.',
+    )
+    expect(line('spawn.perSeat', base)).toBe(
+      'Each spawn node and elite spawn node spawns 1 enemy, for any number of players.',
+    )
+    expect(line('spawn.perSeat', varied)).toBe(
+      'Each spawn node and elite spawn node spawns 1 enemy for each 2 players, rounded up.',
+    )
+    expect(line('spawn.nodeRange', base)).toBe(
+      'Each spawn node and elite spawn node spawns at each Combat, however far the players are.',
+    )
+    expect(line('spawn.nodeRange', varied)).toBe(
+      'A spawn node or elite spawn node spawns only if a player figure, a Barricade, a Tower or any hex of the Base tile is within 3 hexes.',
+    )
+    expect(line('spawn.unknown', base)).toBeNull()
   })
 
   it('Gather: node rule and off-node amount follow config, and an enemy on the hex blocks it (6.9, rows 59, 67)', () => {
@@ -588,14 +609,16 @@ describe('rule text from config', () => {
     expect(enemyDieText(harsh)).toBe(
       'An enemy die has 3 Hit faces and 3 Special faces. A Hit deals 2 damage, a Special 3, a Miss none.',
     )
-    for (const path of [
-      'combat.engage.enemyDie',
-      'combat.engage.hitDamage',
-      'combat.engage.specialDamage',
-    ])
-      expect(ruleLineFor(path, harsh, defaultContent)).toBe(
-        `${enemyDieText(harsh)} ${enemyHitText(harsh)}`,
-      )
+    expect(ruleLineFor('combat.engage.enemyDie', harsh, defaultContent)).toBe(
+      `${enemyDieText(harsh)} ${enemyHitText(harsh)}`,
+    )
+    expect(ruleLineFor('combat.engage.hitDamage', harsh, defaultContent)).toBe(
+      'A Hit face deals 2 damage.',
+    )
+    expect(ruleLineFor('combat.engage.specialDamage', harsh, defaultContent)).toBe(
+      'A Special face deals 3 damage.',
+    )
+    expect(ruleLineFor('combat.engage.unknown', harsh, defaultContent)).toBeNull()
   })
 
   it('Combat: the Engage line names the enemy die faces before the dice hit (Table 4, 7.8)', () => {
@@ -1201,6 +1224,23 @@ describe('rule text from config', () => {
       'A knocked-out player keeps their currency.',
     )
     expect(ruleLineFor('knockout.unknown', base, defaultContent)).toBeNull()
+  })
+
+  it('/config: a Base, Spawn, Each player or Enemy die field after the first gives only its own sentence', () => {
+    const sections: readonly (readonly string[])[] = [
+      Object.keys(base.base).map((k) => `base.${k}`),
+      Object.keys(base.spawn).map((k) => `spawn.${k}`),
+      ['player.maxHealth', 'player.startingDice', 'player.starterSkills'],
+      Object.keys(base.combat.engage).map((k) => `combat.engage.${k}`),
+    ]
+    for (const paths of sections) {
+      const [first, ...rest] = paths.map((p) => ruleLineFor(p, base, defaultContent))
+      expect(rest.length).toBeGreaterThan(0)
+      for (const own of rest) {
+        expect(own).not.toBeNull()
+        expect(own).not.toContain(first as string)
+      }
+    }
   })
 
   it('/config: the fields a phrase reads get that phrase; others get none', () => {

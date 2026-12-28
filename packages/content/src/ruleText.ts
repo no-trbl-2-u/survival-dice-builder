@@ -1212,13 +1212,15 @@ const combatOptionClause = (o: CombatOption): string => {
 }
 
 /**
- * What each player starts a run with: a free base hex of their choice for their figure, health,
- * action dice, starter Skills, and the starter deck with its hand size, what each card half is
- * for and what each starter card does in Prepare and, under the engage model, in Combat.
+ * The start line (`startText`) as a whole, and the dice and Skills sentences its /config fields
+ * show on their own (`startFieldText`).
  *
  * @rule 4.7-4.10, 6.1, 6.2, 7.7, Table 2, Table 3
  */
-export function startText(config: GameConfig, content: Pick<Content, 'cards' | 'skills'>): string {
+function startParts(
+  config: GameConfig,
+  content: Pick<Content, 'cards' | 'skills'>,
+): Readonly<{ whole: string; dice: string; skills: string }> {
   const { maxHealth, startingDice, starterSkills } = config.player
   const defs = starterSkills.flatMap((id) => content.skills.filter((s) => s.id === id))
   const skills = defs.map((s) => skillLine(s, config.combat.model))
@@ -1276,14 +1278,49 @@ export function startText(config: GameConfig, content: Pick<Content, 'cards' | '
     Blank: 'Blank (no effect)',
   }
   const faces = FaceSchema.options.map((f) => note[f] ?? f)
-  return (
-    `You start on a free base hex of your choice, with ${maxHealth} health, ${plural(startingDice, 'action die', 'action dice')} and ${plural(skills.length, 'Skill', 'Skills')} your dice can fire: ${andList(skills)}. ` +
-    `An action die has ${faces.length} faces: ${andList(faces)}.${guard} ` +
-    `Your deck holds ${plural(total, 'card', 'cards')}: ${cards}.${hand} ` +
-    'Each card has two halves: the top half is for Prepare, the bottom half for Combat.' +
-    prepare +
-    combat
-  )
+  return {
+    whole:
+      `You start on a free base hex of your choice, with ${maxHealth} health, ${plural(startingDice, 'action die', 'action dice')} and ${plural(skills.length, 'Skill', 'Skills')} your dice can fire: ${andList(skills)}. ` +
+      `An action die has ${faces.length} faces: ${andList(faces)}.${guard} ` +
+      `Your deck holds ${plural(total, 'card', 'cards')}: ${cards}.${hand} ` +
+      'Each card has two halves: the top half is for Prepare, the bottom half for Combat.' +
+      prepare +
+      combat,
+    dice: `You start with ${plural(startingDice, 'action die', 'action dice')}. An action die has ${faces.length} faces: ${andList(faces)}.`,
+    skills: `You start with ${plural(skills.length, 'Skill', 'Skills')} your dice can fire: ${andList(skills)}.${guard}`,
+  }
+}
+
+/**
+ * What each player starts a run with: a free base hex of their choice for their figure, health,
+ * action dice, starter Skills, and the starter deck with its hand size, what each card half is
+ * for and what each starter card does in Prepare and, under the engage model, in Combat.
+ *
+ * @rule 4.7-4.10, 6.1, 6.2, 7.7, Table 2, Table 3
+ */
+export function startText(config: GameConfig, content: Pick<Content, 'cards' | 'skills'>): string {
+  return startParts(config, content).whole
+}
+
+/**
+ * The /config line for a player-start field. The first field of the Each player section
+ * (maximum health) and the deck preset get the whole `startText` line; the starting dice and
+ * the starter Skills get only the sentences about their own value, so a screen reader does not
+ * hear the start line once per field.
+ *
+ * @param path - "player.maxHealth", "player.startingDice", "player.starterSkills" or "deck.preset".
+ * @rule 4.7-4.10, Table 3
+ */
+export function startFieldText(
+  path: string,
+  config: GameConfig,
+  content: Pick<Content, 'cards' | 'skills'>,
+): string | null {
+  const parts = startParts(config, content)
+  if (path === 'player.maxHealth' || path === 'deck.preset') return parts.whole
+  if (path === 'player.startingDice') return parts.dice
+  if (path === 'player.starterSkills') return parts.skills
+  return null
 }
 
 /**
@@ -1629,6 +1666,66 @@ export function baseText(config: GameConfig, content: Pick<Content, 'cards' | 'u
 }
 
 /**
+ * The /config line for a Base field. The first field (starting health) gets the whole `baseText`
+ * line; health per upgrade gets only the sentence about its own value.
+ *
+ * @param key - the field's key under `base`: "startingHealth" or "healthPerUpgrade".
+ * @rule 11.1, 11.3
+ */
+export function baseFieldText(
+  key: string,
+  config: GameConfig,
+  content: Pick<Content, 'cards' | 'upgrades'>,
+): string | null {
+  if (key === 'startingHealth') return baseText(config, content)
+  if (key === 'healthPerUpgrade')
+    return `Each base upgrade adds ${config.base.healthPerUpgrade} to the base's maximum health and to its health.`
+  return null
+}
+
+/**
+ * The /config line for a Spawn pressure field. The first field (the spawn ramp) gets the whole
+ * `spawnText` line; each other field gets only the sentence about its own value.
+ *
+ * @param key - the field's key under `spawn`: "rampEvery", "newTileDelay", "perSeat", "nodeRange".
+ * @rule 6.7, 7.3, OPEN-QUESTIONS rows 64, 66, 68, 70
+ */
+export function spawnFieldText(key: string, config: GameConfig): string | null {
+  const s = config.spawn
+  if (key === 'rampEvery') return spawnText(config)
+  if (key === 'newTileDelay')
+    return s.newTileDelay > 0
+      ? `The spawn nodes and elite spawn nodes of a new tile spawn from ${plural(s.newTileDelay, 'round', 'rounds')} after the tile is revealed.`
+      : 'The spawn nodes and elite spawn nodes of a new tile spawn from the first Combat after the tile is revealed.'
+  if (key === 'perSeat')
+    return s.perSeat
+      ? 'Each spawn node and elite spawn node spawns 1 enemy for each 2 players, rounded up.'
+      : 'Each spawn node and elite spawn node spawns 1 enemy, for any number of players.'
+  if (key === 'nodeRange')
+    return s.nodeRange === null
+      ? 'Each spawn node and elite spawn node spawns at each Combat, however far the players are.'
+      : `A spawn node or elite spawn node spawns only if a player figure, a Barricade, a Tower or any hex of the Base tile is within ${plural(s.nodeRange, 'hex', 'hexes')}.`
+  return null
+}
+
+/**
+ * The /config line for an Enemy die field. The first field (the faces) gets the whole die line
+ * and when the dice hit; the Hit and Special damage get only the sentence about their own value,
+ * and the defeated enemies' dice field gets when the dice hit (`enemyHitText`).
+ *
+ * @param key - the field's key under `combat.engage`: "enemyDie", "hitDamage", ...
+ * @rule Spec v2 Table 4, 7.8 steps 7-8
+ */
+export function enemyDieFieldText(key: string, config: GameConfig): string | null {
+  const { hitDamage, specialDamage } = config.combat.engage
+  if (key === 'enemyDie') return `${enemyDieText(config)} ${enemyHitText(config)}`
+  if (key === 'hitDamage') return `A Hit face deals ${hitDamage} damage.`
+  if (key === 'specialDamage') return `A Special face deals ${specialDamage} damage.`
+  if (key === 'defeatedDice') return enemyHitText(config)
+  return null
+}
+
+/**
  * The rule phrase a /config field sets, with the draft's values, or null when no phrase reads
  * that field.
  *
@@ -1648,10 +1745,10 @@ export function ruleLineFor(
     path === 'player.starterSkills' ||
     path === 'deck.preset'
   )
-    return startText(config, content)
-  if (group === 'base') return baseText(config, content)
+    return startFieldText(path, config, content)
+  if (group === 'base') return baseFieldText(key ?? '', config, content)
   if (path === 'tiles.revealMoveCost') return revealText(config)
-  if (group === 'spawn') return spawnText(config)
+  if (group === 'spawn') return spawnFieldText(key ?? '', config)
   if (group === 'calendar')
     return config.calendar
       ? calendarFieldText(config.calendar, path.slice('calendar.'.length))
@@ -1673,13 +1770,8 @@ export function ruleLineFor(
   if (path === 'draft.unpicked') return draftPoolText(config)
   if (path === 'combat.model')
     return `${combatText(config, config.combat.model, content)} ${siegeText(content)}`
-  if (
-    path === 'combat.engage.enemyDie' ||
-    path === 'combat.engage.hitDamage' ||
-    path === 'combat.engage.specialDamage'
-  )
-    return `${enemyDieText(config)} ${enemyHitText(config)}`
-  if (path === 'combat.engage.defeatedDice') return enemyHitText(config)
+  if (path.startsWith('combat.engage.'))
+    return enemyDieFieldText(path.slice('combat.engage.'.length), config)
   if (path === 'rulings.mandatoryPlays') return combatEndText(config)
   if (path === 'rulings.targetTieBreak' || path === 'rulings.playerPullDistance')
     return targetOrderText(config)

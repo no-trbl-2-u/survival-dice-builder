@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 762, cloud tick)
+
+Pass 761 gave each Experience and Knockout field on /config its own rule sentence (d344b53). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 1 commit and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 11 commits and about 26 hours ago, so its window is shut. The top finding is the MED a11y row split off at pass 761: on /config the Base, Spawn pressure, Each player and Enemy die fields each end with their section's whole "With these values:" line (impact 6, ease 7: 4.2, times 1.5 for the external-critique MED bias: 6.3). New `baseFieldText`, `spawnFieldText`, `startFieldText` and `enemyDieFieldText` in `ruleText.ts` do what `levelFieldText` does: the first field of each section (and the deck preset, in its own section) keeps the whole line, and each other field gets only the sentence about its own value. The Spawn range proposal's Apply line on /decisions now reads the range sentence alone.
+
+## Top 5 findings (scored)
+
+### [x] [6.3] external-critique: Base, Spawn, player-start and enemy-die fields repeat their section rule line
+- category: external-critique
+- impact: 6
+- ease: 7
+- next: shipped this pass
+- issue: #816
+
+### [ ] [2.7] external-critique: three rule lines still join two statements with a semicolon
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: /iterate
+
 # Site audit — 2026-12-28 (pass 761, cloud tick)
 
 Pass 760 pinned the rule text edges past line 260 that survive mutation (c72342e), and critique pass 92 filed 3 findings (21eb635). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 1 commit and about 14 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 10 commits and about 24 hours ago, so its window is shut. The top finding is critique pass 92's MED a11y row: on /config each Experience field (4) and each Knockout field (3) ends with the whole section's "With these values:" line, so a screen reader hears it once per field (impact 6, ease 7: 4.2, times 1.5 for the external-critique MED bias: 6.3). New `levelFieldText` and `knockoutFieldText` in `ruleText.ts` do what `calendarFieldText` does: the first field of each section keeps the whole line, and each other field gets only the sentence about its own value, with a "Not in play" note when the level rises with elite spawns. The Base, Spawn, player-start and enemy-die groups the row also named are split off as a new MED Pending row, one fix per tick.
@@ -18,11 +37,11 @@ Pass 760 pinned the rule text edges past line 260 that survive mutation (c72342e
 - next: shipped this pass
 - issue: #815
 
-### [ ] [6.3] external-critique: Base, Spawn, player-start and enemy-die fields repeat their section rule line
+### [x] [6.3] external-critique: Base, Spawn, player-start and enemy-die fields repeat their section rule line
 - category: external-critique
 - impact: 6
 - ease: 7
-- next: /iterate, same shape as levelFieldText
+- next: shipped at pass 762
 
 ### [ ] [2.7] external-critique: three rule lines still join two statements with a semicolon
 - category: external-critique

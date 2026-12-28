@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — the Base, Spawn, player-start and enemy-die fields still repeat their section's "With these values:" line
-- pass: 92 (commit c72342e), split off at audit pass 761
-- viewport: desktop
-- category: a11y
-- observation: Pass 761 gave the Experience and Knockout fields one sentence each. `ruleLineFor` still returns one shared section line per field for the base, spawn and player-start groups and the 3 enemy-die fields, so a screen reader hears the same block once per field there.
-- evidence: `ruleLineFor` in `packages/content/src/ruleText.ts`: `group === 'base'` -> `baseText`, `group === 'spawn'` -> `spawnText`, the 4 player-start paths -> `startText`, the 3 `combat.engage.*` die paths -> `enemyDieText` + `enemyHitText`.
-- suggested fix: As `levelFieldText` and `knockoutFieldText` do: the section line on the first field, the field's own sentence on each other field.
-- source: web-fetch
-
 ### [LOW] / and /config — the Skills draft line, the base-upgrade line and the Build levels help still join two statements with a semicolon
 - pass: 92 (commit c72342e)
 - viewport: desktop
@@ -37,6 +28,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — the Base, Spawn, player-start and enemy-die fields still repeat their section's "With these values:" line
+- pass: 92 (commit c72342e), split off at audit pass 761
+- viewport: desktop
+- category: a11y
+- observation: Pass 761 gave the Experience and Knockout fields one sentence each. `ruleLineFor` still returns one shared section line per field for the base, spawn and player-start groups and the 3 enemy-die fields, so a screen reader hears the same block once per field there.
+- evidence: `ruleLineFor` in `packages/content/src/ruleText.ts`: `group === 'base'` -> `baseText`, `group === 'spawn'` -> `spawnText`, the 4 player-start paths -> `startText`, the 3 `combat.engage.*` die paths -> `enemyDieText` + `enemyHitText`.
+- suggested fix: As `levelFieldText` and `knockoutFieldText` do: the section line on the first field, the field's own sentence on each other field.
+- source: web-fetch
+- issue: #816
+- fixed: this commit (baseFieldText, spawnFieldText, startFieldText and enemyDieFieldText give each field after the first its own sentence)
 
 ### [x] [MED] /config — every Experience and Knockout field repeats the whole section's "With these values:" paragraph
 - pass: 92 (commit c72342e)
