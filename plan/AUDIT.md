@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 767, cloud tick)
+
+Pass 766 pinned the web logic edges that survive mutation (e6552ca). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 7 commits and about 20 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 16 commits and about 30 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/sound/sound.ts`, the only code that turns cues into audio, which no pass had mutated. Of 15 mutations run against `sound.test.ts`, 6 died and 9 survived. One is equivalent: `Math.max(1, n.to)` reads the same as `n.to`, because no voice ends below 60 Hz. The other 8 are real, untested edges with no bug behind them. Each note's start pitch, end pitch and sweep length, its volume (0.12) and fade, its stop time, and its link to the speakers were never read, so a change that left every cue silent would pass (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The fake AudioContext in `sound.test.ts` now records pitch, volume, stops and links to the speakers, and three new tests pin them for the hit, hurt and defeat cues. All 8 die.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: sound.ts pitch, volume, fade and output survive mutation (8 of 15 mutants real)
+- category: tests
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #821
+
 # Site audit — 2026-12-28 (pass 766, cloud tick)
 
 Pass 765 pinned the ConfigChanges edges that survive mutation (5345aac). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 6 commits and about 19 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 15 commits and about 29 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated four small web logic files that no pass had mutated: `apps/web/src/play/prefs.ts`, `starterChoices.ts`, `devEngage.ts` and `apps/web/src/debug/stepStatus.ts`. Of 36 mutations run against their tests, 26 died and 10 survived. Six are equivalent. Autoplay's action limit is never 0, so `!step.limit` reads the same as an undefined check. Autoplay returns before the step line, so `by !== 'action'` names a bot step the same way. Typecheck rejects dropping the missing-elite check, because `def.health` would read an undefined def. An ended run has no legal action, so the bot finds none and the run stops with or without the ended check. A Skill with no enemy in range fires at once, so a target-less `resolveSkill` never reaches the legal actions. An Engage taken beside a newly placed elite always draws its dice. The other 4 are real, untested edges with no bug behind them. The return-a-starter choice could read the first player's cards, not the current player's. `engagedWithEnemies` could be true outside an engagement. `atTarget` had no test at all. Force elite engagement could place the dev elite when a real one comes in play first (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `starterChoices.test.ts` and an "edges that survive mutation" block in `devEngage.test.ts` pin each edge. Three die. The `atTarget` mutant is the equivalent one above, and its test now pins the function.
