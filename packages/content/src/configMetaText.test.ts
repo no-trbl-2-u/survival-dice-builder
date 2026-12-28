@@ -475,7 +475,7 @@ describe('config.meta.json placeholders and help read as player text (critique p
   it('the Build levels help names the Build numeral, not the card level (critique pass 46)', () => {
     const help = defaultConfigMeta['rulings.buildLevels']?.help ?? ''
     expect(help).toContain(
-      'only up to its Build level (the numeral after Build on the card in play, not the card level; the starter Build card is Build I)',
+      'only up to its Build level, the numeral after Build on the card in play (not the card level). The starter Build card is Build I,',
     )
     expect(help).not.toContain('its own level')
   })

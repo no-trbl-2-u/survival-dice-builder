@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / and /config — the Skills draft line, the base-upgrade line and the Build levels help still join two statements with a semicolon
-- pass: 92 (commit c72342e)
-- viewport: desktop
-- category: voice
-- observation: Pass 89 split the shared rule lines that joined two statements with a semicolon; these three were not covered and still break the short-sentence STE voice.
-- evidence: "With all 6 full, it replaces one of your drafted Skills, your choice; the replaced Skill goes to the bottom of its supply, not to your pool." (`ruleText.ts:284`); "The base upgrades are the Shop and Training tiers; each adds 5 to the base's maximum health and to its health." (/config Base); "(the numeral after Build on the card in play, not the card level; the starter Build card is Build I)" (`ruleText.ts:1429`).
-- suggested fix: Split each into two sentences ("... one of your drafted Skills. You choose which. The replaced Skill goes to the bottom of its supply.") and extend the pass-89 no-semicolon test to these three texts.
-- source: web-fetch
-
 ### [LOW] /decisions — readings 70 and 67 say an enemy "spills" and starter Gather cards go "dead"
 - pass: 92 (commit c72342e)
 - viewport: desktop
@@ -28,6 +19,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / and /config — the Skills draft line, the base-upgrade line and the Build levels help still join two statements with a semicolon
+- pass: 92 (commit c72342e)
+- viewport: desktop
+- category: voice
+- observation: Pass 89 split the shared rule lines that joined two statements with a semicolon; these three were not covered and still break the short-sentence STE voice.
+- evidence: "With all 6 full, it replaces one of your drafted Skills, your choice; the replaced Skill goes to the bottom of its supply, not to your pool." (`ruleText.ts:284`); "The base upgrades are the Shop and Training tiers; each adds 5 to the base's maximum health and to its health." (/config Base); "(the numeral after Build on the card in play, not the card level; the starter Build card is Build I)" (`ruleText.ts:1429`).
+- suggested fix: Split each into two sentences ("... one of your drafted Skills. You choose which. The replaced Skill goes to the bottom of its supply.") and extend the pass-89 no-semicolon test to these three texts.
+- source: web-fetch
+- issue: #817
+- fixed: this commit (the three lines and the Build levels help on /config are split into sentences; a test checks the four texts carry no semicolon)
 
 ### [x] [MED] /config — the Base, Spawn, player-start and enemy-die fields still repeat their section's "With these values:" line
 - pass: 92 (commit c72342e), split off at audit pass 761

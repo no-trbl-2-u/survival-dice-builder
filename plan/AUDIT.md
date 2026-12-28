@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 763, cloud tick)
+
+Pass 762 gave each Base, Spawn, Each player and Enemy die field on /config its own rule sentence (7721695). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 3 commits and about 16 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 12 commits and about 27 hours ago, so its window is shut. The top finding is critique pass 92's LOW voice row: three rule lines still join two statements with a semicolon (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The Skills draft line now reads "it replaces one of your drafted Skills. You choose which. The replaced Skill goes ...", the base-upgrade line reads "... Training tiers. Each adds ...", and the Build levels line in `ruleText.ts` and the `rulings.buildLevels` help in `config.meta.json` name the Build numeral in one sentence and the starter Build card in the next. A new test checks the four texts carry no semicolon. The playtest PROTOCOL teach list is regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: three rule lines still join two statements with a semicolon
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #817
+
+### [ ] [2.7] external-critique: readings 70 and 67 on /decisions say an enemy "spills" and Gather cards go "dead"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: /iterate
+
 # Site audit — 2026-12-28 (pass 762, cloud tick)
 
 Pass 761 gave each Experience and Knockout field on /config its own rule sentence (d344b53). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 1 commit and about 2 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 11 commits and about 26 hours ago, so its window is shut. The top finding is the MED a11y row split off at pass 761: on /config the Base, Spawn pressure, Each player and Enemy die fields each end with their section's whole "With these values:" line (impact 6, ease 7: 4.2, times 1.5 for the external-critique MED bias: 6.3). New `baseFieldText`, `spawnFieldText`, `startFieldText` and `enemyDieFieldText` in `ruleText.ts` do what `levelFieldText` does: the first field of each section (and the deck preset, in its own section) keeps the whole line, and each other field gets only the sentence about its own value. The Spawn range proposal's Apply line on /decisions now reads the range sentence alone.
@@ -18,11 +37,11 @@ Pass 761 gave each Experience and Knockout field on /config its own rule sentenc
 - next: shipped this pass
 - issue: #816
 
-### [ ] [2.7] external-critique: three rule lines still join two statements with a semicolon
+### [x] [2.7] external-critique: three rule lines still join two statements with a semicolon
 - category: external-critique
 - impact: 3
 - ease: 9
-- next: /iterate
+- next: shipped at pass 763
 
 # Site audit — 2026-12-28 (pass 761, cloud tick)
 
@@ -43,11 +62,11 @@ Pass 760 pinned the rule text edges past line 260 that survive mutation (c72342e
 - ease: 7
 - next: shipped at pass 762
 
-### [ ] [2.7] external-critique: three rule lines still join two statements with a semicolon
+### [x] [2.7] external-critique: three rule lines still join two statements with a semicolon
 - category: external-critique
 - impact: 3
 - ease: 9
-- next: /iterate
+- next: shipped at pass 763
 
 # Site audit — 2026-12-27 (pass 760, cloud tick)
 

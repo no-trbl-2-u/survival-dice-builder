@@ -336,7 +336,7 @@ function draftKeptText(config: GameConfig): string {
   const full =
     config.rulings.fullBoardDraft === 'skip'
       ? 'you have no Skill draft'
-      : `it replaces one of your drafted Skills, your choice; the replaced Skill goes to the bottom of its supply${config.draft.unpicked === 'pool' ? ', not to your pool' : ''}. A starter Skill is never replaced`
+      : `it replaces one of your drafted Skills. You choose which. The replaced Skill goes to the bottom of its supply${config.draft.unpicked === 'pool' ? ', not to your pool' : ''}. A starter Skill is never replaced`
   return ` The Skill you keep goes in ${slots}${beside}. With ${n === 1 ? 'that slot' : `all ${n}`} full, ${full}.`
 }
 
@@ -1518,7 +1518,7 @@ export function buildLevelsText(
     return 'A Build card buys the next tier of an upgrade track and builds any defense, whatever its level.'
   const note = upgradesReachNote(config, content)
   const head =
-    'A Build card buys a base upgrade only up to its Build level (the numeral after Build on the card in play, not the card level; the starter Build card is Build I): Build I buys tier I.'
+    'A Build card buys a base upgrade only up to its Build level, the numeral after Build on the card in play (not the card level). The starter Build card is Build I. Build I buys tier I.'
   const defenses = defensesReachNote(content)
   return [head, note && `${note}.`, defenses && `${defenses}.`].filter(Boolean).join(' ')
 }
@@ -1659,7 +1659,7 @@ export function baseText(config: GameConfig, content: Pick<Content, 'cards' | 'u
   const upgrades =
     tracks.length === 0
       ? `Each base upgrade ${gain}`
-      : `The base upgrades are the ${tracks.join(' and ')} tiers; each ${gain}`
+      : `The base upgrades are the ${tracks.join(' and ')} tiers. Each ${gain}`
   const note = upgradesReachNote(config, content)
   const reach = note ? ` ${note}.` : ''
   return `The base starts with ${startingHealth} health. ${upgrades}${reach}`
