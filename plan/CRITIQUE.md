@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /decisions — readings 70 and 67 say an enemy "spills" and starter Gather cards go "dead"
+## Done
+
+### [x] [LOW] /decisions — readings 70 and 67 say an enemy "spills" and starter Gather cards go "dead"
 - pass: 92 (commit c72342e)
 - viewport: desktop
 - category: voice
@@ -17,8 +19,8 @@
 - evidence: Reading 70: "each spills to the nearest empty hex" (`OPEN-QUESTIONS.md:85`); reading 67: "Spent nodes leave the 4 starter Gather cards dead in Prepare" (`OPEN-QUESTIONS.md:82`); glossary `design/one-pagers/v2/FACTS.md:34`.
 - suggested fix: Reading 70: "each is placed on the nearest empty hex"; reading 67: "When every node is spent, the 4 starter Gather cards do nothing in Prepare." Regenerate docs/DECISIONS.md.
 - source: web-fetch
-
-## Done
+- issue: #818
+- fixed: this commit (reading 70 says "each is placed on the nearest empty hex"; row 67 says "When every node is spent, the 4 starter Gather cards do nothing in Prepare."; a test pins both and bars "spills" and "dead")
 
 ### [x] [LOW] / and /config — the Skills draft line, the base-upgrade line and the Build levels help still join two statements with a semicolon
 - pass: 92 (commit c72342e)

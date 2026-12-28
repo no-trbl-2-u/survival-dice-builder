@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 764, cloud tick)
+
+Pass 763 split the Skills draft, base-upgrade and Build levels lines into sentences (bb5168d). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 13 commits and about 27 hours ago, so its window is shut. The top finding is critique pass 92's last Pending row, LOW voice: on /decisions reading 70 says each enemy "spills" to the nearest empty hex and row 67 says spent nodes leave the starter Gather cards "dead" (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 70 now says "each is placed on the nearest empty hex", the glossary wording, and row 67 says "When every node is spent, the 4 starter Gather cards do nothing in Prepare." as its own sentence. A test pins both and bars "spills" and "dead". docs/DECISIONS.md is regenerated. The critique Pending queue is empty.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: readings 70 and 67 on /decisions say an enemy "spills" and Gather cards go "dead"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #818
+
 # Site audit — 2026-12-28 (pass 763, cloud tick)
 
 Pass 762 gave each Base, Spawn, Each player and Enemy die field on /config its own rule sentence (7721695). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 3 commits and about 16 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 12 commits and about 27 hours ago, so its window is shut. The top finding is critique pass 92's LOW voice row: three rule lines still join two statements with a semicolon (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The Skills draft line now reads "it replaces one of your drafted Skills. You choose which. The replaced Skill goes ...", the base-upgrade line reads "... Training tiers. Each adds ...", and the Build levels line in `ruleText.ts` and the `rulings.buildLevels` help in `config.meta.json` name the Build numeral in one sentence and the starter Build card in the next. A new test checks the four texts carry no semicolon. The playtest PROTOCOL teach list is regenerated.
@@ -18,11 +31,11 @@ Pass 762 gave each Base, Spawn, Each player and Enemy die field on /config its o
 - next: shipped this pass
 - issue: #817
 
-### [ ] [2.7] external-critique: readings 70 and 67 on /decisions say an enemy "spills" and Gather cards go "dead"
+### [x] [2.7] external-critique: readings 70 and 67 on /decisions say an enemy "spills" and Gather cards go "dead"
 - category: external-critique
 - impact: 3
 - ease: 9
-- next: /iterate
+- next: shipped at pass 764
 
 # Site audit — 2026-12-28 (pass 762, cloud tick)
 

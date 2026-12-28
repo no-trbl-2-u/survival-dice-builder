@@ -84,7 +84,7 @@ Combat uses engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Proposed: new tiles wait one round**. A tile's nodes first spawn at the Combat of the round after its reveal; the Play page names the node "spawns from round N".
 - Setting: `spawn.newTileDelay` = `0`
 
-### 67. Materials are a fixed budget: 10 single-use nodes give 20 materials per run with starter Gather, and the 2 upgrades a run can buy cost 7 (Shop I 4, Training I 3; row 78 says why the other 4 are out of reach). Spent nodes leave the 4 starter Gather cards dead in Prepare, and with the default for Bought cards ("Add to the deck") no starter card ever leaves the deck (rule 6.7, Table 6, core loop v2)
+### 67. Materials are a fixed budget: 10 single-use nodes give 20 materials per run with starter Gather, and the 2 upgrades a run can buy cost 7 (Shop I 4, Training I 3; row 78 says why the other 4 are out of reach). When every node is spent, the 4 starter Gather cards do nothing in Prepare. With the default for Bought cards ("Add to the deck") no starter card ever leaves the deck (rule 6.7, Table 6, core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
 - Reading: **Proposed: Gather off a node gives 1**. A Gather on a spent node or off any node gives the materials set in "Gather off a node" on the Config page; nodes stay single-use.
@@ -99,7 +99,7 @@ Combat uses engagements by default. A reading marked "Exchanges only" changes no
 ### 70. Is placing up to 13 new enemies each Combat too much work? (rule Core loop v2, physical edition)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: Up to 13 enemies arrive each Combat (8 from spawn nodes, 5 from elite spawn nodes); each spills to the nearest empty hex, and at the miniature limit (20) the grunt nearest the base becomes an elite, every round. **Proposed: spawn range**. Only nodes within 4 hexes of a player figure, a Barricade, a Tower or any hex of the Base tile spawn. Whether fewer enemies to place each round saves time is a question for the physical edition.
+- Reading: Up to 13 enemies arrive each Combat (8 from spawn nodes, 5 from elite spawn nodes); each is placed on the nearest empty hex, and at the miniature limit (20) the grunt nearest the base becomes an elite, every round. **Proposed: spawn range**. Only nodes within 4 hexes of a player figure, a Barricade, a Tower or any hex of the Base tile spawn. Whether fewer enemies to place each round saves time is a question for the physical edition.
 - Setting: `spawn.nodeRange` = `empty`; `miniatureLimit` = `20`
 
 ### 78. Spec v2 levels the Build card, and every Build card is Build I (Build II and III are not designed yet). Then no card buys Shop II, Shop III, Training II or Training III, so 2 milestones are out of reach: "Buy 3 base upgrades" (0 of 200 bot runs) and "Fire Arcane Rain" (a level 3 Skill needs Training III). The third out-of-reach milestone, "Reveal 10 tiles", is row 4 (rule 11.4, 12.1, 17)

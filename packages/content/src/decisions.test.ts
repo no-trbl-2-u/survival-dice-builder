@@ -316,6 +316,18 @@ describe('decisions', () => {
     expect(question).toContain('no starter card ever leaves the deck')
   })
 
+  it('rows 67 and 70 say what happens in plain words, not "spills" or "dead" (critique pass 92)', () => {
+    const rows = parseQuestions(questionsMd)
+    const { question } = rows.find((r) => r.number === 67)!
+    expect(question).toContain(
+      'When every node is spent, the 4 starter Gather cards do nothing in Prepare',
+    )
+    expect(question).not.toMatch(/\bdead\b/)
+    const { reading } = rows.find((r) => r.number === 70)!
+    expect(reading).toContain('each is placed on the nearest empty hex')
+    expect(reading).not.toMatch(/\bspills?\b/)
+  })
+
   it('Spec v2: row 49 gives the current Build rule in tiers only (critique pass 62)', () => {
     const { reading } = parseQuestions(questionsMd).find((r) => r.number === 49)!
     expect(reading).toMatch(/^\*\*Spec v2:\*\* a Build has a tier, /)
