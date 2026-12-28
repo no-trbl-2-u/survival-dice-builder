@@ -1158,12 +1158,65 @@ describe('rule text from config', () => {
         expect(milestoneOutOfReach(id, config, defaultContent)).toBeNull()
   })
 
+  it('/config: an Experience or Knockout field after the first gives only its own sentence', () => {
+    const section = (group: 'experience' | 'knockout') =>
+      Object.keys(base[group]).map((key) => ruleLineFor(`${group}.${key}`, base, defaultContent))
+    for (const group of ['experience', 'knockout'] as const) {
+      const [first, ...rest] = section(group)
+      expect(rest.length).toBeGreaterThan(0)
+      for (const own of rest) {
+        expect(own).not.toBeNull()
+        expect(own).not.toContain(first as string)
+        expect((own as string).length).toBeLessThan((first as string).length)
+      }
+    }
+    const flat = With((c) => ({ ...c, experience: { ...c.experience, stepIncrease: 0 } }))
+    expect(ruleLineFor('experience.stepIncrease', flat, defaultContent)).toBe(
+      'Each level after level 2 needs 3 more experience.',
+    )
+    const bonus = With((c) => ({ ...c, experience: { ...c.experience, eliteBonus: 2 } }))
+    expect(ruleLineFor('experience.eliteBonus', bonus, defaultContent)).toBe(
+      'A defeated elite gives 6 experience.',
+    )
+    const spawn = With((c) => ({ ...c, experience: { ...c.experience, levelPerEliteSpawn: true } }))
+    const note = ' Not in play: the level rises by 1 each time an elite spawns.'
+    expect(ruleLineFor('experience.eliteBonus', spawn, defaultContent)).toBe(
+      `A defeated elite gives 4 experience.${note}`,
+    )
+    expect(ruleLineFor('experience.stepIncrease', spawn, defaultContent)).toMatch(
+      new RegExp(`grows by 3\\.${note.replace(/\./g, '\\.')}$`),
+    )
+    expect(ruleLineFor('experience.levelPerEliteSpawn', spawn, defaultContent)).toBe(
+      'The level rises by 1 each time an elite spawns. Experience does not raise the level.',
+    )
+    expect(ruleLineFor('experience.unknown', base, defaultContent)).toBeNull()
+    const kept = With((c) => ({
+      ...c,
+      knockout: { ...c.knockout, loseMaterials: false, loseCurrency: false },
+    }))
+    expect(ruleLineFor('knockout.loseMaterials', kept, defaultContent)).toBe(
+      'A knocked-out player keeps their materials.',
+    )
+    expect(ruleLineFor('knockout.loseCurrency', kept, defaultContent)).toBe(
+      'A knocked-out player keeps their currency.',
+    )
+    expect(ruleLineFor('knockout.unknown', base, defaultContent)).toBeNull()
+  })
+
   it('/config: the fields a phrase reads get that phrase; others get none', () => {
     const line = (path: string) => ruleLineFor(path, base, defaultContent)
     expect(line('miniatureLimit')).toBe(miniatureLimitText(base))
-    expect(line('knockout.loseMaterials')).toBe(knockoutText(base))
-    expect(line('experience.stepIncrease')).toBe(levelText(base, defaultContent))
-    expect(line('experience.eliteBonus')).toBe(levelText(base, defaultContent))
+    expect(line('knockout.returnHealthDivisor')).toBe(knockoutText(base))
+    expect(line('knockout.loseMaterials')).toBe('A knocked-out player loses all their materials.')
+    expect(line('knockout.loseCurrency')).toBe('A knocked-out player loses all their currency.')
+    expect(line('experience.firstStep')).toBe(levelText(base, defaultContent))
+    expect(line('experience.stepIncrease')).toBe(
+      'Level 3 needs 6 more experience, level 4 needs 9 more and each next step grows by 3.',
+    )
+    expect(line('experience.eliteBonus')).toBe('A defeated elite gives 4 experience.')
+    expect(line('experience.levelPerEliteSpawn')).toBe(
+      'Experience raises the level. An elite spawn does not.',
+    )
     expect(line('draft.unpicked')).toBe(draftPoolText(base))
     expect(line('milestones.tilesRevealed')).toBe(
       'Reveal 10 tiles (out of reach: the tile deck holds 8 tiles).',

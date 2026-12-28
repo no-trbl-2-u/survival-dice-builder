@@ -191,6 +191,61 @@ export function levelText(config: GameConfig, content: Enemies): string {
 }
 
 /**
+ * The /config line for an Experience field. The first field of the section gets the whole
+ * `levelText` line; each other field gets only the sentence about its own value, so a screen
+ * reader does not hear the section line once per field. A note follows when the field does not
+ * act because the level rises with elite spawns.
+ *
+ * @param key - the field's key under `experience`: "firstStep", "stepIncrease", ...
+ * @rule 8.1, 8.3, 8.5, OPEN-QUESTIONS row 17
+ */
+export function levelFieldText(key: string, config: GameConfig, content: Enemies): string | null {
+  const { firstStep, stepIncrease, levelPerEliteSpawn, eliteBonus } = config.experience
+  const off = levelPerEliteSpawn
+    ? ' Not in play: the level rises by 1 each time an elite spawns.'
+    : ''
+  if (key === 'firstStep') return levelText(config, content)
+  if (key === 'stepIncrease') {
+    const steps =
+      stepIncrease === 0
+        ? `Each level after level 2 needs ${firstStep} more experience.`
+        : `Level 3 needs ${firstStep + stepIncrease} more experience, level 4 needs ${firstStep + 2 * stepIncrease} more and each next step grows by ${stepIncrease}.`
+    return `${steps}${off}`
+  }
+  if (key === 'eliteBonus') {
+    const elite = content.enemies.enemies.find((e) => e.id === 'elite')
+    if (!elite) return null
+    return `A defeated elite gives ${elite.experience + eliteBonus} experience.${off}`
+  }
+  if (key === 'levelPerEliteSpawn')
+    return levelPerEliteSpawn
+      ? 'The level rises by 1 each time an elite spawns. Experience does not raise the level.'
+      : 'Experience raises the level. An elite spawn does not.'
+  return null
+}
+
+/**
+ * The /config line for a Knockout field. The first field of the section gets the whole
+ * `knockoutText` line; each other field gets only the sentence about its own value.
+ *
+ * @param key - the field's key under `knockout`: "returnHealthDivisor", "loseMaterials", ...
+ * @rule 14.2, 14.4
+ */
+export function knockoutFieldText(key: string, config: GameConfig): string | null {
+  const k = config.knockout
+  if (key === 'returnHealthDivisor') return knockoutText(config)
+  if (key === 'loseMaterials')
+    return k.loseMaterials
+      ? 'A knocked-out player loses all their materials.'
+      : 'A knocked-out player keeps their materials.'
+  if (key === 'loseCurrency')
+    return k.loseCurrency
+      ? 'A knocked-out player loses all their currency.'
+      : 'A knocked-out player keeps their currency.'
+  return null
+}
+
+/**
  * How the Shop opens, what pays for its cards (each enemy's currency), and when a player can buy.
  *
  * @rule 6.8, 8.2, 11.2, Table 6
@@ -1601,8 +1656,9 @@ export function ruleLineFor(
     return config.calendar
       ? calendarFieldText(config.calendar, path.slice('calendar.'.length))
       : null
-  if (group === 'experience' || path === 'options.maxLevel') return levelText(config, content)
-  if (group === 'knockout') return knockoutText(config)
+  if (group === 'experience') return levelFieldText(key ?? '', config, content)
+  if (path === 'options.maxLevel') return levelText(config, content)
+  if (group === 'knockout') return knockoutFieldText(key ?? '', config)
   if (path === 'gather.offNodeAmount' || path === 'rulings.gatherNeedsNode')
     return materialsText(config, content)
   if (path === 'player.draftSlots' || path === 'rulings.fullBoardDraft')

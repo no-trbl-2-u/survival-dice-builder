@@ -9,13 +9,13 @@
 
 ## Pending
 
-### [MED] /config — every Experience and Knockout field repeats the whole section's "With these values:" paragraph
-- pass: 92 (commit c72342e)
+### [MED] /config — the Base, Spawn, player-start and enemy-die fields still repeat their section's "With these values:" line
+- pass: 92 (commit c72342e), split off at audit pass 761
 - viewport: desktop
 - category: a11y
-- observation: Each field's help under Experience (4 fields) and Knockout (3 fields) ends with the same multi-sentence section line, so a screen reader reading each field's description hears the same block 4 times, then 3 times. Pass 83 fixed this for the Event Calendar fields only; `ruleLineFor` still returns one shared section line per field for the experience, knockout, base, spawn and player-start groups and the 3 enemy-die fields.
-- evidence: Under "Experience for level 2", "Step increase", "Extra experience for an elite" and "Level up when an elite spawns", each help ends "With these values: The players share one level. Each defeated enemy gives experience to all players (a grunt 1, an elite 4). ..." (`packages/content/src/ruleText.ts:1604`, `levelText`); the 3 Knockout fields each end "With these values: A player at 0 health is knocked out ..." (`ruleText.ts:1605`, `knockoutText`).
-- suggested fix: Do what `calendarFieldText` does: show the section line once (first field of the section) and give each other field only the sentence about its own value.
+- observation: Pass 761 gave the Experience and Knockout fields one sentence each. `ruleLineFor` still returns one shared section line per field for the base, spawn and player-start groups and the 3 enemy-die fields, so a screen reader hears the same block once per field there.
+- evidence: `ruleLineFor` in `packages/content/src/ruleText.ts`: `group === 'base'` -> `baseText`, `group === 'spawn'` -> `spawnText`, the 4 player-start paths -> `startText`, the 3 `combat.engage.*` die paths -> `enemyDieText` + `enemyHitText`.
+- suggested fix: As `levelFieldText` and `knockoutFieldText` do: the section line on the first field, the field's own sentence on each other field.
 - source: web-fetch
 
 ### [LOW] / and /config — the Skills draft line, the base-upgrade line and the Build levels help still join two statements with a semicolon
@@ -37,6 +37,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — every Experience and Knockout field repeats the whole section's "With these values:" paragraph
+- pass: 92 (commit c72342e)
+- viewport: desktop
+- category: a11y
+- observation: Each field's help under Experience (4 fields) and Knockout (3 fields) ends with the same multi-sentence section line, so a screen reader reading each field's description hears the same block 4 times, then 3 times. Pass 83 fixed this for the Event Calendar fields only; `ruleLineFor` still returns one shared section line per field for the experience, knockout, base, spawn and player-start groups and the 3 enemy-die fields.
+- evidence: Under "Experience for level 2", "Step increase", "Extra experience for an elite" and "Level up when an elite spawns", each help ends "With these values: The players share one level. Each defeated enemy gives experience to all players (a grunt 1, an elite 4). ..." (`packages/content/src/ruleText.ts:1604`, `levelText`); the 3 Knockout fields each end "With these values: A player at 0 health is knocked out ..." (`ruleText.ts:1605`, `knockoutText`).
+- suggested fix: Do what `calendarFieldText` does: show the section line once (first field of the section) and give each other field only the sentence about its own value.
+- source: web-fetch
+- issue: #815
+- fixed: this commit (levelFieldText and knockoutFieldText give each field after the first its own sentence; the other groups split off as a new Pending row)
 
 ### [x] [LOW] /decisions — reading 61 says "(not in the written rules)" and then cites rule 3.4
 - pass: 91 (commit 3215c83)
