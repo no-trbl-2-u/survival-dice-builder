@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-27 at commit c72342e
-> Pass count: 92
+> Last pass: 2026-12-28 at commit cf99b10
+> Pass count: 93
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /decisions — the Bot batch check says "band", "top edge", "middle half" and "first wave"
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: voice
+- observation: The Bot batch check uses four terms no page defines. The /config proposals already dropped "middle half", so the site describes bot results two ways.
+- evidence: "median end round 14 (band 8-14, top edge), middle half 10-17, no run before round 9 (first wave)" (`plan/AUDIT.md:17165`, shown on /decisions).
+- suggested fix: "Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9." Regenerate docs/DECISIONS.md.
+- source: web-fetch
+
+### [LOW] /decisions — reading 9's heading "Skill capacity." asks nothing
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: comprehension
+- observation: Every other reading heading states the question or the problem; reading 9 is a two-word fragment.
+- evidence: "9. Skill capacity. (rule 2.1)" (`OPEN-QUESTIONS.md:24`).
+- suggested fix: "How many Skills can a player hold?" Regenerate docs/DECISIONS.md.
+- source: web-fetch
+
+### [LOW] /decisions — reading 78 opens with "Spec v2 levels the Build card"
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: voice
+- observation: "Spec v2" is an internal document name; the rest of the site says "the written rules". "levels" is used as a verb.
+- evidence: "78. Spec v2 levels the Build card, and every Build card is Build I ..." (`OPEN-QUESTIONS.md:93`).
+- suggested fix: "In the written rules each Build card has a level, and every Build card is Build I ..." Regenerate docs/DECISIONS.md.
+- source: web-fetch
+
+### [LOW] /decisions — reading 56 joins a statement and a question with a semicolon
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: voice
+- observation: Past passes removed this pattern elsewhere; this heading keeps it.
+- evidence: "56. Enemies prefer a Barricade, a Tower or the base; how much nearer must a player be to draw an enemy instead?" (`OPEN-QUESTIONS.md:71`).
+- suggested fix: Split into two sentences: "Enemies prefer a Barricade, a Tower or the base. How much nearer must a player be to draw an enemy instead?"
+- source: web-fetch
+
+### [LOW] /decisions — the real-phone check prints the full /play URL and says "the felt"
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: navigation
+- observation: The check prints the site URL as plain text instead of linking the Play page, and "the felt" is not defined on any page.
+- evidence: "Open https://survival-dice-builder.pages.dev/play on a phone, start an engagement and drag a card up onto the felt; also swipe the hand sideways." (`plan/AUDIT.md:17159`).
+- suggested fix: "Open the Play page on a phone, start an engagement and drag a card up onto the dice area. Then swipe the hand sideways." with "Play page" linked to /play.
+- source: web-fetch
+
+### [LOW] /decisions — the Reset check's aside uses "draft pool" and misnames the button
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: comprehension
+- observation: The bracketed aside does not say what "applies anyway" means, and "Reset" is not the button's name ("Reset to the standard rules").
+- evidence: "Reset picks up engagements and a cost of 1. (The draft pool applies to old configs anyway.)" (`plan/AUDIT.md:17160`).
+- suggested fix: "Choose Reset to the standard rules to get engagements and a move cost of 1. Old configs already send unkept Skills to the draft pool."
+- source: web-fetch
 
 ## Done
 
