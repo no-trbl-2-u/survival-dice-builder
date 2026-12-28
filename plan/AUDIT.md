@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 768, cloud tick)
+
+Pass 767 pinned the sound pitch, volume, fade and output that survive mutation (f8a31c6). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 92 ran 8 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 58 ran 17 commits and about 32 hours ago. Critique Pending is empty, and no audit row is open. This fresh pass mutated `apps/web/src/play/RunSummary.tsx`, the end-of-run panel on /play, which no pass had mutated. Of 18 mutations run against the /play unit tests, 2 died and 16 survived. All 16 are real, untested edges with no bug behind them. The round in the heading, the seed, action and level counts, and the upgrade count with its "1 upgrade" singular were never read. Focus on open and the -1 tab stop that allows it were never read either. The bar heights as a share of the highest round, the floor of 1 that keeps a curve of zeros from drawing broken heights, and the hover titles had no check. Neither did the milestone list, the heading that names the region, or either button. A change that showed the wrong round, or a Save button that saved nothing, would pass (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new "edges that survive mutation" block in `RunSummary.test.tsx` pins each edge, with `downloadRun` mocked. All 18 die.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: run summary heading, counts, bars and buttons survive mutation (16 of 18 mutants real)
+- category: tests
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #822
+
 # Site audit — 2026-12-28 (pass 767, cloud tick)
 
 Pass 766 pinned the web logic edges that survive mutation (e6552ca). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 7 commits and about 20 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 16 commits and about 30 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/sound/sound.ts`, the only code that turns cues into audio, which no pass had mutated. Of 15 mutations run against `sound.test.ts`, 6 died and 9 survived. One is equivalent: `Math.max(1, n.to)` reads the same as `n.to`, because no voice ends below 60 Hz. The other 8 are real, untested edges with no bug behind them. Each note's start pitch, end pitch and sweep length, its volume (0.12) and fade, its stop time, and its link to the speakers were never read, so a change that left every cue silent would pass (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The fake AudioContext in `sound.test.ts` now records pitch, volume, stops and links to the speakers, and three new tests pin them for the hit, hurt and defeat cues. All 8 die.
