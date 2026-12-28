@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 766, cloud tick)
+
+Pass 765 pinned the ConfigChanges edges that survive mutation (5345aac). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 6 commits and about 19 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 15 commits and about 29 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated four small web logic files that no pass had mutated: `apps/web/src/play/prefs.ts`, `starterChoices.ts`, `devEngage.ts` and `apps/web/src/debug/stepStatus.ts`. Of 36 mutations run against their tests, 26 died and 10 survived. Six are equivalent. Autoplay's action limit is never 0, so `!step.limit` reads the same as an undefined check. Autoplay returns before the step line, so `by !== 'action'` names a bot step the same way. Typecheck rejects dropping the missing-elite check, because `def.health` would read an undefined def. An ended run has no legal action, so the bot finds none and the run stops with or without the ended check. A Skill with no enemy in range fires at once, so a target-less `resolveSkill` never reaches the legal actions. An Engage taken beside a newly placed elite always draws its dice. The other 4 are real, untested edges with no bug behind them. The return-a-starter choice could read the first player's cards, not the current player's. `engagedWithEnemies` could be true outside an engagement. `atTarget` had no test at all. Force elite engagement could place the dev elite when a real one comes in play first (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). New tests in `starterChoices.test.ts` and an "edges that survive mutation" block in `devEngage.test.ts` pin each edge. Three die. The `atTarget` mutant is the equivalent one above, and its test now pins the function.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: web logic edges survive mutation (4 of 36 mutants real)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #820
+
 # Site audit — 2026-12-28 (pass 765, cloud tick)
 
 Pass 764 said an enemy is placed on the nearest empty hex and Gather cards do nothing in readings 70 and 67 (bd47ead). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 14 commits and about 28 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/config/ConfigChanges.tsx`, the "Playing with N changes" list on /play, the run summary and /config, which no pass had mutated. Of 36 mutations run against its test, 25 died and 11 survived, and the whole web unit suite killed none of the 11. Five are equivalent. `shortValue` of an empty list is never reached, because `fieldValue` returns "none" first. No config list mixes words and records, so `some` can stand in for `every`. No meta field picks cards, so the cards branch of `phrasesFor` is never taken. `valueAt` only walks real config paths, so its object check changes nothing. `count` is only called for 1 or more, so `n <= 1` reads the same. The other 6 are real, untested edges with no bug behind them. A switched-off field could read "on", and a picked Skill could read its capitalised id ("Aimed-shot", not "Aimed Shot"). An emptied Sundial or deck preset list could read as blank, not "none". A field with no label could lose its path, and the "rules changed" note could name fields by path or show with no field in it (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new "edges that survive mutation" block in `ConfigChanges.test.tsx` pins each edge. All 6 die.

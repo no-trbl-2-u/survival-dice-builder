@@ -1,9 +1,11 @@
 import { defaultContent } from '@survival/content'
-import { hexKey, hexNeighbors, type GameState } from '@survival/engine'
+import { hexKey, hexNeighbors, legalActions, type GameState } from '@survival/engine'
 import { describe, expect, it } from 'vitest'
 import {
+  atTarget,
   DEV_ELITE,
   engagedWithElite,
+  engagedWithEnemies,
   forceEliteEngagement,
   forceEngagement,
   withElite,
@@ -86,5 +88,31 @@ describe('dev tools (kept for testing, designer 2026-10-09)', () => {
 
   it('places no dev elite when every hex next to the player is water, rock, taken or off the map', () => {
     expect(withElite(ringed('off-map').state)).toBeNull()
+  })
+
+  describe('edges that survive mutation', () => {
+    it('engagedWithEnemies is false outside an engagement and true once enemies roll back', () => {
+      const run = newRun(defaultContent.config, 5)
+      expect(engagedWithEnemies(run.state)).toBe(false)
+      const engaged = forceEngagement(run)
+      expect(engaged).not.toBe(run)
+      expect(engagedWithEnemies(engaged!.state)).toBe(true)
+    })
+
+    it('atTarget waits for a fired Skill that names its enemy', () => {
+      const run = newRun(defaultContent.config, 5)
+      expect(atTarget(run.state)).toBe(false)
+      expect(atTarget(forceEngagement(run)!.state)).toBe(false)
+      const at = forceEngagement(run, atTarget)
+      expect(at).not.toBeNull()
+      expect(
+        legalActions(at!.state).some((a) => a.type === 'resolveSkill' && a.enemy !== undefined),
+      ).toBe(true)
+    })
+
+    it('Force elite engagement takes an elite that comes in play before placing one (seed 5)', () => {
+      const run = forceEliteEngagement(newRun(defaultContent.config, 5))
+      expect(run!.state.enemies.some((e) => e.id === DEV_ELITE)).toBe(false)
+    })
   })
 })

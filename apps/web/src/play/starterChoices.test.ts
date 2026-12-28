@@ -46,4 +46,15 @@ describe('starterChoices', () => {
       [a.id, 'c1'],
     ])
   })
+
+  it('reads the current player, not the first one', () => {
+    const a = defaultContent.cards.find((c) => c.level === 0)!
+    const state = createGame(defaultContent.config, 1)
+    const first = state.players[0]!
+    const second = { ...first, id: 'p2', deck: [{ id: 'c9', def: a.id }], discard: [] }
+    const two = { ...state, players: [{ ...first, deck: [], discard: [] }, second], current: 1 }
+    expect(
+      starterChoices(two, [{ type: 'returnStarter', card: 'c9' }]).map((c) => c.def.id),
+    ).toEqual([a.id])
+  })
 })
