@@ -159,4 +159,43 @@ describe('ConfigChanges', () => {
     )
     expect(fieldValue('player.starterSkills', [])).toBe('none')
   })
+
+  describe('edges that survive mutation (audit pass 765)', () => {
+    it('reads a switched-off field as "off"', () => {
+      expect(shortValue(false)).toBe('off')
+      const changed = { ...config, knockout: { ...config.knockout, loseMaterials: false } }
+      render(<ConfigChanges config={changed} changes={['knockout.loseMaterials']} />)
+      expect(screen.getByRole('listitem').textContent).toBe('Knockout loses materials: off')
+    })
+
+    it('names a picked Skill by its name, not its capitalised id', () => {
+      expect(fieldValue('milestones.skillFired', 'arcane-rain')).toBe('Arcane Rain')
+      expect(fieldValue('player.starterSkills', ['aimed-shot', 'spark-burst'])).toBe(
+        'Aimed Shot, Spark Burst',
+      )
+    })
+
+    it('reads an emptied Sundial or deck preset list as "none"', () => {
+      expect(fieldValue('calendar.sundial.days', [])).toBe('none')
+      expect(fieldValue('deck.presets', [])).toBe('none')
+    })
+
+    it('falls back to the path for a field with no label', () => {
+      render(<ConfigChanges config={{ x: { y: 2 } }} changes={['x.y']} updated={['x.z']} />)
+      expect(screen.getByRole('listitem').textContent).toBe('x.y: 2')
+      expect(screen.getByRole('status').textContent).toContain('new standard value: x.z.')
+    })
+
+    it('names each updated field by its label, and says nothing when none was updated', () => {
+      render(
+        <ConfigChanges config={config} changes={[]} updated={['combat.model', 'spawn.perSeat']} />,
+      )
+      expect(screen.getByRole('status').textContent).toBe(
+        'The rules changed since this config was saved. These settings now use the new standard value: Combat model, Spawns scale with players.',
+      )
+      cleanup()
+      render(<ConfigChanges config={config} changes={[]} />)
+      expect(screen.queryByRole('status')).toBeNull()
+    })
+  })
 })

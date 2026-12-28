@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 765, cloud tick)
+
+Pass 764 said an enemy is placed on the nearest empty hex and Gather cards do nothing in readings 70 and 67 (bd47ead). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 5 commits and about 5 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 14 commits and about 28 hours ago, so its window is shut. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/config/ConfigChanges.tsx`, the "Playing with N changes" list on /play, the run summary and /config, which no pass had mutated. Of 36 mutations run against its test, 25 died and 11 survived, and the whole web unit suite killed none of the 11. Five are equivalent. `shortValue` of an empty list is never reached, because `fieldValue` returns "none" first. No config list mixes words and records, so `some` can stand in for `every`. No meta field picks cards, so the cards branch of `phrasesFor` is never taken. `valueAt` only walks real config paths, so its object check changes nothing. `count` is only called for 1 or more, so `n <= 1` reads the same. The other 6 are real, untested edges with no bug behind them. A switched-off field could read "on", and a picked Skill could read its capitalised id ("Aimed-shot", not "Aimed Shot"). An emptied Sundial or deck preset list could read as blank, not "none". A field with no label could lose its path, and the "rules changed" note could name fields by path or show with no field in it (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). A new "edges that survive mutation" block in `ConfigChanges.test.tsx` pins each edge. All 6 die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: ConfigChanges edges survive mutation (6 of 36 mutants real)
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #819
+
 # Site audit — 2026-12-28 (pass 764, cloud tick)
 
 Pass 763 split the Skills draft, base-upgrade and Build levels lines into sentences (bb5168d). No issues wait for triage and no issue carries loop:do. The critique window is shut (pass 92 ran 4 commits and about 4 hours ago). No build plan phase is pending (35 is blocked). Expand pass 58 ran 13 commits and about 27 hours ago, so its window is shut. The top finding is critique pass 92's last Pending row, LOW voice: on /decisions reading 70 says each enemy "spills" to the nearest empty hex and row 67 says spent nodes leave the starter Gather cards "dead" (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 70 now says "each is placed on the nearest empty hex", the glossary wording, and row 67 says "When every node is spent, the 4 starter Gather cards do nothing in Prepare." as its own sentence. A test pins both and bars "spills" and "dead". docs/DECISIONS.md is regenerated. The critique Pending queue is empty.
