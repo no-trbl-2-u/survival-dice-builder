@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-28 (pass 770, cloud tick)
+
+Pass 769 pinned the Players panel tracks, seats and Skills that survive mutation (e67463d). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 92 ran 10 commits and about 23 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 58 ran 19 commits and about 34 hours ago. Critique Pending is empty, and no audit row is open. This fresh pass mutated `apps/web/src/play/Hand.tsx`, the hand panel on /play, which no pass had mutated. Of 30 mutations run against the /play unit tests, 3 died and 27 survived. Three are equivalent. Nothing reads the `data-up` mark on the hand list, so dropping it changes nothing. No Combat option is legal while the top halves are up, so dropping the `up === 'bottom'` check changes nothing. No option action is legal with exchanges, so dropping the engage-model check changes nothing either. The other 24 are real, untested edges with no bug behind them. Nothing read the deck count or the "No cards in hand." line. Nothing checked which action each Play and Discard button sends, the bottom-half effects named on Play in Combat, or the card turning in Combat. The Combat v3 option buttons had no check: which card and option each one sends, their labels, and Engage as the primary. Neither did the region name, or that co-op shows the current player's hand. A Play button that discarded the card would pass (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new "edges that survive mutation" block in `Hand.test.tsx` pins each edge. All 24 die against that file alone.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] tests: Hand play, discard and Combat option buttons survive mutation (24 of 30 mutants real)
+- category: tests
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #824
+
 # Site audit — 2026-12-28 (pass 769, cloud tick)
 
 Pass 768 pinned the run summary heading, counts, bars and buttons that survive mutation (e6a0018). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 92 ran 9 commits and about 23 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 58 ran 18 commits and about 33 hours ago. Critique Pending is empty, and no audit row is open. This fresh pass mutated `apps/web/src/play/PlayerPanel.tsx`, the Players panel on /play, which no pass had mutated. Of 35 mutations run against the /play unit tests, 7 died and 28 survived. Two are equivalent. The solo branch of `seatName` is never reached, because every caller checks for co-op first. The `key={state.level}` remount only replays the level-up animation, which jsdom cannot see. The other 26 are real, untested edges with no bug behind them. Nothing read the five track values (health over max health, guard, action dice, materials, currency), their icons, or the colour class shared by each icon and number. The "Knocked out" health line had no check (14.2). Neither did the co-op seat headings with their hand and deck counts and the turn mark, aria-current, or the current-player style. The risen-level mark, the Skill face labels, titles and icons, the combat-model wording of a Skill effect, and the hidden Skills list of a player with no Skills had no check either. A change that swapped guard for currency would pass (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new "edges that survive mutation" block in `PlayerPanel.test.tsx` pins each edge. All 26 die against that file alone.
