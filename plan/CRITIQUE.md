@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 9's heading "Skill capacity." asks nothing
-- pass: 93 (commit cf99b10)
-- viewport: desktop
-- category: comprehension
-- observation: Every other reading heading states the question or the problem; reading 9 is a two-word fragment.
-- evidence: "9. Skill capacity. (rule 2.1)" (`OPEN-QUESTIONS.md:24`).
-- suggested fix: "How many Skills can a player hold?" Regenerate docs/DECISIONS.md.
-- source: web-fetch
-
 ### [LOW] /decisions — reading 78 opens with "Spec v2 levels the Build card"
 - pass: 93 (commit cf99b10)
 - viewport: desktop
@@ -37,6 +28,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — reading 9's heading "Skill capacity." asks nothing
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: comprehension
+- observation: Every other reading heading states the question or the problem; reading 9 is a two-word fragment.
+- evidence: "9. Skill capacity. (rule 2.1)" (`OPEN-QUESTIONS.md:24`).
+- suggested fix: "How many Skills can a player hold?" Regenerate docs/DECISIONS.md.
+- source: web-fetch
+- issue: #828
+- shipped: this commit (audit pass 774)
 
 ### [x] [LOW] /decisions — the real-phone check prints the full /play URL and says "the felt"
 - pass: 93 (commit cf99b10)

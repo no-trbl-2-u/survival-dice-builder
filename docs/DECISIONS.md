@@ -18,7 +18,7 @@ Combat uses engagements by default. A reading marked "Exchanges only" changes no
 - Reading: **Reveal 8**, every tile that can be revealed: the milestone fires when exploration has placed the whole tile deck. To review with the new tile set.
 - Setting: `milestones.tilesRevealed` = `10` (row says `8`: differs)
 
-### 9. Skill capacity (rule 2.1)
+### 9. How many Skills can a player hold? (rule 2.1)
 
 - Status: pending-spec 2026-10-04 (Skill design)
 - Reading: The 4 starter Skills are fixed; at most 6 drafted Skills; when full, the kept Skill replaces one (current engine). **Designer 2026-10-04:** experiment with Skill caps, and add stronger versions of each Skill so a late draft is never wasted. The Skills themselves are placeholders still to design. **Bot report:** bot runs give the same results with 4, 6 or 8 slots; runs end before the slots fill. The game keeps 6 until longer runs are tested.

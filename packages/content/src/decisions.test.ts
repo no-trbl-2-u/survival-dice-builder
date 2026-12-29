@@ -346,6 +346,11 @@ describe('decisions', () => {
     expect(question).toContain('no starter card ever leaves the deck')
   })
 
+  it('row 9 asks how many Skills a player can hold (critique pass 93)', () => {
+    const { question } = parseQuestions(questionsMd).find((r) => r.number === 9)!
+    expect(question).toBe('How many Skills can a player hold?')
+  })
+
   it('rows 67 and 70 say what happens in plain words, not "spills" or "dead" (critique pass 92)', () => {
     const rows = parseQuestions(questionsMd)
     const { question } = rows.find((r) => r.number === 67)!
