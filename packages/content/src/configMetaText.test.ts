@@ -58,6 +58,13 @@ describe('config.meta.json player text (standing rule 7)', () => {
     expect(ruleNumbersIn(defaultConfigMeta)).toEqual([])
   })
 
+  it('every help text is written in sentences, with no semicolon (critique pass 94)', () => {
+    const joined = Object.entries(defaultConfigMeta)
+      .filter(([, entry]) => (entry.help ?? '').includes(';'))
+      .map(([path]) => path)
+    expect(joined).toEqual([])
+  })
+
   it('no help or rules note shows a row, phase, or design-draft name', () => {
     expect(buildWordsIn(defaultConfigMeta)).toEqual([])
   })
@@ -341,15 +348,15 @@ describe('config.meta.json placeholders and help read as player text (critique p
 
   it('the Event Calendar help capitalises threat die faces and Sundial days (critique pass 47)', () => {
     const help = defaultConfigMeta['calendar.system']?.help ?? ''
-    expect(help).toContain('roll dice whose faces are Raid, Elite, Calm and Boon;')
-    expect(help).toContain('among them Dawn (no enemies), Harvest, Feast and Blood Moon;')
+    expect(help).toContain('roll dice whose faces are Raid, Elite, Calm and Boon,')
+    expect(help).toContain('among them Dawn (no enemies), Harvest, Feast and Blood Moon.')
     expect(help).not.toMatch(/\b(raids|calm days|boons|calm dawn|harvest and feast)\b/)
   })
 
   it('the Event Calendar help says a Sundial lap leaves 0-enemy counts at 0, as the lap help does (critique pass 77)', () => {
     const help = defaultConfigMeta['calendar.system']?.help ?? ''
     expect(help).toContain(
-      'each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty.',
+      'Each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty.',
     )
     expect(help).not.toContain('each lap makes every day harder')
     expect(defaultConfigMeta['calendar.sundial.eraEvery']?.help).toContain(
@@ -393,7 +400,7 @@ describe('config.meta.json placeholders and help read as player text (critique p
     const help = defaultConfigMeta['calendar.threatDice.faces']?.help ?? ''
     expect(help).toContain('each spawn node spawns 1 grunt per Raid')
     expect(help).toContain('any Raid also brings 1 elite at each elite spawn node')
-    expect(help).toContain('with no Raid, no spawn node or elite spawn node spawns')
+    expect(help).toContain('With no Raid, no spawn node or elite spawn node spawns.')
     expect(help).not.toContain('another enemy')
   })
 
@@ -426,7 +433,7 @@ describe('config.meta.json placeholders and help read as player text (critique p
       'each spawn node and elite spawn node spawns 1 enemy per 2 players',
     )
     expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').toContain(
-      "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4, 3 for 5-6); the extra elite nearest the base is not.",
+      "With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4, 3 for 5-6). The extra elite nearest the base is not.",
     )
     // critique pass 82: no "calendar day" (only the Sundial has days), no unnamed "that number"
     expect(defaultConfigMeta['spawn.perSeat']?.help ?? '').not.toContain('calendar day')
@@ -456,13 +463,13 @@ describe('config.meta.json placeholders and help read as player text (critique p
 
   it('the Spawn ramp help says an Event Calendar replaces it with its own settings (critique passes 79, 81)', () => {
     expect(defaultConfigMeta['spawn.rampEvery']?.help ?? '').toContain(
-      "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow.",
+      "Not used while an Event Calendar is on. The calendar's own settings set how spawns grow.",
     )
   })
 
   it('the Spawn pressure section says an Event Calendar replaces only the ramp, with quoted field labels (critique passes 80, 81)', () => {
     expect(defaultConfigMeta['spawn']?.help).toBe(
-      'An Event Calendar replaces only "Spawn ramp every"; "New tile waits", "Spawns scale with players" and "Spawn range" still apply.',
+      'An Event Calendar replaces only "Spawn ramp every". "New tile waits", "Spawns scale with players" and "Spawn range" still apply.',
     )
   })
 
@@ -546,7 +553,7 @@ describe('Map tiles group (rule 2.2, critique pass 79)', () => {
     expect(defaultConfigMeta['tiles.countryside']).toBeUndefined()
     expect(defaultConfigMeta['tiles.core']).toBeUndefined()
     expect(defaultConfigMeta['tiles']?.help).toBe(
-      'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here.',
+      'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet. They are fixed in this build and have no field here.',
     )
   })
 })

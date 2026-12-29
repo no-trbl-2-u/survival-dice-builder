@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /config — six help texts still join two statements with a semicolon
-- pass: 94 (commit 3bf8248)
-- viewport: desktop
-- category: voice
-- observation: Earlier passes split the semicolons in the shared rule lines and in the Skills draft, base-upgrade and Build levels lines. Six /config help texts still join two statements with "; ". The threat-dice help has three of them and runs to about 130 words, and a screen reader reads all of it each time the select gets focus.
-- evidence: `packages/content/data/config.meta.json:192` "An Event Calendar replaces only \"Spawn ramp every\"; \"New tile waits\", ... still apply."; `:197` "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow."; `:210` "(1 for 1-2 players, 2 for 3-4, 3 for 5-6); ..."; `:225` "... Feast and Blood Moon; each lap adds 1 ...; each new rung gives a Respite."; `:280` "... at each elite spawn node; with no Raid, no spawn node or elite spawn node spawns)"; `:553` "Only breaks ties between equally near targets, top to bottom; see Player pull distance."
-- suggested fix: Split each "; " into two sentences. Extend the existing no-semicolon test to every `config.meta.json` help string.
-- source: web-fetch
-
 ### [LOW] /config — the Map tiles help names the Tile sheet without a link and joins two statements with a semicolon
 - pass: 94 (commit 3bf8248)
 - viewport: desktop
@@ -26,6 +17,7 @@
 - evidence: `packages/content/data/config.meta.json:389` "The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here." Rendered as plain text at `apps/web/src/config/ConfigPage.tsx:290-293`.
 - suggested fix: Write "The tiles and their counts are on the Tile sheet. They are fixed in this build and have no field here." and link "Tile sheet" to /tiles.
 - source: web-fetch
+- note: the semicolon half shipped with the MED row above (pass 780). The link half is left.
 
 ### [LOW] /config — Fewest and Most players both end with the fragment "With these values: For 1 to 4 players."
 - pass: 94 (commit 3bf8248)
@@ -64,6 +56,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /config — six help texts still join two statements with a semicolon
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: voice
+- observation: Earlier passes split the semicolons in the shared rule lines and in the Skills draft, base-upgrade and Build levels lines. Six /config help texts still join two statements with "; ". The threat-dice help has three of them and runs to about 130 words, and a screen reader reads all of it each time the select gets focus.
+- evidence: `packages/content/data/config.meta.json:192` "An Event Calendar replaces only \"Spawn ramp every\"; \"New tile waits\", ... still apply."; `:197` "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow."; `:210` "(1 for 1-2 players, 2 for 3-4, 3 for 5-6); ..."; `:225` "... Feast and Blood Moon; each lap adds 1 ...; each new rung gives a Respite."; `:280` "... at each elite spawn node; with no Raid, no spawn node or elite spawn node spawns)"; `:553` "Only breaks ties between equally near targets, top to bottom; see Player pull distance."
+- suggested fix: Split each "; " into two sentences. Extend the existing no-semicolon test to every `config.meta.json` help string.
+- source: web-fetch
+- issue: #834
+- shipped: pass 780 (all seven help texts split, test over every help string)
 
 ### [x] [LOW] /decisions — reading 56 joins a statement and a question with a semicolon
 - pass: 93 (commit cf99b10)

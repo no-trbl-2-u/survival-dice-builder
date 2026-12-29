@@ -189,12 +189,12 @@
   },
   "spawn": {
     "label": "Spawn pressure (experiment)",
-    "help": "An Event Calendar replaces only \"Spawn ramp every\"; \"New tile waits\", \"Spawns scale with players\" and \"Spawn range\" still apply."
+    "help": "An Event Calendar replaces only \"Spawn ramp every\". \"New tile waits\", \"Spawns scale with players\" and \"Spawn range\" still apply."
   },
   "spawn.rampEvery": {
     "label": "Spawn ramp every",
     "sets": "Spawn ramp to every {value} rounds",
-    "help": "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds. Not used while an Event Calendar is on; the calendar's own settings set how spawns grow. Off (default): as in the written rules.",
+    "help": "Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, every this many rounds. Not used while an Event Calendar is on. The calendar's own settings set how spawns grow. Off (default): as in the written rules.",
     "rule": "7.3 (open question 64)",
     "empty": "Off",
     "range": [1, 10]
@@ -207,7 +207,7 @@
   },
   "spawn.perSeat": {
     "label": "Spawns scale with players",
-    "help": "When ticked, each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4, 3 for 5-6). With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4, 3 for 5-6); the extra elite nearest the base is not. Not ticked (default): as in the written rules.",
+    "help": "When ticked, each spawn node and elite spawn node spawns 1 enemy per 2 players, rounded up (1 for 1-2 players, 2 for 3-4, 3 for 5-6). With an Event Calendar on, the calendar's count for each spawn node and elite spawn node is multiplied by this (1 for 1-2 players, 2 for 3-4, 3 for 5-6). The extra elite nearest the base is not. Not ticked (default): as in the written rules.",
     "rule": "7.3, 16 (open question 68)"
   },
   "spawn.nodeRange": {
@@ -222,7 +222,7 @@
   },
   "calendar.system": {
     "label": "Event Calendar",
-    "help": "What sets the spawns at each Combat start. Off (default): every spawn node and elite spawn node spawns at each Combat, as in the written rules. Threat dice: roll dice whose faces are Raid, Elite, Calm and Boon; 1 more die every so many rounds (set in \"Add a threat die every\"). Sundial: a ring of 8 days, among them Dawn (no enemies), Harvest, Feast and Blood Moon; each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty. Notoriety ladder: Notoriety climbs 1 rung every so many rounds (set in \"Notoriety climbs every\"), and 1 rung at each new milestone; each new rung gives a Respite. Respite: each player who is not knocked out heals and the base is repaired. Harvest: every spent gathering node works again.",
+    "help": "What sets the spawns at each Combat start. Off (default): every spawn node and elite spawn node spawns at each Combat, as in the written rules. Threat dice: roll dice whose faces are Raid, Elite, Calm and Boon, with 1 more die every so many rounds (set in \"Add a threat die every\"). Sundial: a ring of 8 days, among them Dawn (no enemies), Harvest, Feast and Blood Moon. Each lap adds 1 to every grunt or elite count above 0, so Dawn stays empty. Notoriety ladder: Notoriety climbs 1 rung every so many rounds (set in \"Notoriety climbs every\") and 1 rung at each new milestone. Each new rung gives a Respite. Respite: each player who is not knocked out heals and the base is repaired. Harvest: every spent gathering node works again.",
     "rule": "7.3 (Event Calendar experiment)",
     "options": {
       "off": "Off (default)",
@@ -277,7 +277,7 @@
   },
   "calendar.threatDice.faces": {
     "label": "Threat die faces",
-    "help": "The 6 faces of a threat die: Raid (each spawn node spawns 1 grunt per Raid, and any Raid also brings 1 elite at each elite spawn node; with no Raid, no spawn node or elite spawn node spawns), Elite (an elite at the spawn node or elite spawn node nearest the base), Calm (nothing) or Boon (a Respite; 2 Boons also give a Harvest). At a new milestone, a die shows Boon without a roll.",
+    "help": "The 6 faces of a threat die: Raid (each spawn node spawns 1 grunt per Raid, and any Raid also brings 1 elite at each elite spawn node), Elite (an elite at the spawn node or elite spawn node nearest the base), Calm (nothing) or Boon (a Respite, and 2 Boons also give a Harvest). With no Raid, no spawn node or elite spawn node spawns. At a new milestone, a die shows Boon without a roll.",
     "rule": "7.3 (Event Calendar experiment)"
   },
   "calendar.notoriety": {
@@ -386,7 +386,7 @@
   },
   "tiles": {
     "label": "Map tiles",
-    "help": "The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here."
+    "help": "The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet. They are fixed in this build and have no field here."
   },
   "tiles.revealMoveCost": {
     "label": "Movement to reveal a tile",
@@ -550,7 +550,7 @@
   },
   "rulings.targetTieBreak": {
     "label": "Enemy target order",
-    "help": "Only breaks ties between equally near targets, top to bottom; see Player pull distance. This order is for moving only: when Combat ends, an enemy hits a Barricade first, then a Tower, then the base.",
+    "help": "Only breaks ties between equally near targets, top to bottom. See Player pull distance. This order is for moving only: when Combat ends, an enemy hits a Barricade first, then a Tower, then the base.",
     "rule": "9.3 (open question 15)"
   },
   "rulings.playerPullDistance": {

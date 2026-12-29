@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-29 (pass 780, cloud tick)
+
+Pass 779 named this page in the Spec v2 design work check on /decisions (3bf8248), and critique pass 94 then filed 6 rows (8e4b570). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran today. The MED critique row wins (impact 6, ease 9: 5.4, times 1.5 for the MED bias: 8.1). Seven /config help texts joined two statements with a semicolon: the Spawn pressure section, Spawn ramp every, Spawns scale with players, the Event Calendar (three), the threat die faces (two, one inside the Raid brackets), the Map tiles section and the target order tie-break. Each is now two sentences, or one sentence with a comma. The "with no Raid" clause moved out of the Raid brackets into its own sentence. configMetaText.test.ts now bans a semicolon in every help string; the pinned sentences and the /config e2e are updated. The Map tiles row keeps its link half.
+
+## Top 5 findings (scored)
+
+### [x] [8.1] voice: six /config help texts join two statements with a semicolon
+- category: external-critique
+- impact: 6
+- ease: 9
+- next: shipped this pass
+- issue: #834
+
+### [ ] [2.4] navigation: the Map tiles help names the Tile sheet without a link
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: next tick (link "Tile sheet" to /tiles in the /config section help)
+
 # Site audit — 2026-12-29 (pass 779, cloud tick)
 
 Pass 778 named the Tile sheet and this page in the Designer reviews check on /decisions (e556069). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 10 commits and about 23.7 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran today. Critique Pending is empty, so the queued links row wins (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). The Spec v2 design work check on /decisions ended "Each is listed at /decisions" on the very page it points to. It now ends "Each is listed on this page." decisions.test.ts pins the sentence and bans a route path in it; docs/DECISIONS.md is regenerated. No queued row is left from this run of /decisions path fixes.
