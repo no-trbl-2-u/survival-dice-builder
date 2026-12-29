@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-27 at commit 06121c1
-> Pass count: 58
+> Last pass: 2026-12-29 at commit 11febc1
+> Pass count: 59
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -49,7 +49,8 @@
 - re-evidence (expand pass 46): critique pass 71 (f752e7f) filed one more `[needs-user-call]` row of this class: the designer checks send the reader to documents the page does not link. The `[needs-user-call]` /decisions rows waiting for /oversight are now nine, the oldest from pass 20. The readings rows of passes 70 (85dfb01) and 71 were fixed by hand in `OPEN-QUESTIONS.md` (fa12b32, 81e034b, fc8fca7, 257e22d, ffc907b, 438c6c7); 3 LOW readings rows from pass 71 are still Pending. Score held at 3.5.
 - re-evidence (expand pass 47): critique passes 72 (0ae7704) and 73 (362cb93) filed no new `[needs-user-call]` check row; the nine /decisions check rows from passes 20 to 71 are still Pending, and audit passes 557-572 each skip them for /oversight. The readings rows of passes 72 and 73 are a different source (`OPEN-QUESTIONS.md`), filed this pass as "/decisions readings in one checked shape". Score held at 3.5.
 - re-evidence (expand pass 49): critique pass 75 (313fca2) filed one more `[needs-user-call]` row of this class: the tile review check prints the site's full URL and a bare date instead of linking the Tile sheet. Nine /decisions check rows (three MED, six LOW) now wait for /oversight, the oldest from pass 20; audit passes 592-608 each skip them. Score held at 3.5: the fix is an /oversight session, not a phase.
-- last re-evidenced: 2026-12-12
+- re-evidence (expand pass 59): critique pass 93 (11febc1) filed 3 more `[needs-user-call]` check rows on /decisions, all text from `plan/AUDIT.md` that no test reads: the Bot batch check says "band", "top edge", "middle half" and "first wave", words no page defines, where the /config proposals already dropped "middle half" (MED); the real-phone check prints the full /play URL and says "the felt" (LOW); the Reset check's aside says "draft pool" and misnames the button (LOW). These join the nine check rows from passes 20 to 75 that wait for /oversight. Score held at 3.5: the loop may not edit these items, so the fix is still an /oversight session.
+- last re-evidenced: 2026-12-29
 
 ### [ ] [score 1.0] Milestones a default run can reach: every milestone reachable, or marked out of reach with its reason
 - proposed: 2026-10-17, expand pass 13
@@ -373,7 +374,8 @@
 - conflicts: none. Copy built from config and content plus tests; no rule changes. Fields whose rule is an open reading cite their OPEN-QUESTIONS row and do not decide it.
 - ruling audit: rule text only; Spec v2 untouched. Loop scope: in (content, tests).
 - re-evidence (expand pass 30): 9 of the 20 commits since pass 29 filled this gap one field group per tick: 74c1915 (Skills revealed help), c7b5f85 (spawn fields), fb9904e (Enemy move), fc1932a (Rolls per engagement), add46fe (Move cost next to an enemy), b0a3361 (Smallest deck, Bought cards), 63b5033 (Figures per hex), ed35cf9 (Blocked enemy), ea2b332 (Forced reveal every). The same probe of `ruleLineFor` over `configMetaPaths(defaultContent.config)` at 935724e: 85 paths, 28 return null, 14 of them group headers. The 14 fields left: `deck.presets`, `combat.exchangeRange`, `draft.keep`, `supplies.copiesPerCard`, `supplies.copiesPerSkill`, `tiles.countryside`, `tiles.core` and seven `rulings.*` options (enemiesPerHex, tileRotation, shopRefill, healTargets, eliteReplacement, buildOnNode, buildLevels). Still no test lists which fields may have no line, so the drip is about 6 more ticks and nothing stops a new field from joining it. Score raised from 3.5 to 4.5: nearly half of this window went to the drip the phase would close in one pass.
-- last re-evidenced: 2026-11-10
+- re-evidence (expand pass 59): critique pass 92 (21eb635, MED a11y) found the per-field rule lines repeating: every Experience, Knockout, Base, Spawn pressure, Each player and Enemy die field ended with its whole section's "With these values:" line, so a screen reader heard one block once per field. d344b53 and 7721695 fixed it one section group per tick with new `levelFieldText`, `knockoutFieldText`, `baseFieldText`, `spawnFieldText`, `startFieldText` and `enemyDieFieldText` helpers, each copying `calendarFieldText`. The coverage test this candidate proposes should also check that each field's line is about its own value, so a new section does not repeat the block. Score held at 4.5.
+- last re-evidenced: 2026-12-29
 
 ### [ ] [score 6.0] Rule 9 backlog: prune the options decided before the rule, and a test that keeps them pruned
 - proposed: 2026-11-11, expand pass 31
@@ -448,7 +450,8 @@
 - re-evidence (expand pass 55): critique passes 85 (827477d) and 86 (e169d36) filed two more rows of one term told two ways, both fixed by hand: d4cffba (MED: the /config Sundial day fields' screen-reader labels said "enemies" where the help and the Notoriety fields say grunts) and bdf72e9 (the /play Combat banner said Engage "rolls to attack" where the home page says it starts an engagement). Each pins its own phrase; nothing compares two pages. Score held at 4.0.
 - re-evidence (expand pass 57): critique passes 88 and 89 filed four more rows of one thing said two ways, each fixed by hand: 4766dcb ("Start a run" and "Resume saved run" on every page), e94ce29 (grunts and numbered deck presets in the /config changes list), fed399a ("New runs use" on /config) and 3e549bc (the Training Ground named in the home How you grow lead).
 - re-evidence (expand pass 58): critique pass 91 (3a3957c) filed one more row of one term told two ways on one page, still pending: the /decisions intro writes "Engagements" and ruling 72 writes "engagements" and "Exchanges" (`packages/content/data/rulings.json:32`). Score held at 4.0.
-- last re-evidenced: 2026-12-27
+- re-evidence (expand pass 59): a620e4c fixed the pass 91 row by hand (the /decisions intro now writes "engagements" in lower case). Critique pass 93 (11febc1) filed 2 more rows where one page says a thing another page words differently, both pending: the Bot batch check's "middle half", which the /config proposals dropped, and the Reset check's "draft pool". Both sit in `[needs-user-call]` text, so they also feed "/decisions checks that stay true". Score held at 4.0.
+- last re-evidenced: 2026-12-29
 
 ### [ ] [score 4.0] What a player reads before round 1: a checked list of the rules a first round uses, each tied to the line that says it
 - proposed: 2026-11-18, expand pass 35
@@ -501,7 +504,8 @@
 - re-evidence (expand pass 56): 3 of the 13 commits since pass 55 are `test: pin` commits from hand-run mutation probes (audit passes 708-710): fe60340 (`progression/draft.ts`, 32 mutations, 9 alive, 5 equivalent), 44349ab (four engine files, 51 mutations, 6 alive, 2 equivalent) and d79bd7b (`tools/sim/src/skillOdds.ts`, 25 mutations, 15 alive, 1 equivalent). Each commit body re-argues its equivalent survivors in prose again; a ledger would keep them. Score held at 6.5.
 - re-evidence (expand pass 57): 7 of the 20 commits since pass 56 came from hand-run mutation probes (audit passes 718-720 and 727-730), each in a module no pass had mutated: cba6ffd (Run Theater frames), c715826 (playtest report), 318b231 (sim run curves), 71c8913 (rules as played), 8640217 (playtest kit), 96a575d (`decisions.ts`, 32 real of 72 mutants alive) and 2710643, where a survivor exposed a real bug: `proposalProblems` accepted inherited names such as `clock.toString` as config keys. Every pass again argued its equivalent survivors in prose.
 - re-evidence (expand pass 58): 9 of the 20 commits since pass 57 are `test: pin` commits from hand-run mutation probes, now reaching content schemas and the sim CLI: 1bd6465 (six /play helpers), 9644b44 (`tools/sim/src/cli`), 642e741 (content schema card, ruling, upgrade and id checks), 88c95c9 (phase bar and banner), 76deccf (card and Skill effects), c8c7cd9, 66970a9, c473808 and 3215c83 (tile, game config, defense and upgrade, and enemy schemas). Each commit body re-argues its equivalent survivors by hand; a ledger would hold them once.
-- last re-evidenced: 2026-12-27
+- re-evidence (expand pass 59): 11 of the 20 commits since pass 58 are `test: pin` commits from hand-run mutation probes, and the sweep has reached content schemas, rule text and React components: 1b4b28c (proposal schema), 68ec3c5 (card and Skill schema), ac181a2 (config meta schema), d693c7e and c72342e (rule text, the second past line 260), 5345aac (ConfigChanges), e6552ca (web logic edges), f8a31c6 (sound pitch, volume and fade), e6a0018 (run summary), e67463d (Players panel) and cf99b10 (Hand and Combat option buttons). Each commit body again argues its equivalent survivors in prose. Score held at 6.5.
+- last re-evidenced: 2026-12-29
 
 ### [ ] [score 2.5] /decisions readings in one checked shape: a short question, a one-line ruling for decided rows, grouped by date
 - proposed: 2026-12-09, expand pass 47
@@ -519,7 +523,8 @@
 - re-evidence (expand pass 48): two of the three scope items shipped through `/iterate`, from critique pass 73 rows: 3d29692 groups "Decided recently" under one subheading per decision date (`recentDecisionGroups`, `docs/DECISIONS.md` regenerated), and c63d607 leads each decided item with a one-line ruling from the new Zod-validated `packages/content/data/rulings.json`, the question on a line below. What is left is the content test over every row (ruling present and capped for decided rows, rule tags from the written-rules sections only, one term per concept). Score lowered from 4.0 to 2.5: the remaining item is one test and fits `/iterate`, or folds into "One word per game term across pages" if that is promoted.
 - re-evidence (expand pass 50): critique pass 78 (b410b5e) filed two more readings rows, both fixed by hand in `OPEN-QUESTIONS.md`: 2abf86a (MED: readings 63, 64 and 70 proposed "every N rounds" and "within N hexes" with no value; it added a shape check barring placeholder N in open readings) and f7d1e41 (reading 70 said "the nearest grunt" and "a Base tile hex" where rule 10.5 and /config name the grunt nearest the base). The term half of the scope (one term per concept, checked over every row) is still open. Score held at 2.5.
 - re-evidence (expand pass 58): critique pass 90 (8297f8d) filed rows on the rulings /decisions shows, and 6 of the 20 commits since pass 57 fixed them by hand in `packages/content/data/rulings.json` or the proposal lines: 29bda3b and 33676f9 (ruling 72 body), fa99a1b (ruling 74 one answer), e71b5b5 (rulings 65 and 69 cite the written-rules section), ea69198 (rulings 69 and 74 headings name the option), dfe64fc (Apply lines "to every N rounds"). Critique pass 91 (3a3957c) filed 2 more LOW rows of this shape, still pending: reading 61 says "(not in the written rules)" then cites 3.4, and ruling 72 cases "engagements" differently from the intro. A ruling-row check (citation present only when the written rules cover the case, one casing per term) would have caught both.
-- last re-evidenced: 2026-12-27
+- re-evidence (expand pass 59): 3 of the 20 commits since pass 58 fixed /decisions readings by hand, each with its own phrase test in `decisions.test.ts`: 18108a0 (reading 61 says what rule 3.4 covers), bd47ead (readings 70 and 67, "spills" and "dead") and a620e4c (intro case). Critique pass 93 (11febc1) filed 3 more LOW readings rows of this shape, still pending: reading 9's heading "Skill capacity." asks nothing, reading 78 opens with "Spec v2 levels the Build card", and reading 56 joins a statement and a question with a semicolon. A shape test over every row (heading is a question, no semicolon join) would have caught the first and last. Score held at 2.5.
+- last re-evidenced: 2026-12-29
 
 ## Considered (below threshold)
 
