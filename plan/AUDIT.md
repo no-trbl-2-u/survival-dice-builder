@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-29 (pass 775, cloud tick)
+
+Pass 774 made reading 9's heading on /decisions ask "How many Skills can a player hold?" (b80983d). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 6 commits and about 18 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 5 commits ago. Critique Pending holds two LOW rows from pass 93. The reading 78 row wins as the older queued 2.7 row (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 78 on /decisions opened with "Spec v2 levels the Build card", an internal document name and "levels" as a verb. It now opens "In the written rules each Build card has a level, and every Build card is Build I". decisions.test.ts pins the opening and bans "Spec v2" in it; DecisionsPage.test.tsx follows; docs/DECISIONS.md is regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: reading 78 opens with "Spec v2 levels the Build card"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #829
+
+### [ ] [2.7] external-critique: reading 56 joins a statement and a question with a semicolon
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: next tick
+
+### [ ] [2.4] links: the tiles check prints the /tiles URL as plain text
+- category: links
+- impact: 3
+- ease: 8
+- next: queued (same fix shape as #827: name the Tiles page and link it)
+
 # Site audit — 2026-12-29 (pass 774, cloud tick)
 
 Pass 773 linked the Play page and dropped the URL and "the felt" from the real-phone check on /decisions (a47458c). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 5 commits and about 18 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 4 commits ago. Critique Pending holds three LOW rows from pass 93. The reading 9 row wins as the first queued 2.7 row (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 9's heading on /decisions was the fragment "Skill capacity." while every other heading asks the question or states the problem. It now asks "How many Skills can a player hold?" decisions.test.ts pins the question; docs/DECISIONS.md is regenerated.

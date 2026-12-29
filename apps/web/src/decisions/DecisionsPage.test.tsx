@@ -206,7 +206,7 @@ describe('DecisionsPage', () => {
     )
     expect(row59).not.toMatch(/\bthe flag\b/i)
     const row78 = container.querySelector('[data-question="78"] h3')?.textContent ?? ''
-    expect(row78).toContain('Spec v2 levels the Build card, and')
+    expect(row78).toContain('In the written rules each Build card has a level, and')
     expect(row78).not.toMatch(/ruling \d/)
   })
 

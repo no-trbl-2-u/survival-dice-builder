@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 78 opens with "Spec v2 levels the Build card"
-- pass: 93 (commit cf99b10)
-- viewport: desktop
-- category: voice
-- observation: "Spec v2" is an internal document name; the rest of the site says "the written rules". "levels" is used as a verb.
-- evidence: "78. Spec v2 levels the Build card, and every Build card is Build I ..." (`OPEN-QUESTIONS.md:93`).
-- suggested fix: "In the written rules each Build card has a level, and every Build card is Build I ..." Regenerate docs/DECISIONS.md.
-- source: web-fetch
-
 ### [LOW] /decisions — reading 56 joins a statement and a question with a semicolon
 - pass: 93 (commit cf99b10)
 - viewport: desktop
@@ -28,6 +19,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /decisions — reading 78 opens with "Spec v2 levels the Build card"
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: voice
+- observation: "Spec v2" is an internal document name; the rest of the site says "the written rules". "levels" is used as a verb.
+- evidence: "78. Spec v2 levels the Build card, and every Build card is Build I ..." (`OPEN-QUESTIONS.md:93`).
+- suggested fix: "In the written rules each Build card has a level, and every Build card is Build I ..." Regenerate docs/DECISIONS.md.
+- source: web-fetch
+- issue: #829
+- shipped: this commit (audit pass 775)
 
 ### [x] [LOW] /decisions — reading 9's heading "Skill capacity." asks nothing
 - pass: 93 (commit cf99b10)

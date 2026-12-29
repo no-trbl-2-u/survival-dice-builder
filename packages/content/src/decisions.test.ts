@@ -346,6 +346,17 @@ describe('decisions', () => {
     expect(question).toContain('no starter card ever leaves the deck')
   })
 
+  it('row 78 opens with the written rules, not "Spec v2 levels" (critique pass 93)', () => {
+    const { question } = parseQuestions(questionsMd).find((r) => r.number === 78)!
+    expect(
+      question.startsWith(
+        'In the written rules each Build card has a level, and every Build card is Build I',
+      ),
+    ).toBe(true)
+    expect(question).not.toContain('Spec v2')
+    expect(question).not.toMatch(/\blevels the\b/)
+  })
+
   it('row 9 asks how many Skills a player can hold (critique pass 93)', () => {
     const { question } = parseQuestions(questionsMd).find((r) => r.number === 9)!
     expect(question).toBe('How many Skills can a player hold?')
