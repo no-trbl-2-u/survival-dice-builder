@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-29 (pass 778, cloud tick)
+
+Pass 777 named and linked the Tile sheet in the tiles check on /decisions (792e564). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 9 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 8 commits and about 9 hours ago. Critique Pending is empty, so the queued links row wins (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). The Designer reviews check on /decisions named pages by path ("the tile layouts at /tiles", "listed at /decisions") on the very page it points to. It now reads "the tile layouts on the Tile sheet, ... Every open reading and check is listed on this page." Inline already links "Tile sheet" to /tiles. decisions.test.ts pins the sentence and bans a route path in it; docs/DECISIONS.md is regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] links: the Designer reviews check says "at /tiles" and "at /decisions" by path
+- category: links
+- impact: 3
+- ease: 7
+- next: shipped this pass
+- issue: #832
+
+### [ ] [2.1] links: the Spec v2 design work check ends "Each is listed at /decisions" on /decisions
+- category: links
+- impact: 3
+- ease: 7
+- next: next tick (same fix shape: "Each is listed on this page")
+
 # Site audit — 2026-12-29 (pass 777, cloud tick)
 
 Pass 776 split reading 56's heading on /decisions into two sentences (9dd90ad). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 8 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 7 commits and about 20 hours ago. Critique Pending is empty, so the queued links row wins (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The tiles check on /decisions printed https://survival-dice-builder.pages.dev/tiles as plain text and joined two sentences with a semicolon. It now reads "Review the 9 tiles on the Tile sheet (2026-10-03). The Play page builds its map from them. A layout change goes in as a rule reading." Inline links every "Tile sheet" in /decisions text to /tiles, as it does the Play page. decisions.test.ts pins the sentence and bans a URL and the semicolon; Inline.test.tsx pins the link; docs/DECISIONS.md is regenerated.
@@ -17365,7 +17384,7 @@ outside the top 5 and is the core of that candidate.
 - [needs-user-call] **Reset /config once (2026-10-09).** Saved configs are not updated: a config saved before 2026-10-09 can still set Combat to Exchanges and a move cost of 2 next to an enemy. Choose Reset to the standard rules to get engagements and a move cost of 1. Old configs already send unkept Skills to the draft pool.
 - [resolved 2026-10-09, phase 23: (c)] **/play start panel Combat default (critique pass 6, 2026-10-07).** The start panel always starts on Engagements (673198c, the designer's playtest choice), while `combat.model` defaults to "exchange" and /config's setting only reaches `?seed=` runs. Following the saved config would make Exchanges the panel default; keeping Engagements means /config's choice is ignored there. Decide which: (a) keep Engagements as the panel default, (b) follow `combat.model`, or (c) make "engage" the config default and follow it. The hints and plain option names shipped (issue #41).
 - [needs-user-call] **Local `.env` keys.** Add `DEPLOY_PROVIDER=cloudflare-pages` and `CF_PAGES_PROJECT=survival-dice-builder` to `.env` (both are also defaulted in `scripts/deploy-check.mjs`, so this is optional). Optional: `NOTIFY_NTFY_TOPIC` for the pager before any unattended run.
-- [needs-user-call] **Designer reviews (never blocking):** the tile layouts at /tiles, the bot batch results, the glance check and the playtest sessions. The game keeps being built around them. Every open reading and check is listed at /decisions.
+- [needs-user-call] **Designer reviews (never blocking):** the tile layouts on the Tile sheet, the bot batch results, the glance check and the playtest sessions. The game keeps being built around them. Every open reading and check is listed on this page.
 - [needs-user-call] **Review the 9 tiles** on the Tile sheet (2026-10-03). The Play page builds its map from them. A layout change goes in as a rule reading.
 - [needs-user-call] **Bot batch results (2026-10-03).** 200 bot runs on the default rules. Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9, and no run reached level 5. That is inside the expected range, so nothing is filed against the rules. Read the bot batch report when convenient.
 - [needs-user-call] **Art direction glance check (2026-10-03).** Show the Play page to 2 people: can each name card orientation, enemy type and health at a glance? Record the answers in the art guide. Not blocking.
