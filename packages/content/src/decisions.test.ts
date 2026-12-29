@@ -160,6 +160,16 @@ describe('decisions', () => {
     )
   })
 
+  it('names the Reset button in the Reset check, with no bracketed aside', () => {
+    const check = parseUserCalls(fs.readFileSync(new URL('plan/AUDIT.md', root), 'utf-8')).find(
+      (c) => c.title === 'Reset /config once (2026-10-09).',
+    )
+    expect(check?.body).toContain(
+      'Choose Reset to the standard rules to get engagements and a move cost of 1. Old configs already send unkept Skills to the draft pool.',
+    )
+    expect(check?.body).not.toMatch(/\(|applies to old configs anyway/)
+  })
+
   it('reads the rule-reading rows a check cites', () => {
     expect(
       citedRows('the new tiles (row 57), Build levels (rows 30, 49), Skills (rows 9, 46 and 50)'),

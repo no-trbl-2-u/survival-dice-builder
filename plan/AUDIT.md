@@ -5,6 +5,43 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-29 (pass 772, cloud tick)
+
+Pass 771 said the bot batch check on /decisions in plain sentences (f3e546f). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 3 commits and about 15 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 2 commits ago. Critique Pending holds five LOW rows from pass 93. The Reset check row wins the tie with the real-phone row as the older queued row (impact 4, ease 9: 3.6). The Reset check on /decisions said "Reset picks up engagements and a cost of 1. (The draft pool applies to old configs anyway.)" The button is named "Reset to the standard rules", and the aside did not say what "applies anyway" means. The check now reads "Choose Reset to the standard rules to get engagements and a move cost of 1. Old configs already send unkept Skills to the draft pool." decisions.test.ts pins the new sentence and bans the bracketed aside; docs/DECISIONS.md is regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] external-critique: the Reset check's aside uses "draft pool" and misnames the button
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: shipped this pass
+- issue: #826
+
+### [ ] [3.6] external-critique: the real-phone check prints the /play URL and says "the felt"
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: next tick
+
+### [ ] [2.7] external-critique: reading 9's heading "Skill capacity." asks nothing
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: queued
+
+### [ ] [2.7] external-critique: reading 78 opens with "Spec v2 levels the Build card"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: queued
+
+### [ ] [2.7] external-critique: reading 56 joins a statement and a question with a semicolon
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: queued
+
 # Site audit — 2026-12-29 (pass 771, cloud tick)
 
 Pass 770 pinned the Hand play, discard and Combat option buttons that survive mutation (cf99b10). Critique pass 93 (11febc1) and expand pass 59 (8be4699) ran since. No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 2 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran last commit. Critique Pending holds pass 93's six rows: one MED and five LOW. The MED row wins (impact 5, ease 9: 4.5, x1.5 for the external-critique MED bias: 6.8). The Bot batch check on /decisions said "band 8-14, top edge", "middle half" and "first wave", terms no page defines, while /config's proposals already use plain sentences. The check now reads "Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9, and no run reached level 5." The two balance checks that also said "middle half" or "the 8-14 band" say how many runs end where. decisions.test.ts bans the four terms in every public check and pins the new sentence; docs/DECISIONS.md is regenerated.
@@ -17194,7 +17231,7 @@ outside the top 5 and is the core of that candidate.
 - [needs-user-call] **Write the Event Calendar experiment (2026-10-11).** The designer's planned experiment for more consistent runs; it may replace the spawn cadence (Spec v2 ruling 14) and the gathering-node rule (ruling 9).
 - [needs-user-call] **Replace `GH_TOKEN` and add `GH_REPO` to the main checkout's `.env` (2026-10-09).** GitHub rejects the current token (401 Bad credentials), and `GH_REPO` is missing (`GH_REPO=no-trbl-2-u/survival-dice-builder`). Until then `/triage` and the phase mirror cannot run; the phase 23 and 24 mirror issues were never opened (ship commits f4ebbce and 09780d9). Worktrees now read the main checkout's `.env` (a9a44fe), so one fix covers every worktree.
 - [needs-user-call] **Try card drag on a real phone.** Open https://survival-dice-builder.pages.dev/play on a phone, start an engagement and drag a card up onto the felt; also swipe the hand sideways. The automated tests only emulate touch, so note anything odd.
-- [needs-user-call] **Reset /config once (2026-10-09).** Saved configs are not updated: a config saved before 2026-10-09 can still set Combat to Exchanges and a move cost of 2 next to an enemy. Reset picks up engagements and a cost of 1. (The draft pool applies to old configs anyway.)
+- [needs-user-call] **Reset /config once (2026-10-09).** Saved configs are not updated: a config saved before 2026-10-09 can still set Combat to Exchanges and a move cost of 2 next to an enemy. Choose Reset to the standard rules to get engagements and a move cost of 1. Old configs already send unkept Skills to the draft pool.
 - [resolved 2026-10-09, phase 23: (c)] **/play start panel Combat default (critique pass 6, 2026-10-07).** The start panel always starts on Engagements (673198c, the designer's playtest choice), while `combat.model` defaults to "exchange" and /config's setting only reaches `?seed=` runs. Following the saved config would make Exchanges the panel default; keeping Engagements means /config's choice is ignored there. Decide which: (a) keep Engagements as the panel default, (b) follow `combat.model`, or (c) make "engage" the config default and follow it. The hints and plain option names shipped (issue #41).
 - [needs-user-call] **Local `.env` keys.** Add `DEPLOY_PROVIDER=cloudflare-pages` and `CF_PAGES_PROJECT=survival-dice-builder` to `.env` (both are also defaulted in `scripts/deploy-check.mjs`, so this is optional). Optional: `NOTIFY_NTFY_TOPIC` for the pager before any unattended run.
 - [needs-user-call] **Designer reviews (never blocking):** the tile layouts at /tiles, the bot batch results, the glance check and the playtest sessions. The game keeps being built around them. Every open reading and check is listed at /decisions.

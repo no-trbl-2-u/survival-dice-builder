@@ -45,7 +45,9 @@
 - suggested fix: "Open the Play page on a phone, start an engagement and drag a card up onto the dice area. Then swipe the hand sideways." with "Play page" linked to /play.
 - source: web-fetch
 
-### [LOW] /decisions — the Reset check's aside uses "draft pool" and misnames the button
+## Done
+
+### [x] [LOW] /decisions — the Reset check's aside uses "draft pool" and misnames the button
 - pass: 93 (commit cf99b10)
 - viewport: desktop
 - category: comprehension
@@ -53,8 +55,8 @@
 - evidence: "Reset picks up engagements and a cost of 1. (The draft pool applies to old configs anyway.)" (`plan/AUDIT.md:17160`).
 - suggested fix: "Choose Reset to the standard rules to get engagements and a move cost of 1. Old configs already send unkept Skills to the draft pool."
 - source: web-fetch
-
-## Done
+- issue: #826
+- shipped: this commit (audit pass 772)
 
 ### [x] [MED] /decisions — the Bot batch check says "band", "top edge", "middle half" and "first wave"
 - pass: 93 (commit cf99b10)
