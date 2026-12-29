@@ -170,6 +170,16 @@ describe('decisions', () => {
     expect(check?.body).not.toMatch(/\(|applies to old configs anyway/)
   })
 
+  it('names the Play page and the dice area in the real-phone check, with no URL', () => {
+    const check = parseUserCalls(fs.readFileSync(new URL('plan/AUDIT.md', root), 'utf-8')).find(
+      (c) => c.title === 'Try card drag on a real phone.',
+    )
+    expect(check?.body).toContain(
+      'Open the Play page on a phone, start an engagement and drag a card up onto the dice area. Then swipe the hand sideways.',
+    )
+    expect(check?.body).not.toMatch(/https?:|\bfelt\b|;/)
+  })
+
   it('reads the rule-reading rows a check cites', () => {
     expect(
       citedRows('the new tiles (row 57), Build levels (rows 30, 49), Skills (rows 9, 46 and 50)'),

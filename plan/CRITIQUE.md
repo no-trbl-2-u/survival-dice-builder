@@ -36,7 +36,9 @@
 - suggested fix: Split into two sentences: "Enemies prefer a Barricade, a Tower or the base. How much nearer must a player be to draw an enemy instead?"
 - source: web-fetch
 
-### [LOW] /decisions — the real-phone check prints the full /play URL and says "the felt"
+## Done
+
+### [x] [LOW] /decisions — the real-phone check prints the full /play URL and says "the felt"
 - pass: 93 (commit cf99b10)
 - viewport: desktop
 - category: navigation
@@ -44,8 +46,8 @@
 - evidence: "Open https://survival-dice-builder.pages.dev/play on a phone, start an engagement and drag a card up onto the felt; also swipe the hand sideways." (`plan/AUDIT.md:17159`).
 - suggested fix: "Open the Play page on a phone, start an engagement and drag a card up onto the dice area. Then swipe the hand sideways." with "Play page" linked to /play.
 - source: web-fetch
-
-## Done
+- issue: #827
+- shipped: this commit (audit pass 773)
 
 ### [x] [LOW] /decisions — the Reset check's aside uses "draft pool" and misnames the button
 - pass: 93 (commit cf99b10)
@@ -56,7 +58,7 @@
 - suggested fix: "Choose Reset to the standard rules to get engagements and a move cost of 1. Old configs already send unkept Skills to the draft pool."
 - source: web-fetch
 - issue: #826
-- shipped: this commit (audit pass 772)
+- shipped: 0268964 (audit pass 772)
 
 ### [x] [MED] /decisions — the Bot batch check says "band", "top edge", "middle half" and "first wave"
 - pass: 93 (commit cf99b10)

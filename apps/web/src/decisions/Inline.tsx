@@ -54,10 +54,32 @@ function rowRefs(text: string, rows: ReadonlySet<number>, key: number): ReactNod
   })
 }
 
+/** A site page named in plain text ("the Play page"), with the route it links to. */
+const PAGE_REF = /(\bPlay page\b)/
+const PAGE_ROUTES: Readonly<Record<string, string>> = { 'Play page': '/play' }
+
+/**
+ * Links each site page named in plain text ("Play page") to its route, so a check names the
+ * page as the nav does and a visitor can open it; the rest stays text.
+ */
+function pageRefs(text: string, key: number): (string | ReactNode)[] {
+  return text.split(PAGE_REF).map((part, i) => {
+    const route = PAGE_ROUTES[part]
+    return route ? (
+      <a key={`${key}-p${i}`} href={route}>
+        {part}
+      </a>
+    ) : (
+      part
+    )
+  })
+}
+
 /**
  * Renders the inline markdown the plan files use: **bold** and `code`. Everything else is text.
  * A `code` span that names a repository document links to it on GitHub. With `rows`, each
- * "row N" links to that reading (see `rowRefs`).
+ * "row N" links to that reading (see `rowRefs`). A named site page ("Play page") links to its
+ * route (see `pageRefs`).
  *
  * @param text - one cell or line of markdown.
  * @param rows - the row numbers that have a reading on the page.
@@ -70,7 +92,9 @@ export function Inline({ text, rows }: Readonly<{ text: string; rows?: ReadonlyS
       const code = part.slice(1, -1)
       return REPO_FILE.test(code) ? <RepoFile key={i} path={code} /> : <code key={i}>{code}</code>
     }
-    return rows ? rowRefs(part, rows, i) : part
+    return pageRefs(part, i).flatMap((bit, j) =>
+      typeof bit === 'string' && rows ? rowRefs(bit, rows, i * 1000 + j) : [bit],
+    )
   })
   return <>{parts}</>
 }

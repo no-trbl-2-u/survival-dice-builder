@@ -32,6 +32,16 @@ describe('Inline', () => {
     expect(el.querySelector('a')).toBeNull()
   })
 
+  it('links the Play page by name, alongside row links', () => {
+    const el = line('Open the Play page on a phone; see row 7.', new Set([7]))
+    expect(el.textContent).toBe('Open the Play page on a phone; see row 7.')
+    expect(links(el)).toEqual([
+      ['Play page', '/play'],
+      ['row 7', '#q-7'],
+    ])
+    expect(links(line('Show the Play page to 2 people.'))).toEqual([['Play page', '/play']])
+  })
+
   it('leaves an empty marker as text', () => {
     expect(line('a **** b').textContent).toBe('a **** b')
     expect(line('a ** b').querySelector('strong')).toBeNull()
