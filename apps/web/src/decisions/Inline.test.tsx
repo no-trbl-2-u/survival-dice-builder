@@ -42,6 +42,12 @@ describe('Inline', () => {
     expect(links(line('Show the Play page to 2 people.'))).toEqual([['Play page', '/play']])
   })
 
+  it('links the Tile sheet by name', () => {
+    const el = line('Review the 9 tiles on the Tile sheet.')
+    expect(el.textContent).toBe('Review the 9 tiles on the Tile sheet.')
+    expect(links(el)).toEqual([['Tile sheet', '/tiles']])
+  })
+
   it('leaves an empty marker as text', () => {
     expect(line('a **** b').textContent).toBe('a **** b')
     expect(line('a ** b').querySelector('strong')).toBeNull()

@@ -180,6 +180,16 @@ describe('decisions', () => {
     expect(check?.body).not.toMatch(/https?:|\bfelt\b|;/)
   })
 
+  it('names the Tile sheet in the tiles check, with no URL', () => {
+    const check = parseUserCalls(fs.readFileSync(new URL('plan/AUDIT.md', root), 'utf-8')).find(
+      (c) => c.title === 'Review the 9 tiles',
+    )
+    expect(check?.body).toContain(
+      'on the Tile sheet (2026-10-03). The Play page builds its map from them.',
+    )
+    expect(check?.body).not.toMatch(/https?:|;/)
+  })
+
   it('reads the rule-reading rows a check cites', () => {
     expect(
       citedRows('the new tiles (row 57), Build levels (rows 30, 49), Skills (rows 9, 46 and 50)'),

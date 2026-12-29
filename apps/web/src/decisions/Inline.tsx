@@ -54,12 +54,15 @@ function rowRefs(text: string, rows: ReadonlySet<number>, key: number): ReactNod
   })
 }
 
-/** A site page named in plain text ("the Play page"), with the route it links to. */
-const PAGE_REF = /(\bPlay page\b)/
-const PAGE_ROUTES: Readonly<Record<string, string>> = { 'Play page': '/play' }
+/** A site page named in plain text ("the Play page", "the Tile sheet"), with the route it links to. */
+const PAGE_REF = /(\bPlay page\b|\bTile sheet\b)/
+const PAGE_ROUTES: Readonly<Record<string, string>> = {
+  'Play page': '/play',
+  'Tile sheet': '/tiles',
+}
 
 /**
- * Links each site page named in plain text ("Play page") to its route, so a check names the
+ * Links each site page named in plain text ("Play page", "Tile sheet") to its route, so a check names the
  * page as the nav does and a visitor can open it; the rest stays text.
  */
 function pageRefs(text: string, key: number): (string | ReactNode)[] {
