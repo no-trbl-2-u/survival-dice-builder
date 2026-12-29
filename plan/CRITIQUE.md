@@ -1,13 +1,67 @@
 # Critique log
 
-> Last pass: 2026-12-28 at commit cf99b10
-> Pass count: 93
+> Last pass: 2026-12-29 at commit 3bf8248
+> Pass count: 94
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /config — six help texts still join two statements with a semicolon
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: voice
+- observation: Earlier passes split the semicolons in the shared rule lines and in the Skills draft, base-upgrade and Build levels lines. Six /config help texts still join two statements with "; ". The threat-dice help has three of them and runs to about 130 words, and a screen reader reads all of it each time the select gets focus.
+- evidence: `packages/content/data/config.meta.json:192` "An Event Calendar replaces only \"Spawn ramp every\"; \"New tile waits\", ... still apply."; `:197` "Not used while an Event Calendar is on; the calendar's own settings set how spawns grow."; `:210` "(1 for 1-2 players, 2 for 3-4, 3 for 5-6); ..."; `:225` "... Feast and Blood Moon; each lap adds 1 ...; each new rung gives a Respite."; `:280` "... at each elite spawn node; with no Raid, no spawn node or elite spawn node spawns)"; `:553` "Only breaks ties between equally near targets, top to bottom; see Player pull distance."
+- suggested fix: Split each "; " into two sentences. Extend the existing no-semicolon test to every `config.meta.json` help string.
+- source: web-fetch
+
+### [LOW] /config — the Map tiles help names the Tile sheet without a link and joins two statements with a semicolon
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: navigation
+- observation: The Map tiles section help says the tiles are "the ones on the Tile sheet", but the name is plain text. Other pages link the pages they name.
+- evidence: `packages/content/data/config.meta.json:389` "The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here." Rendered as plain text at `apps/web/src/config/ConfigPage.tsx:290-293`.
+- suggested fix: Write "The tiles and their counts are on the Tile sheet. They are fixed in this build and have no field here." and link "Tile sheet" to /tiles.
+- source: web-fetch
+
+### [LOW] /config — Fewest and Most players both end with the fragment "With these values: For 1 to 4 players."
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: voice
+- observation: Both Players fields show the same summary line. It has no verb, and under Most players it repeats the help just before it, which already says the written rules are for 1 to 4. Not covered by the pass-fixed Experience/Knockout/Base/Spawn rows.
+- evidence: `packages/content/src/ruleText.ts:1788` `if (group === 'players') return \`For ${playersText(config)}.\``.
+- suggested fix: Write a full sentence ("A new run has 1 to 4 players.") and show it on one field only, as done for the Experience and Knockout fields.
+- source: web-fetch
+
+### [LOW] /config — the Survive to rounds help asks for commas, but its summary line lists the milestones with semicolons
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: comprehension
+- observation: The help tells the reader to separate round numbers with commas. The "With these values" line right after it joins the milestones with semicolons, so a first-time reader may think semicolons are the separator to type.
+- evidence: `packages/content/data/config.meta.json:402-403` "Round numbers that each give a milestone, separated by commas."; `packages/content/src/ruleText.ts:1802` `labels.join('; ')` renders "Survive to round 5; Survive to round 10; Survive to round 15."
+- suggested fix: Join the labels with the site's list helper ("Survive to round 5, Survive to round 10 and Survive to round 15.").
+- source: web-fetch
+
+### [LOW] /tiles — the Base tile caption still says "All 7 hexes" twice in a row
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: a11y
+- observation: The pass-91 fix (Done row "the Base tile says all 7 hexes are the base, then lists the same line 7 times") put the list in one row, but the summary line above it stayed. Broken Village now reads two lines that start the same way and say the same thing.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:64` "All ${tile.hexes.length} hexes are the base", then `:140-141` "All {tile.hexes.length} hexes:" + sharedHexLabel -> "All 7 hexes: Plains, base".
+- suggested fix: When `sharedHexLabel` is not null, leave out the `tileSummary` line and keep only "All 7 hexes: Plains, base".
+- source: web-fetch
+
+### [LOW] /credits — Font and Software roles mix noun labels, a verb phrase and the typesetting term "display"
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: voice
+- observation: The bracketed roles are written three ways: noun labels ("page interface"), a verb phrase ("checks rules data and saved configs"), and "display", a typesetting term a player may not read as "headings".
+- evidence: `apps/web/src/credits/credits.ts:114` 'page interface', `:121` '3D dice', `:128` 'checks rules data and saved configs'; `ASSETS.md:72` "| Alfa Slab One | display |".
+- suggested fix: Use one noun form for every role: "Alfa Slab One (headings)", "Bitter (body text and numbers)", "Zod (rules data and saved config checks)".
+- source: web-fetch
 
 ## Done
 
