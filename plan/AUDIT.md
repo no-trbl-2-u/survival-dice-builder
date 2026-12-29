@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-29 (pass 779, cloud tick)
+
+Pass 778 named the Tile sheet and this page in the Designer reviews check on /decisions (e556069). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 10 commits and about 23.7 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran today. Critique Pending is empty, so the queued links row wins (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). The Spec v2 design work check on /decisions ended "Each is listed at /decisions" on the very page it points to. It now ends "Each is listed on this page." decisions.test.ts pins the sentence and bans a route path in it; docs/DECISIONS.md is regenerated. No queued row is left from this run of /decisions path fixes.
+
+## Top 5 findings (scored)
+
+### [x] [2.1] links: the Spec v2 design work check says "listed at /decisions" on /decisions
+- category: links
+- impact: 3
+- ease: 7
+- next: shipped this pass
+- issue: #833
+
 # Site audit — 2026-12-29 (pass 778, cloud tick)
 
 Pass 777 named and linked the Tile sheet in the tiles check on /decisions (792e564). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 9 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 8 commits and about 9 hours ago. Critique Pending is empty, so the queued links row wins (impact 3, ease 7: 2.1; below 3.0, but expand's window is shut). The Designer reviews check on /decisions named pages by path ("the tile layouts at /tiles", "listed at /decisions") on the very page it points to. It now reads "the tile layouts on the Tile sheet, ... Every open reading and check is listed on this page." Inline already links "Tile sheet" to /tiles. decisions.test.ts pins the sentence and bans a route path in it; docs/DECISIONS.md is regenerated.
@@ -18,11 +31,11 @@ Pass 777 named and linked the Tile sheet in the tiles check on /decisions (792e5
 - next: shipped this pass
 - issue: #832
 
-### [ ] [2.1] links: the Spec v2 design work check ends "Each is listed at /decisions" on /decisions
+### [x] [2.1] links: the Spec v2 design work check ends "Each is listed at /decisions" on /decisions
 - category: links
 - impact: 3
 - ease: 7
-- next: next tick (same fix shape: "Each is listed on this page")
+- next: shipped in pass 779
 
 # Site audit — 2026-12-29 (pass 777, cloud tick)
 
@@ -17390,7 +17403,7 @@ outside the top 5 and is the core of that candidate.
 - [needs-user-call] **Art direction glance check (2026-10-03).** Show the Play page to 2 people: can each name card orientation, enemy type and health at a glance? Record the answers in the art guide. Not blocking.
 - [needs-user-call] [ops] **Source of truth sync.** `spec/README.md` says the canonical spec is the Claude design doc (tabs "Spec v1 — Rules", "Build brief", "Build plan"). The loop treats `spec/` in this repo as authoritative; re-export to `spec/` when the doc changes.
 - [needs-user-call] **Visual polish feel check (2026-10-03).** On a mid-range laptop, open /play, turn on "3D dice" and play a few engagements. Check that the frame rate feels smooth (about 17 ms per frame in automated tests) and that the sounds are pleasant at their low volume. Recorded sounds (free Kenney packs) can replace them later if wanted. Not blocking.
-- [needs-user-call] **Spec v2 design work (2026-10-04).** The core loop is settled and in the written rules. Still to design: the new tiles (row 57), knockout values (row 55), the elite structure-damage rule (row 7), per-card heal targets (row 12), the real Skills with upgraded tiers (rows 9, 46, 50), Build versus Repair levels (rows 30, 49), the milestone set (row 4), and later scenarios (row 58). The experience curve waits on the experiments report (row 17). Each is listed at /decisions.
+- [needs-user-call] **Spec v2 design work (2026-10-04).** The core loop is settled and in the written rules. Still to design: the new tiles (row 57), knockout values (row 55), the elite structure-damage rule (row 7), per-card heal targets (row 12), the real Skills with upgraded tiers (rows 9, 46, 50), Build versus Repair levels (rows 30, 49), the milestone set (row 4), and later scenarios (row 58). The experience curve waits on the experiments report (row 17). Each is listed on this page.
 - [needs-user-call] **Interim balance (2026-10-04).** Under that day's first rule set the 200-run bot batch ended at a median of round 5 (half the runs ended between round 4 and 6), against round 14 before. 199 of 200 runs ended when the player fell: the bot walked onto new tiles, and their enemies appeared around it at the next Combat. The next rule set replaced the run end at 0 health with knockout and changed spawning and targeting. Not blocking.
 - [needs-user-call] **Balance under core loop v2 (2026-10-04).** With no wave track, every node spawning at every Combat, structure-first targeting and knockout, the 200-run bot batch ends at a median of round 6 (half the runs end between round 6 and 8, and every run between round 5 and 12), against the expected range of round 8 to 14. All 200 runs end when the base falls; median level 2; 57 runs buy 3 upgrades, 35 defeat an elite, 22 survive to round 10. The bot is weak (it builds few defenses and never defends the base on purpose), so this is a floor, not a verdict. **Experiments (2026-10-05):** the default batch is unchanged (median 6), Gather off a node for 1 (row 67) alone gives median 9, and the combined proposed set gives median 8 (half the runs end in round 8 or 9). Not blocking.
 - [needs-user-call] **Structural v2 questions (2026-10-05).** Rule readings 63-70 record issues no card, Skill, elite or structure can fix: no clock (63), map-state difficulty (64), exchange count coupled to deck size (65), the explorer pinned by same-round spawns (66), the fixed material budget (67), co-op pressure (68), the Base tile as a safe firing position (69), and table upkeep (70). Each has a proposed reading as an option on /config (all off by default), measured by the bot: the experiments report recommends turning on 63, 65, 66 and 67, keeping 68 off and playtesting 64, 69 and 70. **The designer decides each row** (set the option on /config to try it, then mark the row decided). Not blocking.

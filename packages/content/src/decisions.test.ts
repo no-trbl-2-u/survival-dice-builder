@@ -199,6 +199,14 @@ describe('decisions', () => {
     expect(check?.body).not.toMatch(/(^|\s)\/[a-z]/)
   })
 
+  it('names this page in the Spec v2 design work check, with no route path', () => {
+    const check = parseUserCalls(fs.readFileSync(new URL('plan/AUDIT.md', root), 'utf-8')).find(
+      (c) => c.title === 'Spec v2 design work (2026-10-04).',
+    )
+    expect(check?.body).toContain('Each is listed on this page.')
+    expect(check?.body).not.toMatch(/(^|\s)\/[a-z]/)
+  })
+
   it('reads the rule-reading rows a check cites', () => {
     expect(
       citedRows('the new tiles (row 57), Build levels (rows 30, 49), Skills (rows 9, 46 and 50)'),
