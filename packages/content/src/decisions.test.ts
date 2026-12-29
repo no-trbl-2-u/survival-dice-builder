@@ -147,7 +147,17 @@ describe('decisions', () => {
       const text = `${c.title} ${c.body}`
       expect(text).not.toMatch(/`|\.(md|ts|json|svg)\b|\bphase \d|\/(jot|oversight)\b|pnpm/i)
       expect(text).not.toMatch(/proposed tiles|best before/i)
+      expect(text, c.title).not.toMatch(/middle half|top edge|first wave|\bband\b/i)
     }
+  })
+
+  it('says the bot batch check in plain sentences', () => {
+    const check = parseUserCalls(fs.readFileSync(new URL('plan/AUDIT.md', root), 'utf-8')).find(
+      (c) => c.title === 'Bot batch results (2026-10-03).',
+    )
+    expect(check?.body).toContain(
+      'Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9',
+    )
   })
 
   it('reads the rule-reading rows a check cites', () => {

@@ -5,6 +5,43 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-29 (pass 771, cloud tick)
+
+Pass 770 pinned the Hand play, discard and Combat option buttons that survive mutation (cf99b10). Critique pass 93 (11febc1) and expand pass 59 (8be4699) ran since. No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 2 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran last commit. Critique Pending holds pass 93's six rows: one MED and five LOW. The MED row wins (impact 5, ease 9: 4.5, x1.5 for the external-critique MED bias: 6.8). The Bot batch check on /decisions said "band 8-14, top edge", "middle half" and "first wave", terms no page defines, while /config's proposals already use plain sentences. The check now reads "Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9, and no run reached level 5." The two balance checks that also said "middle half" or "the 8-14 band" say how many runs end where. decisions.test.ts bans the four terms in every public check and pins the new sentence; docs/DECISIONS.md is regenerated.
+
+## Top 5 findings (scored)
+
+### [x] [6.8] external-critique: the Bot batch check on /decisions says "band", "top edge", "middle half" and "first wave"
+- category: external-critique
+- impact: 5
+- ease: 9
+- next: shipped this pass
+- issue: #825
+
+### [ ] [3.6] external-critique: the Reset check's aside uses "draft pool" and misnames the button
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: next tick
+
+### [ ] [3.6] external-critique: the real-phone check prints the /play URL and says "the felt"
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: queued
+
+### [ ] [2.7] external-critique: reading 9's heading "Skill capacity." asks nothing
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: queued
+
+### [ ] [2.7] external-critique: reading 78 opens with "Spec v2 levels the Build card"
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: queued
+
 # Site audit — 2026-12-28 (pass 770, cloud tick)
 
 Pass 769 pinned the Players panel tracks, seats and Skills that survive mutation (e67463d). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 92 ran 10 commits and about 23 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 58 ran 19 commits and about 34 hours ago. Critique Pending is empty, and no audit row is open. This fresh pass mutated `apps/web/src/play/Hand.tsx`, the hand panel on /play, which no pass had mutated. Of 30 mutations run against the /play unit tests, 3 died and 27 survived. Three are equivalent. Nothing reads the `data-up` mark on the hand list, so dropping it changes nothing. No Combat option is legal while the top halves are up, so dropping the `up === 'bottom'` check changes nothing. No option action is legal with exchanges, so dropping the engage-model check changes nothing either. The other 24 are real, untested edges with no bug behind them. Nothing read the deck count or the "No cards in hand." line. Nothing checked which action each Play and Discard button sends, the bottom-half effects named on Play in Combat, or the card turning in Combat. The Combat v3 option buttons had no check: which card and option each one sends, their labels, and Engage as the primary. Neither did the region name, or that co-op shows the current player's hand. A Play button that discarded the card would pass (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). A new "edges that survive mutation" block in `Hand.test.tsx` pins each edge. All 24 die against that file alone.
@@ -17162,12 +17199,12 @@ outside the top 5 and is the core of that candidate.
 - [needs-user-call] **Local `.env` keys.** Add `DEPLOY_PROVIDER=cloudflare-pages` and `CF_PAGES_PROJECT=survival-dice-builder` to `.env` (both are also defaulted in `scripts/deploy-check.mjs`, so this is optional). Optional: `NOTIFY_NTFY_TOPIC` for the pager before any unattended run.
 - [needs-user-call] **Designer reviews (never blocking):** the tile layouts at /tiles, the bot batch results, the glance check and the playtest sessions. The game keeps being built around them. Every open reading and check is listed at /decisions.
 - [needs-user-call] **Review the 9 tiles** at https://survival-dice-builder.pages.dev/tiles (2026-10-03). The Play page builds its map from them; a layout change goes in as a rule reading.
-- [needs-user-call] **Bot batch results (2026-10-03).** 200 bot runs on the default rules: median end round 14 (band 8-14, top edge), middle half 10-17, no run before round 9 (first wave), 0 runs reached level 5. Inside the band, so nothing is filed against the rules; read the bot batch report when convenient.
+- [needs-user-call] **Bot batch results (2026-10-03).** 200 bot runs on the default rules. Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9, and no run reached level 5. That is inside the expected range, so nothing is filed against the rules. Read the bot batch report when convenient.
 - [needs-user-call] **Art direction glance check (2026-10-03).** Show the Play page to 2 people: can each name card orientation, enemy type and health at a glance? Record the answers in the art guide. Not blocking.
 - [needs-user-call] [ops] **Source of truth sync.** `spec/README.md` says the canonical spec is the Claude design doc (tabs "Spec v1 — Rules", "Build brief", "Build plan"). The loop treats `spec/` in this repo as authoritative; re-export to `spec/` when the doc changes.
 - [needs-user-call] **Visual polish feel check (2026-10-03).** On a mid-range laptop, open /play, turn on "3D dice" and play a few engagements. Check that the frame rate feels smooth (about 17 ms per frame in automated tests) and that the sounds are pleasant at their low volume. Recorded sounds (free Kenney packs) can replace them later if wanted. Not blocking.
 - [needs-user-call] **Spec v2 design work (2026-10-04).** The core loop is settled and in the written rules. Still to design: the new tiles (row 57), knockout values (row 55), the elite structure-damage rule (row 7), per-card heal targets (row 12), the real Skills with upgraded tiers (rows 9, 46, 50), Build versus Repair levels (rows 30, 49), the milestone set (row 4), and later scenarios (row 58). The experience curve waits on the experiments report (row 17). Each is listed at /decisions.
-- [needs-user-call] **Interim balance (2026-10-04).** Under that day's first rule set the 200-run bot batch ended at a median of round 5 (middle half 4-6), against round 14 before. 199 of 200 runs ended when the player fell: the bot walked onto new tiles, and their enemies appeared around it at the next Combat. The next rule set replaced the run end at 0 health with knockout and changed spawning and targeting. Not blocking.
-- [needs-user-call] **Balance under core loop v2 (2026-10-04).** With no wave track, every node spawning at every Combat, structure-first targeting and knockout, the 200-run bot batch ends at a median of round 6 (middle half 6-8, range 5-12), against the 8-14 band. All 200 runs end when the base falls; median level 2; 57 runs buy 3 upgrades, 35 defeat an elite, 22 survive to round 10. The bot is weak (it builds few defenses and never defends the base on purpose), so this is a floor, not a verdict. **Experiments (2026-10-05):** the default batch is unchanged (median 6), Gather off a node for 1 (row 67) alone gives median 9, and the combined proposed set gives median 8 (middle half 8-9). Not blocking.
+- [needs-user-call] **Interim balance (2026-10-04).** Under that day's first rule set the 200-run bot batch ended at a median of round 5 (half the runs ended between round 4 and 6), against round 14 before. 199 of 200 runs ended when the player fell: the bot walked onto new tiles, and their enemies appeared around it at the next Combat. The next rule set replaced the run end at 0 health with knockout and changed spawning and targeting. Not blocking.
+- [needs-user-call] **Balance under core loop v2 (2026-10-04).** With no wave track, every node spawning at every Combat, structure-first targeting and knockout, the 200-run bot batch ends at a median of round 6 (half the runs end between round 6 and 8, and every run between round 5 and 12), against the expected range of round 8 to 14. All 200 runs end when the base falls; median level 2; 57 runs buy 3 upgrades, 35 defeat an elite, 22 survive to round 10. The bot is weak (it builds few defenses and never defends the base on purpose), so this is a floor, not a verdict. **Experiments (2026-10-05):** the default batch is unchanged (median 6), Gather off a node for 1 (row 67) alone gives median 9, and the combined proposed set gives median 8 (half the runs end in round 8 or 9). Not blocking.
 - [needs-user-call] **Structural v2 questions (2026-10-05).** Rule readings 63-70 record issues no card, Skill, elite or structure can fix: no clock (63), map-state difficulty (64), exchange count coupled to deck size (65), the explorer pinned by same-round spawns (66), the fixed material budget (67), co-op pressure (68), the Base tile as a safe firing position (69), and table upkeep (70). Each has a proposed reading as an option on /config (all off by default), measured by the bot: the experiments report recommends turning on 63, 65, 66 and 67, keeping 68 off and playtesting 64, 69 and 70. **The designer decides each row** (set the option on /config to try it, then mark the row decided). Not blocking.
 - [needs-user-call] **Run the playtests (2026-10-03).** The kit is ready: a one-page script, a survey and a report template. Target: 5 solo runs and 3 co-op sessions; the script says how to file each run. The filled report feeds the scenarios decision (rules section 19). Only people can playtest.

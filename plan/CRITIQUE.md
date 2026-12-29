@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /decisions — the Bot batch check says "band", "top edge", "middle half" and "first wave"
-- pass: 93 (commit cf99b10)
-- viewport: desktop
-- category: voice
-- observation: The Bot batch check uses four terms no page defines. The /config proposals already dropped "middle half", so the site describes bot results two ways.
-- evidence: "median end round 14 (band 8-14, top edge), middle half 10-17, no run before round 9 (first wave)" (`plan/AUDIT.md:17165`, shown on /decisions).
-- suggested fix: "Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9." Regenerate docs/DECISIONS.md.
-- source: web-fetch
-
 ### [LOW] /decisions — reading 9's heading "Skill capacity." asks nothing
 - pass: 93 (commit cf99b10)
 - viewport: desktop
@@ -64,6 +55,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /decisions — the Bot batch check says "band", "top edge", "middle half" and "first wave"
+- pass: 93 (commit cf99b10)
+- viewport: desktop
+- category: voice
+- observation: The Bot batch check uses four terms no page defines. The /config proposals already dropped "middle half", so the site describes bot results two ways.
+- evidence: "median end round 14 (band 8-14, top edge), middle half 10-17, no run before round 9 (first wave)" (`plan/AUDIT.md:17165`, shown on /decisions).
+- suggested fix: "Half the runs end between round 10 and 17. The median is round 14, the top of the expected range (round 8 to 14). No run ends before round 9." Regenerate docs/DECISIONS.md.
+- source: web-fetch
+- issue: #825
+- shipped: this commit (audit pass 771)
 
 ### [x] [LOW] /decisions — readings 70 and 67 say an enemy "spills" and starter Gather cards go "dead"
 - pass: 92 (commit c72342e)
