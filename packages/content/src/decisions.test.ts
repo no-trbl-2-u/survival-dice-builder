@@ -346,6 +346,14 @@ describe('decisions', () => {
     expect(question).toContain('no starter card ever leaves the deck')
   })
 
+  it('row 56 splits its statement and question into two sentences (critique pass 93)', () => {
+    const { question } = parseQuestions(questionsMd).find((r) => r.number === 56)!
+    expect(question).toBe(
+      'Enemies prefer a Barricade, a Tower or the base. How much nearer must a player be to draw an enemy instead?',
+    )
+    expect(question).not.toContain(';')
+  })
+
   it('row 78 opens with the written rules, not "Spec v2 levels" (critique pass 93)', () => {
     const { question } = parseQuestions(questionsMd).find((r) => r.number === 78)!
     expect(

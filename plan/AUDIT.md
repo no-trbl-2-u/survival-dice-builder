@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-29 (pass 776, cloud tick)
+
+Pass 775 opened reading 78 on /decisions with the written rules, not "Spec v2 levels" (fdaaec5). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 7 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 6 commits and about 19 hours ago. Critique Pending holds one LOW row from pass 93, which wins (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 56's heading on /decisions joined a statement and a question with a semicolon. It now reads "Enemies prefer a Barricade, a Tower or the base. How much nearer must a player be to draw an enemy instead?" decisions.test.ts pins the two sentences and bans the semicolon; docs/DECISIONS.md is regenerated. Critique Pending is now empty.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: reading 56 joins a statement and a question with a semicolon
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #830
+
+### [ ] [2.4] links: the tiles check prints the /tiles URL as plain text
+- category: links
+- impact: 3
+- ease: 8
+- next: next tick (same fix shape as #827: name the Tiles page and link it)
+
 # Site audit — 2026-12-29 (pass 775, cloud tick)
 
 Pass 774 made reading 9's heading on /decisions ask "How many Skills can a player hold?" (b80983d). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 93 ran 6 commits and about 18 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 5 commits ago. Critique Pending holds two LOW rows from pass 93. The reading 78 row wins as the older queued 2.7 row (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). Reading 78 on /decisions opened with "Spec v2 levels the Build card", an internal document name and "levels" as a verb. It now opens "In the written rules each Build card has a level, and every Build card is Build I". decisions.test.ts pins the opening and bans "Spec v2" in it; DecisionsPage.test.tsx follows; docs/DECISIONS.md is regenerated.

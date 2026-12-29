@@ -42,7 +42,7 @@ Combat uses engagements by default. A reading marked "Exchanges only" changes no
 - Reading: The game makes the kept Skill replace one (rule 11.9). **Designer 2026-10-04:** see row 9 (Skill caps experiment and stronger versions of each Skill).
 - Setting: `rulings.fullBoardDraft` = `"swap"`
 
-### 56. Enemies prefer a Barricade, a Tower or the base; how much nearer must a player be to draw an enemy instead? (rule Core loop v2)
+### 56. Enemies prefer a Barricade, a Tower or the base. How much nearer must a player be to draw an enemy instead? (rule Core loop v2)
 
 - Status: proposed 2026-10-04 (engine: phase 21, shipped)
 - Reading: **2 or more hexes nearer** than the nearest Barricade, Tower or base: exactly 2 hexes nearer is enough, since a player comes first when targets tie (row 15). An enemy moves only toward its target, so a figure on the Base tile is never pulled (the base is always nearer).

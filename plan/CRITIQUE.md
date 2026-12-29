@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /decisions — reading 56 joins a statement and a question with a semicolon
+## Done
+
+### [x] [LOW] /decisions — reading 56 joins a statement and a question with a semicolon
 - pass: 93 (commit cf99b10)
 - viewport: desktop
 - category: voice
@@ -17,8 +19,8 @@
 - evidence: "56. Enemies prefer a Barricade, a Tower or the base; how much nearer must a player be to draw an enemy instead?" (`OPEN-QUESTIONS.md:71`).
 - suggested fix: Split into two sentences: "Enemies prefer a Barricade, a Tower or the base. How much nearer must a player be to draw an enemy instead?"
 - source: web-fetch
-
-## Done
+- issue: #830
+- shipped: this commit (audit pass 776)
 
 ### [x] [LOW] /decisions — reading 78 opens with "Spec v2 levels the Build card"
 - pass: 93 (commit cf99b10)
