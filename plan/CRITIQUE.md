@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /credits — Font and Software roles mix noun labels, a verb phrase and the typesetting term "display"
+## Done
+
+### [x] [LOW] /credits — Font and Software roles mix noun labels, a verb phrase and the typesetting term "display"
 - pass: 94 (commit 3bf8248)
 - viewport: desktop
 - category: voice
@@ -17,8 +19,8 @@
 - evidence: `apps/web/src/credits/credits.ts:114` 'page interface', `:121` '3D dice', `:128` 'checks rules data and saved configs'; `ASSETS.md:72` "| Alfa Slab One | display |".
 - suggested fix: Use one noun form for every role: "Alfa Slab One (headings)", "Bitter (body text and numbers)", "Zod (rules data and saved config checks)".
 - source: web-fetch
-
-## Done
+- issue: #839
+- shipped: pass 785
 
 ### [x] [LOW] /tiles — the Base tile caption still says "All 7 hexes" twice in a row
 - pass: 94 (commit 3bf8248)

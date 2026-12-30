@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 785, cloud tick)
+
+Pass 784 said "All 7 hexes" once in the Base tile caption (14d1592). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 6 commits and about 19 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 16 commits and about 42 hours ago. Critique Pending holds one LOW row, the /credits roles (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). The Fonts and Software roles now use one noun form: "Alfa Slab One (headings)", "Bitter (body text and numbers)", "Zod (rules data and saved config checks)". The font roles come from ASSETS.md, so the change lands there. CreditsPage.test.tsx pins all three.
+
+## Top 5 findings (scored)
+
+### [x] [1.6] voice: /credits roles mix noun labels, a verb phrase and "display"
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: shipped this pass
+- issue: #839
+
 # Site audit — 2026-12-30 (pass 784, cloud tick)
 
 Pass 783 linked the Tile sheet named in the Map tiles help on /config (6f61476). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 5 commits and about 18 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 15 commits and about 41 hours ago. Critique Pending holds two LOW rows. The Base tile row wins as the higher one (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The Broken Village caption said "All 7 hexes are the base" and then "All 7 hexes: Plains, base". A tile whose hexes share one label now shows only its hex line, so the caption says "All 7 hexes" once. TileView.test.tsx pins the single line.

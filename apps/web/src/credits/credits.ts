@@ -125,7 +125,7 @@ export const SOFTWARE: readonly SoftwareCredit[] = [
   },
   {
     name: 'Zod',
-    role: 'checks rules data and saved configs',
+    role: 'rules data and saved config checks',
     source: 'https://zod.dev/',
     license: 'MIT',
     url: 'https://github.com/colinhacks/zod/blob/main/LICENSE',

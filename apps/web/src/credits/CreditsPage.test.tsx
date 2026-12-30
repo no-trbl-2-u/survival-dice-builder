@@ -61,10 +61,13 @@ describe('CreditsPage', () => {
   it('gives every font and library a role, a source link and a unique license link', () => {
     render(<CreditsPage />)
     expect(screen.getByTestId('credits-fonts').textContent).toContain(
-      'Bitter (body and numbers): Bitter license (SIL OFL 1.1)',
+      'Alfa Slab One (headings): Alfa Slab One license (SIL OFL 1.1)',
+    )
+    expect(screen.getByTestId('credits-fonts').textContent).toContain(
+      'Bitter (body text and numbers): Bitter license (SIL OFL 1.1)',
     )
     expect(screen.getByTestId('credits-software').textContent).toContain(
-      'Zod (checks rules data and saved configs): Zod license (MIT)',
+      'Zod (rules data and saved config checks): Zod license (MIT)',
     )
     expect(screen.getByRole('link', { name: 'React' }).getAttribute('href')).toBe(
       'https://react.dev/',
