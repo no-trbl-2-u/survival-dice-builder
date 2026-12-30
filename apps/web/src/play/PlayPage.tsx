@@ -1,4 +1,5 @@
 import type { GameConfig } from '@survival/content'
+import { playSettingsTitle } from '@survival/content'
 import {
   applyAction,
   legalActions,
@@ -331,26 +332,29 @@ function Game({ run, dispatch, undoOn, setUndoOn, prefs, setPrefs }: GameProps) 
           inProgress={state.phase !== 'ended' && run.actions.length > 0}
           onNewRun={() => dispatch({ kind: 'reset' })}
         />
-        <label>
-          <input
-            type="checkbox"
-            checked={prefs.sound}
-            onChange={(e) => setPrefs({ ...prefs, sound: e.target.checked })}
-          />{' '}
-          Sound
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={prefs.dice3d}
-            onChange={(e) => setPrefs({ ...prefs, dice3d: e.target.checked })}
-          />{' '}
-          3D dice
-        </label>
-        <label>
-          <input type="checkbox" checked={undoOn} onChange={(e) => setUndoOn(e.target.checked)} />{' '}
-          Allow undo
-        </label>
+        <fieldset className={styles.settings}>
+          <legend>{playSettingsTitle()}</legend>
+          <label>
+            <input
+              type="checkbox"
+              checked={prefs.sound}
+              onChange={(e) => setPrefs({ ...prefs, sound: e.target.checked })}
+            />{' '}
+            Sound
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={prefs.dice3d}
+              onChange={(e) => setPrefs({ ...prefs, dice3d: e.target.checked })}
+            />{' '}
+            3D dice
+          </label>
+          <label>
+            <input type="checkbox" checked={undoOn} onChange={(e) => setUndoOn(e.target.checked)} />{' '}
+            Allow undo
+          </label>
+        </fieldset>
         {devTools ? (
           <button
             type="button"

@@ -101,6 +101,11 @@ test('/play: 3D dice and sound are presentation only (same actions, same state)'
   // The preference persists; sound can be muted.
   await page.reload()
   await expect(page.getByRole('checkbox', { name: '3D dice' })).toBeChecked()
+  // The three player settings sit in one group named by its visible legend (critique pass 95).
+  const settings = page.getByRole('group', { name: 'Settings' })
+  for (const name of ['Sound', '3D dice', 'Allow undo'])
+    await expect(settings.getByRole('checkbox', { name })).toHaveCount(1)
+  await expect(settings.getByRole('button')).toHaveCount(0)
   await page.getByRole('checkbox', { name: 'Sound' }).uncheck()
   await expect(page.getByRole('checkbox', { name: 'Sound' })).not.toBeChecked()
   // Undo is a player option beside Sound and 3D dice, not a developer tool (critique pass 43).

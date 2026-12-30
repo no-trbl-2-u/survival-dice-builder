@@ -107,6 +107,7 @@ export {
   playersText,
   returnStarterText,
   returnStarterTitle,
+  playSettingsTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,

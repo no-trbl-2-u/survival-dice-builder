@@ -31,6 +31,7 @@ import {
   playersText,
   returnStarterText,
   returnStarterTitle,
+  playSettingsTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,
@@ -982,6 +983,10 @@ describe('rule text from config', () => {
 
   it('starter return: the dialog title names the choice', () => {
     expect(returnStarterTitle()).toBe('Return a starter card')
+  })
+
+  it('play settings: the footer settings group has a plain legend', () => {
+    expect(playSettingsTitle()).toBe('Settings')
   })
 
   it('rule citations: design-document tags become plain words; sections pass through', () => {

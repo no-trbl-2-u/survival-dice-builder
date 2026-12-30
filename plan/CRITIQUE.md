@@ -18,15 +18,6 @@
 - suggested fix: Remove the extra aria-label. Show the /play seed hint (read from content) under the /debug form and point aria-describedby at it.
 - source: web-fetch
 
-### [LOW] /play — the run footer mixes run actions and settings in one unnamed group
-- pass: 95 (commit 84e6006)
-- viewport: desktop
-- category: a11y
-- observation: The footer holds the run summary, Save run file, New run and the Sound, 3D dice and Allow undo checkboxes in one div with no lead-in. A screen reader user on "Sound" is not told it is a setting.
-- evidence: `apps/web/src/play/PlayPage.tsx:322-353` `<div className={styles.footer}>` with three `<label><input type="checkbox"/> ...</label>` and no fieldset, role=group or heading.
-- suggested fix: Wrap the three checkboxes in a fieldset with a visible legend ("Settings", from content), apart from the run buttons.
-- source: web-fetch
-
 ### [LOW] /play — the board and the engagement modal use different phone breakpoints
 - pass: 95 (commit 84e6006)
 - viewport: mobile
@@ -37,6 +28,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /play — the run footer mixes run actions and settings in one unnamed group
+- pass: 95 (commit 84e6006)
+- viewport: desktop
+- category: a11y
+- observation: The footer holds the run summary, Save run file, New run and the Sound, 3D dice and Allow undo checkboxes in one div with no lead-in. A screen reader user on "Sound" is not told it is a setting.
+- evidence: `apps/web/src/play/PlayPage.tsx:322-353` `<div className={styles.footer}>` with three `<label><input type="checkbox"/> ...</label>` and no fieldset, role=group or heading.
+- suggested fix: Wrap the three checkboxes in a fieldset with a visible legend ("Settings", from content), apart from the run buttons.
+- source: web-fetch
+- issue: #844
+- shipped: pass 790
 
 ### [x] [MED] /play — five panels keep a fixed aria-label that does not match their visible heading
 - pass: 95 (commit 84e6006)

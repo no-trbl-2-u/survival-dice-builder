@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 790, cloud tick)
+
+Pass 789 named five /play panels by their visible headings (c7881ba). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 2 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 3 commits ago. Critique Pending holds 3 LOW rows. Two tie at 1.6; the footer row wins on reach, as every /play player meets the footer and a screen reader user on "Sound" was not told it is a setting (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). Sound, 3D dice and Allow undo now sit in a fieldset whose visible legend, "Settings", comes from `playSettingsTitle()` in @survival/content; Save run file and New run stay outside it. ruleText.test.ts pins the legend, and the polish e2e finds the three checkboxes inside the group named "Settings" with no button in it.
+
+## Top 5 findings (scored)
+
+### [x] [1.6] a11y: /play footer mixes run actions and settings in one unnamed group
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: shipped this pass
+- issue: #844
+
+### [ ] [1.6] comprehension: /debug Seed field has no hint and two names
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: /iterate (CRITIQUE.md Pending)
+
+### [ ] [1.4] mobile: /play board and engagement modal use different phone breakpoints
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
 # Site audit — 2026-12-30 (pass 789, cloud tick)
 
 Pass 788 read the starter-return dialog title from content (8eeeb07); critique pass 95 (61d335f) then filed 4 rows. No issue waits for triage, and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 2 commits ago. Critique Pending holds 1 MED and 3 LOW rows. The MED row wins: five /play panels (Players, Hand, Skills, Base, Dice) were named by a fixed aria-label that differs from their visible heading, so a solo player's landmark list said "Players" over "You" and "Dice" over "Your dice — roll 1 of 3" (impact 6, ease 7: 4.2, x1.5 external-critique MED bias: 6.3). Each panel's h2 now carries an id and the section takes its name through aria-labelledby, as PlayLog does. The engagement felt keeps `aria-label="Dice"`, so `firstFocus` and the engage e2e selectors still hold. The unit tests for all five panels pin the heading name and that the old fixed name is gone. The 375x812 hand-strip e2e now finds the modal strip by role `list`, since "Your hand" now also names the board's Hand region.

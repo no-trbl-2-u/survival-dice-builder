@@ -758,6 +758,14 @@ export function returnStarterTitle(): string {
 }
 
 /**
+ * The /play footer's settings group legend: Sound, 3D dice and Allow undo are player settings,
+ * apart from the run actions beside them. Presentation only; no rule reads it.
+ */
+export function playSettingsTitle(): string {
+  return 'Settings'
+}
+
+/**
  * What a bought card does to the deck, and the smallest deck: "A card you buy goes to your discard
  * pile and adds to your deck; no starter card leaves it." In replace-starter mode a starter card
  * from the deck or discard pile then leaves the game, while the player has more than

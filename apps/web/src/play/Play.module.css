@@ -119,6 +119,25 @@
   font-size: var(--text-sm);
 }
 
+/* The footer's player settings (Sound, 3D dice, Allow undo): one named group, apart from the
+   run actions. The floated legend joins the flex row as a plain label. */
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.settings legend {
+  float: left;
+  padding: 0;
+  font-weight: 600;
+}
+
 /* Next-step banner */
 .banner {
   display: flex;
