@@ -20,14 +20,17 @@ export function logRuleNote(rule: string): string {
 /**
  * The event log: newest first, each line followed by a muted note of the rule behind it. The list
  * is `reversed`, so the newest line carries the highest number; past the 60 newest lines a muted
- * note says how many lines the log holds in all, so the cut is never silent.
+ * note says how many lines the log holds in all, so the cut is never silent. The region takes its
+ * name from that heading, so a screen reader's landmark list says what the page shows.
  */
 export function PlayLog({ state }: Props) {
   const events = state.log.slice(-SHOWN).reverse()
   const total = state.log.length
   return (
-    <section className={styles.panel} aria-label="Event log">
-      <h2 className={styles.panelTitle}>What happened (newest first)</h2>
+    <section className={styles.panel} aria-labelledby="play-log-heading">
+      <h2 id="play-log-heading" className={styles.panelTitle}>
+        What happened (newest first)
+      </h2>
       {total > SHOWN && (
         <p className={styles.muted} data-testid="play-log-count">
           Showing the {SHOWN} newest of {total} lines.

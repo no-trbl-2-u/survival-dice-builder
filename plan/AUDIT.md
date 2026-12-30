@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 787, cloud tick)
+
+Pass 786 gave focus to the next decision when the engagement result closes (2f8084a). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 8 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 18 commits and about 44 hours ago. Critique Pending is empty, so this fresh pass read the /play panels. The Base tile branch of the /tiles caption only looks unreachable: it is the fallback if the Base tile's terrains ever differ, so it stays. The /play event log was named "Event log" by `aria-label` while its visible heading reads "What happened (newest first)", so a screen reader's landmark list offered a name the page never shows (impact 4, ease 9: 3.6). The region now takes its name from its heading through `aria-labelledby`, as /tiles names its sections. PlayLog.test.tsx pins the new name and that "Event log" is gone.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] a11y: the /play log region is named "Event log", its heading "What happened"
+- category: a11y
+- impact: 4
+- ease: 9
+- next: shipped this pass
+- issue: #841
+
 # Site audit — 2026-12-30 (pass 786, cloud tick)
 
 Pass 785 gave every /credits font and library role one noun form (b9663a0). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 7 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 17 commits and about 43 hours ago. Critique Pending is empty, so this fresh pass read `apps/web/src/play/EngagementModal.tsx`, whose unit test covers only the vitals line. Its unmount cleanup gave focus back to the control that opened it "or the page's next decision", but it had no fallback: the Engage card leaves the hand before the modal opens, so the saved opener is the page body, and "Back to the board" left keyboard focus there (impact 5, ease 8: 4.0). The cleanup now skips a body or detached opener and focuses the first `[data-decisions]` control, as /play does when a focused control disappears. The Combat v3 e2e in `play.spec.ts` now checks that the body is not focused after "Back to the board"; it failed before the fix.

@@ -21,12 +21,13 @@ const withShuffles = (n: number, rule = '7.1') => {
 const lines = () => within(screen.getByTestId('play-log')).queryAllByRole('listitem')
 
 describe('the /play event log', () => {
-  it('is a labelled region with its heading and an empty list before anything happens', () => {
+  it('is a region named by its visible heading, with an empty list before anything happens', () => {
     render(<PlayLog state={withShuffles(0)} />)
-    const region = screen.getByRole('region', { name: 'Event log' })
+    const region = screen.getByRole('region', { name: 'What happened (newest first)' })
     expect(within(region).getByRole('heading', { level: 2 }).textContent).toBe(
       'What happened (newest first)',
     )
+    expect(screen.queryByRole('region', { name: 'Event log' })).toBeNull()
     expect(lines()).toHaveLength(0)
     expect(screen.queryByTestId('play-log-count')).toBeNull()
   })
