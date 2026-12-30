@@ -158,5 +158,7 @@ test('/play Combat v3: Combat cards offer their options, and Engage starts an en
   await expect(summary).toContainText('Cards you do not play yet stay in your hand')
   await modal.getByRole('button', { name: 'Back to the board' }).click()
   await expect(modal).toBeHidden()
+  // The Engage card has left the hand: focus moves to the next decision, never the page body.
+  await expect(page.locator('body')).not.toBeFocused()
   expect(errors).toEqual([])
 })

@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 786, cloud tick)
+
+Pass 785 gave every /credits font and library role one noun form (b9663a0). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 7 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 17 commits and about 43 hours ago. Critique Pending is empty, so this fresh pass read `apps/web/src/play/EngagementModal.tsx`, whose unit test covers only the vitals line. Its unmount cleanup gave focus back to the control that opened it "or the page's next decision", but it had no fallback: the Engage card leaves the hand before the modal opens, so the saved opener is the page body, and "Back to the board" left keyboard focus there (impact 5, ease 8: 4.0). The cleanup now skips a body or detached opener and focuses the first `[data-decisions]` control, as /play does when a focused control disappears. The Combat v3 e2e in `play.spec.ts` now checks that the body is not focused after "Back to the board"; it failed before the fix.
+
+## Top 5 findings (scored)
+
+### [x] [4.0] a11y: closing the engagement result leaves focus on the page body
+- category: a11y
+- impact: 5
+- ease: 8
+- next: shipped this pass
+- issue: #840
+
 # Site audit — 2026-12-30 (pass 785, cloud tick)
 
 Pass 784 said "All 7 hexes" once in the Base tile caption (14d1592). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 6 commits and about 19 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 16 commits and about 42 hours ago. Critique Pending holds one LOW row, the /credits roles (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). The Fonts and Software roles now use one noun form: "Alfa Slab One (headings)", "Bitter (body text and numbers)", "Zod (rules data and saved config checks)". The font roles come from ASSETS.md, so the change lands there. CreditsPage.test.tsx pins all three.

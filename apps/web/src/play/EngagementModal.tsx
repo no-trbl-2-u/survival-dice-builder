@@ -86,9 +86,16 @@ export function EngagementModal(props: Props) {
   // Closing for good: give focus back to where it was (or the page's next decision).
   useEffect(
     () => () => {
-      const back = opener.current
-      if (back instanceof HTMLElement && document.contains(back))
-        back.focus({ preventScroll: true })
+      const opened = opener.current
+      // The Engage card has usually left the hand by now (focus was on the body when the modal
+      // opened, or the control is gone): then the page's next decision.
+      const back =
+        opened instanceof HTMLElement && opened !== document.body && document.contains(opened)
+          ? opened
+          : document.querySelector<HTMLElement>(
+              '[data-decisions] button, [data-decisions] [role="button"]',
+            )
+      back?.focus({ preventScroll: true })
     },
     [],
   )
