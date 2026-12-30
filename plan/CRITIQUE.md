@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-29 at commit 3bf8248
-> Pass count: 94
+> Last pass: 2026-12-30 at commit 84e6006
+> Pass count: 95
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] /play — five panels keep a fixed aria-label that does not match their visible heading
+- pass: 95 (commit 84e6006)
+- viewport: desktop
+- category: a11y
+- observation: The log region now takes its name from its heading. Five other /play panels still use a fixed aria-label. In the landmark list a solo player hears "Players" over a heading that says "You", "Hand" over "Your hand", "Skills" over "Your Skills", "Base" over the Base health heading and "Dice" over "Your dice — roll 1 of 3".
+- evidence: `apps/web/src/play/PlayerPanel.tsx:33` aria-label="Players"; `Hand.tsx:29` aria-label="Hand"; `SkillBoard.tsx:45` aria-label="Skills"; `BasePanel.tsx:49` aria-label="Base"; `DiceTray.tsx:125` aria-label="Dice". Pattern that fixed the log: `PlayLog.tsx` aria-labelledby="play-log-heading".
+- suggested fix: Give each panel's h2 an id and use aria-labelledby, as PlayLog does. Keep the `section[aria-label="Dice"]` selector in `EngagementModal.tsx:156` working (for example with a data attribute).
+- source: web-fetch
+
+### [LOW] /debug — the Seed field has no hint and two names
+- pass: 95 (commit 84e6006)
+- viewport: desktop
+- category: comprehension
+- observation: On /play the Seed field says what a seed does. On /debug the same field is a bare "Seed" box next to New run. The input is also named twice: by its wrapping label and by an aria-label with the same word.
+- evidence: `apps/web/src/debug/DebugPage.tsx:149-158` `<label>Seed <input ... aria-label="Seed" aria-describedby={seedValue === null ? 'debug-seed-error' : undefined}>`. Compare `apps/web/src/play/StartPanel.tsx` "The same seed and the same choices give the same game."
+- suggested fix: Remove the extra aria-label. Show the /play seed hint (read from content) under the /debug form and point aria-describedby at it.
+- source: web-fetch
+
+### [LOW] /play — the run footer mixes run actions and settings in one unnamed group
+- pass: 95 (commit 84e6006)
+- viewport: desktop
+- category: a11y
+- observation: The footer holds the run summary, Save run file, New run and the Sound, 3D dice and Allow undo checkboxes in one div with no lead-in. A screen reader user on "Sound" is not told it is a setting.
+- evidence: `apps/web/src/play/PlayPage.tsx:322-353` `<div className={styles.footer}>` with three `<label><input type="checkbox"/> ...</label>` and no fieldset, role=group or heading.
+- suggested fix: Wrap the three checkboxes in a fieldset with a visible legend ("Settings", from content), apart from the run buttons.
+- source: web-fetch
+
+### [LOW] /play — the board and the engagement modal use different phone breakpoints
+- pass: 95 (commit 84e6006)
+- viewport: mobile
+- category: mobile
+- observation: The board grid goes to one column at 720px, but the engagement modal switches to its full-screen phone layout at 760px. From 721px to 760px (small tablets, split-screen windows) the board keeps two columns while the modal uses the phone layout.
+- evidence: `apps/web/src/play/Play.module.css:12` `@media (max-width: 720px)`; `:1557`, `:1629`, `:1931`, `:2117` `@media (max-width: 760px)`.
+- suggested fix: Use one breakpoint for the /play layout and the modal (for example 760px for both), held in one place.
+- source: web-fetch
 
 ## Done
 
