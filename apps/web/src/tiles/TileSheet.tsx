@@ -57,7 +57,8 @@ function siteSummary(sites: readonly (Site | null)[]): string {
 
 /**
  * The caption under a tile's name: its sites counted, or for the Base tile that every hex is
- * the base (3.6), since it prints the base icon on its center only.
+ * the base (3.6), since it prints the base icon on its center only. A tile whose hexes share one
+ * label shows no summary, since its one hex line ("All 7 hexes: Plains, base") already says it.
  */
 function tileSummary(tile: TileDef): string {
   return tile.kind === 'base'
@@ -121,7 +122,8 @@ export function TileSheet() {
           <div className={styles.grid}>
             {tiles
               .filter((tile) => tile.kind === kind)
-              .map((tile) => (
+              .map((tile) => ({ tile, shared: sharedHexLabel(tile) }))
+              .map(({ tile, shared }) => (
                 <figure
                   key={tile.id}
                   className={styles.card}
@@ -133,12 +135,12 @@ export function TileSheet() {
                     <h3 id={`tile-${tile.id}-name`} className={styles.name}>
                       {tile.name}
                     </h3>
-                    {tileSummary(tile)}
+                    {shared === null ? tileSummary(tile) : null}
                     <ul className={styles.hexList} aria-label={`${tile.name} hexes`}>
-                      {sharedHexLabel(tile) !== null ? (
+                      {shared !== null ? (
                         <li data-hex-row="all">
                           <span className={styles.position}>All {tile.hexes.length} hexes:</span>{' '}
-                          {sharedHexLabel(tile)}
+                          {shared}
                         </li>
                       ) : (
                         HEX_LIST_ORDER.map((i) => {

@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 784, cloud tick)
+
+Pass 783 linked the Tile sheet named in the Map tiles help on /config (6f61476). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 5 commits and about 18 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 15 commits and about 41 hours ago. Critique Pending holds two LOW rows. The Base tile row wins as the higher one (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The Broken Village caption said "All 7 hexes are the base" and then "All 7 hexes: Plains, base". A tile whose hexes share one label now shows only its hex line, so the caption says "All 7 hexes" once. TileView.test.tsx pins the single line.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] a11y: the Base tile caption says "All 7 hexes" twice in a row
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #838
+
+### [ ] [1.6] voice: /credits roles mix noun labels, a verb phrase and "display"
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: next tick (one noun form for every role)
+
 # Site audit — 2026-12-30 (pass 783, cloud tick)
 
 Pass 782 gave the Players fields one full sentence (89af2ec). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 4 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 14 commits and about 40 hours ago. Critique Pending holds three LOW rows. The Map tiles row wins as the first queued 2.4 row (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The Map tiles help on /config named the Tile sheet in plain text. Section help on /config now renders through Inline, so "Tile sheet" links to /tiles as on /decisions, and the line reads "The tiles and their counts are on the Tile sheet." ConfigPage.test.ts and the /config e2e pin the link; configMetaText.test.ts pins the sentence.

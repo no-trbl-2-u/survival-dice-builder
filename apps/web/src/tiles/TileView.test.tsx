@@ -104,11 +104,19 @@ describe('TileSheet', () => {
       return name.nextSibling?.textContent ?? ''
     })
     const base = defaultContent.tiles.findIndex((t) => t.kind === 'base')
-    expect(summaries[base]).toBe('All 7 hexes are the base')
+    expect(summaries[base]).toBe('All 7 hexes: Plains, base')
     expect(summaries.join(', ')).toMatch(/gathering node/)
     for (const summary of summaries) {
       expect(summary).not.toMatch(/\d (Base|Gathering|Spawn|Elite)/)
     }
+  })
+
+  it('says "All 7 hexes" once on the Base tile, in its one hex line', () => {
+    const { container } = render(<TileSheet />)
+    const base = defaultContent.tiles.find((t) => t.kind === 'base')!
+    const caption = container.querySelector(`[data-tile="${base.id}"] figcaption`)!
+    expect(caption.textContent?.match(/All 7 hexes/g)).toHaveLength(1)
+    expect(caption.querySelector('h3')!.nextElementSibling?.tagName).toBe('UL')
   })
 
   it('ends each tile\'s site count with "and", as the intro\'s tile count does', () => {

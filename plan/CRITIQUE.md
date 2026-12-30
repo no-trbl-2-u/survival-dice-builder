@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /tiles — the Base tile caption still says "All 7 hexes" twice in a row
-- pass: 94 (commit 3bf8248)
-- viewport: desktop
-- category: a11y
-- observation: The pass-91 fix (Done row "the Base tile says all 7 hexes are the base, then lists the same line 7 times") put the list in one row, but the summary line above it stayed. Broken Village now reads two lines that start the same way and say the same thing.
-- evidence: `apps/web/src/tiles/TileSheet.tsx:64` "All ${tile.hexes.length} hexes are the base", then `:140-141` "All {tile.hexes.length} hexes:" + sharedHexLabel -> "All 7 hexes: Plains, base".
-- suggested fix: When `sharedHexLabel` is not null, leave out the `tileSummary` line and keep only "All 7 hexes: Plains, base".
-- source: web-fetch
-
 ### [LOW] /credits — Font and Software roles mix noun labels, a verb phrase and the typesetting term "display"
 - pass: 94 (commit 3bf8248)
 - viewport: desktop
@@ -28,6 +19,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /tiles — the Base tile caption still says "All 7 hexes" twice in a row
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: a11y
+- observation: The pass-91 fix (Done row "the Base tile says all 7 hexes are the base, then lists the same line 7 times") put the list in one row, but the summary line above it stayed. Broken Village now reads two lines that start the same way and say the same thing.
+- evidence: `apps/web/src/tiles/TileSheet.tsx:64` "All ${tile.hexes.length} hexes are the base", then `:140-141` "All {tile.hexes.length} hexes:" + sharedHexLabel -> "All 7 hexes: Plains, base".
+- suggested fix: When `sharedHexLabel` is not null, leave out the `tileSummary` line and keep only "All 7 hexes: Plains, base".
+- source: web-fetch
+- issue: #838
+- shipped: pass 784
 
 ### [x] [LOW] /config — the Map tiles help names the Tile sheet without a link and joins two statements with a semicolon
 - pass: 94 (commit 3bf8248)
