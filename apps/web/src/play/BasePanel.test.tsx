@@ -21,6 +21,16 @@ const legal = [
   { type: 'buyUpgrade', upgrade: 'training-1' },
 ] as const
 
+describe('the base region (16.3)', () => {
+  it('takes its name from the Base health heading, not a fixed "Base"', () => {
+    render(<BasePanel state={building(0, 1)} legal={legal} act={() => {}} />)
+    const name = screen.getByRole('heading', { level: 2 }).textContent ?? ''
+    expect(name).toMatch(/^ ?Base — \d+ \/ \d+ health$/)
+    expect(screen.getByRole('region', { name: name.trim() })).toBeTruthy()
+    expect(screen.queryByRole('region', { name: 'Base' })).toBeNull()
+  })
+})
+
 describe('base upgrade prices (rules 11.2, 11.4; row 42)', () => {
   it('a plain Build shows the list price', () => {
     render(<BasePanel state={building(0, 1)} legal={legal} act={() => {}} />)

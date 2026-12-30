@@ -122,8 +122,8 @@ export function DiceTray({
     )
   }
   return (
-    <section className={styles.panel} aria-label="Dice">
-      <h2 className={styles.panelTitle}>
+    <section className={styles.panel} aria-labelledby="play-dice-heading">
+      <h2 id="play-dice-heading" className={styles.panelTitle}>
         {owner} dice — roll {ex.rollsUsed} of {state.config.combat.maxRolls}
         {ex.step === 'reroll' ? ` · rerolls left ${ex.rerollsLeft}` : ''}
       </h2>

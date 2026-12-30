@@ -11,6 +11,13 @@ const heading = () =>
 const shared = () => (screen.getByTestId('shared-level').textContent ?? '').replace(/\s+/g, ' ')
 
 describe('PlayerPanel', () => {
+  it('16.3 names the region by its heading: "You" solo, not a fixed "Players"', () => {
+    render(<PlayerPanel state={createGame(defaultContent.config, 1)} />)
+    expect(heading()).toBe('You')
+    expect(screen.getByRole('region', { name: 'You' })).toBeTruthy()
+    expect(screen.queryByRole('region', { name: 'Players' })).toBeNull()
+  })
+
   it('8.5 shows the experience the next level needs', () => {
     render(<PlayerPanel state={createGame(defaultContent.config, 1)} />)
     expect(shared()).toBe('Level 1 · experience 0 (level 2 at 3)')
@@ -48,7 +55,7 @@ describe('PlayerPanel heading', () => {
   it('16.3 names only the seat, leaving base health to the Base panel', () => {
     render(<PlayerPanel state={createGame(defaultContent.config, 1)} />)
     expect(heading()).toBe('You')
-    expect(screen.getByLabelText('Players').textContent).not.toMatch(/base/i)
+    expect(screen.getByRole('region', { name: 'You' }).textContent).not.toMatch(/base/i)
   })
 
   it('16.3 reads "Players" in co-op', () => {

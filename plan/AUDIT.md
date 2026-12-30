@@ -5,6 +5,37 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 789, cloud tick)
+
+Pass 788 read the starter-return dialog title from content (8eeeb07); critique pass 95 (61d335f) then filed 4 rows. No issue waits for triage, and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 2 commits ago. Critique Pending holds 1 MED and 3 LOW rows. The MED row wins: five /play panels (Players, Hand, Skills, Base, Dice) were named by a fixed aria-label that differs from their visible heading, so a solo player's landmark list said "Players" over "You" and "Dice" over "Your dice — roll 1 of 3" (impact 6, ease 7: 4.2, x1.5 external-critique MED bias: 6.3). Each panel's h2 now carries an id and the section takes its name through aria-labelledby, as PlayLog does. The engagement felt keeps `aria-label="Dice"`, so `firstFocus` and the engage e2e selectors still hold. The unit tests for all five panels pin the heading name and that the old fixed name is gone. The 375x812 hand-strip e2e now finds the modal strip by role `list`, since "Your hand" now also names the board's Hand region.
+
+## Top 5 findings (scored)
+
+### [x] [6.3] a11y: five /play panels keep a fixed aria-label that does not match their heading
+- category: external-critique
+- impact: 6
+- ease: 7
+- next: shipped this pass
+- issue: #843
+
+### [ ] [1.6] comprehension: /debug Seed field has no hint and two names
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: /iterate (CRITIQUE.md Pending)
+
+### [ ] [1.6] a11y: /play footer mixes run actions and settings in one unnamed group
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: /iterate (CRITIQUE.md Pending)
+
+### [ ] [1.4] mobile: /play board and engagement modal use different phone breakpoints
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
 # Site audit — 2026-12-30 (pass 788, cloud tick)
 
 Pass 787 named the /play log region by its visible heading (5cc3a1c). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 9 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 19 commits and about 45 hours ago. Critique Pending is empty, so this fresh pass read `apps/web/src/play/DecisionDialog.tsx`. Its Skill draft and full-slots titles come from `@survival/content` (`draftTitle`, `draftFullText`), but the starter-return title "Return a starter card" was a string in the component, against standing rule 7 (impact 4, ease 9: 3.6). `returnStarterTitle()` now sits beside `returnStarterText()` in `ruleText.ts` and the dialog reads it. ruleText.test.ts pins the title; DecisionDialog.test.tsx still pins the dialog name.

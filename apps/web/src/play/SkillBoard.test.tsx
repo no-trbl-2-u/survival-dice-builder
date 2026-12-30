@@ -166,6 +166,12 @@ describe('the Skills heading names whose Skills they are (16.3)', () => {
     expect(heading(createGame(config, 1))).toBe('Your Skills')
   })
 
+  it('names the region by that heading, not a fixed "Skills"', () => {
+    heading(createGame(config, 1))
+    expect(screen.getByRole('region', { name: 'Your Skills' })).toBeTruthy()
+    expect(screen.queryByRole('region', { name: 'Skills' })).toBeNull()
+  })
+
   it('reads "Player 2\'s Skills" on the second player\'s turn in co-op', () => {
     const game = { ...createGame(config, 1, defaultContent, { players: 3 }), current: 1 }
     expect(heading(game)).toBe("Player 2's Skills")

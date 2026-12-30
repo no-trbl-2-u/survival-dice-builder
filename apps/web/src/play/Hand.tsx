@@ -26,8 +26,10 @@ export function Hand({ state, legal, act }: Props) {
   const legalOf = (a: Action) => legal.find((x) => sameAction(x, a))
   const engageMode = state.config.combat.model === 'engage'
   return (
-    <section className={styles.panel} aria-label="Hand">
-      <h2 className={styles.panelTitle}>{whose(state)} hand</h2>
+    <section className={styles.panel} aria-labelledby="play-hand-heading">
+      <h2 id="play-hand-heading" className={styles.panelTitle}>
+        {whose(state)} hand
+      </h2>
       <p className={styles.muted} data-testid="hand-status">
         {up === 'top' ? 'Top halves up (Prepare)' : 'Bottom halves up (Combat)'}. Deck{' '}
         {p.deck.length}, discard {p.discard.length}.

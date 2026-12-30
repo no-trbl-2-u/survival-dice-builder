@@ -65,9 +65,10 @@ describe('Hand edges that survive mutation', () => {
       .queryAllByRole('button')
       .map((b) => b.textContent)
 
-  it('16.3 names the region and counts the deck and discard, not the hand', () => {
+  it('16.3 names the region by its heading and counts the deck and discard, not the hand', () => {
     render(<Hand state={game()} legal={[]} act={() => {}} />)
-    expect(screen.getByRole('region', { name: 'Hand' })).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'Your hand' })).toBeTruthy()
+    expect(screen.queryByRole('region', { name: 'Hand' })).toBeNull()
     expect(screen.getByTestId('hand-status').textContent).toBe(
       'Top halves up (Prepare). Deck 3, discard 1.',
     )

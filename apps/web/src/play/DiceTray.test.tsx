@@ -135,6 +135,8 @@ describe('the Dice headings name whose dice they are (16.3)', () => {
   it('reads "Your dice" solo', () => {
     const [title, enemy, own] = headings(engagedState())
     expect(title).toMatch(/^Your dice — roll \d+ of \d+/)
+    expect(screen.getAllByRole('region', { name: title ?? '' }).length).toBeGreaterThan(0)
+    expect(screen.queryAllByRole('region', { name: 'Dice' })).toHaveLength(0)
     expect(enemy).toMatch(/^Enemy dice/)
     expect(own).toBe('Your dice')
   })

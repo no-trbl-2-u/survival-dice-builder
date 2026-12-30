@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] /play — five panels keep a fixed aria-label that does not match their visible heading
-- pass: 95 (commit 84e6006)
-- viewport: desktop
-- category: a11y
-- observation: The log region now takes its name from its heading. Five other /play panels still use a fixed aria-label. In the landmark list a solo player hears "Players" over a heading that says "You", "Hand" over "Your hand", "Skills" over "Your Skills", "Base" over the Base health heading and "Dice" over "Your dice — roll 1 of 3".
-- evidence: `apps/web/src/play/PlayerPanel.tsx:33` aria-label="Players"; `Hand.tsx:29` aria-label="Hand"; `SkillBoard.tsx:45` aria-label="Skills"; `BasePanel.tsx:49` aria-label="Base"; `DiceTray.tsx:125` aria-label="Dice". Pattern that fixed the log: `PlayLog.tsx` aria-labelledby="play-log-heading".
-- suggested fix: Give each panel's h2 an id and use aria-labelledby, as PlayLog does. Keep the `section[aria-label="Dice"]` selector in `EngagementModal.tsx:156` working (for example with a data attribute).
-- source: web-fetch
-
 ### [LOW] /debug — the Seed field has no hint and two names
 - pass: 95 (commit 84e6006)
 - viewport: desktop
@@ -46,6 +37,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] /play — five panels keep a fixed aria-label that does not match their visible heading
+- pass: 95 (commit 84e6006)
+- viewport: desktop
+- category: a11y
+- observation: The log region now takes its name from its heading. Five other /play panels still use a fixed aria-label. In the landmark list a solo player hears "Players" over a heading that says "You", "Hand" over "Your hand", "Skills" over "Your Skills", "Base" over the Base health heading and "Dice" over "Your dice — roll 1 of 3".
+- evidence: `apps/web/src/play/PlayerPanel.tsx:33` aria-label="Players"; `Hand.tsx:29` aria-label="Hand"; `SkillBoard.tsx:45` aria-label="Skills"; `BasePanel.tsx:49` aria-label="Base"; `DiceTray.tsx:125` aria-label="Dice". Pattern that fixed the log: `PlayLog.tsx` aria-labelledby="play-log-heading".
+- suggested fix: Give each panel's h2 an id and use aria-labelledby, as PlayLog does. Keep the `section[aria-label="Dice"]` selector in `EngagementModal.tsx:156` working (for example with a data attribute).
+- source: web-fetch
+- issue: #843
+- shipped: pass 789
 
 ### [x] [LOW] /credits — Font and Software roles mix noun labels, a verb phrase and the typesetting term "display"
 - pass: 94 (commit 3bf8248)

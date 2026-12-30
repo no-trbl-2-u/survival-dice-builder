@@ -42,8 +42,10 @@ export function SkillBoard({ state, legal, act, actAll, selected, confirmButton 
   // The enemies that rolled dice in this engagement (the "vs" in the modal title).
   const engagedIds = ex?.engage ? new Set(ex.engage.enemyDice.map((d) => d.enemy)) : undefined
   return (
-    <section className={styles.panel} aria-label="Skills">
-      <h2 className={styles.panelTitle}>{whose(state)} Skills</h2>
+    <section className={styles.panel} aria-labelledby="play-skills-heading">
+      <h2 id="play-skills-heading" className={styles.panelTitle}>
+        {whose(state)} Skills
+      </h2>
       {placing && fitsNoSkill(state, selected) ? (
         <p className={styles.noFit} role="status">
           These dice fit no Skill together. Unselect a die.

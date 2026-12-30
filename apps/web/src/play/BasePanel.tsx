@@ -46,8 +46,8 @@ export function BasePanel({ state, legal, act }: Props) {
     (id) => !state.milestones.includes(id) && milestoneOutOfReach(id, state.config, state.content),
   ).length
   return (
-    <section className={styles.panel} aria-label="Base">
-      <h2 className={styles.panelTitle}>
+    <section className={styles.panel} aria-labelledby="play-base-heading">
+      <h2 id="play-base-heading" className={styles.panelTitle}>
         <GameIcon name="base" />{' '}
         <span key={state.base.health} className={styles.hit}>
           Base — {state.base.health} / {state.base.maxHealth} health

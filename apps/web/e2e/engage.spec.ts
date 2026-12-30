@@ -216,7 +216,7 @@ test('/play engagement II at 375x812: the hand strip shows every option line who
     localStorage.setItem('survival.config.v1', raw)
   }, JSON.stringify(config))
   await engage(page, 5)
-  const strip = page.getByLabel('Your hand')
+  const strip = page.getByRole('list', { name: 'Your hand' })
   const lines = strip.locator('button span span')
   expect(await lines.count(), 'cards in the strip').toBeGreaterThan(4)
   for (const line of await lines.all()) {

@@ -30,8 +30,10 @@ export function PlayerPanel({ state }: Props) {
   const next = experienceForNextLevel(state.level, state.config)
   const top = state.config.options.maxLevel !== null && state.level >= state.config.options.maxLevel
   return (
-    <section className={styles.panel} aria-label="Players">
-      <h2 className={styles.panelTitle}>{state.players.length === 1 ? 'You' : 'Players'}</h2>
+    <section className={styles.panel} aria-labelledby="play-players-heading">
+      <h2 id="play-players-heading" className={styles.panelTitle}>
+        {state.players.length === 1 ? 'You' : 'Players'}
+      </h2>
       <p data-testid="shared-level" className={styles.sharedLevel}>
         <span key={state.level} className={state.level > 1 ? styles.levelUp : undefined}>
           Level {state.level}
