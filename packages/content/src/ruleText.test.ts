@@ -1225,6 +1225,12 @@ describe('rule text from config', () => {
       'A knocked-out player keeps their currency.',
     )
     expect(ruleLineFor('knockout.unknown', base, defaultContent)).toBeNull()
+    expect(ruleLineFor('players.min', base, defaultContent)).toBe(
+      'A new run can have 1 to 4 players.',
+    )
+    expect(ruleLineFor('players.max', base, defaultContent)).toBeNull()
+    const two = With((c) => ({ ...c, players: { min: 2, max: 2 } }))
+    expect(ruleLineFor('players.min', two, defaultContent)).toBe('A new run has 2 players.')
   })
 
   it('/config: a Base, Spawn, Each player or Enemy die field after the first gives only its own sentence', () => {

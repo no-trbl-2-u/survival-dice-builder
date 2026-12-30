@@ -5,6 +5,37 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 782, cloud tick)
+
+Pass 781 joined the Survive to rounds milestones with commas (3f7c885). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 2 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 13 commits and about 39 hours ago. Critique Pending holds four LOW rows. The Players row wins (impact 4, ease 8: 3.2): both Players fields ended with the verbless "For 1 to 4 players.", and under Most players it repeated the help. Fewest players now reads "A new run can have 1 to 4 players." ("has" when the two counts match), and Most players shows no line. ruleText.test.ts pins both.
+
+## Top 5 findings (scored)
+
+### [x] [3.2] voice: both Players fields end with the fragment "For 1 to 4 players."
+- category: external-critique
+- impact: 4
+- ease: 8
+- next: shipped this pass
+- issue: #836
+
+### [ ] [2.4] navigation: the Map tiles help names the Tile sheet without a link
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: next tick (link "Tile sheet" to /tiles in the /config section help)
+
+### [ ] [2.4] a11y: the Base tile caption says "All 7 hexes" twice in a row
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: drop the tile summary line when sharedHexLabel is set
+
+### [ ] [1.6] voice: /credits roles mix noun labels, a verb phrase and "display"
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: one noun form for every role
+
 # Site audit — 2026-12-30 (pass 781, cloud tick)
 
 Pass 780 split the semicolon-joined /config help texts (1a67bd0). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 2 commits and about 14 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 12 commits and about 38 hours ago. Critique Pending holds five LOW rows. The Survive to rounds row wins (impact 4, ease 9: 3.6): its help asks for commas, but the "With these values" line joined the milestones with semicolons. The line now uses the list helper ("Survive to round 5, Survive to round 10 and Survive to round 15."). ruleText.test.ts pins the sentence and bans a semicolon in it.

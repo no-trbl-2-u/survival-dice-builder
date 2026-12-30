@@ -1785,7 +1785,10 @@ export function ruleLineFor(
   if (path === 'rulings.buildOnNode') return buildOnNodeText(config)
   if (group === 'supplies') return suppliesText(config, content)
   if (path === 'combat.enemyMoveHexes') return `${enemyMoveText(config)} ${targetOrderText(config)}`
-  if (group === 'players') return `For ${playersText(config)}.`
+  if (path === 'players.min') {
+    const { min, max } = config.players
+    return `A new run ${min === max ? 'has' : 'can have'} ${playersText(config)}.`
+  }
   if (group === 'milestones') {
     const m = config.milestones
     const ids: Record<string, string[]> = {

@@ -19,15 +19,6 @@
 - source: web-fetch
 - note: the semicolon half shipped with the MED row above (pass 780). The link half is left.
 
-### [LOW] /config — Fewest and Most players both end with the fragment "With these values: For 1 to 4 players."
-- pass: 94 (commit 3bf8248)
-- viewport: desktop
-- category: voice
-- observation: Both Players fields show the same summary line. It has no verb, and under Most players it repeats the help just before it, which already says the written rules are for 1 to 4. Not covered by the pass-fixed Experience/Knockout/Base/Spawn rows.
-- evidence: `packages/content/src/ruleText.ts:1788` `if (group === 'players') return \`For ${playersText(config)}.\``.
-- suggested fix: Write a full sentence ("A new run has 1 to 4 players.") and show it on one field only, as done for the Experience and Knockout fields.
-- source: web-fetch
-
 ### [LOW] /tiles — the Base tile caption still says "All 7 hexes" twice in a row
 - pass: 94 (commit 3bf8248)
 - viewport: desktop
@@ -47,6 +38,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — Fewest and Most players both end with the fragment "With these values: For 1 to 4 players."
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: voice
+- observation: Both Players fields show the same summary line. It has no verb, and under Most players it repeats the help just before it, which already says the written rules are for 1 to 4. Not covered by the pass-fixed Experience/Knockout/Base/Spawn rows.
+- evidence: `packages/content/src/ruleText.ts:1788` `if (group === 'players') return \`For ${playersText(config)}.\``.
+- suggested fix: Write a full sentence ("A new run has 1 to 4 players.") and show it on one field only, as done for the Experience and Knockout fields.
+- source: web-fetch
+- issue: #836
+- shipped: pass 782 (one full sentence on Fewest players only, Most players shows none)
 
 ### [x] [LOW] /config — the Survive to rounds help asks for commas, but its summary line lists the milestones with semicolons
 - pass: 94 (commit 3bf8248)
