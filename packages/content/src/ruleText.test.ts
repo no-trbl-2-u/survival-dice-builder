@@ -1263,8 +1263,9 @@ describe('rule text from config', () => {
       'Reveal 10 tiles (out of reach: the tile deck holds 8 tiles).',
     )
     expect(line('milestones.surviveRounds')).toBe(
-      'Survive to round 5; Survive to round 10; Survive to round 15.',
+      'Survive to round 5, Survive to round 10 and Survive to round 15.',
     )
+    expect(line('milestones.surviveRounds')).not.toContain(';')
     expect(line('combat.model')).toBe(
       `${combatText(base, 'engage', defaultContent)} ${siegeText(defaultContent)}`,
     )

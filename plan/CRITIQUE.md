@@ -28,15 +28,6 @@
 - suggested fix: Write a full sentence ("A new run has 1 to 4 players.") and show it on one field only, as done for the Experience and Knockout fields.
 - source: web-fetch
 
-### [LOW] /config — the Survive to rounds help asks for commas, but its summary line lists the milestones with semicolons
-- pass: 94 (commit 3bf8248)
-- viewport: desktop
-- category: comprehension
-- observation: The help tells the reader to separate round numbers with commas. The "With these values" line right after it joins the milestones with semicolons, so a first-time reader may think semicolons are the separator to type.
-- evidence: `packages/content/data/config.meta.json:402-403` "Round numbers that each give a milestone, separated by commas."; `packages/content/src/ruleText.ts:1802` `labels.join('; ')` renders "Survive to round 5; Survive to round 10; Survive to round 15."
-- suggested fix: Join the labels with the site's list helper ("Survive to round 5, Survive to round 10 and Survive to round 15.").
-- source: web-fetch
-
 ### [LOW] /tiles — the Base tile caption still says "All 7 hexes" twice in a row
 - pass: 94 (commit 3bf8248)
 - viewport: desktop
@@ -56,6 +47,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Survive to rounds help asks for commas, but its summary line lists the milestones with semicolons
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: comprehension
+- observation: The help tells the reader to separate round numbers with commas. The "With these values" line right after it joins the milestones with semicolons, so a first-time reader may think semicolons are the separator to type.
+- evidence: `packages/content/data/config.meta.json:402-403` "Round numbers that each give a milestone, separated by commas."; `packages/content/src/ruleText.ts:1802` `labels.join('; ')` renders "Survive to round 5; Survive to round 10; Survive to round 15."
+- suggested fix: Join the labels with the site's list helper ("Survive to round 5, Survive to round 10 and Survive to round 15.").
+- source: web-fetch
+- issue: #835
+- shipped: pass 781 (milestones joined with the list helper, test bans a semicolon)
 
 ### [x] [MED] /config — six help texts still join two statements with a semicolon
 - pass: 94 (commit 3bf8248)

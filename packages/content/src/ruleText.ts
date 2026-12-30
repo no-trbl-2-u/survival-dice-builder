@@ -1799,7 +1799,7 @@ export function ruleLineFor(
       const out = milestoneOutOfReach(id, config, content)
       return out ? `${milestoneLabel(id, m, content)} (${out})` : milestoneLabel(id, m, content)
     })
-    return labels.length > 0 ? `${labels.join('; ')}.` : null
+    return labels.length > 0 ? `${listText(labels)}.` : null
   }
   return null
 }

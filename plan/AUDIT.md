@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 781, cloud tick)
+
+Pass 780 split the semicolon-joined /config help texts (1a67bd0). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 2 commits and about 14 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 12 commits and about 38 hours ago. Critique Pending holds five LOW rows. The Survive to rounds row wins (impact 4, ease 9: 3.6): its help asks for commas, but the "With these values" line joined the milestones with semicolons. The line now uses the list helper ("Survive to round 5, Survive to round 10 and Survive to round 15."). ruleText.test.ts pins the sentence and bans a semicolon in it.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] comprehension: the Survive to rounds summary lists milestones with semicolons
+- category: external-critique
+- impact: 4
+- ease: 9
+- next: shipped this pass
+- issue: #835
+
+### [ ] [2.4] navigation: the Map tiles help names the Tile sheet without a link
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: next tick (link "Tile sheet" to /tiles in the /config section help)
+
+### [ ] [2.4] a11y: the Base tile caption says "All 7 hexes" twice in a row
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: drop the tile summary line when sharedHexLabel is set
+
 # Site audit — 2026-12-29 (pass 780, cloud tick)
 
 Pass 779 named this page in the Spec v2 design work check on /decisions (3bf8248), and critique pass 94 then filed 6 rows (8e4b570). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran today. The MED critique row wins (impact 6, ease 9: 5.4, times 1.5 for the MED bias: 8.1). Seven /config help texts joined two statements with a semicolon: the Spawn pressure section, Spawn ramp every, Spawns scale with players, the Event Calendar (three), the threat die faces (two, one inside the Raid brackets), the Map tiles section and the target order tie-break. Each is now two sentences, or one sentence with a comma. The "with no Raid" clause moved out of the Raid brackets into its own sentence. configMetaText.test.ts now bans a semicolon in every help string; the pinned sentences and the /config e2e are updated. The Map tiles row keeps its link half.
