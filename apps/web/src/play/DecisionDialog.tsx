@@ -4,6 +4,7 @@ import {
   draftTitle,
   replaceSkillText,
   returnStarterText,
+  returnStarterTitle,
 } from '@survival/content'
 import type { Action, GameState } from '@survival/engine'
 import { useEffect, useRef } from 'react'
@@ -42,7 +43,7 @@ export function DecisionDialog({ state, legal, act }: Props) {
     ? draftTitle()
     : replaces.length
       ? draftFullText(state.config, skill(state.draft?.kept ?? '')?.name ?? '', seat ?? undefined)
-      : 'Return a starter card'
+      : returnStarterTitle()
   return (
     <div className={styles.backdrop}>
       <div

@@ -30,6 +30,7 @@ import {
   miniatureLimitText,
   playersText,
   returnStarterText,
+  returnStarterTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,
@@ -977,6 +978,10 @@ describe('rule text from config', () => {
     expect(returnStarterText('Player 2')).toBe(
       "Player 2 bought a card, so a starter card leaves Player 2's deck for good.",
     )
+  })
+
+  it('starter return: the dialog title names the choice', () => {
+    expect(returnStarterTitle()).toBe('Return a starter card')
   })
 
   it('rule citations: design-document tags become plain words; sections pass through', () => {

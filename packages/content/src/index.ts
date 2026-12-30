@@ -106,6 +106,7 @@ export {
   miniatureLimitText,
   playersText,
   returnStarterText,
+  returnStarterTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,

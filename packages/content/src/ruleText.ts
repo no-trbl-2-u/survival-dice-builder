@@ -749,6 +749,15 @@ export function returnStarterText(seat?: string): string {
 }
 
 /**
+ * The starter-return dialog's title: the choice it asks for.
+ *
+ * @rule 18.1 (bought cards replace a starter)
+ */
+export function returnStarterTitle(): string {
+  return 'Return a starter card'
+}
+
+/**
  * What a bought card does to the deck, and the smallest deck: "A card you buy goes to your discard
  * pile and adds to your deck; no starter card leaves it." In replace-starter mode a starter card
  * from the deck or discard pile then leaves the game, while the player has more than

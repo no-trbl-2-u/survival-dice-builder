@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 788, cloud tick)
+
+Pass 787 named the /play log region by its visible heading (5cc3a1c). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 9 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 19 commits and about 45 hours ago. Critique Pending is empty, so this fresh pass read `apps/web/src/play/DecisionDialog.tsx`. Its Skill draft and full-slots titles come from `@survival/content` (`draftTitle`, `draftFullText`), but the starter-return title "Return a starter card" was a string in the component, against standing rule 7 (impact 4, ease 9: 3.6). `returnStarterTitle()` now sits beside `returnStarterText()` in `ruleText.ts` and the dialog reads it. ruleText.test.ts pins the title; DecisionDialog.test.tsx still pins the dialog name.
+
+## Top 5 findings (scored)
+
+### [x] [3.6] voice: the starter-return dialog title is hardcoded in the component
+- category: content-gaps
+- impact: 4
+- ease: 9
+- next: shipped this pass
+- issue: #842
+
 # Site audit — 2026-12-30 (pass 787, cloud tick)
 
 Pass 786 gave focus to the next decision when the engagement result closes (2f8084a). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 8 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 18 commits and about 44 hours ago. Critique Pending is empty, so this fresh pass read the /play panels. The Base tile branch of the /tiles caption only looks unreachable: it is the fallback if the Base tile's terrains ever differ, so it stays. The /play event log was named "Event log" by `aria-label` while its visible heading reads "What happened (newest first)", so a screen reader's landmark list offered a name the page never shows (impact 4, ease 9: 3.6). The region now takes its name from its heading through `aria-labelledby`, as /tiles names its sections. PlayLog.test.tsx pins the new name and that "Event log" is gone.
