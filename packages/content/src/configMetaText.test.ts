@@ -553,7 +553,7 @@ describe('Map tiles group (rule 2.2, critique pass 79)', () => {
     expect(defaultConfigMeta['tiles.countryside']).toBeUndefined()
     expect(defaultConfigMeta['tiles.core']).toBeUndefined()
     expect(defaultConfigMeta['tiles']?.help).toBe(
-      'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet. They are fixed in this build and have no field here.',
+      'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are on the Tile sheet. They are fixed in this build and have no field here.',
     )
   })
 })

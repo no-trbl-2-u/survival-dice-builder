@@ -386,7 +386,7 @@
   },
   "tiles": {
     "label": "Map tiles",
-    "help": "The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet. They are fixed in this build and have no field here."
+    "help": "The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are on the Tile sheet. They are fixed in this build and have no field here."
   },
   "tiles.revealMoveCost": {
     "label": "Movement to reveal a tile",

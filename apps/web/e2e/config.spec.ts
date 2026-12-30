@@ -24,8 +24,10 @@ test('/config: each field has a label, help with its rules section, and plain op
   // The tile counts come from the Tile sheet alone; no field can only save one value (critique pass 79).
   const tiles = page.getByRole('group', { name: 'Map tiles', exact: true })
   await expect(tiles).toHaveAccessibleDescription(
-    'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are the ones on the Tile sheet. They are fixed in this build and have no field here.',
+    'The map starts with the Base tile alone. The tile deck is every Countryside tile, shuffled, on top of every Core tile, shuffled. The tiles and their counts are on the Tile sheet. They are fixed in this build and have no field here.',
   )
+  // The help links the Tile sheet it names, as other pages do (critique pass 94).
+  await expect(tiles.getByRole('link', { name: 'Tile sheet' })).toHaveAttribute('href', '/tiles')
   await expect(page.getByLabel('Countryside tiles')).toHaveCount(0)
   await expect(page.getByLabel('Core tiles')).toHaveCount(0)
 })
@@ -125,7 +127,10 @@ test('/config: leaving with unsaved edits warns; Reset asks first', async ({ pag
     warned = dialog.type() === 'beforeunload'
     void dialog.dismiss()
   })
-  await page.getByRole('link', { name: 'Tile sheet' }).click()
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Tile sheet' })
+    .click()
   await expect.poll(() => warned).toBe(true)
   await expect(page).toHaveURL(/\/config$/)
 

@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import {
   cardCount,
+  ConfigPage,
   draftCombatModel,
   fieldOrder,
   groupHeading,
@@ -116,5 +117,14 @@ describe('SundialDaysEditor', () => {
     expect(html).toContain('aria-label="Day 1: grunts at each spawn node"')
     expect(html).toContain('aria-label="Day 8: extra elites"')
     expect(html).not.toContain('enemies at each')
+  })
+})
+
+describe('ConfigPage section help', () => {
+  it('links the Tile sheet the Map tiles help names (critique pass 94)', () => {
+    const html = renderToStaticMarkup(createElement(ConfigPage))
+    expect(html).toContain(
+      'The tiles and their counts are on the <a href="/tiles">Tile sheet</a>. They are fixed in this build and have no field here.',
+    )
   })
 })

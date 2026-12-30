@@ -16,7 +16,7 @@ import {
 } from '@survival/content'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import questionsMd from '../../../../OPEN-QUESTIONS.md?raw'
-import { rowId, rulesUrl } from '../decisions/Inline.tsx'
+import { Inline, rowId, rulesUrl } from '../decisions/Inline.tsx'
 import { readAutosave } from '../play/exportRun.ts'
 import { useClient } from '../useClient.ts'
 import { ConfigChanges } from './ConfigChanges.tsx'
@@ -289,7 +289,7 @@ function Field({ schema, value, path, draft, problems, onChange }: FieldProps): 
         <legend>{groupHeading(path.length, label)}</legend>
         {meta?.help ? (
           <p id={`${id}-help`} className={styles.groupHelp}>
-            {meta.help}
+            <Inline text={meta.help} />
           </p>
         ) : null}
         {fieldOrder(schema.shape).map(([key, child]) => (

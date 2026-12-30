@@ -9,16 +9,6 @@
 
 ## Pending
 
-### [LOW] /config — the Map tiles help names the Tile sheet without a link and joins two statements with a semicolon
-- pass: 94 (commit 3bf8248)
-- viewport: desktop
-- category: navigation
-- observation: The Map tiles section help says the tiles are "the ones on the Tile sheet", but the name is plain text. Other pages link the pages they name.
-- evidence: `packages/content/data/config.meta.json:389` "The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here." Rendered as plain text at `apps/web/src/config/ConfigPage.tsx:290-293`.
-- suggested fix: Write "The tiles and their counts are on the Tile sheet. They are fixed in this build and have no field here." and link "Tile sheet" to /tiles.
-- source: web-fetch
-- note: the semicolon half shipped with the MED row above (pass 780). The link half is left.
-
 ### [LOW] /tiles — the Base tile caption still says "All 7 hexes" twice in a row
 - pass: 94 (commit 3bf8248)
 - viewport: desktop
@@ -38,6 +28,18 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /config — the Map tiles help names the Tile sheet without a link and joins two statements with a semicolon
+- pass: 94 (commit 3bf8248)
+- viewport: desktop
+- category: navigation
+- observation: The Map tiles section help says the tiles are "the ones on the Tile sheet", but the name is plain text. Other pages link the pages they name.
+- evidence: `packages/content/data/config.meta.json:389` "The tiles and their counts are the ones on the Tile sheet; they are fixed in this build and have no field here." Rendered as plain text at `apps/web/src/config/ConfigPage.tsx:290-293`.
+- suggested fix: Write "The tiles and their counts are on the Tile sheet. They are fixed in this build and have no field here." and link "Tile sheet" to /tiles.
+- source: web-fetch
+- note: the semicolon half shipped with the MED row above (pass 780). The link half is left.
+- issue: #837
+- shipped: pass 783
 
 ### [x] [LOW] /config — Fewest and Most players both end with the fragment "With these values: For 1 to 4 players."
 - pass: 94 (commit 3bf8248)

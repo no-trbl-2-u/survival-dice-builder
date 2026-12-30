@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-30 (pass 783, cloud tick)
+
+Pass 782 gave the Players fields one full sentence (89af2ec). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 4 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 14 commits and about 40 hours ago. Critique Pending holds three LOW rows. The Map tiles row wins as the first queued 2.4 row (impact 3, ease 8: 2.4; below 3.0, but expand's window is shut). The Map tiles help on /config named the Tile sheet in plain text. Section help on /config now renders through Inline, so "Tile sheet" links to /tiles as on /decisions, and the line reads "The tiles and their counts are on the Tile sheet." ConfigPage.test.ts and the /config e2e pin the link; configMetaText.test.ts pins the sentence.
+
+## Top 5 findings (scored)
+
+### [x] [2.4] navigation: the Map tiles help names the Tile sheet without a link
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: shipped this pass
+- issue: #837
+
+### [ ] [2.4] a11y: the Base tile caption says "All 7 hexes" twice in a row
+- category: external-critique
+- impact: 3
+- ease: 8
+- next: next tick (drop the tile summary line when sharedHexLabel is set)
+
+### [ ] [1.6] voice: /credits roles mix noun labels, a verb phrase and "display"
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: one noun form for every role
+
 # Site audit — 2026-12-30 (pass 782, cloud tick)
 
 Pass 781 joined the Survive to rounds milestones with commas (3f7c885). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 94 ran 2 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 59 ran 13 commits and about 39 hours ago. Critique Pending holds four LOW rows. The Players row wins (impact 4, ease 8: 3.2): both Players fields ended with the verbless "For 1 to 4 players.", and under Most players it repeated the help. Fewest players now reads "A new run can have 1 to 4 players." ("has" when the two counts match), and Most players shows no line. ruleText.test.ts pins both.
