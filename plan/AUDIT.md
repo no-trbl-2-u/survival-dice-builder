@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 797, cloud tick)
+
+Pass 796 named the New run confirm group by its question and note (98edcce). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 9 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 10 commits and about 24 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The run summary's base health chart sits under the heading "Base health at the start of each round", but its list was named "Base health by round" by a fixed `aria-label`, so a screen reader named the chart by words the page never shows (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The heading now comes from `baseCurveTitle()` in @survival/content, and the list takes its name from it through `aria-labelledby`. ruleText.test.ts pins the sentence, and RunSummary.test.tsx pins the list name, the link to the heading, and that the old fixed name is gone.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] a11y: the run summary chart is named apart from its heading
+- category: a11y
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #851
+
 # Site audit — 2026-12-31 (pass 796, cloud tick)
 
 Pass 795 named the reset confirm group by the question it shows (ce6bfa0). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 8 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 9 commits and about 23 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The /play New run confirm group was named by a fixed `aria-label` written apart from its visible question, the question and its resume note were copy written in the component, and the note was not linked to the group, so a screen reader did not hear it as the group's description (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The question and the note now come from `leaveRunQuestion()` and `leaveRunNote()` in @survival/content; the group takes its name from the question through `aria-labelledby` and its description from the note through `aria-describedby`. ruleText.test.ts pins both sentences, and NewRunButton.test.tsx pins the group name, its description, and that no fixed `aria-label` is left.

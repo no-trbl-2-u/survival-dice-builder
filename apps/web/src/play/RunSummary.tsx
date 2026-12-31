@@ -1,4 +1,4 @@
-import { changedFields, defaultContent } from '@survival/content'
+import { baseCurveTitle, changedFields, defaultContent } from '@survival/content'
 import { useEffect, useRef } from 'react'
 import { ConfigChanges } from '../config/ConfigChanges.tsx'
 import { downloadRun } from './exportRun.ts'
@@ -43,8 +43,10 @@ export function RunSummary({ run, baseCurve, onNewRun }: Props) {
       </div>
       <h3 className={styles.subTitle}>Milestones</h3>
       <MilestoneList state={s} />
-      <h3 className={styles.subTitle}>Base health at the start of each round</h3>
-      <ol className={styles.curve} aria-label="Base health by round">
+      <h3 id="summary-curve-title" className={styles.subTitle}>
+        {baseCurveTitle()}
+      </h3>
+      <ol className={styles.curve} aria-labelledby="summary-curve-title">
         {baseCurve.map((h, i) => (
           <li key={i} title={`Round ${i + 1}: ${h}`}>
             <span className={styles.bar} style={{ blockSize: `${(h / max) * 100}%` }} />

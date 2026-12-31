@@ -112,6 +112,7 @@ export {
   resetConfirmQuestion,
   leaveRunQuestion,
   leaveRunNote,
+  baseCurveTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,

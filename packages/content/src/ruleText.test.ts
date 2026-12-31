@@ -36,6 +36,7 @@ import {
   resetConfirmQuestion,
   leaveRunQuestion,
   leaveRunNote,
+  baseCurveTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,
@@ -1000,6 +1001,10 @@ describe('rule text from config', () => {
   it('leave run confirm: one question and one note say the run can be resumed', () => {
     expect(leaveRunQuestion()).toBe('Leave this run?')
     expect(leaveRunNote()).toBe('You can resume it from the start panel.')
+  })
+
+  it('base curve title: the summary chart heading says when each bar is read', () => {
+    expect(baseCurveTitle()).toBe('Base health at the start of each round')
   })
 
   it('seed hint: one sentence says what a seed does', () => {

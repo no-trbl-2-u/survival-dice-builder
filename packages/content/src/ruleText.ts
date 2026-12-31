@@ -791,6 +791,15 @@ export function leaveRunNote(): string {
 }
 
 /**
+ * The heading over the run summary's base health chart: the base's health at the start of
+ * each round. The chart's list takes its name from this visible text. Presentation only; no
+ * rule reads it.
+ */
+export function baseCurveTitle(): string {
+  return 'Base health at the start of each round'
+}
+
+/**
  * The seed field's hint on /play and /debug: a seed fixes the game, so a run can be replayed.
  * Presentation only; no rule reads it.
  */
