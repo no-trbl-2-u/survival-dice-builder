@@ -766,6 +766,15 @@ export function playSettingsTitle(): string {
 }
 
 /**
+ * The question the config reset asks before it clears every value, on /config and on the /play
+ * start panel. The confirm group takes its name from this visible text. Presentation only; no
+ * rule reads it.
+ */
+export function resetConfirmQuestion(): string {
+  return 'Reset every value to the standard rules?'
+}
+
+/**
  * The seed field's hint on /play and /debug: a seed fixes the game, so a run can be replayed.
  * Presentation only; no rule reads it.
  */

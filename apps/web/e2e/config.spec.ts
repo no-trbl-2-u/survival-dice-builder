@@ -135,6 +135,10 @@ test('/config: leaving with unsaved edits warns; Reset asks first', async ({ pag
   await expect(page).toHaveURL(/\/config$/)
 
   await page.getByRole('button', { name: 'Reset to the standard rules' }).click()
+  // The confirm group is named by the question it shows.
+  await expect(
+    page.getByRole('group', { name: 'Reset every value to the standard rules?' }),
+  ).toBeVisible()
   await page.getByRole('button', { name: 'Keep my values' }).click()
   await expect(page.getByLabel('Shop offers', { exact: true })).toHaveValue('4')
   await page.getByRole('button', { name: 'Reset to the standard rules' }).click()

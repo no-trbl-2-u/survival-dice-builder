@@ -7,6 +7,7 @@ import {
   goalText,
   milestoneText,
   knockoutText,
+  resetConfirmQuestion,
   roundText,
   seedHint,
   siegeText,
@@ -165,8 +166,8 @@ export function StartPanel({
         {changes.length === 0 ? (
           <a href="/config">Change the config</a>
         ) : confirming ? (
-          <span role="group" aria-label="Reset to the standard rules?">
-            Reset every value to the standard rules?{' '}
+          <span role="group" aria-labelledby="start-reset-question">
+            <span id="start-reset-question">{resetConfirmQuestion()}</span>{' '}
             <button
               type="button"
               onClick={() => {

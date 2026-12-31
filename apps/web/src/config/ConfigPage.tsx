@@ -8,6 +8,7 @@ import {
   openQuestions,
   parseQuestions,
   READING_REF,
+  resetConfirmQuestion,
   ruleLineFor,
   sundialDayText,
   withProposal,
@@ -944,8 +945,8 @@ function ConfigForm({ store }: Readonly<{ store: KeyValue | undefined }>) {
       </form>
       <div className={styles.bar} data-testid="config-bar">
         {confirming ? (
-          <div className={styles.actions} role="group" aria-label="Reset to the standard rules?">
-            <span>Reset every value to the standard rules?</span>
+          <div className={styles.actions} role="group" aria-labelledby="config-reset-question">
+            <span id="config-reset-question">{resetConfirmQuestion()}</span>
             <button type="button" onClick={reset}>
               Yes, reset every value
             </button>

@@ -109,6 +109,7 @@ export {
   returnStarterTitle,
   playSettingsTitle,
   seedHint,
+  resetConfirmQuestion,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,

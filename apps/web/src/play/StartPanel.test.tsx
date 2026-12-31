@@ -123,12 +123,16 @@ describe('StartPanel', () => {
       ).container,
     )
     fireEvent.click(view.getByRole('button', { name: 'Reset to the standard rules' }))
-    expect(view.getByRole('group', { name: 'Reset to the standard rules?' }).textContent).toContain(
-      'Reset every value to the standard rules?',
-    )
+    // The group is named by the question it shows, not by a fixed label the page never shows.
+    expect(
+      view.getByRole('group', { name: 'Reset every value to the standard rules?' }),
+    ).toBeTruthy()
+    expect(view.queryByRole('group', { name: 'Reset to the standard rules?' })).toBeNull()
     expect(view.getByRole('button', { name: 'Yes, reset every value' })).toBeTruthy()
     fireEvent.click(view.getByRole('button', { name: 'Keep my values' }))
-    expect(view.queryByRole('group', { name: 'Reset to the standard rules?' })).toBeNull()
+    expect(
+      view.queryByRole('group', { name: 'Reset every value to the standard rules?' }),
+    ).toBeNull()
     expect(view.getByRole('button', { name: 'Reset to the standard rules' })).toBeTruthy()
   })
 

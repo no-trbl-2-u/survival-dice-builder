@@ -33,6 +33,7 @@ import {
   returnStarterTitle,
   playSettingsTitle,
   seedHint,
+  resetConfirmQuestion,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,
@@ -988,6 +989,10 @@ describe('rule text from config', () => {
 
   it('play settings: the footer settings group has a plain legend', () => {
     expect(playSettingsTitle()).toBe('Settings')
+  })
+
+  it('reset confirm: one question names what the reset clears', () => {
+    expect(resetConfirmQuestion()).toBe('Reset every value to the standard rules?')
   })
 
   it('seed hint: one sentence says what a seed does', () => {
