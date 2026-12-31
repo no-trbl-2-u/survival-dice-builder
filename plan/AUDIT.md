@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 801, cloud tick)
+
+Pass 800 gave the home knockout rule its own labelled paragraph (6489700). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 3 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 15 commits and about 28 hours ago. Critique Pending holds 2 LOW rows from pass 96, both scoring 1.4 (impact 2, ease 7; below 3.0, but expand's window is shut). The /decisions row wins on the cheaper fix. On /decisions a "row N" link to a settled row goes to OPEN-QUESTIONS.md on GitHub, but its label looked like the in-page row links. Reading 56's "row 15" was the only such link. The shared row-link renderer (`rowRefs` in Inline.tsx) now ends an off-page link's label with "on GitHub", the way the page intro marks its own GitHub links, so reading 56 reads "(row 15 on GitHub)". Inline.test.tsx pins the marker for a single row and for each off-page number in a list, and DecisionsPage.test.tsx pins reading 56's link text and sentence.
+
+## Top 5 findings (scored)
+
+### [x] [1.4] external-critique: /decisions reading 56's row 15 link leaves the site unmarked
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: shipped this pass
+- issue: #855
+
+### [ ] [1.4] external-critique: the /play New run panel puts about 150 words of rules before the form
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
 # Site audit — 2026-12-31 (pass 800, cloud tick)
 
 Pass 798 split the home What you have paragraph into items (211fe4f). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 2 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 14 commits and about 27 hours ago. Critique Pending holds 3 LOW rows from pass 96, and the home knockout row wins (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). The home page put the knockout rule at the end of the goal and milestone paragraph with no label. It now has its own paragraph, led by "Knockout:", right after the goal and milestones. HomePage.test.tsx pins that exactly one paragraph states the knockout rule, that it reads "Knockout: " plus `knockoutText`, that the goal paragraph no longer holds it, and that it follows the goal paragraph.

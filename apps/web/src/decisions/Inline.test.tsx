@@ -69,12 +69,13 @@ describe('Inline', () => {
     expect(el.querySelector('a')).toBeNull()
   })
 
-  it('links "row N" in-page when it is listed, else to the full table', () => {
+  it('links "row N" in-page when it is listed, else to the full table, marked on GitHub', () => {
     const el = line('Like row 9, unlike row 62.', new Set([9]))
-    expect(el.textContent).toBe('Like row 9, unlike row 62.')
+    // A link that leaves the site says so, as the page intro marks its GitHub links (critique pass 96).
+    expect(el.textContent).toBe('Like row 9, unlike row 62 on GitHub.')
     expect(links(el)).toEqual([
       ['row 9', '#q-9'],
-      ['row 62', QUESTIONS],
+      ['row 62 on GitHub', QUESTIONS],
     ])
   })
 
@@ -86,13 +87,13 @@ describe('Inline', () => {
     ])
     expect(links(line('rows 26, 28 and 30', rows))).toEqual([
       ['26', '#q-26'],
-      ['28', QUESTIONS],
-      ['30', QUESTIONS],
+      ['28 on GitHub', QUESTIONS],
+      ['30 on GitHub', QUESTIONS],
     ])
     const range = line('rows 63-70 stand', rows)
-    expect(range.textContent).toBe('rows 63-70 stand')
+    expect(range.textContent).toBe('rows 63 on GitHub-70 stand')
     expect(links(range)).toEqual([
-      ['63', QUESTIONS],
+      ['63 on GitHub', QUESTIONS],
       ['70', '#q-70'],
     ])
   })

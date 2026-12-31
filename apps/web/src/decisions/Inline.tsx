@@ -35,14 +35,20 @@ const ROW_REF = /(\brow \d+\b|\brows \d+(?:(?:, | and |-)\d+)*\b)/
 /**
  * Links each row number in plain text ("row N", and each number after "rows"): to the reading
  * on this page when it is listed, else to `OPEN-QUESTIONS.md` on GitHub, where every row
- * (settled ones too) is kept.
+ * (settled ones too) is kept. A link that leaves the site says so: its label ends "on GitHub",
+ * as the page intro marks its own GitHub links (critique pass 96).
  */
 function rowRefs(text: string, rows: ReadonlySet<number>, key: number): ReactNode[] {
-  const link = (n: number, label: string, k: string) => (
-    <a key={k} href={rows.has(n) ? `#${rowId(n)}` : repoFileUrl('OPEN-QUESTIONS.md')}>
-      {label}
-    </a>
-  )
+  const link = (n: number, label: string, k: string) =>
+    rows.has(n) ? (
+      <a key={k} href={`#${rowId(n)}`}>
+        {label}
+      </a>
+    ) : (
+      <a key={k} href={repoFileUrl('OPEN-QUESTIONS.md')}>
+        {label} on GitHub
+      </a>
+    )
   return text.split(ROW_REF).flatMap((part, i): ReactNode[] => {
     const single = /^row (\d+)$/.exec(part)?.[1]
     if (single) return [link(Number(single), part, `${key}-${i}`)]

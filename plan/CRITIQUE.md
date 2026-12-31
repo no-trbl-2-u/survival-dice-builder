@@ -18,7 +18,9 @@
 - suggested fix: Keep the goal sentence above the form and move the round, milestone and knockout text into a closed `<details>`, as the panel already does for "How Combat plays with this choice".
 - source: web-fetch
 
-### [LOW] /decisions — reading 56's "row 15" link leaves the site with no "(on GitHub)" marker
+## Done
+
+### [x] [LOW] /decisions — reading 56's "row 15" link leaves the site with no "(on GitHub)" marker
 - pass: 96 (commit 4c458cb)
 - viewport: desktop
 - category: navigation
@@ -26,8 +28,8 @@
 - evidence: Reading 56 "...since a player comes first when targets tie (row 15)."; the link goes to `repoFileUrl('OPEN-QUESTIONS.md')` (`apps/web/src/decisions/DecisionsPage.test.tsx:259-260`), while "row 9" goes to `#q-9`.
 - suggested fix: Drop the "(row 15)" citation, since the sentence already says the tie rule, or write "(row 15, on GitHub)".
 - source: web-fetch
-
-## Done
+- issue: #855
+- shipped: pass 801
 
 ### [x] [LOW] / — the knockout rule is at the end of the goal and milestone paragraph, with no label
 - pass: 96 (commit 4c458cb)

@@ -256,8 +256,12 @@ describe('DecisionsPage', () => {
     expect(third?.getAttribute('href')).toBe('#q-4')
     // Row 56 points at row 15, which is settled and not listed.
     expect(row(15)).toBeNull()
-    const hidden = [...row(56)!.querySelectorAll('a')].find((a) => a.textContent === 'row 15')
+    // It leaves the site, so its label says so (critique pass 96).
+    const hidden = [...row(56)!.querySelectorAll('a')].find(
+      (a) => a.textContent === 'row 15 on GitHub',
+    )
     expect(hidden?.getAttribute('href')).toBe(repoFileUrl('OPEN-QUESTIONS.md'))
+    expect(row(56)?.textContent).toContain('when targets tie (row 15 on GitHub).')
     // Row 63 gives its reason in place: no citation of superseded row 62 (critique pass 70).
     expect(row(63)?.textContent).not.toMatch(/\brow 62\b/)
     expect(row(63)?.textContent).toContain('meets no enemies and never ends')
