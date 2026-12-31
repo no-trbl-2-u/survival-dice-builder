@@ -1,6 +1,6 @@
 import { combatEndText } from '@survival/content'
 import type { Action, GameState } from '@survival/engine'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { GameIcon } from '../icons/GameIcon.tsx'
 import { CardStrip, OptionChips, stripCards, type DragState } from './CardStrip.tsx'
 import { describeEvent } from './describeEvent.ts'
@@ -43,6 +43,31 @@ type Props = Readonly<{
   summary: EngageSummary | null
   onClose: () => void
 }>
+
+/**
+ * The bar shown while the player looks at the board mid-engagement (16.3). The region takes its
+ * name from its visible lead, "Engagement paused.", so a screen reader names it as the page does.
+ */
+export function EngagePeek({ onReturn }: Readonly<{ onReturn: () => void }>) {
+  const lead = useId()
+  return (
+    <div className={styles.engagePeek} role="region" aria-labelledby={lead}>
+      <span>
+        <strong id={lead}>Engagement paused.</strong> Look around the board, then go back to finish
+        it.
+      </span>
+      <button
+        type="button"
+        className={styles.primary}
+        autoFocus
+        data-testid="engage-return"
+        onClick={onReturn}
+      >
+        Back to the engagement
+      </button>
+    </div>
+  )
+}
 
 /**
  * Combat v3: the whole engagement in 1 modal — the enemy dice, the player's dice, cards to add,
@@ -100,24 +125,7 @@ export function EngagementModal(props: Props) {
     [],
   )
 
-  if (peek) {
-    return (
-      <div className={styles.engagePeek} role="region" aria-label="Engagement in progress">
-        <span>
-          <strong>Engagement paused.</strong> Look around the board, then go back to finish it.
-        </span>
-        <button
-          type="button"
-          className={styles.primary}
-          autoFocus
-          data-testid="engage-return"
-          onClick={() => setPeek(false)}
-        >
-          Back to the engagement
-        </button>
-      </div>
-    )
-  }
+  if (peek) return <EngagePeek onReturn={() => setPeek(false)} />
 
   return (
     <dialog
