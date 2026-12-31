@@ -124,7 +124,10 @@ export function HomePage() {
           </li>
         </ul>
         <p>
-          {goalText()} {milestoneText(config, defaultContent)} {knockoutText(config)}
+          {goalText()} {milestoneText(config, defaultContent)}
+        </p>
+        <p>
+          <strong>Knockout:</strong> {knockoutText(config)}
         </p>
         <h2 className={styles.heading}>How you grow</h2>
         <p>

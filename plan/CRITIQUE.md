@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] / — the knockout rule is at the end of the goal and milestone paragraph, with no label
-- pass: 96 (commit 4c458cb)
-- viewport: desktop
-- category: comprehension
-- observation: A reader who wants to know what happens at 0 health must read past the goal, 8 milestones and the 3 that cannot be reached. Nothing points to the knockout rule.
-- evidence: `apps/web/src/home/HomePage.tsx:95-97` puts `goalText`, `milestoneText` and `knockoutText` in one `<p>`.
-- suggested fix: Give the knockout rule its own paragraph or labelled item ("Knockout:"), apart from the goal and milestones.
-- source: web-fetch
-
 ### [LOW] /play — the New run panel puts about 150 words of rules before the Players field
 - pass: 96 (commit 4c458cb)
 - viewport: desktop
@@ -37,6 +28,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] / — the knockout rule is at the end of the goal and milestone paragraph, with no label
+- pass: 96 (commit 4c458cb)
+- viewport: desktop
+- category: comprehension
+- observation: A reader who wants to know what happens at 0 health must read past the goal, 8 milestones and the 3 that cannot be reached. Nothing points to the knockout rule.
+- evidence: `apps/web/src/home/HomePage.tsx:95-97` puts `goalText`, `milestoneText` and `knockoutText` in one `<p>`.
+- suggested fix: Give the knockout rule its own paragraph or labelled item ("Knockout:"), apart from the goal and milestones.
+- source: web-fetch
+- issue: #854
+- shipped: pass 799
 
 ### [x] [MED] / — "What you have" is one paragraph of about 200 words and uses Prepare and Combat before they are explained
 - pass: 96 (commit 4c458cb)

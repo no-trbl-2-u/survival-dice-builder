@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { defaultContent, miniatureLimitText } from '@survival/content'
+import { defaultContent, goalText, knockoutText, miniatureLimitText } from '@survival/content'
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { rulesUrl } from '../decisions/Inline.tsx'
@@ -195,6 +195,16 @@ describe('HomePage', () => {
       )[0],
     ).toBeTruthy()
     expect(screen.getAllByText(/for 1 to 4 players/)[0]).toBeTruthy()
+  })
+
+  it('gives the knockout rule its own labelled paragraph, apart from the goal and milestones (critique pass 96)', () => {
+    const { container } = render(<HomePage />)
+    const paragraphs = [...container.querySelectorAll('p')].map((p) => p.textContent ?? '')
+    const knockout = paragraphs.filter((text) => text.includes('is knocked out'))
+    expect(knockout).toEqual([`Knockout: ${knockoutText(defaultContent.config)}`])
+    const goal = paragraphs.find((text) => text.startsWith(goalText())) ?? ''
+    expect(goal).not.toContain('knocked out')
+    expect(paragraphs.indexOf(knockout[0] ?? '')).toBe(paragraphs.indexOf(goal) + 1)
   })
 
   it('says the game is co-op and what a player does each round, without repeating the tagline', () => {

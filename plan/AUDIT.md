@@ -5,6 +5,31 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 800, cloud tick)
+
+Pass 798 split the home What you have paragraph into items (211fe4f). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 2 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 14 commits and about 27 hours ago. Critique Pending holds 3 LOW rows from pass 96, and the home knockout row wins (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). The home page put the knockout rule at the end of the goal and milestone paragraph with no label. It now has its own paragraph, led by "Knockout:", right after the goal and milestones. HomePage.test.tsx pins that exactly one paragraph states the knockout rule, that it reads "Knockout: " plus `knockoutText`, that the goal paragraph no longer holds it, and that it follows the goal paragraph.
+
+## Top 5 findings (scored)
+
+### [x] [1.6] external-critique: the home knockout rule has no label of its own
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: shipped this pass
+- issue: #854
+
+### [ ] [1.4] external-critique: the /play New run panel puts about 150 words of rules before the form
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
+### [ ] [1.4] external-critique: /decisions reading 56's row 15 link leaves the site unmarked
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
 # Site audit — 2026-12-31 (pass 799, cloud tick)
 
 Pass 798 split the home page's What you have paragraph into items. No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 12 commits and about 26 hours ago. Critique Pending holds 1 MED and 3 LOW rows from pass 96, and the MED row wins (impact 6, ease 6: 3.6, times 1.5 for the external-critique MED bias: 5.4). "What you have" was one paragraph of about 200 words that named Prepare and Combat before "How a run goes" said what they are. It is now a list (Start, Dice, Skills, Deck), and what each starter card does in Prepare and in Combat moves to its own list, "What your starter cards do:", after the round steps. `startHomeParts()` in @survival/content splits the same sentences `startText` joins, so /config keeps its whole start line. ruleText.test.ts pins the parts, and HomePage.test.tsx pins the four items, that no card action is left in What you have, and that the card list follows the round steps.
