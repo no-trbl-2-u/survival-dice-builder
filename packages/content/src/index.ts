@@ -110,6 +110,8 @@ export {
   playSettingsTitle,
   seedHint,
   resetConfirmQuestion,
+  leaveRunQuestion,
+  leaveRunNote,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,

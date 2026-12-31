@@ -10,8 +10,12 @@ describe('NewRunButton', () => {
     render(<NewRunButton inProgress onNewRun={onNewRun} />)
     fireEvent.click(screen.getByRole('button', { name: 'New run' }))
     expect(onNewRun).not.toHaveBeenCalled()
-    const group = screen.getByRole('group', { name: 'Leave this run?' })
-    expect(group.textContent).toContain('You can resume it from the start panel.')
+    const group = screen.getByRole('group', {
+      name: 'Leave this run?',
+      description: 'You can resume it from the start panel.',
+    })
+    expect(group.getAttribute('aria-label')).toBeNull()
+    expect(group.textContent).toContain('Leave this run? You can resume it from the start panel.')
     fireEvent.click(screen.getByRole('button', { name: 'Yes, leave this run' }))
     expect(onNewRun).toHaveBeenCalledTimes(1)
   })

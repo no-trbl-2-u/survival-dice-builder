@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 796, cloud tick)
+
+Pass 795 named the reset confirm group by the question it shows (ce6bfa0). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 8 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 9 commits and about 23 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The /play New run confirm group was named by a fixed `aria-label` written apart from its visible question, the question and its resume note were copy written in the component, and the note was not linked to the group, so a screen reader did not hear it as the group's description (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The question and the note now come from `leaveRunQuestion()` and `leaveRunNote()` in @survival/content; the group takes its name from the question through `aria-labelledby` and its description from the note through `aria-describedby`. ruleText.test.ts pins both sentences, and NewRunButton.test.tsx pins the group name, its description, and that no fixed `aria-label` is left.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] a11y: the New run confirm group names itself apart from its question
+- category: a11y
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #850
+
 # Site audit — 2026-12-31 (pass 795, cloud tick)
 
 Pass 794 made the home tile art decorative (23d4f0d). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 7 commits and about 19 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 8 commits and about 22 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The config reset confirm group on /config and on the /play start panel was named "Reset to the standard rules?", but the question it shows reads "Reset every value to the standard rules?", so a screen reader named it by words the page never shows (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The question now comes from `resetConfirmQuestion()` in @survival/content, and both groups take their name from it through `aria-labelledby`. ruleText.test.ts pins the sentence, StartPanel.test.tsx pins the group name and that the old one is gone, and the /config e2e finds the group by the question.

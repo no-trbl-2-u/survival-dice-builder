@@ -775,6 +775,22 @@ export function resetConfirmQuestion(): string {
 }
 
 /**
+ * The question the /play New run button asks before it leaves a run in progress. The confirm
+ * group takes its name from this visible text. Presentation only; no rule reads it.
+ */
+export function leaveRunQuestion(): string {
+  return 'Leave this run?'
+}
+
+/**
+ * The note under the leave-run question: leaving does not lose the run at once. The confirm
+ * group takes its description from this visible text. Presentation only; no rule reads it.
+ */
+export function leaveRunNote(): string {
+  return 'You can resume it from the start panel.'
+}
+
+/**
  * The seed field's hint on /play and /debug: a seed fixes the game, so a run can be replayed.
  * Presentation only; no rule reads it.
  */

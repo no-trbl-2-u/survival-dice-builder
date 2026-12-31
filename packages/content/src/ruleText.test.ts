@@ -34,6 +34,8 @@ import {
   playSettingsTitle,
   seedHint,
   resetConfirmQuestion,
+  leaveRunQuestion,
+  leaveRunNote,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,
@@ -993,6 +995,11 @@ describe('rule text from config', () => {
 
   it('reset confirm: one question names what the reset clears', () => {
     expect(resetConfirmQuestion()).toBe('Reset every value to the standard rules?')
+  })
+
+  it('leave run confirm: one question and one note say the run can be resumed', () => {
+    expect(leaveRunQuestion()).toBe('Leave this run?')
+    expect(leaveRunNote()).toBe('You can resume it from the start panel.')
   })
 
   it('seed hint: one sentence says what a seed does', () => {
