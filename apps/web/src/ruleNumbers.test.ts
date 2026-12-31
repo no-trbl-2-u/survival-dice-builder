@@ -29,7 +29,6 @@ const BUILD_ALLOWED: Readonly<Record<string, readonly string[]>> = {}
  * single-target Skill hits 1 enemy (Table 3 `target: "one"`).
  */
 const ALLOWED: Readonly<Record<string, readonly string[]>> = {
-  'map/HexTile.tsx': ['7 hexes'],
   'tiles/TileSheet.tsx': ['7 hexes'],
   'play/effectText.ts': ['1 enemy'],
 }

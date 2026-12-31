@@ -6,7 +6,11 @@ const HEX_SIZE = 40
 
 type Props = Readonly<{ center: Axial }>
 
-/** Renders one 7-hex map tile (rule 3.1) as SVG: the center hex plus its 6 neighbours. */
+/**
+ * Renders one 7-hex map tile (rule 3.1) as SVG: the center hex plus its 6 neighbours.
+ * The tile is decorative art (the home page shows it beside the text), so it has no
+ * name and is hidden from assistive tech.
+ */
 export function HexTile({ center }: Props) {
   const hexes = tileHexes(center)
   const centerPx = hexToPixel(center, HEX_SIZE)
@@ -15,7 +19,7 @@ export function HexTile({ center }: Props) {
   const viewBox = `${centerPx.x - half} ${centerPx.y - half} ${half * 2} ${half * 2}`
 
   return (
-    <svg className={styles.tile} viewBox={viewBox} role="img" aria-label="Map tile with 7 hexes">
+    <svg className={styles.tile} viewBox={viewBox} aria-hidden="true" focusable="false">
       {hexes.map((hex, i) => (
         <polygon
           key={hexKey(hex)}

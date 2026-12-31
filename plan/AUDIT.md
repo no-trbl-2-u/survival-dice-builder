@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 794, cloud tick)
+
+Pass 793 named the paused-engagement bar by its visible lead (cf5102f). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 6 commits and about 19 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 7 commits and about 21 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The home page tile art, `HexTile`, gave its SVG `role="img"` and the name "Map tile with 7 hexes". Its only use sits inside the home page's `aria-hidden` art wrapper, so no screen reader could reach that name, and it wrote the hex count by hand (impact 1, ease 9: 0.9; below 3.0, but expand's window is shut). The SVG is now decorative itself (`aria-hidden`, `focusable="false"`, no role or name). HexTile.test.tsx pins that, and the stale "7 hexes" allowance for HexTile.tsx is gone from ruleNumbers.test.ts.
+
+## Top 5 findings (scored)
+
+### [x] [0.9] a11y: the decorative home tile art carries an unreachable image name
+- category: a11y
+- impact: 1
+- ease: 9
+- next: shipped this pass
+- issue: #848
+
 # Site audit — 2026-12-31 (pass 793, cloud tick)
 
 Pass 792 switched the /play board to one column at the modal's 760px breakpoint (0cbc7b0). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 5 commits and about 18 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 6 commits and about 20 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in /play. While the player looks at the board mid-engagement, the bar reads "Engagement paused." but its region was named "Engagement in progress", so a screen reader named it by words the page never shows (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). The bar is now `EngagePeek`, and its region takes its name from the visible lead through `aria-labelledby`. EngagementModal.test.tsx pins the name "Engagement paused.", that the old name is gone, and that the button goes back to the engagement.
