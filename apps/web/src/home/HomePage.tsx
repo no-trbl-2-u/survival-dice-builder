@@ -20,7 +20,7 @@ import {
   shopText,
   siegeText,
   spawnText,
-  startText,
+  startHomeParts,
   targetText,
   tileSitesText,
   trainingText,
@@ -32,6 +32,7 @@ import styles from './HomePage.module.css'
 
 /** `/` describes the default rules: every rule phrase comes from `ruleText`. */
 const config = defaultContent.config
+const start = startHomeParts(config, defaultContent)
 
 /** `/`: what the game is, what you start with, how a run goes, and the way in. */
 export function HomePage() {
@@ -47,7 +48,20 @@ export function HomePage() {
           Start a run
         </a>
         <h2 className={styles.heading}>What you have</h2>
-        <p>{startText(config, defaultContent)}</p>
+        <ul className={styles.board}>
+          <li>
+            <strong>Start:</strong> {start.start}
+          </li>
+          <li>
+            <strong>Dice:</strong> {start.dice}
+          </li>
+          <li>
+            <strong>Skills:</strong> {start.skills}
+          </li>
+          <li>
+            <strong>Deck:</strong> {start.deck}
+          </li>
+        </ul>
         <h2 className={styles.heading}>How a run goes</h2>
         <p>{roundText(config)}</p>
         <ol className={styles.steps}>
@@ -62,6 +76,23 @@ export function HomePage() {
             <a href={rulesUrl}>written rules</a> (on GitHub).
           </li>
         </ol>
+        {start.prepare || start.combat ? (
+          <>
+            <p id="home-cards">What your starter cards do:</p>
+            <ul className={styles.board} aria-labelledby="home-cards">
+              {start.prepare ? (
+                <li>
+                  <strong>In Prepare:</strong> {start.prepare}
+                </li>
+              ) : null}
+              {start.combat ? (
+                <li>
+                  <strong>In Combat:</strong> {start.combat}
+                </li>
+              ) : null}
+            </ul>
+          </>
+        ) : null}
         <p id="home-combat-more">More on Combat:</p>
         <ul className={styles.board} aria-labelledby="home-combat-more">
           <li>

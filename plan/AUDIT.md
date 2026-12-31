@@ -5,6 +5,37 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 799, cloud tick)
+
+Pass 798 split the home page's What you have paragraph into items. No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 12 commits and about 26 hours ago. Critique Pending holds 1 MED and 3 LOW rows from pass 96, and the MED row wins (impact 6, ease 6: 3.6, times 1.5 for the external-critique MED bias: 5.4). "What you have" was one paragraph of about 200 words that named Prepare and Combat before "How a run goes" said what they are. It is now a list (Start, Dice, Skills, Deck), and what each starter card does in Prepare and in Combat moves to its own list, "What your starter cards do:", after the round steps. `startHomeParts()` in @survival/content splits the same sentences `startText` joins, so /config keeps its whole start line. ruleText.test.ts pins the parts, and HomePage.test.tsx pins the four items, that no card action is left in What you have, and that the card list follows the round steps.
+
+## Top 5 findings (scored)
+
+### [x] [5.4] external-critique: the home What you have block is one long paragraph that uses Prepare and Combat early
+- category: external-critique
+- impact: 6
+- ease: 6
+- next: shipped this pass
+- issue: #853
+
+### [ ] [1.6] external-critique: the home knockout rule has no label of its own
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: /iterate (CRITIQUE.md Pending)
+
+### [ ] [1.4] external-critique: the /play New run panel puts about 150 words of rules before the form
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
+### [ ] [1.4] external-critique: /decisions reading 56's row 15 link leaves the site unmarked
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
 # Site audit — 2026-12-31 (pass 798, cloud tick)
 
 Pass 797 named the run summary chart by its visible heading (5e0a04d). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 10 commits and about 23 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 11 commits and about 25 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The engagement's target pick region was named by a fixed `aria-label="Choose a target"`, written apart from its visible h3, and the heading was copy written in the component (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The heading now comes from `targetPickTitle()` in @survival/content, and the region takes its name from it through `aria-labelledby`. ruleText.test.ts pins the sentence, and EngagementModal.test.tsx plays a seeded run to a target pick and pins the region name, its link to the heading, and that no fixed `aria-label` is left.

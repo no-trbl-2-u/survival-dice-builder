@@ -83,16 +83,36 @@ describe('HomePage', () => {
   it('says what a player starts with and how a round turns over, before how a run goes', () => {
     render(<HomePage />)
     expect(screen.getAllByRole('heading', { name: 'What you have' })[0]).toBeTruthy()
-    const start = screen.getAllByText(
-      /^You start on a free base hex of your choice, with 15 health, 1 action die/,
-    )[0]
-    expect(start?.textContent).toMatch(
-      /Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest\./,
-    )
-    expect(start?.textContent).toMatch(/the top half is for Prepare, the bottom half for Combat\./)
+    const items = screen.getAllByRole('listitem').map((li) => li.textContent ?? '')
+    expect(items).toContain('Start: You start on a free base hex of your choice, with 15 health.')
+    expect(items.find((text) => text.startsWith('Dice: You start with 1 action die.'))).toBeTruthy()
+    expect(items.find((text) => text.startsWith('Skills: You start with 4 Skills'))).toBeTruthy()
+    const deck = items.find((text) => text.startsWith('Deck:'))
+    expect(deck).toMatch(/Your deck holds 10 cards: 4 Move, 4 Gather, 1 Build and 1 Rest\./)
+    expect(deck).toMatch(/the top half is for Prepare, the bottom half for Combat\.$/)
     expect(screen.getAllByText(/^Each round is Prepare, then Combat/)[0]?.textContent).toMatch(
       /When 2 or more play, you share one screen/,
     )
+  })
+
+  it('splits What you have into items, and gives the per-card Prepare and Combat actions after the round steps (critique pass 96)', () => {
+    const { container } = render(<HomePage />)
+    const have = container.querySelector('h2')?.nextElementSibling
+    expect(have?.tagName).toBe('UL')
+    expect(
+      [...(have?.querySelectorAll('li') ?? [])].map((li) => li.textContent?.split(':')[0]),
+    ).toEqual(['Start', 'Dice', 'Skills', 'Deck'])
+    expect(have?.textContent).not.toMatch(/In Prepare|In Combat/)
+    const cards = within(container).getByRole('list', { name: 'What your starter cards do:' })
+    const items = [...(cards?.querySelectorAll('li') ?? [])].map((li) => li.textContent ?? '')
+    expect(items).toEqual([
+      'In Prepare: Move gives 2 movement (1 per step), Gather gathers 2 materials on a gathering node with no enemy on it, Build builds a Barricade or Tower (or buys a base upgrade on the Base tile) and Rest heals you 2 health.',
+      'In Combat: Move gives 2 movement or starts an engagement, Gather starts an engagement or rerolls 1 die, Build repairs 2 health and Rest heals you 2 health or rerolls all your dice.',
+    ])
+    const steps = container.querySelector('ol')
+    expect(
+      steps && cards && steps.compareDocumentPosition(cards) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
   })
 
   it('says what a Repair option heals, in its own item (critique pass 45, 55)', () => {

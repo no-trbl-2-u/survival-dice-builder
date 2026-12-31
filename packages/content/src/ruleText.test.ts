@@ -66,6 +66,7 @@ import {
   siteText,
   skillEffectText,
   spawnText,
+  startHomeParts,
   startText,
   targetOrderText,
   targetText,
@@ -276,6 +277,21 @@ describe('rule text from config', () => {
         'In Combat, Move gives 2 movement or starts an engagement, Gather starts an engagement or rerolls 1 die, ' +
         'Build repairs 2 health and Rest heals you 2 health or rerolls all your dice.',
     )
+    const home = startHomeParts(base, defaultContent)
+    expect(home.start).toBe('You start on a free base hex of your choice, with 15 health.')
+    expect(home.dice).toBe(ruleLineFor('player.startingDice', base, defaultContent))
+    expect(home.skills).toBe(ruleLineFor('player.starterSkills', base, defaultContent))
+    expect(home.deck).toMatch(/^Your deck holds 10 cards: .+ the bottom half for Combat\.$/)
+    expect(home.prepare).toMatch(/^Move gives 2 movement .+ Rest heals you 2 health\.$/)
+    expect(home.combat).toMatch(
+      /^Move gives 2 movement or starts an engagement, .+ rerolls all your dice\.$/,
+    )
+    expect(
+      startHomeParts(
+        With((c) => ({ ...c, combat: { ...c.combat, model: 'exchange' as const } })),
+        defaultContent,
+      ).combat,
+    ).toBeNull()
     const anyHex = With((c) => ({ ...c, rulings: { ...c.rulings, gatherNeedsNode: false } }))
     expect(startText(anyHex, defaultContent)).toMatch(
       /Gather gathers 2 materials on a hex with no enemy on it, Build builds/,

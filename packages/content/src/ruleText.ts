@@ -1290,7 +1290,15 @@ const combatOptionClause = (o: CombatOption): string => {
 function startParts(
   config: GameConfig,
   content: Pick<Content, 'cards' | 'skills'>,
-): Readonly<{ whole: string; dice: string; skills: string }> {
+): Readonly<{
+  whole: string
+  start: string
+  dice: string
+  skills: string
+  deck: string
+  prepare: string | null
+  combat: string | null
+}> {
   const { maxHealth, startingDice, starterSkills } = config.player
   const defs = starterSkills.flatMap((id) => content.skills.filter((s) => s.id === id))
   const skills = defs.map((s) => skillLine(s, config.combat.model))
@@ -1324,7 +1332,7 @@ function startParts(
       }),
     ).values(),
   ]
-  const prepare = tops.length > 0 ? ` In Prepare, ${andList(tops)}.` : ''
+  const prepare = tops.length > 0 ? `${andList(tops)}.` : null
   const bottoms = exchange
     ? []
     : [
@@ -1342,20 +1350,27 @@ function startParts(
           }),
         ).values(),
       ]
-  const combat = bottoms.length > 0 ? ` In Combat, ${andList(bottoms)}.` : ''
+  const combat = bottoms.length > 0 ? `${andList(bottoms)}.` : null
   const note: Partial<Record<string, string>> = {
     Star: 'Star (fits any Skill slot)',
     Blank: 'Blank (no effect)',
   }
   const faces = FaceSchema.options.map((f) => note[f] ?? f)
+  const start = `You start on a free base hex of your choice, with ${maxHealth} health.`
+  const deck =
+    `Your deck holds ${plural(total, 'card', 'cards')}: ${cards}.${hand} ` +
+    'Each card has two halves: the top half is for Prepare, the bottom half for Combat.'
   return {
     whole:
       `You start on a free base hex of your choice, with ${maxHealth} health, ${plural(startingDice, 'action die', 'action dice')} and ${plural(skills.length, 'Skill', 'Skills')} your dice can fire: ${andList(skills)}. ` +
       `An action die has ${faces.length} faces: ${andList(faces)}.${guard} ` +
-      `Your deck holds ${plural(total, 'card', 'cards')}: ${cards}.${hand} ` +
-      'Each card has two halves: the top half is for Prepare, the bottom half for Combat.' +
-      prepare +
-      combat,
+      deck +
+      (prepare ? ` In Prepare, ${prepare}` : '') +
+      (combat ? ` In Combat, ${combat}` : ''),
+    start,
+    deck,
+    prepare,
+    combat,
     dice: `You start with ${plural(startingDice, 'action die', 'action dice')}. An action die has ${faces.length} faces: ${andList(faces)}.`,
     skills: `You start with ${plural(skills.length, 'Skill', 'Skills')} your dice can fire: ${andList(skills)}.${guard}`,
   }
@@ -1370,6 +1385,29 @@ function startParts(
  */
 export function startText(config: GameConfig, content: Pick<Content, 'cards' | 'skills'>): string {
   return startParts(config, content).whole
+}
+
+/**
+ * The start line split for the home page: where you start and your health, your dice, your
+ * starter Skills and your deck as separate items, and what each starter card does in Prepare and
+ * (under the engage model) in Combat as two more, which the page shows after the round steps
+ * define those phases. `prepare` and `combat` are null when no starter card has that half.
+ *
+ * @rule 4.7-4.10, 6.1, 6.2, 7.7, Table 2, Table 3
+ */
+export function startHomeParts(
+  config: GameConfig,
+  content: Pick<Content, 'cards' | 'skills'>,
+): Readonly<{
+  start: string
+  dice: string
+  skills: string
+  deck: string
+  prepare: string | null
+  combat: string | null
+}> {
+  const { start, dice, skills, deck, prepare, combat } = startParts(config, content)
+  return { start, dice, skills, deck, prepare, combat }
 }
 
 /**

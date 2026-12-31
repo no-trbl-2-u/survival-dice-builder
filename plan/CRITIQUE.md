@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [MED] / — "What you have" is one paragraph of about 200 words and uses Prepare and Combat before they are explained
-- pass: 96 (commit 4c458cb)
-- viewport: desktop
-- category: comprehension
-- observation: The block gives start health, the action die, all 6 die faces, guard, the deck, the draw rule and what each card half does in Prepare and Combat, all in one paragraph. It names Prepare and Combat before "How a run goes" says what they are.
-- evidence: `apps/web/src/home/HomePage.tsx:50` renders `startText` as a single `<p>`, from "You start on a free base hex of your choice, with 15 health, 1 action die and 4 Skills..." to "...Rest heals you 2 health or rerolls all your dice."
-- suggested fix: Split "What you have" into a short list (health, dice and faces, Skills, deck), and move the per-card Prepare and Combat actions below the round steps that define those phases.
-- source: web-fetch
-
 ### [LOW] / — the knockout rule is at the end of the goal and milestone paragraph, with no label
 - pass: 96 (commit 4c458cb)
 - viewport: desktop
@@ -46,6 +37,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [MED] / — "What you have" is one paragraph of about 200 words and uses Prepare and Combat before they are explained
+- pass: 96 (commit 4c458cb)
+- viewport: desktop
+- category: comprehension
+- observation: The block gives start health, the action die, all 6 die faces, guard, the deck, the draw rule and what each card half does in Prepare and Combat, all in one paragraph. It names Prepare and Combat before "How a run goes" says what they are.
+- evidence: `apps/web/src/home/HomePage.tsx:50` renders `startText` as a single `<p>`, from "You start on a free base hex of your choice, with 15 health, 1 action die and 4 Skills..." to "...Rest heals you 2 health or rerolls all your dice."
+- suggested fix: Split "What you have" into a short list (health, dice and faces, Skills, deck), and move the per-card Prepare and Combat actions below the round steps that define those phases.
+- source: web-fetch
+- issue: #853
+- shipped: pass 798
 
 ### [x] [LOW] /play — the board and the engagement modal use different phone breakpoints
 - pass: 95 (commit 84e6006)

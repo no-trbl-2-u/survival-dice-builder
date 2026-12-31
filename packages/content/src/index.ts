@@ -141,6 +141,7 @@ export {
   skillEffectText,
   siteText,
   spawnText,
+  startHomeParts,
   startText,
   targetOrderText,
   targetText,
