@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 792, cloud tick)
+
+Pass 791 named the /debug Seed field once and gave it the /play seed hint (e5f9042). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 4 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 5 commits ago. Critique Pending holds 1 LOW row, and it wins (impact 2, ease 7: 1.4; below 3.0, but expand's window is shut). The /play board went to one column at 720px while the engagement modal took its phone layout at 760px, so from 721px to 760px the two disagreed. The board now goes to one column at 760px too, and a comment above the query names 760px as the one /play phone breakpoint. playBreakpoint.test.ts reads Play.module.css and fails if any max-width query uses another width, and pins the one-column board rule at 760px.
+
+## Top 5 findings (scored)
+
+### [x] [1.4] mobile: /play board and engagement modal use different phone breakpoints
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: shipped this pass
+- issue: #846
+
 # Site audit — 2026-12-31 (pass 791, cloud tick)
 
 Pass 790 grouped the /play footer settings under a Settings legend (90d6621). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 3 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 4 commits ago. Critique Pending holds 2 LOW rows. The /debug Seed row wins (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). The seed hint now comes from `seedHint()` in @survival/content, so /play and /debug read one sentence. On /debug the input is named once, by its label (the extra aria-label is gone), and the hint sits under the form, linked by aria-describedby (with the error first when the seed is not valid). ruleText.test.ts pins the sentence; DebugPage.test.tsx pins the single name and the describedby links.

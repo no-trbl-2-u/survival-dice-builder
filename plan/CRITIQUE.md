@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /play — the board and the engagement modal use different phone breakpoints
+## Done
+
+### [x] [LOW] /play — the board and the engagement modal use different phone breakpoints
 - pass: 95 (commit 84e6006)
 - viewport: mobile
 - category: mobile
@@ -17,8 +19,8 @@
 - evidence: `apps/web/src/play/Play.module.css:12` `@media (max-width: 720px)`; `:1557`, `:1629`, `:1931`, `:2117` `@media (max-width: 760px)`.
 - suggested fix: Use one breakpoint for the /play layout and the modal (for example 760px for both), held in one place.
 - source: web-fetch
-
-## Done
+- issue: #846
+- shipped: pass 792
 
 ### [x] [LOW] /debug — the Seed field has no hint and two names
 - pass: 95 (commit 84e6006)
