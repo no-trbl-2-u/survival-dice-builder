@@ -800,6 +800,17 @@ export function baseCurveTitle(): string {
 }
 
 /**
+ * The heading over the engagement's target pick: a fired attack Skill waits for the enemy it
+ * hits. The pick's region takes its name from this visible text. Presentation only; no rule
+ * reads it.
+ *
+ * @rule 16.3 (the engagement)
+ */
+export function targetPickTitle(): string {
+  return 'Choose a target'
+}
+
+/**
  * The seed field's hint on /play and /debug: a seed fixes the game, so a run can be replayed.
  * Presentation only; no rule reads it.
  */

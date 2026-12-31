@@ -113,6 +113,7 @@ export {
   leaveRunQuestion,
   leaveRunNote,
   baseCurveTitle,
+  targetPickTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,

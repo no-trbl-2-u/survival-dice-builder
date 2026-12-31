@@ -1,4 +1,4 @@
-import { combatEndText } from '@survival/content'
+import { combatEndText, targetPickTitle } from '@survival/content'
 import type { Action, GameState } from '@survival/engine'
 import { useEffect, useId, useRef, useState } from 'react'
 import { GameIcon } from '../icons/GameIcon.tsx'
@@ -407,8 +407,9 @@ const MINI_MAP_RADIUS = 3
  * hovering either one highlights the other). The engine's own target list; the next Skill in
  * the queue goes first.
  */
-function Targets({ state, legal, act }: Readonly<Pick<Props, 'state' | 'legal' | 'act'>>) {
+export function Targets({ state, legal, act }: Readonly<Pick<Props, 'state' | 'legal' | 'act'>>) {
   const [hover, setHover] = useState<string | null>(null)
+  const titleId = useId()
   const head = state.exchange?.queue[0]
   const resolves = ofType(legal, 'resolveSkill').filter(
     (a) => !head || (a.skill === head.skill && a.use === head.use),
@@ -439,7 +440,7 @@ function Targets({ state, legal, act }: Readonly<Pick<Props, 'state' | 'legal' |
   return (
     <section
       className={styles.engageTargets}
-      aria-label="Choose a target"
+      aria-labelledby={titleId}
       data-testid="engage-targets"
     >
       {onMap && player ? (
@@ -456,7 +457,9 @@ function Targets({ state, legal, act }: Readonly<Pick<Props, 'state' | 'legal' |
         />
       ) : null}
       <div className={styles.engageTargetPick}>
-        <h3 className={styles.subTitle}>Choose a target</h3>
+        <h3 id={titleId} className={styles.subTitle}>
+          {targetPickTitle()}
+        </h3>
         <ul className={styles.engageTargetList}>
           {resolves.map((a) => (
             <li key={`${a.skill}-${a.use}-${a.enemy ?? 'none'}`}>

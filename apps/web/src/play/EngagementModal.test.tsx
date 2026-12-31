@@ -1,8 +1,10 @@
-import { defaultContent } from '@survival/content'
-import { createGame } from '@survival/engine'
+import { defaultContent, targetPickTitle } from '@survival/content'
+import { createGame, legalActions } from '@survival/engine'
 import { fireEvent, render, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { EngagePeek, EngageVitals } from './EngagementModal.tsx'
+import { atTarget, forceEngagement } from './devEngage.ts'
+import { EngagePeek, EngageVitals, Targets } from './EngagementModal.tsx'
+import { newRun } from './run.ts'
 
 const config = defaultContent.config
 
@@ -31,5 +33,20 @@ describe('the paused engagement bar is named by what it shows (16.3)', () => {
     const view = within(render(<EngagePeek onReturn={onReturn} />).container)
     fireEvent.click(view.getByRole('button', { name: 'Back to the engagement' }))
     expect(onReturn).toHaveBeenCalledOnce()
+  })
+})
+
+describe('the target pick is named by its heading (16.3)', () => {
+  it('names its region by the visible "Choose a target" heading', () => {
+    const run = forceEngagement(newRun(config, 5), atTarget)
+    if (!run) throw new Error('no target pick came up in the run')
+    const view = within(
+      render(<Targets state={run.state} legal={legalActions(run.state)} act={() => {}} />)
+        .container,
+    )
+    const region = view.getByRole('region', { name: targetPickTitle() })
+    const heading = view.getByRole('heading', { level: 3, name: targetPickTitle() })
+    expect(region.getAttribute('aria-labelledby')).toBe(heading.id)
+    expect(region.hasAttribute('aria-label')).toBe(false)
   })
 })

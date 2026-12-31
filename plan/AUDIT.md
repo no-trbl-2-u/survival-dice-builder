@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 798, cloud tick)
+
+Pass 797 named the run summary chart by its visible heading (5e0a04d). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 10 commits and about 23 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 11 commits and about 25 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The engagement's target pick region was named by a fixed `aria-label="Choose a target"`, written apart from its visible h3, and the heading was copy written in the component (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The heading now comes from `targetPickTitle()` in @survival/content, and the region takes its name from it through `aria-labelledby`. ruleText.test.ts pins the sentence, and EngagementModal.test.tsx plays a seeded run to a target pick and pins the region name, its link to the heading, and that no fixed `aria-label` is left.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] a11y: the engagement target pick names itself apart from its heading
+- category: a11y
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #852
+
 # Site audit — 2026-12-31 (pass 797, cloud tick)
 
 Pass 796 named the New run confirm group by its question and note (98edcce). No issue waits for triage (#223 is already labeled needs-user), and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 9 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 10 commits and about 24 hours ago. Critique Pending is empty, so this fresh pass read the fixed `aria-label` names left in the web app. The run summary's base health chart sits under the heading "Base health at the start of each round", but its list was named "Base health by round" by a fixed `aria-label`, so a screen reader named the chart by words the page never shows (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). The heading now comes from `baseCurveTitle()` in @survival/content, and the list takes its name from it through `aria-labelledby`. ruleText.test.ts pins the sentence, and RunSummary.test.tsx pins the list name, the link to the heading, and that the old fixed name is gone.

@@ -37,6 +37,7 @@ import {
   leaveRunQuestion,
   leaveRunNote,
   baseCurveTitle,
+  targetPickTitle,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,
@@ -1005,6 +1006,10 @@ describe('rule text from config', () => {
 
   it('base curve title: the summary chart heading says when each bar is read', () => {
     expect(baseCurveTitle()).toBe('Base health at the start of each round')
+  })
+
+  it('target pick title: the engagement heading names the choice it asks for', () => {
+    expect(targetPickTitle()).toBe('Choose a target')
   })
 
   it('seed hint: one sentence says what a seed does', () => {
