@@ -1,13 +1,49 @@
 # Critique log
 
-> Last pass: 2026-12-30 at commit 84e6006
-> Pass count: 95
+> Last pass: 2026-12-31 at commit 4c458cb
+> Pass count: 96
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
 > for the contract.
 
 ## Pending
+
+### [MED] / — "What you have" is one paragraph of about 200 words and uses Prepare and Combat before they are explained
+- pass: 96 (commit 4c458cb)
+- viewport: desktop
+- category: comprehension
+- observation: The block gives start health, the action die, all 6 die faces, guard, the deck, the draw rule and what each card half does in Prepare and Combat, all in one paragraph. It names Prepare and Combat before "How a run goes" says what they are.
+- evidence: `apps/web/src/home/HomePage.tsx:50` renders `startText` as a single `<p>`, from "You start on a free base hex of your choice, with 15 health, 1 action die and 4 Skills..." to "...Rest heals you 2 health or rerolls all your dice."
+- suggested fix: Split "What you have" into a short list (health, dice and faces, Skills, deck), and move the per-card Prepare and Combat actions below the round steps that define those phases.
+- source: web-fetch
+
+### [LOW] / — the knockout rule is at the end of the goal and milestone paragraph, with no label
+- pass: 96 (commit 4c458cb)
+- viewport: desktop
+- category: comprehension
+- observation: A reader who wants to know what happens at 0 health must read past the goal, 8 milestones and the 3 that cannot be reached. Nothing points to the knockout rule.
+- evidence: `apps/web/src/home/HomePage.tsx:95-97` puts `goalText`, `milestoneText` and `knockoutText` in one `<p>`.
+- suggested fix: Give the knockout rule its own paragraph or labelled item ("Knockout:"), apart from the goal and milestones.
+- source: web-fetch
+
+### [LOW] /play — the New run panel puts about 150 words of rules before the Players field
+- pass: 96 (commit 4c458cb)
+- viewport: desktop
+- category: comprehension
+- observation: The panel opens with the goal, the round steps, all 8 milestones and the knockout rule. A first-time player reads terms they do not know yet before they reach the controls that start a run.
+- evidence: `apps/web/src/play/StartPanel.tsx:95-98` `{goalText()} {roundText(config)} {milestoneText(config, defaultContent)} {knockoutText(config)}` comes before "New here? The home page explains..." and the Players / Seed / Combat form.
+- suggested fix: Keep the goal sentence above the form and move the round, milestone and knockout text into a closed `<details>`, as the panel already does for "How Combat plays with this choice".
+- source: web-fetch
+
+### [LOW] /decisions — reading 56's "row 15" link leaves the site with no "(on GitHub)" marker
+- pass: 96 (commit 4c458cb)
+- viewport: desktop
+- category: navigation
+- observation: Other "row N" links on the page jump to rows on the page. "row 15" opens OPEN-QUESTIONS.md on GitHub, and nothing says so. The intro marks its GitHub links "(both on GitHub)".
+- evidence: Reading 56 "...since a player comes first when targets tie (row 15)."; the link goes to `repoFileUrl('OPEN-QUESTIONS.md')` (`apps/web/src/decisions/DecisionsPage.test.tsx:259-260`), while "row 9" goes to `#q-9`.
+- suggested fix: Drop the "(row 15)" citation, since the sentence already says the tie rule, or write "(row 15, on GitHub)".
+- source: web-fetch
 
 ## Done
 
