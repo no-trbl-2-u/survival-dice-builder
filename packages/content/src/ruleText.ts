@@ -766,6 +766,14 @@ export function playSettingsTitle(): string {
 }
 
 /**
+ * The seed field's hint on /play and /debug: a seed fixes the game, so a run can be replayed.
+ * Presentation only; no rule reads it.
+ */
+export function seedHint(): string {
+  return 'The same seed and the same choices give the same game.'
+}
+
+/**
  * What a bought card does to the deck, and the smallest deck: "A card you buy goes to your discard
  * pile and adds to your deck; no starter card leaves it." In replace-starter mode a starter card
  * from the deck or discard pile then leaves the game, while the player has more than

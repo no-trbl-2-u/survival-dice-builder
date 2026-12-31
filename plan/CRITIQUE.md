@@ -9,15 +9,6 @@
 
 ## Pending
 
-### [LOW] /debug — the Seed field has no hint and two names
-- pass: 95 (commit 84e6006)
-- viewport: desktop
-- category: comprehension
-- observation: On /play the Seed field says what a seed does. On /debug the same field is a bare "Seed" box next to New run. The input is also named twice: by its wrapping label and by an aria-label with the same word.
-- evidence: `apps/web/src/debug/DebugPage.tsx:149-158` `<label>Seed <input ... aria-label="Seed" aria-describedby={seedValue === null ? 'debug-seed-error' : undefined}>`. Compare `apps/web/src/play/StartPanel.tsx` "The same seed and the same choices give the same game."
-- suggested fix: Remove the extra aria-label. Show the /play seed hint (read from content) under the /debug form and point aria-describedby at it.
-- source: web-fetch
-
 ### [LOW] /play — the board and the engagement modal use different phone breakpoints
 - pass: 95 (commit 84e6006)
 - viewport: mobile
@@ -28,6 +19,17 @@
 - source: web-fetch
 
 ## Done
+
+### [x] [LOW] /debug — the Seed field has no hint and two names
+- pass: 95 (commit 84e6006)
+- viewport: desktop
+- category: comprehension
+- observation: On /play the Seed field says what a seed does. On /debug the same field is a bare "Seed" box next to New run. The input is also named twice: by its wrapping label and by an aria-label with the same word.
+- evidence: `apps/web/src/debug/DebugPage.tsx:149-158` `<label>Seed <input ... aria-label="Seed" aria-describedby={seedValue === null ? 'debug-seed-error' : undefined}>`. Compare `apps/web/src/play/StartPanel.tsx` "The same seed and the same choices give the same game."
+- suggested fix: Remove the extra aria-label. Show the /play seed hint (read from content) under the /debug form and point aria-describedby at it.
+- source: web-fetch
+- issue: #845
+- shipped: pass 791
 
 ### [x] [LOW] /play — the run footer mixes run actions and settings in one unnamed group
 - pass: 95 (commit 84e6006)

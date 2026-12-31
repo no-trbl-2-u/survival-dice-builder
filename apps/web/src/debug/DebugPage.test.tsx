@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { issuesUrl } from '../decisions/Inline.tsx'
 import { importRun } from '../play/exportRun.ts'
+import { seedHint } from '@survival/content'
 import { SEED_ERROR } from '../play/seed.ts'
 import { DebugPage } from './DebugPage.tsx'
 
@@ -42,6 +43,13 @@ describe('/debug seed field', () => {
     expect(screen.queryByText(SEED_ERROR)).toBeNull()
   })
 
+  it('names the field once, by its label, and describes it with the /play seed hint', () => {
+    render(<DebugPage />)
+    expect(seedField().hasAttribute('aria-label')).toBe(false)
+    const hint = screen.getByText(seedHint())
+    expect(seedField().getAttribute('aria-describedby')).toBe(hint.id)
+  })
+
   it('shows the hint quietly and disables New run while the field is blank', () => {
     render(<DebugPage />)
     fireEvent.change(seedField(), { target: { value: '  ' } })
@@ -49,7 +57,9 @@ describe('/debug seed field', () => {
     const hint = screen.getByText(SEED_ERROR)
     expect(hint.getAttribute('role')).toBeNull()
     expect(seedField().getAttribute('aria-invalid')).toBe('false')
-    expect(seedField().getAttribute('aria-describedby')).toBe(hint.id)
+    expect(seedField().getAttribute('aria-describedby')).toBe(
+      `${hint.id} ${screen.getByText(seedHint()).id}`,
+    )
   })
 
   it('announces the hint as an alert and marks the field invalid for text that is not a number', () => {
@@ -65,7 +75,7 @@ describe('/debug seed field', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bot step' }))
     expect(screen.getByText('1 action', { exact: true })).toBeTruthy()
     fireEvent.change(seedField(), { target: { value: ' 7 ' } })
-    expect(seedField().getAttribute('aria-describedby')).toBeNull()
+    expect(seedField().getAttribute('aria-describedby')).toBe('debug-seed-hint')
     fireEvent.click(newRun())
     expect(screen.getByText('0 actions', { exact: true })).toBeTruthy()
     expect(screen.getByTestId('step-status').textContent).toBe('')

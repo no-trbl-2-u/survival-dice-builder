@@ -5,6 +5,25 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2026-12-31 (pass 791, cloud tick)
+
+Pass 790 grouped the /play footer settings under a Settings legend (90d6621). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 3 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 4 commits ago. Critique Pending holds 2 LOW rows. The /debug Seed row wins (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). The seed hint now comes from `seedHint()` in @survival/content, so /play and /debug read one sentence. On /debug the input is named once, by its label (the extra aria-label is gone), and the hint sits under the form, linked by aria-describedby (with the error first when the seed is not valid). ruleText.test.ts pins the sentence; DebugPage.test.tsx pins the single name and the describedby links.
+
+## Top 5 findings (scored)
+
+### [x] [1.6] comprehension: /debug Seed field has no hint and two names
+- category: external-critique
+- impact: 2
+- ease: 8
+- next: shipped this pass
+- issue: #845
+
+### [ ] [1.4] mobile: /play board and engagement modal use different phone breakpoints
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: /iterate (CRITIQUE.md Pending)
+
 # Site audit — 2026-12-30 (pass 790, cloud tick)
 
 Pass 789 named five /play panels by their visible headings (c7881ba). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 95 ran at 84e6006, 2 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 3 commits ago. Critique Pending holds 3 LOW rows. Two tie at 1.6; the footer row wins on reach, as every /play player meets the footer and a screen reader user on "Sound" was not told it is a setting (impact 2, ease 8: 1.6; below 3.0, but expand's window is shut). Sound, 3D dice and Allow undo now sit in a fieldset whose visible legend, "Settings", comes from `playSettingsTitle()` in @survival/content; Save run file and New run stay outside it. ruleText.test.ts pins the legend, and the polish e2e finds the three checkboxes inside the group named "Settings" with no button in it.

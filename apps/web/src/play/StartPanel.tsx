@@ -8,6 +8,7 @@ import {
   milestoneText,
   knockoutText,
   roundText,
+  seedHint,
   siegeText,
   type GameConfig,
 } from '@survival/content'
@@ -150,7 +151,7 @@ export function StartPanel({
           </p>
         ))}
       <p id="seed-hint" className={styles.muted}>
-        The same seed and the same choices give the same game.
+        {seedHint()}
       </p>
       <p id="combat-hint" className={styles.muted}>
         {COMBAT_SHORT[combat]}

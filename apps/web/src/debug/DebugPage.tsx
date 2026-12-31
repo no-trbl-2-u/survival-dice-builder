@@ -1,5 +1,5 @@
 import { botChoice } from '@survival/bot'
-import { defaultContent, playersText } from '@survival/content'
+import { defaultContent, playersText, seedHint } from '@survival/content'
 import {
   applyAction,
   createGame,
@@ -152,9 +152,10 @@ export function DebugPage() {
             inputMode="numeric"
             value={seedText}
             onChange={(e) => setSeedText(e.target.value)}
-            aria-label="Seed"
             aria-invalid={seedValue === null && !seedBlank}
-            aria-describedby={seedValue === null ? 'debug-seed-error' : undefined}
+            aria-describedby={
+              seedValue === null ? 'debug-seed-error debug-seed-hint' : 'debug-seed-hint'
+            }
           />
         </label>
         {seedValue === null &&
@@ -190,6 +191,7 @@ export function DebugPage() {
           {run.actions.length} action{run.actions.length === 1 ? '' : 's'}
         </span>
       </form>
+      <p id="debug-seed-hint">{seedHint()}</p>
       <p role="status" data-testid="step-status">
         {run.last ? stepStatus(run.last, run.state) : ''}
       </p>

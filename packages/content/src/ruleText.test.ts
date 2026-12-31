@@ -32,6 +32,7 @@ import {
   returnStarterText,
   returnStarterTitle,
   playSettingsTitle,
+  seedHint,
   boughtCardsText,
   boughtCardsHomeText,
   figuresPerHexText,
@@ -987,6 +988,10 @@ describe('rule text from config', () => {
 
   it('play settings: the footer settings group has a plain legend', () => {
     expect(playSettingsTitle()).toBe('Settings')
+  })
+
+  it('seed hint: one sentence says what a seed does', () => {
+    expect(seedHint()).toBe('The same seed and the same choices give the same game.')
   })
 
   it('rule citations: design-document tags become plain words; sections pass through', () => {
