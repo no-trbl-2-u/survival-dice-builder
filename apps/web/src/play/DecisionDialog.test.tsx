@@ -1,8 +1,10 @@
-import { defaultContent } from '@survival/content'
+import { defaultContent, draftTitle } from '@survival/content'
 import { createGame } from '@survival/engine'
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DecisionDialog } from './DecisionDialog.tsx'
+import { skillText } from './effectText.ts'
+import styles from './Play.module.css'
 
 afterEach(cleanup)
 
@@ -184,5 +186,131 @@ describe('DecisionDialog', () => {
       />,
     )
     expect(screen.queryByText(/bottom of its supply/)).toBeNull()
+  })
+
+  it('is a modal over a backdrop, titled for the draft, with focus on its first choice', () => {
+    const [a, b] = defaultContent.skills
+    const state = createGame(defaultContent.config, 1)
+    const { container } = render(
+      <DecisionDialog
+        state={state}
+        legal={[a!, b!].map((s) => ({ type: 'draftSkill' as const, skill: s.id }))}
+        act={() => {}}
+      />,
+    )
+    expect(container.firstElementChild?.className).toBe(styles.backdrop)
+    const dialog = screen.getByRole('dialog', { name: draftTitle() })
+    expect(dialog.className).toBe(styles.dialog)
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
+    expect(screen.getByRole('heading').textContent).toBe(draftTitle())
+    const buttons = screen.getAllByRole('button')
+    expect(document.activeElement).toBe(buttons[0])
+  })
+
+  it('reveals the draft options one after another', () => {
+    const skills = defaultContent.skills.slice(0, 3)
+    const state = createGame(defaultContent.config, 1)
+    render(
+      <DecisionDialog
+        state={state}
+        legal={skills.map((s) => ({ type: 'draftSkill' as const, skill: s.id }))}
+        act={() => {}}
+      />,
+    )
+    const items = screen.getAllByRole('listitem')
+    expect(items.map((li) => li.className)).toEqual(skills.map(() => styles.reveal))
+    expect(items.map((li) => li.style.animationDelay)).toEqual(['0ms', '120ms', '240ms'])
+  })
+
+  it('prints each Skill effect after its Keep and Replace label', () => {
+    const [old, kept] = defaultContent.skills
+    const state = createGame(defaultContent.config, 1)
+    const effect = (s: typeof old) => `: ${skillText(s!.effect, state.config.combat.model)}`
+    const { unmount } = render(
+      <DecisionDialog
+        state={state}
+        legal={[{ type: 'draftSkill', skill: kept!.id }]}
+        act={() => {}}
+      />,
+    )
+    expect(screen.getByRole('button').textContent).toBe(
+      `Keep ${kept!.name} (${kept!.faces.join(' + ')})${effect(kept)}`,
+    )
+    unmount()
+    render(
+      <DecisionDialog
+        state={{
+          ...state,
+          draft: { player: state.players[0]!.id, level: '1', options: [], kept: kept!.id },
+        }}
+        legal={[{ type: 'replaceSkill', skill: old!.id }]}
+        act={() => {}}
+      />,
+    )
+    expect(screen.getByRole('button').textContent).toBe(`Replace ${old!.name}${effect(old)}`)
+  })
+
+  it("marks a solo run's pooled draft option as from your pool", () => {
+    const skill = defaultContent.skills[0]!.id
+    const solo = createGame(defaultContent.config, 1)
+    const state = {
+      ...solo,
+      draft: {
+        player: solo.players[0]!.id,
+        level: '1',
+        options: [skill],
+        kept: null,
+        fromPool: [skill],
+      },
+    }
+    render(<DecisionDialog state={state} legal={[{ type: 'draftSkill', skill }]} act={() => {}} />)
+    expect(screen.getByRole('button').textContent).toContain(' (from your pool)')
+  })
+
+  it('counts copies only for a starter card held more than once', () => {
+    const state = createGame(defaultContent.config, 1)
+    const owned = [...state.players[0]!.deck, ...state.players[0]!.discard]
+    const single = owned.find((c) => owned.filter((o) => o.def === c.def).length === 1)
+    expect(single).toBeDefined()
+    render(
+      <DecisionDialog
+        state={state}
+        legal={[{ type: 'returnStarter', card: single!.id }]}
+        act={() => {}}
+      />,
+    )
+    expect(screen.getByRole('button').textContent).not.toContain('you have')
+  })
+
+  it('hands each button its own action', () => {
+    const [a, b] = defaultContent.skills
+    const state = createGame(defaultContent.config, 1)
+    const act = vi.fn()
+    const drafts = [a!, b!].map((s) => ({ type: 'draftSkill' as const, skill: s.id }))
+    const { unmount } = render(<DecisionDialog state={state} legal={drafts} act={act} />)
+    fireEvent.click(screen.getAllByRole('button')[1]!)
+    expect(act).toHaveBeenCalledExactlyOnceWith(drafts[1])
+    unmount()
+    act.mockClear()
+    const replace = { type: 'replaceSkill' as const, skill: a!.id }
+    const { unmount: drop } = render(
+      <DecisionDialog
+        state={{
+          ...state,
+          draft: { player: state.players[0]!.id, level: '1', options: [], kept: b!.id },
+        }}
+        legal={[replace]}
+        act={act}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button'))
+    expect(act).toHaveBeenCalledExactlyOnceWith(replace)
+    drop()
+    act.mockClear()
+    const card = state.players[0]!.deck[0]!
+    const ret = { type: 'returnStarter' as const, card: card.id }
+    render(<DecisionDialog state={state} legal={[ret]} act={act} />)
+    fireEvent.click(screen.getByRole('button'))
+    expect(act).toHaveBeenCalledExactlyOnceWith(ret)
   })
 })

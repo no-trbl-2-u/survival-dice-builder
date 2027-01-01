@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 811, cloud tick)
+
+Pass 810 pinned the /config proposal list's Apply, carried state and links (887d1cb). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 5 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 7 commits ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/DecisionDialog.tsx`, the /play modal for the Skill draft, the Skill replace and the starter return, which no pass had mutated. Of 17 mutations run against the whole web unit suite, 3 died (the solo dialog name, a seat named in a solo run, the starter card text) and 14 survived: focus on the first choice dropped, each of the Keep, Replace and Return buttons wired to nothing, the draft title swapped for the return title, the backdrop and dialog classes dropped, aria-modal dropped, the reveal class and its 120 ms stagger dropped, the Skill effect dropped from Keep and from Replace, "your pool" changed in a solo run, and a copies count shown for a single starter. The tests checked the help lines, the seat names and the label openings, but never clicked a button (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `DecisionDialog.test.tsx` now pins the backdrop, the dialog class, aria-modal and the draft title, focus on the first choice, the reveal class and the 0, 120 and 240 ms delays, the whole Keep and Replace labels with their effects, the solo "(from your pool)" marker, no count on a single starter, and that each Keep, Replace and Return button hands over its own action. All 17 mutants die in this file.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /play decision modal's actions, focus, title and effects are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #866
+
 # Site audit — 2027-01-01 (pass 810, cloud tick)
 
 Pass 809 pinned the home tile drawing's frame, classes and placement (3a115e6). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 4 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 6 commits ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/config/ProposalList.tsx`, the /config "Proposals to try" group, which no pass had mutated. All 12 mutations run against the whole web unit suite survived: the carried check dropped (as never carried and as read from an empty config), Apply wired to nothing or to the first proposal, the "In this config." text changed, each label's /decisions row anchor dropped, the label shown as its id, the about text dropped, a wrong summary count, the Decisions page link pointed at /config, and the group and measured-line classes dropped. The e2e config spec applies one proposal, but the unit tests checked only the measured lines, the bots line, the sets lines and the intro text (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `ProposalList.test.tsx` now pins the summary count, the Decisions page link, each label's text and `/decisions#q-<row>` link, its about text, the group and measured-line classes, that each Apply hands over its own proposal, and that a proposal the draft carries reads "In this config." with no Apply button while the rest keep theirs. All 12 mutants die in this file.
