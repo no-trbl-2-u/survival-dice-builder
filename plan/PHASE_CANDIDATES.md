@@ -1,7 +1,7 @@
 # Phase candidates
 
-> Last pass: 2026-12-30 at commit 8eeeb07
-> Pass count: 60
+> Last pass: 2027-01-01 at commit b0d48d4
+> Pass count: 61
 > Posture: bold
 > Discovery pass 1: 2026-10-10 at bee25b5 (18 candidates, matrix and shortlist in `plan/DISCOVERY.md`)
 
@@ -240,7 +240,7 @@
 - last re-evidenced: 2026-12-23
 - ruling audit: rows 6, 52-54 (decided), 55, 68 (proposed) checked; tests pin today's readings and mark row 68 unsettled. No conflict. Loop scope: in for engine and bot tests; e2e and the helper are web (minor).
 
-### [ ] [score 4.0] Keyboard and screen-reader proof: a full run by keyboard and an automated audit on every route
+### [ ] [score 4.5] Keyboard and screen-reader proof: a full run by keyboard and an automated audit on every route
 - proposed: 2026-10-10, discovery pass 1
 - source signals:
   - Acceptance matrix, phase 5: "full solo run playable by mouse and keyboard" is partly met; the only keyboard e2e checks focus (`apps/web/e2e/a11y.spec.ts:13-34`).
@@ -256,7 +256,8 @@
 - re-evidence (expand pass 56): critique pass 87 (42110d2) filed two /tiles screen-reader rows, fixed by hand: 2208601 (the page region took its accessible name from the 80-word lede, so a screen reader read the whole lede as the region name) and a67c0ba (the terrain and site legends had only screen-reader names, with no visible heading). An automated audit on every route would flag an over-long accessible name and an unlabelled list before a stranger's pass does. Score held at 4.0.
 - re-evidence (expand pass 57): critique pass 88 (ad34100) filed two more accessible-name rows, fixed by hand: e4d4b78 (the /play run file input had no name of its own, now "Load a run file" described by its hint) and e1fc769 (each /tiles figure took a longer name than its tile name). No automated audit caught either.
 - re-evidence (expand pass 60): 3 of the 20 commits since pass 59 were a11y fixes found by hand: 2f8084a (after "Back to the board" closed the engagement result, keyboard focus fell to the page body, because the Engage card had left the hand; the Combat v3 e2e now checks it), 5cc3a1c (the /play log region was named "Event log" where its heading reads "What happened") and 14d1592 (the /tiles Base caption said "All 7 hexes" twice). The focus loss is the case this candidate's full keyboard run would catch. Score held at 4.0.
-- last re-evidenced: 2026-12-30
+- re-evidence (expand pass 61): 8 of the 20 commits since pass 60 fixed accessible names by hand, most from critique pass 95 (61d335f): c7881ba (five /play panels named by a fixed aria-label that differed from their visible heading, MED), cf5102f (the paused-engagement bar), ce6bfa0 and 98edcce (the reset and New run confirm groups), 5e0a04d (the run summary chart), 4c458cb (the engagement target pick), 90d6621 (the /play settings had no group name) and e5f9042 (the /debug Seed field named twice). Each fix moved one region to aria-labelledby on its visible heading and added its own test. 44 fixed `aria-label` attributes are still in 15 `apps/web/src` components, against 30 `aria-labelledby`, so the same class is still there to find. An automated audit, with one rule that a region named by hand must match its visible heading, would list all of them in one run. Score raised from 4.0 to 4.5: the largest share of commits in this window.
+- last re-evidenced: 2027-01-01
 - ruling audit: no rule rows. Loop scope: outside (web); needs the designer's yes.
 
 ### [ ] [score 4.0] The first 60 seconds on a phone: the map in view when the game asks for it
@@ -476,7 +477,8 @@
 - re-evidence (expand pass 42): the / Skills line took 2 hand fixes in one window (a387a17 where a kept Skill goes and what a full draft board does; 35da320 that a replaced Skill goes back to the supply), and 0d14d4a fixed the /tiles Base legend that read as if buying cards needs a Build card. Critique pass 65 (a47c871) left a LOW row Pending of the same class: / gives the hand size but not when a player draws.
 - re-evidence (expand pass 43): 9 of the 15 commits since pass 42 were hand fixes to / rule lines of this class, each with its own phrase test: when the next hand is drawn (a55209b), where the gathering and spawn nodes are (80a9a95), what a card costs and where a bought card goes (9f710e5), which hexes a player cannot step onto (f0b36f2), where to choose Exchanges (2480a89) and what ends them (8abf482), and, from critique pass 66 (f2bed69), a reveal step onto Lake or Mountain (a99a499), the Shop line's starter-card clause (211dd53) and the Build card played, not paid (200ea6a). New this window: 3 of pass 66's 5 rows were raised by sentences the previous hand fixes had just added ("The new last clause", "The new ... sentence"), so one-line fixes now spawn the next pass's rows. A checked list of the rules a first round needs, read in one order, is what stops the loop rewriting / a clause at a time. Score raised from 3.5 to 4.0.
 - re-evidence (expand pass 44): 4 of the 14 commits since pass 43 were hand fixes of this class on / and the playtest teach, each with its own phrase test: the Prepare card line said Gather works only on a gathering node (de9b3ad), the multiplayer line said what one Combat turn is (9598c01), the reveal line said an empty tile deck stops steps off the edge (7a0c263), and the playtest teach said how the Training Ground opens (77d0dbe). Score held at 4.0.
-- last re-evidenced: 2026-12-03
+- re-evidence (expand pass 61): critique pass 96 (c5fba91) filed 3 rows on how the first-read rules are laid out on / and the /play start panel, each fixed by hand with its own test: 211fe4f (MED: "What you have" was one 200-word paragraph that named Prepare and Combat before "How a run goes" said what they are), 6489700 (the knockout rule had no label at the end of the goal paragraph) and 1258c5c (about 150 words of rules came before the Players field). The rules were there; their order was not checked. A `firstRoundRules` table read in one order would fix the order as well as the list. Score held at 4.0.
+- last re-evidenced: 2027-01-01
 
 ### [ ] [score 6.5] Mutation probes as a repo tool: a scripted engine mutation run, a ledger of equivalent survivors, off the per-commit gate
 - proposed: 2026-11-27, expand pass 40
@@ -507,7 +509,8 @@
 - re-evidence (expand pass 57): 7 of the 20 commits since pass 56 came from hand-run mutation probes (audit passes 718-720 and 727-730), each in a module no pass had mutated: cba6ffd (Run Theater frames), c715826 (playtest report), 318b231 (sim run curves), 71c8913 (rules as played), 8640217 (playtest kit), 96a575d (`decisions.ts`, 32 real of 72 mutants alive) and 2710643, where a survivor exposed a real bug: `proposalProblems` accepted inherited names such as `clock.toString` as config keys. Every pass again argued its equivalent survivors in prose.
 - re-evidence (expand pass 58): 9 of the 20 commits since pass 57 are `test: pin` commits from hand-run mutation probes, now reaching content schemas and the sim CLI: 1bd6465 (six /play helpers), 9644b44 (`tools/sim/src/cli`), 642e741 (content schema card, ruling, upgrade and id checks), 88c95c9 (phase bar and banner), 76deccf (card and Skill effects), c8c7cd9, 66970a9, c473808 and 3215c83 (tile, game config, defense and upgrade, and enemy schemas). Each commit body re-argues its equivalent survivors by hand; a ledger would hold them once.
 - re-evidence (expand pass 59): 11 of the 20 commits since pass 58 are `test: pin` commits from hand-run mutation probes, and the sweep has reached content schemas, rule text and React components: 1b4b28c (proposal schema), 68ec3c5 (card and Skill schema), ac181a2 (config meta schema), d693c7e and c72342e (rule text, the second past line 260), 5345aac (ConfigChanges), e6552ca (web logic edges), f8a31c6 (sound pitch, volume and fade), e6a0018 (run summary), e67463d (Players panel) and cf99b10 (Hand and Combat option buttons). Each commit body again argues its equivalent survivors in prose. Score held at 6.5.
-- last re-evidenced: 2026-12-29
+- re-evidence (expand pass 61): 3 of the 20 commits since pass 60 are `test:` commits from hand-run mutation probes of React components no pass had mutated: 11835ff (`debug/EventLog.tsx`, all 8 mutations alive; the null guard on an `enemyMoved` target was untested), 0f24b42 (`debug/MapView.tsx`, 6 of 9 alive, 1 equivalent) and b0d48d4 (`play/PhaseBar.tsx`, 4 of 7 alive, 1 equivalent). Each scored 1.8 and shipped only because expand's window was shut, and each again argued its equivalent survivor in AUDIT prose. Score held at 6.5.
+- last re-evidenced: 2027-01-01
 
 ### [ ] [score 2.5] /decisions readings in one checked shape: a short question, a one-line ruling for decided rows, grouped by date
 - proposed: 2026-12-09, expand pass 47
