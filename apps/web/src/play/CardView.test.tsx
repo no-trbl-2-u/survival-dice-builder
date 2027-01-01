@@ -6,6 +6,7 @@ import {
   cardLevelText,
   cardPriceText,
   CardView,
+  combatSideText,
   optionText,
   topText,
 } from './CardView.tsx'
@@ -54,5 +55,54 @@ describe('CardView', () => {
 describe('optionText', () => {
   it('names what a Repair option gives: health (critique pass 45)', () => {
     expect(optionText({ kind: 'repair', amount: 2 })).toBe('Repair 2 health')
+  })
+
+  it('writes the Reroll and Heal options with their numbers', () => {
+    expect(optionText({ kind: 'reroll', dice: 1 })).toBe('Reroll 1 die')
+    expect(optionText({ kind: 'reroll', dice: 2 })).toBe('Reroll 2 dice')
+    expect(optionText({ kind: 'reroll', dice: 'all' })).toBe('Reroll all dice')
+    expect(optionText({ kind: 'heal', amount: 3 })).toBe('Heal 3')
+  })
+})
+
+describe('effect text', () => {
+  it('writes Rest, Engage and a Build level past III on the top half', () => {
+    expect(topText(card('bandage').top, config)).toBe('Rest: heal 3')
+    expect(topText({ kind: 'engage' }, config)).toBe('Engage')
+    expect(topText({ kind: 'build', level: 4, costReduction: 0, times: 1 }, config)).toBe('Build 4')
+  })
+
+  it('writes damage, guard and heal on the bottom half with their amounts', () => {
+    expect(bottomText({ kind: 'damage', amount: 2 })).toBe('+2 damage')
+    expect(bottomText({ kind: 'guard', amount: 3 })).toBe('+3 guard')
+    expect(bottomText({ kind: 'heal', amount: 2 })).toBe('Heal 2')
+  })
+
+  it('prints the Combat options in Combat v3 and the bottom effects otherwise', () => {
+    expect(combatSideText(card('bandage'), true)).toBe('Heal 2 / Reroll 1 die')
+    expect(combatSideText(card('bandage'), false)).toBe('Heal 2')
+  })
+})
+
+describe('CardView faces', () => {
+  it('prints the top effect and the Combat side on their halves', () => {
+    const { container } = render(<CardView def={card('bandage')} up="top" config={config} />)
+    const top = container.querySelector('[data-up] > div:first-child')!
+    const bottom = container.querySelector('[data-up] > div:nth-child(3)')!
+    expect(top.textContent).toBe('Top · PrepareBandageRest: heal 3')
+    expect(bottom.textContent).toBe('Bottom · CombatHeal 2')
+  })
+
+  it('names the Prepare effect when the top half is up', () => {
+    const { container } = render(<CardView def={card('bandage')} up="top" config={config} />)
+    expect(container.querySelector('.visually-hidden')!.textContent).toBe(
+      'Active half: Prepare, Rest: heal 3',
+    )
+  })
+
+  it('prints no price on a starter card, which costs nothing (Table 8)', () => {
+    const { container } = render(<CardView def={card('starter-rest')} up="top" config={config} />)
+    expect(container.textContent).toContain('Starter')
+    expect(container.textContent).not.toContain('Cost')
   })
 })

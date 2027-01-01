@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 806, cloud tick)
+
+Pass 805 pinned the /play phase bar's round, phase classes and enemy count (b0d48d4), and expand pass 61 followed (2d9581b). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 9 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 0 commits ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/CardView.tsx`, the card face the /play hand, shop and deck print, which no pass had mutated. Of 24 mutations run against the whole web unit suite, 12 died and 12 survived. One survivor made no change. Eleven are real: the Rest heal amount, the top-half Engage text, the damage, guard and heal bottom texts, the Reroll 1 die and Heal options, a price shown on a starter card, the Prepare active-half line cut to "Prepare", a blank Build level past III, and empty top and Combat sides on the face. The tests checked the bands, the Combat active-half line, the price and level text, and a few move, build, gather and reroll strings (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `CardView.test.tsx` now pins every effect and option text, the Combat v3 and v1 Combat sides of Bandage, the printed top and Combat halves, the Prepare active-half line, a Build 4 effect, and no price on a starter card. All 11 real mutants die, and so does a Reroll all check swapped for 1.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the card face's effect texts, halves and starter price are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #861
+
 # Site audit — 2027-01-01 (pass 805, cloud tick)
 
 Pass 804 pinned the /debug map's hex classes, placement and frame (0f24b42). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 7 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 19 commits and about 46 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/PhaseBar.tsx`, the /play phase bar, which no pass had mutated. Of 7 mutations run against the whole web unit suite, 3 died and 4 survived. One survivor is equivalent (adding 0 to the tile count). Three are real: a hardcoded "Round 1", dropping each phase's own colour class (`styles[p.id]`), and a hardcoded enemy count of 0. The tests never set a round, checked only the `current` class, and rendered only runs with no enemies (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `PhaseBar.test.tsx` now pins "Round 7" for a round 7 run, the setup, prepare and combat classes on their own items, and "Enemies 2 of <limit>" with two enemies on the map. All 3 real mutants die.
