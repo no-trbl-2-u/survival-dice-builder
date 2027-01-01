@@ -2,6 +2,8 @@ import { defaultContent } from '@survival/content'
 import { createGame, type GameState } from '@survival/engine'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { hexPolygonPoints, hexToPixel } from '../map/geometry.ts'
+import tileStyles from '../tiles/TileView.module.css'
 import { MapView } from './MapView.tsx'
 
 afterEach(cleanup)
@@ -58,6 +60,23 @@ describe('debug map view', () => {
     expect(hexText('6,1')).toBe('s')
   })
 
+  it('says "1 tile" in its label on the setup map', () => {
+    const game = createGame(defaultContent.config, 1)
+    expect(game.map.tiles).toHaveLength(1)
+    render(<MapView state={game} />)
+    expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/^Map: 1 tile\./)
+  })
+
+  it('marks an elite spawn node "E"', () => {
+    const game = twoTiles()
+    const hexes = {
+      ...game.map.hexes,
+      '6,1': { ...game.map.hexes['6,1']!, site: 'elite-spawn-node' },
+    }
+    render(<MapView state={{ ...game, map: { ...game.map, hexes } } as GameState} />)
+    expect(hexText('6,1')).toBe('E')
+  })
+
   it('marks a spent gathering node "x", not "g"', () => {
     const game = twoTiles()
     render(<MapView state={{ ...game, spentNodes: [{ q: 6, r: 0 }] }} />)
@@ -82,5 +101,51 @@ describe('debug map view', () => {
     render(<MapView state={{ ...game, enemies: [], defenses: [] }} />)
     const g = screen.getByTestId('map').querySelector('[data-hex="6,1"]')
     expect(g?.querySelectorAll('text')).toHaveLength(1)
+  })
+
+  it("gives each hex polygon the hex class and its own terrain's class", () => {
+    const state = twoTiles()
+    render(<MapView state={state} />)
+    const map = screen.getByTestId('map')
+    for (const [key, terrain] of [
+      ['6,0', 'forest'],
+      ['6,1', 'plains'],
+    ] as const) {
+      const polygon = map.querySelector(`[data-hex="${key}"] polygon`)
+      expect(polygon?.getAttribute('class')).toBe(`${tileStyles.hex} ${tileStyles[terrain]}`)
+    }
+    expect(tileStyles.forest).not.toBe(tileStyles.plains)
+  })
+
+  it('draws each hex at its own axial position, q across and r down', () => {
+    render(<MapView state={twoTiles()} />)
+    const map = screen.getByTestId('map')
+    for (const [key, hex] of [
+      ['6,0', { q: 6, r: 0 }],
+      ['6,1', { q: 6, r: 1 }],
+    ] as const) {
+      expect(map.querySelector(`[data-hex="${key}"] polygon`)?.getAttribute('points')).toBe(
+        hexPolygonPoints(hexToPixel(hex, 18), 18),
+      )
+    }
+  })
+
+  it('frames every hex center with a pad of 1.2 hex sizes on each side', () => {
+    const state = twoTiles()
+    render(<MapView state={state} />)
+    const centers = Object.keys(state.map.hexes).map((key) => {
+      const [q = 0, r = 0] = key.split(',').map(Number)
+      return hexToPixel({ q, r }, 18)
+    })
+    const xs = centers.map((c) => c.x)
+    const ys = centers.map((c) => c.y)
+    const [minX, minY, width, height] = (screen.getByTestId('map').getAttribute('viewBox') ?? '')
+      .split(' ')
+      .map(Number)
+    const pad = 18 * 1.2
+    expect(minX).toBeCloseTo(Math.min(...xs) - pad)
+    expect(minY).toBeCloseTo(Math.min(...ys) - pad)
+    expect(minX! + width!).toBeCloseTo(Math.max(...xs) + pad)
+    expect(minY! + height!).toBeCloseTo(Math.max(...ys) + pad)
   })
 })

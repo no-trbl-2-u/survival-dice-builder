@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 804, cloud tick)
+
+Pass 803 rendered the /debug Event log and pinned its lines (11835ff). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 6 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 18 commits and about 45 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/debug/MapView.tsx`, the /debug map SVG, which no pass had mutated. Of 9 mutations run against the whole web unit suite, 1 died in its own test, 2 more died elsewhere (the "1 tile" label and the elite "E" mark), and 6 survived. One survivor is equivalent: dropping the gathering-node check on the spent mark, because the engine only records gathering nodes as spent (`gather.ts`). Five are real: the terrain class and the hex class on each polygon, the left and bottom viewBox pads, and a q/r swap in hex placement. The tests checked only polygon counts, the label, the site letters and the figure stack (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `MapView.test.tsx` now pins each polygon's hex and terrain classes, its points at its own axial position, and the 1.2-size pad around every hex center, along with the "1 tile" label and the "E" mark. Every real mutant dies in this file, and so do two more: a pad of 1 size and no top pad.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /debug map's classes, placement and frame are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #859
+
 # Site audit — 2027-01-01 (pass 803, cloud tick)
 
 Pass 802 put the /play New run rules behind a summary under the goal (1258c5c). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 5 commits and about 17 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 17 commits and about 42 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/debug/EventLog.tsx`, which renders every line of the /debug Event log and which no pass had mutated. All 8 mutations survived the whole web unit suite, because the tests covered only `showValue` on plain values and `ruleTag`, and nothing rendered the component. The survivors kept `type` or `rule` in each line's payload, dropped the two-key hex check or either number check, dropped the null guard, dropped the count from the heading, printed payload values with `String`, and changed the payload separator. The null guard matters: an `enemyMoved` event with `target: null` would throw without it and break /debug (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `EventLog.test.ts` becomes `EventLog.test.tsx`. It renders the log and pins the heading count and the exact lines for a `cardsDrawn` and a null-target `enemyMoved` event. It also pins `showValue` on null and on q/r objects that are not hexes. All 8 mutants die, and so does a ninth that drops the q number check.
