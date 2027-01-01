@@ -101,6 +101,14 @@ describe('DecisionsPage', () => {
     }
   })
 
+  it('names each proposal by its /config label (critique pass 97)', () => {
+    const rows = parseQuestions(questionsMd)
+    for (const proposal of defaultProposals) {
+      const reading = rows.find((r) => r.number === proposal.row)?.reading ?? ''
+      expect(reading, `row ${proposal.row}`).toContain(`**Proposed: ${proposal.label}**.`)
+    }
+  })
+
   it('says which setting value the game uses and which the reading proposes (critique pass 70)', () => {
     const { container } = render(<DecisionsPage />)
     const settings = container.querySelector('[data-question="4"]')?.textContent ?? ''

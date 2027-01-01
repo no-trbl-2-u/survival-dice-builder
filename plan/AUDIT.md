@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 808, cloud tick)
+
+Pass 807 pinned the /tiles tile drawing's classes, placement and icons (e57aa54), and critique pass 97 followed (9922bcd). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 4 commits ago. Critique Pending holds 1 LOW row from pass 97 (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). On /decisions the 6 bold "Proposed:" labels were capitalised two ways, and two used other words than the /config option they name ("new tiles wait one round" for New tile waits, "Gather off a node gives 1" for Gather off a node). Rows 63, 64, 66, 67 and 70 in `OPEN-QUESTIONS.md` now read "Proposed: <the /config label>", with the detail in the next sentence; row 68 already matched. `docs/DECISIONS.md` is regenerated. `DecisionsPage.test.tsx` checks each proposal's reading for "**Proposed: <label>**." against `proposals.json`; with the old readings it fails on row 63.
+
+## Top 5 findings (scored)
+
+### [x] [2.7] external-critique: the /decisions "Proposed:" labels do not match their /config option labels
+- category: external-critique
+- impact: 3
+- ease: 9
+- next: shipped this pass
+- issue: #863
+
 # Site audit — 2027-01-01 (pass 807, cloud tick)
 
 Pass 806 pinned the card face's effect texts, halves and starter price (15ccdf6). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 10 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 1 commit ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/tiles/TileView.tsx`, which draws each tile on /tiles and which no pass had mutated. Of 10 mutations run against the whole web unit suite, 1 died (dropping the tile name from the drawing's label) and 9 survived. All 9 are real: dropping the terrain class, dropping the hex class, a 2.0 frame pad instead of 2.6, a half-width viewBox, every hex drawn at the center, site icons not centered on their hexes, icons at scale 1, the base icon drawn on every site, and a hex size of 30 that left the icons 40 wide. The tests checked only the hex count, the data attributes, a path count and the label's ending (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `TileView.test.tsx` now pins each polygon's hex and terrain classes and its points at `tileHexes(origin)[i]` with size 40, the `-104 -104 208 208` viewBox, the class, transform and markup of the gathering node, spawn node and elite spawn node icons, and the whole label for a Countryside tile. All 10 mutants die in this file.

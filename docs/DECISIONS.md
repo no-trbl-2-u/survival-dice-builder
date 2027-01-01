@@ -69,25 +69,25 @@ Combat uses engagements by default. A reading marked "Exchanges only" changes no
 ### 63. Enemies spawn only on revealed tiles, and only players reveal tiles. The score is rounds survived. So a run where nobody steps off the Base tile meets no enemies and never ends. What makes a run end if nobody steps off the Base tile? (rule Core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: **Proposed: forced reveal**. At round end, if no tile was revealed in the last 3 rounds and the tile deck is not empty, the top tile is placed next to the map, in the free tile space nearest the base (ties: the space beside the tile placed first, then a fixed order around that tile).
+- Reading: **Proposed: Forced reveal**. At round end, if no tile was revealed in the last 3 rounds and the tile deck is not empty, the top tile is placed next to the map, in the free tile space nearest the base (ties: the space beside the tile placed first, then a fixed order around that tile).
 - Setting: `clock.forcedRevealEvery` = `empty`
 
 ### 64. How does pressure grow as the rounds pass? (rule Core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: Difficulty follows the map, not the round: spawns per Combat equal the revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes), and the players choose which tiles to reveal. **Proposed: spawn ramp**. Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds, with the usual spill-over and miniature limit.
+- Reading: Difficulty follows the map, not the round: spawns per Combat equal the revealed spawn nodes and elite spawn nodes (0 to 13 with 8 tiles: 8 spawn nodes, 5 elite spawn nodes), and the players choose which tiles to reveal. **Proposed: Spawn ramp**. Each spawn node spawns 1 more grunt, and each elite spawn node 1 more elite, per Combat every 4 rounds, with the usual spill-over and miniature limit.
 - Setting: `spawn.rampEvery` = `empty`
 
 ### 66. A tile revealed in Prepare spawns at that same round's Combat. The explorer ends Prepare on that fresh tile and starts Combat next to the new spawns. Is that the intended cost of exploring? (rule Core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: **Proposed: new tiles wait one round**. A tile's nodes first spawn at the Combat of the round after its reveal; the Play page names the node "spawns from round N".
+- Reading: **Proposed: New tile waits**. A new tile waits one round: a tile's nodes first spawn at the Combat of the round after its reveal; the Play page names the node "spawns from round N".
 - Setting: `spawn.newTileDelay` = `0`
 
 ### 67. Materials are a fixed budget: 10 single-use nodes give 20 materials per run with starter Gather, and the 2 upgrades a run can buy cost 7 (Shop I 4, Training I 3; row 78 says why the other 4 are out of reach). When every node is spent, the 4 starter Gather cards do nothing in Prepare. With the default for Bought cards ("Add to the deck") no starter card ever leaves the deck (rule 6.7, Table 6, core loop v2)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: **Proposed: Gather off a node gives 1**. A Gather on a spent node or off any node gives the materials set in "Gather off a node" on the Config page; nodes stay single-use.
+- Reading: **Proposed: Gather off a node**. A Gather on a spent node or off any node gives the materials set in "Gather off a node" on the Config page; nodes stay single-use.
 - Setting: `gather.offNodeAmount` = `0`
 
 ### 68. Should spawns grow with the number of players? (rule 16, core loop v2)
@@ -99,7 +99,7 @@ Combat uses engagements by default. A reading marked "Exchanges only" changes no
 ### 70. Is placing up to 13 new enemies each Combat too much work? (rule Core loop v2, physical edition)
 
 - Status: proposed 2026-10-05 (structural; option measured in phase 22)
-- Reading: Up to 13 enemies arrive each Combat (8 from spawn nodes, 5 from elite spawn nodes); each is placed on the nearest empty hex, and at the miniature limit (20) the grunt nearest the base becomes an elite, every round. **Proposed: spawn range**. Only nodes within 4 hexes of a player figure, a Barricade, a Tower or any hex of the Base tile spawn. Whether fewer enemies to place each round saves time is a question for the physical edition.
+- Reading: Up to 13 enemies arrive each Combat (8 from spawn nodes, 5 from elite spawn nodes); each is placed on the nearest empty hex, and at the miniature limit (20) the grunt nearest the base becomes an elite, every round. **Proposed: Spawn range**. Only nodes within 4 hexes of a player figure, a Barricade, a Tower or any hex of the Base tile spawn. Whether fewer enemies to place each round saves time is a question for the physical edition.
 - Setting: `spawn.nodeRange` = `empty`; `miniatureLimit` = `20`
 
 ### 78. In the written rules each Build card has a level, and every Build card is Build I (Build II and III are not designed yet). Then no card buys Shop II, Shop III, Training II or Training III, so 2 milestones are out of reach: "Buy 3 base upgrades" (0 of 200 bot runs) and "Fire Arcane Rain" (a level 3 Skill needs Training III). The third out-of-reach milestone, "Reveal 10 tiles", is row 4 (rule 11.4, 12.1, 17)

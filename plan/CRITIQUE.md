@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /decisions — the 6 "Proposed:" labels do not match their /config option labels
+## Done
+
+### [x] [LOW] /decisions — the 6 "Proposed:" labels do not match their /config option labels
 - pass: 97 (commit e57aa54)
 - viewport: desktop
 - category: voice
@@ -17,8 +19,8 @@
 - evidence: /decisions: "Proposed: forced reveal", "Proposed: spawn ramp", "Proposed: new tiles wait one round", "Proposed: spawn range" against "Proposed: Gather off a node gives 1", "Proposed: Spawns scale with players". /config labels (`packages/content/data/proposals.json`): "Forced reveal", "Spawn ramp", "New tile waits", "Gather off a node", "Spawns scale with players", "Spawn range". Source: `OPEN-QUESTIONS.md` rows 63, 64, 66, 67, 68, 70 and `docs/DECISIONS.md:72-102`.
 - suggested fix: Write each label as "Proposed: <the /config label exactly>" (for example "Proposed: Spawn ramp", "Proposed: New tile waits") and keep the detail in the next sentence; a DecisionsPage test can check each label against proposals.json.
 - source: web-fetch
-
-## Done
+- issue: #863
+- shipped: pass 808
 
 ### [x] [LOW] /play — the New run panel puts about 150 words of rules before the Players field
 - pass: 96 (commit 4c458cb)
