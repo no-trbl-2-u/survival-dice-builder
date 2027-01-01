@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 807, cloud tick)
+
+Pass 806 pinned the card face's effect texts, halves and starter price (15ccdf6). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 10 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 1 commit ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/tiles/TileView.tsx`, which draws each tile on /tiles and which no pass had mutated. Of 10 mutations run against the whole web unit suite, 1 died (dropping the tile name from the drawing's label) and 9 survived. All 9 are real: dropping the terrain class, dropping the hex class, a 2.0 frame pad instead of 2.6, a half-width viewBox, every hex drawn at the center, site icons not centered on their hexes, icons at scale 1, the base icon drawn on every site, and a hex size of 30 that left the icons 40 wide. The tests checked only the hex count, the data attributes, a path count and the label's ending (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `TileView.test.tsx` now pins each polygon's hex and terrain classes and its points at `tileHexes(origin)[i]` with size 40, the `-104 -104 208 208` viewBox, the class, transform and markup of the gathering node, spawn node and elite spawn node icons, and the whole label for a Countryside tile. All 10 mutants die in this file.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /tiles tile drawing's classes, placement and icons are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #862
+
 # Site audit — 2027-01-01 (pass 806, cloud tick)
 
 Pass 805 pinned the /play phase bar's round, phase classes and enemy count (b0d48d4), and expand pass 61 followed (2d9581b). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 9 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 0 commits ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/CardView.tsx`, the card face the /play hand, shop and deck print, which no pass had mutated. Of 24 mutations run against the whole web unit suite, 12 died and 12 survived. One survivor made no change. Eleven are real: the Rest heal amount, the top-half Engage text, the damage, guard and heal bottom texts, the Reroll 1 die and Heal options, a price shown on a starter card, the Prepare active-half line cut to "Prepare", a blank Build level past III, and empty top and Combat sides on the face. The tests checked the bands, the Combat active-half line, the price and level text, and a few move, build, gather and reroll strings (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `CardView.test.tsx` now pins every effect and option text, the Combat v3 and v1 Combat sides of Bandage, the printed top and Combat halves, the Prepare active-half line, a Build 4 effect, and no price on a starter card. All 11 real mutants die, and so does a Reroll all check swapped for 1.

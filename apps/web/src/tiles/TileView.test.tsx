@@ -2,6 +2,8 @@ import { defaultContent, revealText } from '@survival/content'
 import { tileHexes } from '@survival/engine'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { gameIcons, ICON_VIEWBOX, SITE_ICON } from '../icons/gameIcons.ts'
+import { hexPolygonPoints, hexToPixel } from '../map/geometry.ts'
 import { bearing } from '../map/places.ts'
 import { TileSheet } from './TileSheet.tsx'
 import {
@@ -13,6 +15,7 @@ import {
   tileHexLabel,
   TileView,
 } from './TileView.tsx'
+import styles from './TileView.module.css'
 
 describe('TileView', () => {
   it('3.1 draws 7 hexes with each terrain and site from the tile', () => {
@@ -31,6 +34,66 @@ describe('TileView', () => {
     const { container } = render(<TileView tile={tile} />)
     const sites = tile.hexes.filter((h) => h.site).length
     expect(container.querySelectorAll('g[transform] path').length).toBeGreaterThanOrEqual(sites)
+  })
+
+  it('gives each hex polygon the hex class and its own terrain class', () => {
+    const tile = defaultContent.tiles.find((t) => new Set(t.hexes.map((h) => h.terrain)).size > 1)!
+    const { container } = render(<TileView tile={tile} />)
+    const polygons = container.querySelectorAll('[data-hex] polygon')
+    expect(polygons).toHaveLength(7)
+    polygons.forEach((polygon, i) => {
+      const terrain = tile.hexes[i]!.terrain
+      expect(polygon.getAttribute('class')).toBe(`${styles.hex} ${styles[terrain]}`)
+    })
+    expect(styles.forest).not.toBe(styles.plains)
+  })
+
+  it('draws hex i at tileHexes(origin)[i], 40 units across from center to corner', () => {
+    const tile = defaultContent.tiles.find((t) => t.kind === 'core')!
+    const { container } = render(<TileView tile={tile} />)
+    const positions = tileHexes({ q: 0, r: 0 })
+    const polygons = container.querySelectorAll('[data-hex] polygon')
+    polygons.forEach((polygon, i) => {
+      expect(polygon.getAttribute('points')).toBe(
+        hexPolygonPoints(hexToPixel(positions[i]!, 40), 40),
+      )
+    })
+  })
+
+  it('frames the tile with 2.6 hex sizes on every side of its center', () => {
+    const tile = defaultContent.tiles.find((t) => t.kind === 'core')!
+    const { container } = render(<TileView tile={tile} />)
+    expect(container.querySelector('svg')!.getAttribute('viewBox')).toBe('-104 -104 208 208')
+  })
+
+  it('centers each site icon on its hex, one hex size wide, drawn from that site icon', () => {
+    const sites = ['gathering-node', 'spawn-node', 'elite-spawn-node'] as const
+    for (const site of sites) {
+      const tile = defaultContent.tiles.find((t) => t.hexes.some((h) => h.site === site))!
+      const { container, unmount } = render(<TileView tile={tile} />)
+      const positions = tileHexes({ q: 0, r: 0 })
+      const i = tile.hexes.findIndex((h) => h.site === site)
+      const center = hexToPixel(positions[i]!, 40)
+      const icon = container.querySelector(`[data-hex="${i}"] > g`)!
+      expect(icon.getAttribute('class')).toBe(styles.icon)
+      expect(icon.getAttribute('transform')).toBe(
+        `translate(${center.x - 20} ${center.y - 20}) scale(${40 / ICON_VIEWBOX})`,
+      )
+      const expected = document.createElementNS('http://www.w3.org/2000/svg', 'g')
+      expected.innerHTML = gameIcons[SITE_ICON[site]]!
+      expect(icon.innerHTML).toBe(expected.innerHTML)
+      expect(icon.innerHTML).not.toBe('')
+      unmount()
+    }
+    expect(gameIcons[SITE_ICON['spawn-node']]).not.toBe(gameIcons[SITE_ICON.base])
+  })
+
+  it('names each drawing by its tile name and kind', () => {
+    const tile = defaultContent.tiles.find((t) => t.kind === 'countryside')!
+    const { container } = render(<TileView tile={tile} />)
+    expect(container.querySelector('svg')!.getAttribute('aria-label')).toBe(
+      `${tile.name}, Countryside tile`,
+    )
   })
 })
 
