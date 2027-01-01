@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 805, cloud tick)
+
+Pass 804 pinned the /debug map's hex classes, placement and frame (0f24b42). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 7 commits and about 21 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 19 commits and about 46 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/PhaseBar.tsx`, the /play phase bar, which no pass had mutated. Of 7 mutations run against the whole web unit suite, 3 died and 4 survived. One survivor is equivalent (adding 0 to the tile count). Three are real: a hardcoded "Round 1", dropping each phase's own colour class (`styles[p.id]`), and a hardcoded enemy count of 0. The tests never set a round, checked only the `current` class, and rendered only runs with no enemies (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `PhaseBar.test.tsx` now pins "Round 7" for a round 7 run, the setup, prepare and combat classes on their own items, and "Enemies 2 of <limit>" with two enemies on the map. All 3 real mutants die.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /play phase bar's round, phase classes and enemy count are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #860
+
 # Site audit — 2027-01-01 (pass 804, cloud tick)
 
 Pass 803 rendered the /debug Event log and pinned its lines (11835ff). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 6 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 18 commits and about 45 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/debug/MapView.tsx`, the /debug map SVG, which no pass had mutated. Of 9 mutations run against the whole web unit suite, 1 died in its own test, 2 more died elsewhere (the "1 tile" label and the elite "E" mark), and 6 survived. One survivor is equivalent: dropping the gathering-node check on the spent mark, because the engine only records gathering nodes as spent (`gather.ts`). Five are real: the terrain class and the hex class on each polygon, the left and bottom viewBox pads, and a q/r swap in hex placement. The tests checked only polygon counts, the label, the site letters and the figure stack (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `MapView.test.tsx` now pins each polygon's hex and terrain classes, its points at its own axial position, and the 1.2-size pad around every hex center, along with the "1 tile" label and the "E" mark. Every real mutant dies in this file, and so do two more: a pad of 1 size and no top pad.

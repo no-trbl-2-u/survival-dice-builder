@@ -71,4 +71,32 @@ describe('PhaseBar', () => {
     render(<PhaseBar state={{ ...coop, phase: 'ended' as const }} />)
     expect(screen.queryByTestId('turn')).toBeNull()
   })
+
+  it('names the round the run is in', () => {
+    const state = { ...createGame(defaultContent.config, 1), phase: 'prepare' as const, round: 7 }
+    render(<PhaseBar state={state} />)
+    expect(screen.getByText(/^Round/).textContent).toBe('Round 7')
+  })
+
+  it('gives each phase its own colour class, current or not', () => {
+    const setup = createGame(defaultContent.config, 1)
+    const { container } = render(<PhaseBar state={setup} />)
+    const [first, second, third] = [...container.querySelectorAll('li')]
+    expect(first!.className).toContain(styles.setup)
+    expect(second!.className).toContain(styles.prepare)
+    expect(third!.className).toContain(styles.combat)
+    expect(second!.className).not.toContain(styles.combat)
+  })
+
+  it('counts the enemy miniatures on the map against the limit (10.5)', () => {
+    const start = { ...createGame(defaultContent.config, 1), phase: 'combat' as const }
+    const enemies = [
+      { id: 'e1', kind: 'grunt', hex: { q: 0, r: -3 }, health: 1 },
+      { id: 'e2', kind: 'elite', hex: { q: 3, r: 0 }, health: 2 },
+    ]
+    render(<PhaseBar state={{ ...start, enemies } as never} />)
+    expect(screen.getByTestId('enemy-count').textContent).toBe(
+      `Enemies 2 of ${defaultContent.config.miniatureLimit} (miniature limit)`,
+    )
+  })
 })
