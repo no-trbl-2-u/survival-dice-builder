@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 809, cloud tick)
+
+Pass 808 named each /decisions proposal by its /config label (75ed439). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 3 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 4 commits ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/map/HexTile.tsx`, the 7-hex tile drawing on the home page, which no pass had mutated. All 12 mutations run against the whole web unit suite survived: the center hex class dropped or given to every hex, the center class on the second hex, a 2.0 frame pad instead of 2.6, a half-width viewBox, either viewBox origin left unpadded, every hex drawn at the tile center, a hex size of 30 (as the constant and as the polygon size), one data-hex on every polygon, and a frame always centered on the origin. The tests checked only the polygon count and the decorative attributes (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `HexTile.test.tsx` now pins the `-104 -104 208 208` viewBox and the tile class at the origin, the frame around a tile at q 2, r -1, and each polygon's data-hex, class and points at `tileHexes(center)[i]` with size 40. All 12 mutants die in this file, and so does a 13th that drops the tile class.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the home tile drawing's frame, classes and placement are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #864
+
 # Site audit — 2027-01-01 (pass 808, cloud tick)
 
 Pass 807 pinned the /tiles tile drawing's classes, placement and icons (e57aa54), and critique pass 97 followed (9922bcd). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran 1 commit ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 4 commits ago. Critique Pending holds 1 LOW row from pass 97 (impact 3, ease 9: 2.7; below 3.0, but expand's window is shut). On /decisions the 6 bold "Proposed:" labels were capitalised two ways, and two used other words than the /config option they name ("new tiles wait one round" for New tile waits, "Gather off a node gives 1" for Gather off a node). Rows 63, 64, 66, 67 and 70 in `OPEN-QUESTIONS.md` now read "Proposed: <the /config label>", with the detail in the next sentence; row 68 already matched. `docs/DECISIONS.md` is regenerated. `DecisionsPage.test.tsx` checks each proposal's reading for "**Proposed: <label>**." against `proposals.json`; with the old readings it fails on row 63.
