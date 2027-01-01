@@ -92,10 +92,15 @@ export function StartPanel({
       <h2 id="start-title" className={styles.panelTitle}>
         New run
       </h2>
-      <p>
-        {goalText()} {roundText(config)} {milestoneText(config, defaultContent)}{' '}
-        {knockoutText(config)}
-      </p>
+      <p>{goalText()}</p>
+      {/* The round, milestone and knockout rules wait behind a summary, so the form comes
+          soon after the goal (critique pass 96). */}
+      <details className={styles.muted} data-testid="run-rules">
+        <summary>How a run goes: rounds, milestones and knockouts</summary>
+        <p>
+          {roundText(config)} {milestoneText(config, defaultContent)} {knockoutText(config)}
+        </p>
+      </details>
       <p className={styles.muted}>
         New here? The <a href="/">home page</a> explains what you start with and how a round goes.
       </p>

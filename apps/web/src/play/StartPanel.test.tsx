@@ -1,6 +1,13 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { defaultContent, type GameConfig } from '@survival/content'
+import {
+  defaultContent,
+  goalText,
+  knockoutText,
+  milestoneText,
+  roundText,
+  type GameConfig,
+} from '@survival/content'
 import { StartPanel } from './StartPanel.tsx'
 
 const panel = (config: GameConfig = defaultContent.config) =>
@@ -68,13 +75,36 @@ describe('StartPanel', () => {
   it('says how a round turns over before a run, so Prepare has an end too (5.1, critique pass 43)', () => {
     const base = defaultContent.config
     const intro = (config: GameConfig) =>
-      panel(config).container.querySelector('p')?.textContent ?? ''
+      within(panel(config).container).getByTestId('run-rules').textContent ?? ''
     expect(intro(base)).toContain(
       'Each round is Prepare, then Combat, and each phase goes once through your deck.',
     )
     const solo = intro({ ...base, players: { min: 1, max: 1 } })
     expect(solo).toContain('each phase goes once through your deck.')
     expect(solo).not.toMatch(/share one screen/)
+  })
+
+  it('keeps only the goal above the form and puts the round, milestone and knockout rules in a closed details element (critique pass 96)', () => {
+    const { container } = panel()
+    const first = container.querySelector('p')
+    expect(first?.textContent).toBe(goalText())
+    const rules = within(container).getByTestId('run-rules') as HTMLDetailsElement
+    expect(rules.tagName).toBe('DETAILS')
+    expect(rules.open).toBe(false)
+    expect(
+      within(rules).getByText('How a run goes: rounds, milestones and knockouts').tagName,
+    ).toBe('SUMMARY')
+    const config = defaultContent.config
+    expect(rules.textContent).toContain(roundText(config))
+    expect(rules.textContent).toContain(milestoneText(config, defaultContent))
+    expect(rules.textContent).toContain(knockoutText(config))
+    // The goal sentence and the rules come before the form, and the rules are not in it.
+    const form = container.querySelector('form')
+    expect(form).not.toBeNull()
+    expect(
+      rules.compareDocumentPosition(form as Node) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(first?.textContent).not.toContain(knockoutText(config))
   })
 
   it('links the home page for a newcomer, under the goal paragraph (critique pass 84)', () => {
@@ -100,7 +130,7 @@ describe('StartPanel', () => {
     const players = view.getByLabelText(/Players/) as HTMLSelectElement
     expect([...players.options].map((o) => o.textContent)).toEqual(['2', '3'])
     expect(players.value).toBe('2')
-    const intro = view.getByTestId('start-panel').querySelector('p')?.textContent ?? ''
+    const intro = view.getByTestId('run-rules').textContent ?? ''
     expect(intro).toMatch(/They lose all their materials\./)
     expect(intro).not.toMatch(/currency/)
     expect(intro).toMatch(

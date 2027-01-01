@@ -9,7 +9,9 @@
 
 ## Pending
 
-### [LOW] /play — the New run panel puts about 150 words of rules before the Players field
+## Done
+
+### [x] [LOW] /play — the New run panel puts about 150 words of rules before the Players field
 - pass: 96 (commit 4c458cb)
 - viewport: desktop
 - category: comprehension
@@ -17,8 +19,8 @@
 - evidence: `apps/web/src/play/StartPanel.tsx:95-98` `{goalText()} {roundText(config)} {milestoneText(config, defaultContent)} {knockoutText(config)}` comes before "New here? The home page explains..." and the Players / Seed / Combat form.
 - suggested fix: Keep the goal sentence above the form and move the round, milestone and knockout text into a closed `<details>`, as the panel already does for "How Combat plays with this choice".
 - source: web-fetch
-
-## Done
+- issue: #857
+- shipped: pass 802
 
 ### [x] [LOW] /decisions — reading 56's "row 15" link leaves the site with no "(on GitHub)" marker
 - pass: 96 (commit 4c458cb)

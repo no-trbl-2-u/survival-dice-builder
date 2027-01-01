@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 802, cloud tick)
+
+Pass 801 marked the /decisions off-page row links "on GitHub" (af53154). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 4 commits and about 16 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 16 commits and about 43 hours ago. Critique Pending holds 1 LOW row from pass 96 (impact 2, ease 7: 1.4; below 3.0, but expand's window is shut). The /play New run panel put the goal, the round steps, all 8 milestones and the knockout rule in one paragraph before the Players field. The goal sentence now stands alone above the form, and the round, milestone and knockout text sits in a closed details element, "How a run goes: rounds, milestones and knockouts", as the Combat rules already do. StartPanel.test.tsx pins the goal-only first paragraph, the closed details and its summary, and that each rule line is inside it before the form; the a11y e2e opens the summary before reading the rules.
+
+## Top 5 findings (scored)
+
+### [x] [1.4] external-critique: the /play New run panel puts about 150 words of rules before the form
+- category: external-critique
+- impact: 2
+- ease: 7
+- next: shipped this pass
+- issue: #857
+
 # Site audit — 2026-12-31 (pass 801, cloud tick)
 
 Pass 800 gave the home knockout rule its own labelled paragraph (6489700). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 96 ran at 4c458cb, 3 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 60 ran 15 commits and about 28 hours ago. Critique Pending holds 2 LOW rows from pass 96, both scoring 1.4 (impact 2, ease 7; below 3.0, but expand's window is shut). The /decisions row wins on the cheaper fix. On /decisions a "row N" link to a settled row goes to OPEN-QUESTIONS.md on GitHub, but its label looked like the in-page row links. Reading 56's "row 15" was the only such link. The shared row-link renderer (`rowRefs` in Inline.tsx) now ends an off-page link's label with "on GitHub", the way the page intro marks its own GitHub links, so reading 56 reads "(row 15 on GitHub)". Inline.test.tsx pins the marker for a single row and for each off-page number in a list, and DecisionsPage.test.tsx pins reading 56's link text and sentence.

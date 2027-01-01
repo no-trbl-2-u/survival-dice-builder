@@ -82,12 +82,17 @@ test('/play: the start panel says what a run is and what the seed does', async (
   await page.goto('/play')
   const panel = page.getByTestId('start-panel')
   await expect(panel).toContainText(
-    'Keep the base standing for as many rounds as you can. The run ends when the base falls. Each round is Prepare, then Combat, and each phase goes once through your deck.',
+    'Keep the base standing for as many rounds as you can. The run ends when the base falls.',
   )
-  await expect(panel).toContainText(
+  const runRules = panel.getByTestId('run-rules')
+  await runRules.getByText('How a run goes: rounds, milestones and knockouts').click()
+  await expect(runRules).toContainText(
+    'Each round is Prepare, then Combat, and each phase goes once through your deck.',
+  )
+  await expect(runRules).toContainText(
     'Along the way the run tracks 8 milestones, such as Survive to round 5 and Defeat an elite. With these rules 3 are out of reach: Fire Arcane Rain (a level 3 Skill, which needs Training III), Buy 3 base upgrades and Reveal 10 tiles. The run summary lists each one, met or not.',
   )
-  await expect(panel).toContainText('A player at 0 health is knocked out')
+  await expect(runRules).toContainText('A player at 0 health is knocked out')
   await expect(panel.getByRole('textbox', { name: /Seed/ })).toHaveAccessibleDescription(
     'The same seed and the same choices give the same game.',
   )
