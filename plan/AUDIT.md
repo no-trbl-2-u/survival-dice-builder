@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-01 (pass 810, cloud tick)
+
+Pass 809 pinned the home tile drawing's frame, classes and placement (3a115e6). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 4 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 6 commits ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/config/ProposalList.tsx`, the /config "Proposals to try" group, which no pass had mutated. All 12 mutations run against the whole web unit suite survived: the carried check dropped (as never carried and as read from an empty config), Apply wired to nothing or to the first proposal, the "In this config." text changed, each label's /decisions row anchor dropped, the label shown as its id, the about text dropped, a wrong summary count, the Decisions page link pointed at /config, and the group and measured-line classes dropped. The e2e config spec applies one proposal, but the unit tests checked only the measured lines, the bots line, the sets lines and the intro text (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `ProposalList.test.tsx` now pins the summary count, the Decisions page link, each label's text and `/decisions#q-<row>` link, its about text, the group and measured-line classes, that each Apply hands over its own proposal, and that a proposal the draft carries reads "In this config." with no Apply button while the rest keep theirs. All 12 mutants die in this file.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /config proposal list's Apply, carried state and links are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #865
+
 # Site audit — 2027-01-01 (pass 809, cloud tick)
 
 Pass 808 named each /decisions proposal by its /config label (75ed439). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 3 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 4 commits ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/map/HexTile.tsx`, the 7-hex tile drawing on the home page, which no pass had mutated. All 12 mutations run against the whole web unit suite survived: the center hex class dropped or given to every hex, the center class on the second hex, a 2.0 frame pad instead of 2.6, a half-width viewBox, either viewBox origin left unpadded, every hex drawn at the tile center, a hex size of 30 (as the constant and as the polygon size), one data-hex on every polygon, and a frame always centered on the origin. The tests checked only the polygon count and the decorative attributes (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `HexTile.test.tsx` now pins the `-104 -104 208 208` viewBox and the tile class at the origin, the frame around a tile at q 2, r -1, and each polygon's data-hex, class and points at `tileHexes(center)[i]` with size 40. All 12 mutants die in this file, and so does a 13th that drops the tile class.

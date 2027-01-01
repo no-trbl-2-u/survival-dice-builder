@@ -1,6 +1,16 @@
-import { BOTS_TEXT, defaultProposals, measuredText, proposalSetsText } from '@survival/content'
-import { cleanup, render, screen } from '@testing-library/react'
+import {
+  BOTS_TEXT,
+  defaultContent,
+  defaultProposals,
+  measuredText,
+  proposalSetsText,
+  withProposal,
+  type Proposal,
+} from '@survival/content'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { rowId } from '../decisions/Inline.tsx'
+import styles from './ConfigPage.module.css'
 import { ProposalList } from './ProposalList.tsx'
 
 afterEach(cleanup)
@@ -41,5 +51,56 @@ describe('ProposalList', () => {
       'Apply sets its values below. Choose Save config, and new runs use them.',
     )
     expect(list.textContent).not.toContain('play with it')
+  })
+
+  it('heads the group with its count and links each label to its /decisions row', () => {
+    const { container } = render(<ProposalList draft={{}} onApply={() => undefined} />)
+    const shown = defaultProposals.filter((p) => p.measured)
+    const list = screen.getByTestId('config-proposal-list')
+    expect(list.getAttribute('class')).toBe(styles.proposals)
+    expect(container.querySelector('summary')?.textContent).toBe(
+      `Proposals to try (${shown.length})`,
+    )
+    expect(screen.getByRole('link', { name: 'Decisions page' }).getAttribute('href')).toBe(
+      '/decisions',
+    )
+    const items = [...container.querySelectorAll('li')]
+    expect(items).toHaveLength(shown.length)
+    shown.forEach((p, i) => {
+      const item = items[i]
+      const link = item?.querySelector('strong > a')
+      expect(link?.textContent).toBe(p.label)
+      expect(link?.getAttribute('href')).toBe(`/decisions#${rowId(p.row)}`)
+      expect(item?.textContent).toContain(`${p.label}: ${p.about}`)
+      const measured = document.getElementById(`proposal-measured-${p.id}`)
+      expect(measured?.getAttribute('class')).toBe(styles.proposalMeasured)
+    })
+  })
+
+  it('hands each Apply its own proposal', () => {
+    const applied: Proposal[] = []
+    render(<ProposalList draft={{}} onApply={(p) => applied.push(p)} />)
+    const shown = defaultProposals.filter((p) => p.measured)
+    for (const p of shown) fireEvent.click(screen.getByRole('button', { name: `Apply ${p.label}` }))
+    expect(applied.map((p) => p.id)).toEqual(shown.map((p) => p.id))
+  })
+
+  it('says a proposal the draft carries is in this config, and offers Apply for the rest', () => {
+    const shown = defaultProposals.filter((p) => p.measured)
+    const [carried, ...rest] = shown
+    if (!carried) throw new Error('no measured proposal')
+    const { container } = render(
+      <ProposalList
+        draft={withProposal(defaultContent.config, carried)}
+        onApply={() => undefined}
+      />,
+    )
+    const items = [...container.querySelectorAll('li')]
+    expect(items[0]?.querySelector('em')?.textContent).toBe('In this config.')
+    expect(items[0]?.querySelector('button')).toBeNull()
+    expect(screen.queryByRole('button', { name: `Apply ${carried.label}` })).toBeNull()
+    expect(screen.getAllByText('In this config.')).toHaveLength(1)
+    for (const p of rest)
+      expect(screen.getByRole('button', { name: `Apply ${p.label}` })).toBeTruthy()
   })
 })
