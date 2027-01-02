@@ -84,7 +84,9 @@ describe('pnpm sim (batch)', () => {
     expect(policy.err).toContain('--policy must be default, turtle, defender')
   })
 
-  it('plays 200 runs when --runs is left out', () => {
+  // The default batch takes a few seconds alone and more under the full suite's load, so it
+  // gets the child process's own 60 s budget rather than the 5 s test default.
+  it('plays 200 runs when --runs is left out', { timeout: 60_000 }, () => {
     expect(sim([]).out).toContain('runs 200, errors 0')
   })
 

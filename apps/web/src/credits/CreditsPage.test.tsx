@@ -1,6 +1,15 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { issuesUrl } from '../decisions/Inline.tsx'
+import styles from './CreditsPage.module.css'
 import { CreditsPage } from './CreditsPage.tsx'
+
+/** The list item of the credit line that opens with `asset`. */
+const lineOf = (asset: string) => {
+  const li = screen.getByText(asset, { selector: 'strong' }).closest('li')
+  if (!li) throw new Error(`no line for ${asset}`)
+  return li
+}
 
 describe('CreditsPage', () => {
   afterEach(cleanup)
@@ -81,5 +90,70 @@ describe('CreditsPage', () => {
       .map((a) => a.textContent)
     expect(new Set(names).size).toBe(names.length)
     expect(names).not.toContain('MIT')
+  })
+  it('draws the page class, the five section headings in order and a list class on each list', () => {
+    const { container } = render(<CreditsPage />)
+    expect(container.firstElementChild?.className).toBe(styles.page)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Icons',
+      'Textures',
+      'Fonts',
+      'Software',
+      'Sound',
+    ])
+    for (const id of ['credits-assets', 'credits-textures', 'credits-fonts', 'credits-software']) {
+      expect(screen.getByTestId(id).className).toBe(styles.list)
+    }
+  })
+  it('links the lede to the issues page', () => {
+    render(<CreditsPage />)
+    expect(screen.getByRole('link', { name: 'open an issue' }).getAttribute('href')).toBe(issuesUrl)
+  })
+  it('links each shared license once, above its list, and names it on no line', () => {
+    render(<CreditsPage />)
+    expect(screen.getByRole('link', { name: 'CC BY 3.0' }).getAttribute('href')).toBe(
+      'https://creativecommons.org/licenses/by/3.0/',
+    )
+    expect(screen.getByRole('link', { name: 'CC0' }).getAttribute('href')).toBe(
+      'https://docs.ambientcg.com/license/',
+    )
+    expect(screen.getByTestId('credits-assets').textContent).not.toContain('CC BY')
+    expect(screen.getByTestId('credits-textures').textContent).not.toContain('CC0')
+  })
+  it("gives a named artist's line the bold asset, the linked work, the author and the site", () => {
+    render(<CreditsPage />)
+    expect(lineOf('Sword die face').textContent).toBe(
+      'Sword die face: Broadsword icon by Lorc, game-icons.net',
+    )
+    expect(screen.getByRole('link', { name: 'Broadsword icon' }).getAttribute('href')).toBe(
+      'https://game-icons.net/1x1/lorc/broadsword.html',
+    )
+    expect(lineOf('Felt (dice tray lining)').textContent).toBe(
+      'Felt (dice tray lining): Fabric034 material by ambientCG, ambientcg.com',
+    )
+    expect(screen.getByRole('link', { name: 'Fabric034 material' }).getAttribute('href')).toBe(
+      'https://ambientcg.com/view?id=Fabric034',
+    )
+  })
+  it('draws a die face or game icon before its line, and none for an empty face or a texture', () => {
+    render(<CreditsPage />)
+    const sword = lineOf('Sword die face').querySelector('svg')
+    expect(sword?.getAttribute('data-icon')).toBe('face-sword')
+    expect(sword?.getAttribute('width')).toBe('1.5rem')
+    expect(lineOf('Health').querySelector('svg')?.getAttribute('data-icon')).toBe('health')
+    expect(lineOf('Blank die face (empty)').querySelector('svg')).toBeNull()
+    expect(screen.getByTestId('credits-textures').querySelector('svg')).toBeNull()
+  })
+  it('bolds each font and library name inside its source link and links its license', () => {
+    render(<CreditsPage />)
+    for (const name of ['Bitter', 'three.js']) {
+      expect(within(screen.getByRole('link', { name })).getByText(name).tagName).toBe('STRONG')
+    }
+    expect(
+      screen.getByRole('link', { name: 'Bitter license (SIL OFL 1.1)' }).getAttribute('href'),
+    ).toBe('https://github.com/google/fonts/blob/main/ofl/bitter/OFL.txt')
+    expect(screen.getByRole('link', { name: 'three.js license (MIT)' }).getAttribute('href')).toBe(
+      'https://github.com/mrdoob/three.js/blob/dev/LICENSE',
+    )
   })
 })
