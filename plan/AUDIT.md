@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-02 (pass 821, cloud tick)
+
+Pass 820 pinned the inline renderer's links, anchors and markers (3460f65). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 98 ran at 373f118, 4 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 18 commits and about 32 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/NewRunButton.tsx`, the /play footer's New run button and its leave-this-run confirm, which no pass had mutated. Of 16 mutations run against the /play unit tests and the prerender test, 9 died (the group role, its name and description, the space between question and note, the confirm shown at once, Keep playing left confirming, the in-progress check inverted, Yes wired to Keep playing, one id for question and note) and 7 survived. All 7 are real: the type attribute dropped from each of the four buttons, the space before the confirm buttons and between them dropped, and Yes and Keep playing swapped. The tests checked the question, the note, the group name and both clicks, but no button type, no full group text and no button order (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `NewRunButton.test.tsx` now pins type button on the New run button in both states and on both confirm buttons, the group's full text with its spaces, and Yes before Keep playing. All 16 mutants die in this file alone.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the New run button's types, spacing and button order are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #876
+
 # Site audit — 2027-01-02 (pass 820, cloud tick)
 
 Pass 819 pinned the /credits page's lines, links, icons and headings (1649439). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 98 ran at 373f118, 3 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 17 commits and about 32 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/decisions/Inline.tsx`, the inline markdown renderer that /decisions, /config, /credits, /debug and the home page share, which no pass had mutated. Of 31 mutations run against the unit suites that render it, 13 died and 18 survived. One is equivalent: `[^*]+` to `[^*]*` in the bold pattern, because an empty `****` token still fails the length guard and stays text. The other 17: the .csv and .html repository links, the `^` and `$` anchors on the repository path pattern, the issues URL, the leading and trailing word boundaries on "row N", "rows N", "Play page" and "Tile sheet", the `^` anchors on the single-row and rows-list checks (a text part that ends "arrow 9" or holds "arrows 9"), the bold length guard on a bare `****`, an unclosed bold or code marker at the start of a line, and a greedy bold pattern that only the /decisions suite caught (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `Inline.test.tsx` now pins the issues URL, two bold spans in one line, a bare `****` and unclosed markers, the .csv and .html links against .mdx, .md.bak and a path with a space, row numbers only as whole words, and page names only as whole words. All 30 non-equivalent mutants die in `Inline.test.tsx` alone.

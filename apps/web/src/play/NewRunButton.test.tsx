@@ -36,4 +36,30 @@ describe('NewRunButton', () => {
     fireEvent.click(screen.getByRole('button', { name: 'New run' }))
     expect(onNewRun).toHaveBeenCalledTimes(1)
   })
+
+  it('gives every button type button, so none submits a form', () => {
+    render(<NewRunButton inProgress={false} onNewRun={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'New run' }).getAttribute('type')).toBe('button')
+    cleanup()
+    render(<NewRunButton inProgress onNewRun={vi.fn()} />)
+    const newRun = screen.getByRole('button', { name: 'New run' })
+    expect(newRun.getAttribute('type')).toBe('button')
+    fireEvent.click(newRun)
+    for (const name of ['Yes, leave this run', 'Keep playing']) {
+      expect(screen.getByRole('button', { name }).getAttribute('type')).toBe('button')
+    }
+  })
+
+  it('shows the question, the note, then Yes before Keep playing, each set apart', () => {
+    render(<NewRunButton inProgress onNewRun={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'New run' }))
+    const group = screen.getByRole('group')
+    expect(group.textContent).toBe(
+      'Leave this run? You can resume it from the start panel. Yes, leave this run Keep playing',
+    )
+    expect(Array.from(group.querySelectorAll('button'), (button) => button.textContent)).toEqual([
+      'Yes, leave this run',
+      'Keep playing',
+    ])
+  })
 })
