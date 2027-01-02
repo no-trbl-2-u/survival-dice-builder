@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-02 (pass 813, cloud tick)
+
+Pass 812 pinned the /play Skill board's buttons, slots and state lines (d81139a). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 6 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 9 commits and about 23 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/NextStepBanner.tsx`, the /play next-step banner, which no pass had mutated. Of 12 mutations run against the whole web unit suite, 5 died (the exchange check, the combat and prepare classes swapped, aria-live off, the phase dropped, a Tower target labelled by the generic label) and 7 survived. All 7 are real: the banner class, the line class and the actions-box class dropped, an empty actions box drawn with no buttons, a non-Tower action labelled as a Tower target, the button type dropped, and every button sending the first action. The tests rendered at most one banner button (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `NextStepBanner.test.tsx` now pins the banner and line classes, the "Setup:" phase, no actions box with no buttons, and a four-button banner (Stop moving, two Tower targets, Done adding cards) in the actions box whose buttons each carry type button, their own label and their own action. All 12 mutants die in this file.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /play next-step banner's classes and buttons are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #868
+
 # Site audit — 2027-01-02 (pass 812, cloud tick)
 
 Pass 811 pinned the /play decision modal's actions, focus, title and effects (f7b9e75). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 5 commits and about 19 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 8 commits and about 22 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/SkillBoard.tsx`, the /play Skill board, which no pass had mutated. Of 24 mutations run against the whole web unit suite, 1 died (the "enemy" plural) and 23 survived. One survivor is equivalent: drawing a filled slot's icon from the slot face, because the engine always places a die as its slot's face (`assign.ts`). Twenty-two are real: the placement, take-back and confirm buttons wired to nothing, both confirm labels swapped, the confirm button shown in the engagement modal, "fired ×2" cut to "fired", "fires" outside an engagement, the no-fit status line changed or dropped, the "no enemy in range" long and short lines, the take-back and filled slot names, the slot classes, the fires and could classes, "die" for 2 dice, the dice list separator, the effect text dropped, the short "needs 2 dice" line and "can fire again". The tests checked the fired and can-fire-again text, the needs-dice long lines, the in-range counts and the heading, but never clicked a button (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `SkillBoard.test.tsx` now pins that the placement button hands over `planPlacement` for 1 die and for "dice 1, 3", the fit slot class, the no-fit status line, the take-back button's name, class and action, the empty and filled slot names and classes, "fired ×2" and the fires class, the could class only while no die is chosen, both confirm labels and the confirm action, no confirm button with `confirmButton` off, "fires" outside an engagement, the effect text, both out-of-range lines and the short "needs 2 dice". All 22 real mutants die in this file.
