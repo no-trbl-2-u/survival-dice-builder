@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-02 (pass 822, cloud tick)
+
+Pass 821 pinned the New run button's types, spacing and button order (3e30200). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 98 ran at 373f118, 5 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 19 commits and about 33 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/DiceTray.tsx`, the /play dice tray and the engagement's enemy dice, which no pass had mutated. Of 52 mutations run against `DiceTray.test.tsx` and `EngagementModal.test.tsx`, 2 died (enemyKindOf's live-enemy read, the defeated caption) and 50 survived. All 50 are real: the Keep/Release, Reroll and Select/Unselect buttons (their text, die number, click wiring and aria-pressed), the Stop rolling, Roll unkept dice and Stop rerolling controls, their order and the controls switch, the rerolls-left title suffix and the roll count, the die labels, kept and selected classes and face icon, a placed die left in the tray, the empty-tray note, the 3D dice gate, the enemy dice switch, the no-exchange guard, the tray, list, note and subtitle classes, the enemy dice list's classes, name, faces, elite class, hidden caption and heading switch, the result rolls marked cancelled, and enemyKindOf's spawn and elite-replaced fallbacks. The tests covered the headings, the all-placed note's words and the enemy dice labels, but no rolling, reroll or assign state (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `DiceTray.test.tsx` now builds rolling, reroll and assign states on a plain exchange and pins each of these. All 52 mutants die in this file alone.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /play dice tray's buttons, controls and enemy dice are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #877
+
 # Site audit — 2027-01-02 (pass 821, cloud tick)
 
 Pass 820 pinned the inline renderer's links, anchors and markers (3460f65). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 98 ran at 373f118, 4 commits ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 18 commits and about 32 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/NewRunButton.tsx`, the /play footer's New run button and its leave-this-run confirm, which no pass had mutated. Of 16 mutations run against the /play unit tests and the prerender test, 9 died (the group role, its name and description, the space between question and note, the confirm shown at once, Keep playing left confirming, the in-progress check inverted, Yes wired to Keep playing, one id for question and note) and 7 survived. All 7 are real: the type attribute dropped from each of the four buttons, the space before the confirm buttons and between them dropped, and Yes and Keep playing swapped. The tests checked the question, the note, the group name and both clicks, but no button type, no full group text and no button order (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `NewRunButton.test.tsx` now pins type button on the New run button in both states and on both confirm buttons, the group's full text with its spaces, and Yes before Keep playing. All 16 mutants die in this file alone.
