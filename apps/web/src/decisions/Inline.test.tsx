@@ -1,6 +1,6 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Inline, repoFileUrl, rowId, rulesUrl } from './Inline.tsx'
+import { Inline, issuesUrl, repoFileUrl, rowId, rulesUrl } from './Inline.tsx'
 
 afterEach(cleanup)
 
@@ -22,6 +22,7 @@ describe('Inline', () => {
     )
     expect(rulesUrl).toBe(repoFileUrl('spec/01-spec-v2-rules.md'))
     expect(rowId(12)).toBe('q-12')
+    expect(issuesUrl).toBe('https://github.com/no-trbl-2-u/survival-dice-builder/issues')
   })
 
   it('renders **bold** and `code`, and keeps the rest as text', () => {
@@ -30,6 +31,8 @@ describe('Inline', () => {
     expect(el.querySelector('strong')?.textContent).toBe('the Haul card')
     expect(el.querySelector('code')?.textContent).toBe('maxHand')
     expect(el.querySelector('a')).toBeNull()
+    const two = line('**Haul** or **Scout**')
+    expect([...two.querySelectorAll('strong')].map((b) => b.textContent)).toEqual(['Haul', 'Scout'])
   })
 
   it('links the Play page by name, alongside row links', () => {
@@ -106,5 +109,39 @@ describe('Inline', () => {
   it('links row numbers in text but not inside bold or code', () => {
     const el = line('**row 9** and `row 9` and row 9', new Set([9]))
     expect(links(el)).toEqual([['row 9', '#q-9']])
+  })
+
+  it('keeps an unclosed or empty marker at the start of a line as text', () => {
+    expect(line('****').textContent).toBe('****')
+    expect(line('****').querySelector('strong')).toBeNull()
+    const bold = line('**note that')
+    expect(bold.textContent).toBe('**note that')
+    expect(bold.querySelector('strong')).toBeNull()
+    const code = line('`maxHand is')
+    expect(code.textContent).toBe('`maxHand is')
+    expect(code.querySelector('code')).toBeNull()
+  })
+
+  it('links a whole repository path that ends .md, .csv or .html, and nothing else', () => {
+    const el = line(
+      'See `docs/a.csv`, `docs/b.html`, `docs/c.mdx`, `docs/d.md.bak` and `a b/c.md`.',
+    )
+    expect(links(el)).toEqual([
+      ['docs/a.csv', repoFileUrl('docs/a.csv')],
+      ['docs/b.html', repoFileUrl('docs/b.html')],
+    ])
+    expect(el.querySelectorAll('code')).toHaveLength(5)
+  })
+
+  it('links a row number only as a whole word', () => {
+    const rows = new Set([9, 65])
+    expect(line('See row 9x, rows 65x and arrows 9.', rows).querySelector('a')).toBeNull()
+    expect(line('as in arrow 9', rows).querySelector('a')).toBeNull()
+    expect(line('as in arrows 9', rows).querySelector('a')).toBeNull()
+  })
+
+  it('links a page name only as whole words', () => {
+    const el = line('The Play pages, the Tile sheets, RePlay page and subTile sheet.')
+    expect(el.querySelector('a')).toBeNull()
   })
 })
