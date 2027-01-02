@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2027-01-01 at commit e57aa54
-> Pass count: 97
+> Last pass: 2027-01-02 at commit 373f118
+> Pass count: 98
 
 > External-observer feedback for Survival Dice-Builder. Populated by
 > `/critique`, drained by `/iterate`. See `skills/critique.md`
