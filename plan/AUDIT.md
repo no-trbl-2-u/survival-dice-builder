@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-02 (pass 815, cloud tick)
+
+Pass 814 pinned the /play event log's classes and mixed rule tags (a641c15). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 8 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 11 commits and about 25 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/decisions/ProposalTry.tsx`, the /decisions "Try <label> on the Play page" block, which no pass had mutated. Of 12 mutations run against the whole web unit suite, 4 died (the data-proposal attribute, the recommendation line, the label in the button, the review link pointed at /play) and 8 survived. One is out of reach from the UI: the separator between save problems, because a save that storage blocks returns one problem. Seven are real: the block, measured-line, note and alert classes dropped, the brass class and the button type dropped, and a config carrying any proposal read as carrying this one. The tests checked the button and note text, the carried links, the unmeasured line and both save paths, but no class, no button type, and never a config carrying a different proposal (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `ProposalTry.test.tsx` now pins the block, measured-line and note classes, the button's type and brass class, the alert's differs class, and that a config carrying Spawn ramp still offers "Try Forced reveal on the Play page". All 7 real mutants die in this file.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /decisions Try block's classes and carried check are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #870
+
 # Site audit — 2027-01-02 (pass 814, cloud tick)
 
 Pass 813 pinned the /play next-step banner's classes and buttons (fd7227d). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 7 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 10 commits and about 23 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/PlayLog.tsx`, the /play event log, which no pass had mutated. Of 12 mutations run against the whole web unit suite, 6 died (60 lines cut to 50, the count note shown at exactly 60 lines, the oldest lines kept, the order not reversed, every tag cited as a rule section, the region name dropped) and 6 survived. All 6 are real: the panel, heading, count note, list and rule note classes dropped, and the rule note cited from the raw tag instead of `ruleCitation`. The tests checked the heading, the order, the 60-line cut and the count note text, but no class, and only tags that `ruleCitation` leaves as they are (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `PlayLog.test.tsx` now pins the panel, heading, count note, list and rule note classes on a 61-line log, and that a "7.8, Combat v3" line reads "rule 7.8, engagements". All 6 surviving mutants die in this file.
