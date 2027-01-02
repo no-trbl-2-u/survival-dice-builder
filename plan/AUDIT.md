@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-02 (pass 816, cloud tick)
+
+Pass 815 pinned the /decisions Try block's classes and carried check (538b0b5). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 9 commits and about 23 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 12 commits and about 26 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/BasePanel.tsx`, the /play Base panel, which no pass had mutated. Of 18 mutations run against the /play unit tests, 1 died (the reach note dropped) and 17 survived. All 17 are real: the upgrade and card Buy buttons wired to nothing, "bought" changed, the bought and tier classes dropped, the "Shop opens" text changed, the Shop buy hint shown beside a Buy button, the offer name and the Buy label shown as the card id, the offer effect dropped, the offers, offer, panel, track name, training note and milestone classes dropped, and the tiers listed III to I. The tests checked prices, reach notes, purse lines and the Training Ground lines, but never clicked a button, never bought a tier and never rendered an offer with a Buy action (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `BasePanel.test.tsx` now pins that each upgrade Buy button and an offer's Buy button hand over their own action, the Shop I to III order with "Shop I: bought" and its bought class, the panel, track name, training note and milestone classes, the closed-Shop text, and an offer's name, effect and classes with no buy hint beside its button. All 18 mutants die in this file.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /play Base panel's buttons, tiers and Shop offers are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #871
+
 # Site audit — 2027-01-02 (pass 815, cloud tick)
 
 Pass 814 pinned the /play event log's classes and mixed rule tags (a641c15). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 8 commits and about 22 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 11 commits and about 25 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/decisions/ProposalTry.tsx`, the /decisions "Try <label> on the Play page" block, which no pass had mutated. Of 12 mutations run against the whole web unit suite, 4 died (the data-proposal attribute, the recommendation line, the label in the button, the review link pointed at /play) and 8 survived. One is out of reach from the UI: the separator between save problems, because a save that storage blocks returns one problem. Seven are real: the block, measured-line, note and alert classes dropped, the brass class and the button type dropped, and a config carrying any proposal read as carrying this one. The tests checked the button and note text, the carried links, the unmeasured line and both save paths, but no class, no button type, and never a config carrying a different proposal (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `ProposalTry.test.tsx` now pins the block, measured-line and note classes, the button's type and brass class, the alert's differs class, and that a config carrying Spawn ramp still offers "Try Forced reveal on the Play page". All 7 real mutants die in this file.

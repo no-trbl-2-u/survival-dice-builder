@@ -1,8 +1,10 @@
 import { defaultContent } from '@survival/content'
 import { createGame, type GameState } from '@survival/engine'
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BasePanel } from './BasePanel.tsx'
+import { cardText } from './effectText.ts'
+import styles from './Play.module.css'
 
 afterEach(cleanup)
 
@@ -178,5 +180,67 @@ describe('the Training Ground track (rules 10.8, 11.6)', () => {
     expect(line({ ...game, round: 2, draftedPlayers: [id] })).toBe(
       'Next Skill draft: at the end of round 4.',
     )
+  })
+})
+
+describe('the Base panel buttons, tiers and Shop offers (16.3; rules 11.2, 11.4)', () => {
+  it('each upgrade Buy button hands over its own action', () => {
+    const act = vi.fn()
+    render(<BasePanel state={building(0, 1)} legal={legal} act={act} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Buy Training I (3 materials)' }))
+    expect(act).toHaveBeenLastCalledWith(legal[1])
+    fireEvent.click(screen.getByRole('button', { name: 'Buy Shop I (4 materials)' }))
+    expect(act).toHaveBeenLastCalledWith(legal[0])
+    expect(act).toHaveBeenCalledTimes(2)
+  })
+
+  it('lists each track tier I to III, a bought tier reading "bought" with the bought class', () => {
+    const game = { ...createGame(defaultContent.config, 1), upgrades: ['shop-1'] }
+    const { container } = render(<BasePanel state={game} legal={[]} act={() => {}} />)
+    const section = container.querySelector('section')
+    expect(section?.className).toBe(styles.panel)
+    const tracks = [...container.querySelectorAll(`.${styles.track}`)]
+    expect(tracks.map((t) => t.querySelector(`.${styles.trackName}`)?.textContent)).toEqual([
+      'Shop',
+      'Training Ground',
+    ])
+    const shop = [...(tracks[0]?.querySelectorAll('li') ?? [])]
+    expect(shop.map((li) => li.textContent)).toEqual([
+      'Shop I: bought',
+      'Shop II: out of reach',
+      'Shop III: out of reach',
+    ])
+    expect(shop[0]?.className).toBe(`${styles.tier} ${styles.bought}`)
+    expect(shop[1]?.className).toBe(`${styles.tier} `)
+    expect(screen.getByTestId('training-closed').className).toBe(
+      `${styles.muted} ${styles.trackNote}`,
+    )
+    expect(screen.getByTestId('milestone-progress').className).toBe(styles.milestoneProgress)
+  })
+
+  it('says how the Shop opens while it has no offers', () => {
+    render(<BasePanel state={createGame(defaultContent.config, 1)} legal={[]} act={() => {}} />)
+    expect(
+      screen.getByText(
+        'The Shop opens when you buy the Shop I upgrade. Its cards cost currency, which you get for defeating enemies, not materials.',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText(/Buy a card while/)).toBeNull()
+  })
+
+  it('an offer shows its name, price and effect, and its Buy button hands over its action', () => {
+    const game = { ...createGame(defaultContent.config, 1), shopOffers: ['haul'] }
+    const buy = { type: 'buyCard', card: 'haul' } as const
+    const act = vi.fn()
+    const { container } = render(<BasePanel state={game} legal={[buy]} act={act} />)
+    const haul = defaultContent.cards.find((c) => c.id === 'haul')!
+    expect(container.querySelector(`ul.${styles.offers}`)).toBeTruthy()
+    const offer = container.querySelector(`li.${styles.offer}`)
+    expect(offer?.querySelector('strong')?.textContent).toBe('Haul')
+    expect(offer?.textContent).toContain(cardText(haul, game.config))
+    expect(screen.queryByText(/Buy a card while/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Buy Haul' }))
+    expect(act).toHaveBeenCalledWith(buy)
+    expect(screen.queryByText(/The Shop opens when/)).toBeNull()
   })
 })
