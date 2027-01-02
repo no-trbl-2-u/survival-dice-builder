@@ -4,10 +4,15 @@ import {
   metaFor,
   openQuestions,
   parseQuestions,
+  parseUserCalls,
+  RECENT_NOTE,
+  SPEC_V2_LINE,
 } from '@survival/content'
-import { render } from '@testing-library/react'
+import { render, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import questionsMd from '../../../../OPEN-QUESTIONS.md?raw'
+import auditMd from '../../../../plan/AUDIT.md?raw'
+import styles from './DecisionsPage.module.css'
 import { DecisionsPage } from './DecisionsPage.tsx'
 import { repoFileUrl } from './Inline.tsx'
 
@@ -347,5 +352,122 @@ describe('DecisionsPage', () => {
       (c) => /\/.*\.(md|csv|html)$/.test(c.textContent ?? '') && c.parentElement?.tagName !== 'A',
     )
     expect(bare).toEqual([])
+  })
+
+  it('counts the open readings and the checks in its first line', () => {
+    const { container } = render(<DecisionsPage />)
+    const open = openQuestions(parseQuestions(questionsMd)).length
+    const calls = parseUserCalls(auditMd).length
+    expect(container.querySelector('p')?.textContent).toMatch(
+      new RegExp(`^${open} rule readings and ${calls} checks wait on the designer\\. `),
+    )
+  })
+
+  it('links its named page nav to the three section headings', () => {
+    const { container } = render(<DecisionsPage />)
+    const nav = within(container).getByRole('navigation', { name: 'On this page' })
+    const links = [...nav.querySelectorAll('a')]
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(['#readings', '#recent', '#checks'])
+    expect(links.map((a) => a.textContent)).toEqual(['Rule readings', 'Decided recently', 'Checks'])
+    for (const a of links) {
+      const heading = container.querySelector(a.getAttribute('href')!)
+      expect(heading?.tagName, a.textContent!).toBe('H2')
+      expect(heading?.textContent).toBe(a.textContent)
+    }
+  })
+
+  it('draws the page, lists, items, headings and quiet lines with their classes', () => {
+    const { container } = render(<DecisionsPage />)
+    expect(container.firstElementChild?.getAttribute('class')).toBe(styles.page)
+    const lists = ['readings', 'recent', 'checks'].flatMap((id) => [
+      ...container.querySelectorAll(`[data-testid="${id}"]`),
+    ])
+    expect(lists.length).toBe(4)
+    for (const list of lists) {
+      expect(list.getAttribute('class')).toBe(styles.list)
+      for (const li of list.querySelectorAll(':scope > li')) {
+        expect(li.getAttribute('class')).toBe(styles.item)
+      }
+    }
+    const open = container.querySelector('[data-question="63"]')!
+    const h3 = open.querySelector('h3')!
+    expect(h3.getAttribute('class')).toBe(styles.question)
+    expect(h3.lastElementChild?.getAttribute('class')).toBe(styles.muted)
+    expect(h3.lastElementChild?.textContent).toMatch(/^\(.*\)$/)
+    const status = [...open.querySelectorAll('p')].find((p) => p.textContent?.startsWith('Status:'))
+    expect(status?.getAttribute('class')).toBe(styles.muted)
+    const decided = container.querySelector('[data-decided="76"]')!
+    const h4 = decided.querySelector('h4')!
+    expect(h4.getAttribute('class')).toBe(styles.question)
+    expect(h4.lastElementChild?.getAttribute('class')).toBe(styles.muted)
+    expect(h4.lastElementChild?.textContent).toBe('(rule 6.9)')
+    expect(decided.querySelector('[data-testid="asked"]')?.getAttribute('class')).toBe(styles.muted)
+  })
+
+  it('says when a reading is engine code or no setting, and joins two settings with a semicolon', () => {
+    const { container } = render(<DecisionsPage />)
+    const setting = (n: number) =>
+      [...container.querySelectorAll(`[data-question="${n}"] p`)].find((p) =>
+        p.textContent?.startsWith('Setting:'),
+      )
+    expect(setting(61)?.textContent).toBe('Setting: engine code, not a setting')
+    expect(setting(58)?.textContent).toBe('Setting: not a config setting')
+    // Row 9 names two settings, and the game uses the values it names.
+    const row9 = setting(9)!
+    expect(row9.querySelectorAll('a').length).toBe(2)
+    expect(row9.textContent).toMatch(/^Setting: [^;]+: [^;]+; [^;]+: [^;]+$/)
+    expect(row9.textContent).not.toContain('The game uses')
+    expect(row9.querySelector('strong')).toBeNull()
+    // Row 4 proposes a value the game does not use: the note is drawn in the differs class.
+    const differs = setting(4)!.querySelector('strong')
+    expect(differs?.textContent).toBe(' (The game uses 10. This reading proposes 8.)')
+    expect(differs?.getAttribute('class')).toBe(styles.differs)
+  })
+
+  it('names each decision date group by its heading and explains the recent list', () => {
+    const { container } = render(<DecisionsPage />)
+    for (const date of ['2026-10-11', '2026-10-09']) {
+      const region = within(container).getByRole('region', { name: `Decided on ${date}` })
+      expect(region.querySelector('h3')?.id).toBe(`decided-${date}`)
+      expect(within(region).getByTestId('recent').getAttribute('data-date')).toBe(date)
+    }
+    const intro = container.querySelector('#recent')?.nextElementSibling
+    expect(intro?.textContent).toBe(
+      `Readings the designer decided on the last 2 decision dates, newest first. ${RECENT_NOTE}`,
+    )
+  })
+
+  it('draws no empty paragraph for a reading with only a written-rules line, and bolds that line label', () => {
+    const { container } = render(<DecisionsPage />)
+    const empty = [...container.querySelectorAll('p')].filter((p) => p.textContent?.trim() === '')
+    expect(empty).toEqual([])
+    // Row 7 has only the written-rules note: the asked line and the note, nothing else.
+    const row7 = container.querySelector('[data-decided="7"]')!
+    expect([...row7.querySelectorAll('p')].map((p) => p.dataset.testid)).toEqual([
+      'asked',
+      'spec-v2',
+    ])
+    const label = row7.querySelector('[data-testid="spec-v2"] > strong')
+    expect(label?.textContent).toBe(`${SPEC_V2_LINE}:`)
+  })
+
+  it('leads each check with its bold title, followed by its text', () => {
+    const { container } = render(<DecisionsPage />)
+    const checks = [...container.querySelectorAll('[data-testid="checks"] > li')]
+    expect(checks.length).toBe(parseUserCalls(auditMd).length)
+    for (const li of checks) {
+      const title = li.firstElementChild
+      expect(title?.tagName).toBe('STRONG')
+      expect(li.textContent?.length, title?.textContent ?? '').toBeGreaterThan(
+        (title?.textContent?.length ?? 0) + 10,
+      )
+    }
+    const first = checks[0]!
+    expect(first.querySelector('strong')?.textContent).toBe(
+      'Write the Event Calendar experiment (2026-10-11).',
+    )
+    expect(first.textContent).toMatch(
+      /^Write the Event Calendar experiment \(2026-10-11\)\. The designer's planned experiment/,
+    )
   })
 })
