@@ -1,9 +1,12 @@
 import { botChoice } from '@survival/bot'
 import { defaultContent } from '@survival/content'
 import { applyAction, createGame, legalActions, type GameState } from '@survival/engine'
-import { cleanup, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { skillText } from './effectText.ts'
+import styles from './Play.module.css'
 import { SkillBoard } from './SkillBoard.tsx'
+import { planPlacement } from './targets.ts'
 
 const config = defaultContent.config
 
@@ -99,6 +102,7 @@ describe('SkillBoard: a Skill with more slots than the player has dice', () => {
         'Needs 2 dice, you have 1. A level up or a card that adds a die gives you more.',
       ),
     ).toBeTruthy()
+    expect(within(spark).getByText('needs 2 dice')).toBeTruthy()
     const strike = screen.getByText('Strike:').closest('li')!
     expect(within(strike).queryByText(/Needs \d dice/)).toBeNull()
   })
@@ -175,5 +179,138 @@ describe('the Skills heading names whose Skills they are (16.3)', () => {
   it('reads "Player 2\'s Skills" on the second player\'s turn in co-op', () => {
     const game = { ...createGame(config, 1, defaultContent, { players: 3 }), current: 1 }
     expect(heading(game)).toBe("Player 2's Skills")
+  })
+})
+
+describe('SkillBoard: placing, taking back and confirming dice', () => {
+  /** `strikeFiredOnce` with its assignments swapped for `assignments` (Sword, Wand, Sword). */
+  const withAssignments = (assignments: NonNullable<GameState['exchange']>['assignments']) => {
+    const s = strikeFiredOnce()
+    return { ...s, exchange: { ...s.exchange!, assignments } } as GameState
+  }
+  const board = (
+    state: GameState,
+    selected: readonly number[],
+    more: { legal?: readonly never[]; confirmButton?: boolean } = {},
+  ) => {
+    const act = vi.fn()
+    const actAll = vi.fn()
+    render(
+      <SkillBoard
+        state={state}
+        legal={more.legal ?? legalActions(state)}
+        act={act}
+        actAll={actAll}
+        selected={selected}
+        {...(more.confirmButton === undefined ? {} : { confirmButton: more.confirmButton })}
+      />,
+    )
+    return { act, actAll }
+  }
+  const tile = (name: string) => screen.getByText(`${name}:`).closest('li')!
+
+  it('a button puts the chosen die on the Skill it fits, and its slot shows the fit', () => {
+    const state = strikeFiredOnce()
+    const { actAll } = board(state, [2])
+    fireEvent.click(screen.getByRole('button', { name: 'Put die 3 on Strike' }))
+    expect(actAll).toHaveBeenCalledWith(planPlacement(state, 'strike', [2]))
+    expect(within(tile('Strike')).getByRole('img', { name: 'Sword' }).className).toBe(
+      styles.slotFit,
+    )
+  })
+
+  it('2 chosen dice read "dice 1, 3" on the Skill they fill together', () => {
+    const state = withAssignments([])
+    const { actAll } = board(state, [0, 2])
+    fireEvent.click(screen.getByRole('button', { name: 'Put dice 1, 3 on Cleave' }))
+    expect(actAll).toHaveBeenCalledWith(planPlacement(state, 'cleave', [0, 2]))
+  })
+
+  it('chosen dice that fit no Skill: a status line asks to unselect a die', () => {
+    board(strikeFiredOnce(), [1])
+    expect(screen.getByRole('status').textContent).toBe(
+      'These dice fit no Skill together. Unselect a die.',
+    )
+    cleanup()
+    board(strikeFiredOnce(), [2])
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it('a filled slot takes its die back; the empty slot names its face', () => {
+    const state = withAssignments([
+      { die: 0, skill: 'strike', use: 0, slot: 0, asFace: 'Sword' },
+      { die: 2, skill: 'cleave', use: 0, slot: 0, asFace: 'Sword' },
+    ])
+    const { act } = board(state, [])
+    const back = within(tile('Cleave')).getByRole('button', { name: 'Die 3 (Sword) — take back' })
+    expect(back.className).toBe(styles.slotFilled)
+    fireEvent.click(back)
+    expect(act).toHaveBeenCalledWith(
+      legalActions(state).find((a) => a.type === 'unassignDie' && a.die === 2),
+    )
+    expect(within(tile('Cleave')).getByRole('img', { name: 'Sword' }).className).toBe(styles.slot)
+  })
+
+  it('a filled slot with no take-back names its die', () => {
+    const state = withAssignments([
+      { die: 0, skill: 'strike', use: 0, slot: 0, asFace: 'Sword' },
+      { die: 2, skill: 'cleave', use: 0, slot: 0, asFace: 'Sword' },
+    ])
+    board(state, [], { legal: [] })
+    const slot = within(tile('Cleave')).getByRole('img', { name: 'Die 3 (Sword)' })
+    expect(slot.className).toBe(styles.slotFilled)
+  })
+
+  it('a Skill fired twice reads "fired ×2" and carries the fires class', () => {
+    const state = withAssignments([
+      { die: 0, skill: 'strike', use: 0, slot: 0, asFace: 'Sword' },
+      { die: 2, skill: 'strike', use: 1, slot: 0, asFace: 'Sword' },
+    ])
+    board(state, [])
+    expect(within(tile('Strike')).getByText('fired ×2')).toBeTruthy()
+    expect(tile('Strike').classList.contains(styles.fires!)).toBe(true)
+    expect(tile('Cleave').classList.contains(styles.fires!)).toBe(false)
+  })
+
+  it('a Skill the free dice can fill carries the could class only while no die is chosen', () => {
+    board(strikeFiredOnce(), [])
+    expect(tile('Strike').classList.contains(styles.could!)).toBe(true)
+    cleanup()
+    board(strikeFiredOnce(), [2])
+    expect(tile('Strike').classList.contains(styles.could!)).toBe(false)
+  })
+
+  it('in an engagement the confirm button reads "End engagement: enemy dice hit" and confirms', () => {
+    const state = strikeFiredOnce()
+    const { act } = board(state, [])
+    fireEvent.click(screen.getByRole('button', { name: 'End engagement: enemy dice hit' }))
+    expect(act).toHaveBeenCalledWith(
+      legalActions(state).find((a) => a.type === 'confirmAssignment'),
+    )
+  })
+
+  it('outside an engagement the button reads "Confirm dice and fire Skills", and a full Skill "fires"', () => {
+    const s = strikeFiredOnce()
+    const exchange: { engage?: unknown } = { ...s.exchange! }
+    delete exchange.engage
+    const state = { ...s, exchange } as GameState
+    board(state, [])
+    expect(screen.getByRole('button', { name: 'Confirm dice and fire Skills' })).toBeTruthy()
+    expect(within(tile('Strike')).getByText('fires')).toBeTruthy()
+  })
+
+  it('the engagement modal turns the confirm button off', () => {
+    board(strikeFiredOnce(), [], { confirmButton: false })
+    expect(screen.queryByRole('button', { name: /End engagement|Confirm dice/ })).toBeNull()
+  })
+
+  it('each Skill shows its effect text, and an attack with no enemy in range says it hits nothing', () => {
+    const s = strikeFiredOnce()
+    board({ ...s, enemies: [] } as GameState, [])
+    const strike = s.content.skills.find((k) => k.id === 'strike')!
+    const text = tile('Strike').textContent
+    expect(text).toContain(skillText(strike.effect, s.config.combat.model))
+    expect(text).toContain('No enemy in range: it would hit nothing')
+    expect(text).toContain('none in range')
   })
 })
