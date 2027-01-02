@@ -3,6 +3,7 @@ import { createGame } from '@survival/engine'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { PlayLog } from './PlayLog.tsx'
+import styles from './Play.module.css'
 
 afterEach(cleanup)
 
@@ -66,5 +67,25 @@ describe('the /play event log', () => {
   it('says "not in the written rules" for a tag that names no section', () => {
     render(<PlayLog state={withShuffles(1, 'Combat v3')} />)
     expect(lines()[0]?.textContent).toBe('Your deck shuffled (1 card). not in the written rules')
+  })
+
+  it('cites a mixed tag as a player reads it: "Combat v3" becomes "engagements"', () => {
+    render(<PlayLog state={withShuffles(1, '7.8, Combat v3')} />)
+    expect(lines()[0]?.textContent).toBe('Your deck shuffled (1 card). rule 7.8, engagements')
+  })
+
+  it('draws the panel, heading, count note, list and rule notes with their own classes', () => {
+    render(<PlayLog state={withShuffles(61)} />)
+    const region = screen.getByRole('region', { name: 'What happened (newest first)' })
+    expect(region.className).toBe(styles.panel)
+    expect(within(region).getByRole('heading', { level: 2 }).className).toBe(styles.panelTitle)
+    expect(screen.getByTestId('play-log-count').className).toBe(styles.muted)
+    expect(screen.getByTestId('play-log').className).toBe(styles.log)
+    const notes = lines().map((li) => li.querySelector('span'))
+    expect(notes).toHaveLength(60)
+    notes.forEach((note) => {
+      expect(note?.className).toBe(styles.rule)
+      expect(note?.textContent).toBe('rule 7.1')
+    })
   })
 })

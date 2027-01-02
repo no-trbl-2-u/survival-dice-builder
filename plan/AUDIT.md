@@ -5,6 +5,19 @@
 
 > Bias: external-critique MED (set via oversight 2026-10-11)
 
+# Site audit — 2027-01-02 (pass 814, cloud tick)
+
+Pass 813 pinned the /play next-step banner's classes and buttons (fd7227d). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 7 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 10 commits and about 23 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/PlayLog.tsx`, the /play event log, which no pass had mutated. Of 12 mutations run against the whole web unit suite, 6 died (60 lines cut to 50, the count note shown at exactly 60 lines, the oldest lines kept, the order not reversed, every tag cited as a rule section, the region name dropped) and 6 survived. All 6 are real: the panel, heading, count note, list and rule note classes dropped, and the rule note cited from the raw tag instead of `ruleCitation`. The tests checked the heading, the order, the 60-line cut and the count note text, but no class, and only tags that `ruleCitation` leaves as they are (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `PlayLog.test.tsx` now pins the panel, heading, count note, list and rule note classes on a 61-line log, and that a "7.8, Combat v3" line reads "rule 7.8, engagements". All 6 surviving mutants die in this file.
+
+## Top 5 findings (scored)
+
+### [x] [1.8] tests: the /play event log's classes and mixed rule tags are never checked
+- category: tests
+- impact: 2
+- ease: 9
+- next: shipped this pass
+- issue: #869
+
 # Site audit — 2027-01-02 (pass 813, cloud tick)
 
 Pass 812 pinned the /play Skill board's buttons, slots and state lines (d81139a). No issue waits for triage, and none carries loop:do. The critique window is shut: pass 97 ran at e57aa54, 6 commits and about 20 hours ago. No build plan phase is pending (35 is blocked). The expand window is shut too: pass 61 ran 9 commits and about 23 hours ago. Critique Pending is empty and no audit row is open. This fresh pass mutated `apps/web/src/play/NextStepBanner.tsx`, the /play next-step banner, which no pass had mutated. Of 12 mutations run against the whole web unit suite, 5 died (the exchange check, the combat and prepare classes swapped, aria-live off, the phase dropped, a Tower target labelled by the generic label) and 7 survived. All 7 are real: the banner class, the line class and the actions-box class dropped, an empty actions box drawn with no buttons, a non-Tower action labelled as a Tower target, the button type dropped, and every button sending the first action. The tests rendered at most one banner button (impact 2, ease 9: 1.8; below 3.0, but expand's window is shut). `NextStepBanner.test.tsx` now pins the banner and line classes, the "Setup:" phase, no actions box with no buttons, and a four-button banner (Stop moving, two Tower targets, Done adding cards) in the actions box whose buttons each carry type button, their own label and their own action. All 12 mutants die in this file.
